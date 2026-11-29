@@ -265,4 +265,14 @@ Create a quiz mode where the english version of the devanagari is presented eg g
 
 THe prompt is too small , missed it a few times - needs to be prominent. t could go as a layer in the canvas alongside the current text which is a bit redundant
 
+---
 
+The prompt uses too much of the drawing canvas. Reposition / reorganise the screen
+
+---
+Consider in the quiz how you would score a user entry for accuracy to the character. Do not implement, but come up with suggestions on how you would approach / implement this. Accuracy should reflect how the user has drawn the letter with respect to the existing templates.
+
+---
+The check button does nothing except make the screen jump. I would expect a score to be presented to the user?
+
+--

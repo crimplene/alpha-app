@@ -20,6 +20,7 @@ import {
   loadDrawingPreferences,
   saveDrawingPreferences,
 } from './drawingPreferences';
+import { QUIZ_TEMPLATES } from './quizTemplates';
 
 type Point = {
   x: number;
@@ -398,6 +399,22 @@ const getGuideFontSize = (
   );
 };
 
+const getQuizTemplateBounds = (
+  size: CanvasSize,
+  aspectRatio: number,
+): { left: number; top: number; width: number; height: number } | null => {
+  if (size.width <= 0 || size.height <= 0 || aspectRatio <= 0) return null;
+
+  const height = Math.min(size.height * 0.68, (size.width * 0.9) / aspectRatio);
+  const width = height * aspectRatio;
+  return {
+    left: (size.width - width) / 2,
+    top: (size.height - height) / 2,
+    width,
+    height,
+  };
+};
+
 const getTouchCenter = (event: GestureResponderEvent): Point | null => {
   const { touches } = event.nativeEvent;
   if (touches.length < 2) return null;
@@ -493,18 +510,26 @@ export default function App() {
       ? quizCharacter?.letter ?? null
       : null
     : guideCharacter;
-  const guideCanvasSize =
-    isQuizMode && showQuizAnswer
-      ? {
-          ...canvasSize,
-          height: Math.max(0, canvasSize.height - (isLandscape ? 80 : 120)),
-        }
-      : canvasSize;
   const guideFontSize = getGuideFontSize(
-    guideCanvasSize,
+    canvasSize,
     isQuizMode ? 'alphabet' : characterSource,
     displayedGuideCharacter,
   );
+  const quizTemplate =
+    isQuizMode && quizCharacter ? QUIZ_TEMPLATES[quizCharacter.letter] : undefined;
+  const quizTemplateBounds = quizTemplate
+    ? getQuizTemplateBounds(canvasSize, quizTemplate.aspectRatio)
+    : null;
+  const practiceVectorTemplate =
+    !isQuizMode && characterSource === 'alphabet' && guideCharacter
+      ? QUIZ_TEMPLATES[guideCharacter]
+      : undefined;
+  const practiceTemplateBounds = practiceVectorTemplate
+    ? getQuizTemplateBounds(canvasSize, practiceVectorTemplate.aspectRatio)
+    : null;
+  const vectorGuideTemplate = quizTemplate ?? practiceVectorTemplate;
+  const vectorGuideBounds = quizTemplate ? quizTemplateBounds : practiceTemplateBounds;
+  const showVectorGuide = isQuizMode ? showQuizAnswer : Boolean(practiceVectorTemplate);
   const selectedThicknessIndex = PEN_THICKNESSES.findIndex(({ width }) => width === penWidth);
 
   useEffect(() => {
@@ -1078,18 +1103,18 @@ export default function App() {
             </Text>
           )}
 
-          <View style={[styles.guideToolbar, isLandscape && styles.landscapeGuideToolbar]}>
-            <View style={styles.guideHeader}>
-              <View>
-                <Text
-                  style={[
-                    styles.guideTitle,
-                    isLandscape && styles.landscapeGuideTitle,
-                  ]}
-                >
-                  {isQuizMode ? 'Devanāgarī quiz' : 'Sanskrit templates'}
-                </Text>
-                {!isQuizMode && (
+          {!isQuizMode && (
+            <View style={[styles.guideToolbar, isLandscape && styles.landscapeGuideToolbar]}>
+              <View style={styles.guideHeader}>
+                <View>
+                  <Text
+                    style={[
+                      styles.guideTitle,
+                      isLandscape && styles.landscapeGuideTitle,
+                    ]}
+                  >
+                    Sanskrit templates
+                  </Text>
                   <Text
                     style={[
                       styles.guideSubtitle,
@@ -1100,40 +1125,8 @@ export default function App() {
                       ? 'Choose a template to trace'
                       : `Tracing ${guideCharacter}`}
                   </Text>
-                )}
-              </View>
-              <View style={styles.guideActions}>
-                {isQuizMode ? (
-                  <>
-                    <Pressable
-                      accessibilityRole="button"
-                      accessibilityLabel={showQuizAnswer ? 'Answer shown' : 'Show answer'}
-                      accessibilityState={{ disabled: showQuizAnswer }}
-                      disabled={showQuizAnswer}
-                      onPress={() => setShowQuizAnswer(true)}
-                      style={({ pressed }) => [
-                        styles.quizActionButton,
-                        showQuizAnswer && styles.quizActionButtonDisabled,
-                        pressed && !showQuizAnswer && styles.vowelButtonPressed,
-                      ]}
-                    >
-                      <Text style={styles.quizActionText}>
-                        {showQuizAnswer ? quizCharacter?.letter : 'Show'}
-                      </Text>
-                    </Pressable>
-                    <Pressable
-                      accessibilityRole="button"
-                      accessibilityLabel="Next quiz question"
-                      onPress={nextQuizQuestion}
-                      style={({ pressed }) => [
-                        styles.quizActionButton,
-                        pressed && styles.vowelButtonPressed,
-                      ]}
-                    >
-                      <Text style={styles.quizActionText}>Next</Text>
-                    </Pressable>
-                  </>
-                ) : (
+                </View>
+                <View style={styles.guideActions}>
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel="Choose Sanskrit character template"
@@ -1154,10 +1147,10 @@ export default function App() {
                       {guideCharacter ?? 'Choose'}
                     </Text>
                   </Pressable>
-                )}
+                </View>
               </View>
             </View>
-          </View>
+          )}
             </ScrollView>
 
           <Modal
@@ -1331,6 +1324,76 @@ export default function App() {
           </Modal>
 
           <View style={styles.workspace}>
+            {isQuizMode && quizCharacter && (
+              <View
+                testID="quiz-prompt-layer"
+                style={[
+                  styles.quizPromptStrip,
+                  isLandscape && styles.landscapeQuizPromptStrip,
+                ]}
+              >
+                <View style={styles.quizPromptCopy}>
+                  <Text
+                    accessibilityLabel={`Quiz prompt: ${quizCharacter.transliteration}`}
+                    testID="quiz-prompt"
+                    style={[
+                      styles.quizPrompt,
+                      isLandscape && styles.landscapeQuizPrompt,
+                    ]}
+                  >
+                    {quizCharacter.transliteration}
+                  </Text>
+                  {showQuizAnswer && (
+                    <Text
+                      accessibilityLabel="Devanāgarī answer"
+                      style={[
+                        styles.quizAnswer,
+                        isLandscape && styles.landscapeQuizAnswer,
+                      ]}
+                    >
+                      {quizCharacter.letter}
+                    </Text>
+                  )}
+                  {!showQuizAnswer && (
+                    <Text
+                      style={[
+                        styles.quizPromptHint,
+                        isLandscape && styles.landscapeQuizPromptHint,
+                      ]}
+                    >
+                      Write in Devanāgarī
+                    </Text>
+                  )}
+                </View>
+                <View style={styles.quizActions}>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={showQuizAnswer ? 'Answer shown' : 'Show answer'}
+                    accessibilityState={{ disabled: showQuizAnswer }}
+                    disabled={showQuizAnswer}
+                    onPress={() => setShowQuizAnswer(true)}
+                    style={({ pressed }) => [
+                      styles.quizActionButton,
+                      showQuizAnswer && styles.quizActionButtonDisabled,
+                      pressed && !showQuizAnswer && styles.vowelButtonPressed,
+                    ]}
+                  >
+                    <Text style={styles.quizActionText}>Show</Text>
+                  </Pressable>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Next quiz question"
+                    onPress={nextQuizQuestion}
+                    style={({ pressed }) => [
+                      styles.quizActionButton,
+                      pressed && styles.vowelButtonPressed,
+                    ]}
+                  >
+                    <Text style={styles.quizActionText}>Next</Text>
+                  </Pressable>
+                </View>
+              </View>
+            )}
           <View
             style={[styles.canvas, isLandscape && styles.landscapeCanvas]}
             onLayout={({ nativeEvent }) => {
@@ -1338,40 +1401,49 @@ export default function App() {
                 width: nativeEvent.layout.width,
                 height: nativeEvent.layout.height,
               };
+              const currentGuideSize =
+                isQuizMode && quizCharacter
+                  ? getQuizTemplateBounds(
+                      canvasSize,
+                      QUIZ_TEMPLATES[quizCharacter.letter].aspectRatio,
+                    )?.height ?? 0
+                  : guideCharacter
+                    ? getGuideFontSize(canvasSize, characterSource, guideCharacter)
+                    : 0;
+              const nextGuideSize =
+                isQuizMode && quizCharacter
+                  ? getQuizTemplateBounds(
+                      nextSize,
+                      QUIZ_TEMPLATES[quizCharacter.letter].aspectRatio,
+                    )?.height ?? 0
+                  : guideCharacter
+                    ? getGuideFontSize(nextSize, characterSource, guideCharacter)
+                    : 0;
 
               if (
-                guideCharacter !== null &&
-                guideFontSize > 0 &&
-                canvasSize.width > 0 &&
-                canvasSize.height > 0 &&
+                currentGuideSize > 0 &&
+                nextGuideSize > 0 &&
                 (nextSize.width !== canvasSize.width ||
                   nextSize.height !== canvasSize.height)
               ) {
-                const nextGuideFontSize = getGuideFontSize(
-                  nextSize,
-                  characterSource,
-                  guideCharacter,
-                );
-                if (nextGuideFontSize > 0) {
-                  const scale = nextGuideFontSize / guideFontSize;
-                  const nextStrokes = strokesRef.current.map((stroke) => ({
-                    ...stroke,
-                    points: stroke.points.map((point) =>
-                      point
-                        ? {
-                            x:
-                              nextSize.width / 2 +
-                              (point.x - canvasSize.width / 2) * scale,
-                            y:
-                              nextSize.height / 2 +
-                              (point.y - canvasSize.height / 2) * scale,
-                          }
-                        : null,
-                    ),
-                  }));
-                  strokesRef.current = nextStrokes;
-                  setStrokes(nextStrokes);
-                }
+                const scale = nextGuideSize / currentGuideSize;
+                const nextStrokes = strokesRef.current.map((stroke) => ({
+                  ...stroke,
+                  points: stroke.points.map((point) =>
+                    point
+                      ? {
+                          x:
+                            nextSize.width / 2 +
+                            (point.x - canvasSize.width / 2) * scale,
+                          y:
+                            nextSize.height / 2 +
+                            (point.y - canvasSize.height / 2) * scale,
+                        }
+                      : null,
+                  ),
+                }));
+                strokesRef.current = nextStrokes;
+                setStrokes(nextStrokes);
               }
 
               setCanvasSize(nextSize);
@@ -1385,62 +1457,55 @@ export default function App() {
             accessibilityLabel={tool === 'draw' ? 'Drawing canvas' : 'Eraser canvas'}
             accessibilityHint="Use one finger to draw or erase. With a template selected, use two fingers to swipe to another template."
           >
-            {isQuizMode && quizCharacter && (
-              <View
+            {showVectorGuide && vectorGuideTemplate && vectorGuideBounds && (
+              <Svg
                 pointerEvents="none"
-                testID="quiz-prompt-layer"
+                testID="vector-template-guide"
+                width={vectorGuideBounds.width}
+                height={vectorGuideBounds.height}
+                viewBox={`0 0 ${vectorGuideTemplate.aspectRatio * 100} 100`}
                 style={[
-                  styles.quizPromptLayer,
-                  isLandscape && styles.landscapeQuizPromptLayer,
+                  styles.quizTemplateSvg,
+                  {
+                    left: vectorGuideBounds.left,
+                    top: vectorGuideBounds.top,
+                  },
                 ]}
               >
-                <Text
-                  accessibilityLabel={`Quiz prompt: ${quizCharacter.transliteration}`}
-                  testID="quiz-prompt"
-                  style={[
-                    styles.quizPrompt,
-                    isLandscape && styles.landscapeQuizPrompt,
-                  ]}
-                >
-                  {quizCharacter.transliteration}
-                </Text>
-                <Text
-                  style={[
-                    styles.quizPromptHint,
-                    isLandscape && styles.landscapeQuizPromptHint,
-                  ]}
-                >
-                  Write in Devanāgarī
-                </Text>
-              </View>
+                <Path d={vectorGuideTemplate.path} fill="#718477" opacity={0.38} />
+              </Svg>
             )}
-            {displayedGuideCharacter !== null && guideFontSize > 0 && (
-              <View
-                pointerEvents="none"
-                style={[
-                  styles.guideOverlay,
-                  isQuizMode && styles.quizGuideOverlay,
-                  isQuizMode && isLandscape && styles.landscapeQuizGuideOverlay,
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.guideGlyph,
-                    {
-                      fontSize: guideFontSize,
-                      lineHeight: guideFontSize * 1.4,
-                    },
-                  ]}
+            {!isQuizMode && practiceVectorTemplate && guideTransliteration && (
+              <Text pointerEvents="none" style={styles.guideTransliteration}>
+                {guideTransliteration}
+              </Text>
+            )}
+            {!isQuizMode &&
+              characterSource !== 'alphabet' &&
+              displayedGuideCharacter !== null &&
+              guideFontSize > 0 && (
+                <View
+                  pointerEvents="none"
+                  style={styles.guideOverlay}
                 >
-                  {displayedGuideCharacter}
-                </Text>
-                {!isQuizMode && guideTransliteration && (
-                  <Text style={styles.guideTransliteration}>
-                    {guideTransliteration}
+                  <Text
+                    style={[
+                      styles.guideGlyph,
+                      {
+                        fontSize: guideFontSize,
+                        lineHeight: guideFontSize * 1.4,
+                      },
+                    ]}
+                  >
+                    {displayedGuideCharacter}
                   </Text>
-                )}
-              </View>
-            )}
+                  {guideTransliteration && (
+                    <Text style={styles.guideTransliteration}>
+                      {guideTransliteration}
+                    </Text>
+                  )}
+                </View>
+              )}
             <Svg style={StyleSheet.absoluteFill}>
               {strokes.flatMap((stroke) =>
                 splitStroke(stroke).map((segment, segmentIndex) => {
@@ -1851,32 +1916,41 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
   },
-  quizPromptLayer: {
-    position: 'absolute',
-    top: 16,
-    left: 16,
-    right: 16,
-    zIndex: 1,
-    alignItems: 'center',
+  quizPromptStrip: {
+    minHeight: 76,
+    marginBottom: 10,
+    paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 18,
-    backgroundColor: 'rgba(244, 239, 228, 0.94)',
+    backgroundColor: '#F4EFE4',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
   },
-  landscapeQuizPromptLayer: {
-    top: 8,
-    paddingVertical: 3,
+  landscapeQuizPromptStrip: {
+    minHeight: 58,
+    marginBottom: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
     borderRadius: 14,
   },
-  quizGuideOverlay: {
-    top: 120,
+  quizPromptCopy: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    columnGap: 10,
   },
-  landscapeQuizGuideOverlay: {
-    top: 80,
+  quizActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   quizPrompt: {
     color: '#26312B',
-    fontSize: 42,
-    lineHeight: 50,
+    fontSize: 34,
+    lineHeight: 40,
     fontWeight: '700',
     textAlign: 'center',
   },
@@ -1893,6 +1967,16 @@ const styles = StyleSheet.create({
   landscapeQuizPromptHint: {
     fontSize: 11,
     marginTop: 0,
+  },
+  quizAnswer: {
+    color: '#26312B',
+    fontSize: 30,
+    lineHeight: 36,
+    fontWeight: '700',
+  },
+  landscapeQuizAnswer: {
+    fontSize: 26,
+    lineHeight: 32,
   },
   guideActions: {
     flexDirection: 'row',
@@ -2199,6 +2283,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#E8E8E2',
     overflow: 'hidden',
+  },
+  quizTemplateSvg: {
+    position: 'absolute',
   },
   guideOverlay: {
     ...StyleSheet.absoluteFill,

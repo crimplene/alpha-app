@@ -7,6 +7,7 @@ import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import App, { getNextQuizCharacter } from '../App';
 import { loadDrawingPreferences } from '../drawingPreferences';
+import { QUIZ_TEMPLATES } from '../quizTemplates';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -178,6 +179,20 @@ describe('template picker', () => {
       expect(next.transliteration).toBeTruthy();
     });
 
+    it('provides a fixed vector guide and scoring reference for every quiz character', () => {
+      const templateCount = Object.keys(QUIZ_TEMPLATES).length;
+      for (let index = 0; index < templateCount; index += 1) {
+        const character = getNextQuizCharacter(
+          undefined,
+          () => (index + 0.1) / templateCount,
+        );
+        const template = QUIZ_TEMPLATES[character.letter];
+
+        expect(template.path.startsWith('M')).toBe(true);
+        expect(template.referencePoints.length).toBeGreaterThan(0);
+      }
+    });
+
     it('hides the answer until Show is pressed and clears the canvas for the next prompt', async () => {
       const { getByLabelText, getAllByText, getByTestId, queryByText } = await render(<App />);
       await fireEvent.press(getByLabelText('Quiz mode'));
@@ -185,14 +200,19 @@ describe('template picker', () => {
       const prompt = getByLabelText(/^Quiz prompt:/).props.accessibilityLabel as string;
       expect(prompt).toMatch(/^Quiz prompt: /);
       expect(getByTestId('quiz-prompt-layer')).toBeTruthy();
-      expect(StyleSheet.flatten(getByTestId('quiz-prompt').props.style).fontSize).toBe(42);
+      expect(StyleSheet.flatten(getByTestId('quiz-prompt').props.style).fontSize).toBe(34);
       expect(queryByText(/[\u0900-\u097f]/)).toBeNull();
+      expect(queryByText('Check')).toBeNull();
+      expect(queryByText(/Looks (most like|more like)/)).toBeNull();
+      const canvas = getByLabelText('Drawing canvas');
+      await fireEvent(canvas, 'layout', {
+        nativeEvent: { layout: { width: 300, height: 500, x: 0, y: 0 } },
+      });
 
       await fireEvent.press(getByLabelText('Show answer'));
       expect(getByLabelText('Answer shown')).toBeTruthy();
       expect(getAllByText(/[\u0900-\u097f]/).length).toBeGreaterThan(0);
 
-      const canvas = getByLabelText('Drawing canvas');
       await fireEvent(canvas, 'responderGrant', {
         nativeEvent: { locationX: 40, locationY: 50, touches: [] },
       });
@@ -203,6 +223,7 @@ describe('template picker', () => {
       expect(queryByText('Choose a template to trace')).toBeNull();
       expect(getByLabelText('Show answer')).toBeTruthy();
       expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
+      expect(queryByText('Check')).toBeNull();
       expect(getByLabelText(/^Quiz prompt:/).props.accessibilityLabel).not.toBe(prompt);
     });
   });
