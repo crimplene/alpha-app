@@ -918,49 +918,84 @@ export default function App() {
               accessible
               accessibilityLabel="Akshara app icon"
             />
-            <Text style={styles.brand}>Alpha-App</Text>
+            <Text style={styles.brand}>Alphappa</Text>
           </View>
 
           <View style={[styles.heading, isLandscape && styles.landscapeHeading]}>
             <Text style={[styles.title, isLandscape && styles.landscapeTitle]}>
-              A little line drawing
-            </Text>
-            <Text style={[styles.subtitle, isLandscape && styles.landscapeSubtitle]}>
-              Just you, a line, and a blank page.
+              Practice Devanagri
             </Text>
           </View>
 
-          <View style={styles.modeSelector} accessibilityRole="tablist">
-            <Pressable
-              accessibilityRole="tab"
-              accessibilityLabel="Practice mode"
-              accessibilityState={{ selected: !isQuizMode }}
-              onPress={returnToPractice}
-              style={({ pressed }) => [
-                styles.modeButton,
-                !isQuizMode && styles.activeModeButton,
-                pressed && styles.vowelButtonPressed,
-              ]}
-            >
-              <Text style={[styles.modeText, !isQuizMode && styles.activeModeText]}>
-                Practice
-              </Text>
-            </Pressable>
-            <Pressable
-              accessibilityRole="tab"
-              accessibilityLabel="Quiz mode"
-              accessibilityState={{ selected: isQuizMode }}
-              onPress={startQuiz}
-              style={({ pressed }) => [
-                styles.modeButton,
-                isQuizMode && styles.activeModeButton,
-                pressed && styles.vowelButtonPressed,
-              ]}
-            >
-              <Text style={[styles.modeText, isQuizMode && styles.activeModeText]}>
-                Quiz
-              </Text>
-            </Pressable>
+          <View
+            style={[
+              styles.practiceControlRow,
+              isLandscape && styles.landscapePracticeControlRow,
+            ]}
+          >
+            <View style={styles.modeSelector} accessibilityRole="tablist">
+              <Pressable
+                accessibilityRole="tab"
+                accessibilityLabel="Practice mode"
+                accessibilityState={{ selected: !isQuizMode }}
+                onPress={returnToPractice}
+                style={({ pressed }) => [
+                  styles.modeButton,
+                  !isQuizMode && styles.activeModeButton,
+                  pressed && styles.vowelButtonPressed,
+                ]}
+              >
+                <Text style={[styles.modeText, !isQuizMode && styles.activeModeText]}>
+                  Practice
+                </Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="tab"
+                accessibilityLabel="Quiz mode"
+                accessibilityState={{ selected: isQuizMode }}
+                onPress={startQuiz}
+                style={({ pressed }) => [
+                  styles.modeButton,
+                  isQuizMode && styles.activeModeButton,
+                  pressed && styles.vowelButtonPressed,
+                ]}
+              >
+                <Text style={[styles.modeText, isQuizMode && styles.activeModeText]}>
+                  Quiz
+                </Text>
+              </Pressable>
+            </View>
+
+            {!isQuizMode && (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Choose Sanskrit character template"
+                accessibilityHint="Opens the character picker grouped by character type."
+                onPress={() => setCharacterPickerVisible(true)}
+                style={({ pressed }) => [
+                  styles.compactTemplateButton,
+                  isLandscape && styles.landscapeCompactTemplateButton,
+                  pressed && styles.vowelButtonPressed,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.compactTemplateLabel,
+                    isLandscape && styles.landscapeCompactTemplateLabel,
+                  ]}
+                >
+                  Template
+                </Text>
+                <Text
+                  style={[
+                    styles.compactTemplateCharacter,
+                    isLandscape && styles.landscapeCompactTemplateCharacter,
+                  ]}
+                >
+                  {guideCharacter ?? 'Choose'}
+                </Text>
+              </Pressable>
+            )}
           </View>
 
           <View style={styles.drawingControlsPanel}>
@@ -998,54 +1033,6 @@ export default function App() {
             </Text>
           )}
 
-          {!isQuizMode && (
-            <View style={[styles.guideToolbar, isLandscape && styles.landscapeGuideToolbar]}>
-              <View style={styles.guideHeader}>
-                <View>
-                  <Text
-                    style={[
-                      styles.guideTitle,
-                      isLandscape && styles.landscapeGuideTitle,
-                    ]}
-                  >
-                    Sanskrit templates
-                  </Text>
-                  <Text
-                    style={[
-                      styles.guideSubtitle,
-                      isLandscape && styles.landscapeGuideSubtitle,
-                    ]}
-                  >
-                    {guideCharacter === null
-                      ? 'Choose a template to trace'
-                      : `Tracing ${guideCharacter}`}
-                  </Text>
-                </View>
-                <View style={styles.guideActions}>
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel="Choose Sanskrit character template"
-                    accessibilityHint="Opens the character picker grouped by character type."
-                    onPress={() => setCharacterPickerVisible(true)}
-                    style={({ pressed }) => [
-                      styles.chooseCharacterButton,
-                      isLandscape && styles.landscapeChooseCharacterButton,
-                      pressed && styles.vowelButtonPressed,
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.chooseCharacterText,
-                        isLandscape && styles.landscapeChooseCharacterText,
-                      ]}
-                    >
-                      {guideCharacter ?? 'Choose'}
-                    </Text>
-                  </Pressable>
-                </View>
-              </View>
-            </View>
-          )}
             </ScrollView>
 
           <Modal
@@ -1704,7 +1691,7 @@ const styles = StyleSheet.create({
   modeSelector: {
     alignSelf: 'flex-start',
     flexDirection: 'row',
-    marginBottom: 12,
+    marginBottom: 0,
     padding: 3,
     borderRadius: 12,
     backgroundColor: '#E9ECE6',
@@ -1728,6 +1715,51 @@ const styles = StyleSheet.create({
   },
   activeModeText: {
     color: '#394A3F',
+  },
+  practiceControlRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginBottom: 12,
+  },
+  landscapePracticeControlRow: {
+    gap: 6,
+    marginBottom: 8,
+  },
+  compactTemplateButton: {
+    height: 40,
+    minWidth: 82,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+    backgroundColor: '#DDE8DD',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  landscapeCompactTemplateButton: {
+    height: 36,
+    minWidth: 72,
+    paddingHorizontal: 8,
+    borderRadius: 10,
+  },
+  compactTemplateLabel: {
+    color: '#7E877F',
+    fontSize: 9,
+    lineHeight: 11,
+    fontWeight: '600',
+  },
+  landscapeCompactTemplateLabel: {
+    fontSize: 8,
+  },
+  compactTemplateCharacter: {
+    color: '#394A3F',
+    fontSize: 16,
+    lineHeight: 18,
+    fontWeight: '700',
+  },
+  landscapeCompactTemplateCharacter: {
+    fontSize: 14,
+    lineHeight: 16,
   },
   title: {
     color: '#26312B',

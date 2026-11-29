@@ -281,4 +281,8 @@ Refactor the ink & pen control so that less screen space is used by it. Would it
 
 ---
 
-s
+Move the sanksrikt templates selector close to the Practce / quiz button
+
+--
+
+

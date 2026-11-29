@@ -69,6 +69,6 @@ describe('web template picker', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Choose Sanskrit character template' }));
     fireEvent.click(screen.getByRole('radio', { name: 'Words' }));
 
-    expect(screen.getByText('Tracing अहिंसा')).toBeTruthy();
+    expect(screen.getAllByText('अहिंसा').length).toBeGreaterThan(0);
   });
 });
