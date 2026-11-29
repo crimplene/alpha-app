@@ -275,4 +275,10 @@ Consider in the quiz how you would score a user entry for accuracy to the charac
 ---
 The check button does nothing except make the screen jump. I would expect a score to be presented to the user?
 
---
+---
+
+Refactor the ink & pen control so that less screen space is used by it. Would it be better to move the pen & ink to either a modal dialog or to a separate "settings" page?
+
+---
+
+s

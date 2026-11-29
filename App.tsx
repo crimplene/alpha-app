@@ -918,7 +918,7 @@ export default function App() {
               accessible
               accessibilityLabel="Akshara app icon"
             />
-            <Text style={styles.brand}>PAPER</Text>
+            <Text style={styles.brand}>Alpha-App</Text>
           </View>
 
           <View style={[styles.heading, isLandscape && styles.landscapeHeading]}>
@@ -967,9 +967,9 @@ export default function App() {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Ink and pen settings"
-              accessibilityHint={showDrawingControls ? 'Collapse drawing settings' : 'Expand drawing settings'}
+              accessibilityHint="Opens ink color and pen thickness settings"
               accessibilityState={{ expanded: showDrawingControls }}
-              onPress={() => setShowDrawingControls((expanded) => !expanded)}
+              onPress={() => setShowDrawingControls(true)}
               style={({ pressed }) => [
                 styles.drawingControlsHeader,
                 pressed && styles.colorOptionPressed,
@@ -988,114 +988,9 @@ export default function App() {
                 <Text style={styles.summaryText}>
                   {PEN_THICKNESSES[selectedThicknessIndex].label}
                 </Text>
-                <Text style={styles.disclosureIcon}>{showDrawingControls ? '−' : '+'}</Text>
+                <Text style={styles.disclosureIcon}>›</Text>
               </View>
             </Pressable>
-            {showDrawingControls && (
-              <View
-                style={[
-                  styles.drawingControlsContent,
-                  isLandscape && styles.landscapeDrawingControlsContent,
-                ]}
-              >
-                <View
-                  style={[
-                    styles.colorPicker,
-                    isLandscape && styles.landscapeColorPicker,
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.colorLabel,
-                      isLandscape && styles.landscapeControlTitle,
-                    ]}
-                  >
-                    Ink
-                  </Text>
-                  <View
-                    style={[
-                      styles.colorOptions,
-                      isLandscape && styles.landscapeColorOptions,
-                    ]}
-                  >
-                    {INK_COLORS.map((color) => {
-                      const selected = inkColor === color.value;
-                      return (
-                        <Pressable
-                          key={color.value}
-                          accessibilityRole="radio"
-                          accessibilityLabel={`${color.name} ink`}
-                          accessibilityState={{ checked: selected }}
-                          onPress={() => updateInkColor(color.value)}
-                          style={({ pressed }) => [
-                            styles.colorOption,
-                            isLandscape && styles.landscapeColorOption,
-                            selected && styles.selectedColorOption,
-                            pressed && styles.colorOptionPressed,
-                          ]}
-                        >
-                          <View
-                            style={[
-                              styles.colorSwatch,
-                              isLandscape && styles.landscapeColorSwatch,
-                              { backgroundColor: color.value },
-                            ]}
-                          />
-                        </Pressable>
-                      );
-                    })}
-                  </View>
-                </View>
-
-                <View style={styles.thicknessPicker}>
-                  <Text
-                    style={[
-                      styles.colorLabel,
-                      isLandscape && styles.landscapeControlTitle,
-                    ]}
-                  >
-                    Pen
-                  </Text>
-                  <View style={styles.thicknessSliderArea}>
-                    <Slider
-                      accessibilityRole="adjustable"
-                      accessibilityLabel="Pen thickness"
-                      accessibilityHint="Swipe up or down to change between Fine, Medium, and Bold."
-                      accessibilityValue={{
-                        min: 0,
-                        max: PEN_THICKNESSES.length - 1,
-                        now: selectedThicknessIndex,
-                        text: PEN_THICKNESSES[selectedThicknessIndex].label,
-                      }}
-                      minimumValue={0}
-                      maximumValue={PEN_THICKNESSES.length - 1}
-                      step={1}
-                      value={selectedThicknessIndex}
-                      onValueChange={(value) =>
-                        updatePenWidth(PEN_THICKNESSES[Math.round(value)].width)
-                      }
-                      minimumTrackTintColor="#758B79"
-                      maximumTrackTintColor="#D8DDD5"
-                      thumbTintColor="#526D5D"
-                      style={styles.thicknessSlider}
-                    />
-                    <View style={styles.thicknessLabels}>
-                      {PEN_THICKNESSES.map(({ label, width }) => (
-                        <Text
-                          key={label}
-                          style={[
-                            styles.thicknessLabel,
-                            penWidth === width && styles.activeThicknessLabel,
-                          ]}
-                        >
-                          {label}
-                        </Text>
-                      ))}
-                    </View>
-                  </View>
-                </View>
-              </View>
-            )}
           </View>
           {preferencesError && (
             <Text accessibilityRole="alert" style={styles.preferencesError}>
@@ -1321,6 +1216,132 @@ export default function App() {
                 </ScrollView>
               </View>
             </SafeAreaView>
+          </Modal>
+
+          <Modal
+            animationType={isLandscape ? 'fade' : 'slide'}
+            transparent
+            visible={showDrawingControls}
+            testID="ink-settings-modal"
+            supportedOrientations={[
+              'portrait',
+              'portrait-upside-down',
+              'landscape',
+              'landscape-left',
+              'landscape-right',
+            ]}
+            onRequestClose={() => setShowDrawingControls(false)}
+          >
+            <View
+              testID="ink-settings-backdrop"
+              style={[
+                styles.inkSettingsBackdrop,
+                isLandscape && styles.landscapeInkSettingsBackdrop,
+              ]}
+            >
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Close ink and pen settings"
+                onPress={() => setShowDrawingControls(false)}
+                style={StyleSheet.absoluteFill}
+              />
+              <View
+                style={[
+                  styles.inkSettingsSheet,
+                  isLandscape
+                    ? styles.landscapeInkSettingsDialog
+                    : styles.portraitInkSettingsSheet,
+                ]}
+              >
+                <View style={styles.inkSettingsHeader}>
+                  <Text style={styles.inkSettingsTitle}>Ink & pen</Text>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Done"
+                    onPress={() => setShowDrawingControls(false)}
+                    style={({ pressed }) => [
+                      styles.inkSettingsDone,
+                      pressed && styles.vowelButtonPressed,
+                    ]}
+                  >
+                    <Text style={styles.inkSettingsDoneText}>Done</Text>
+                  </Pressable>
+                </View>
+
+                <View style={styles.inkSettingsContent}>
+                  <View style={styles.modalColorPicker}>
+                    <Text style={styles.modalSectionTitle}>Ink</Text>
+                    <View style={styles.modalColorOptions}>
+                      {INK_COLORS.map((color) => {
+                        const selected = inkColor === color.value;
+                        return (
+                          <Pressable
+                            key={color.value}
+                            accessibilityRole="radio"
+                            accessibilityLabel={`${color.name} ink`}
+                            accessibilityState={{ checked: selected }}
+                            onPress={() => updateInkColor(color.value)}
+                            style={({ pressed }) => [
+                              styles.modalColorOption,
+                              selected && styles.selectedColorOption,
+                              pressed && styles.colorOptionPressed,
+                            ]}
+                          >
+                            <View
+                              style={[
+                                styles.modalColorSwatch,
+                                { backgroundColor: color.value },
+                              ]}
+                            />
+                          </Pressable>
+                        );
+                      })}
+                    </View>
+                  </View>
+
+                  <View style={styles.modalThicknessPicker}>
+                    <Text style={styles.modalSectionTitle}>Pen</Text>
+                    <View style={styles.thicknessSliderArea}>
+                      <Slider
+                        accessibilityRole="adjustable"
+                        accessibilityLabel="Pen thickness"
+                        accessibilityHint="Swipe up or down to change between Fine, Medium, and Bold."
+                        accessibilityValue={{
+                          min: 0,
+                          max: PEN_THICKNESSES.length - 1,
+                          now: selectedThicknessIndex,
+                          text: PEN_THICKNESSES[selectedThicknessIndex].label,
+                        }}
+                        minimumValue={0}
+                        maximumValue={PEN_THICKNESSES.length - 1}
+                        step={1}
+                        value={selectedThicknessIndex}
+                        onValueChange={(value) =>
+                          updatePenWidth(PEN_THICKNESSES[Math.round(value)].width)
+                        }
+                        minimumTrackTintColor="#758B79"
+                        maximumTrackTintColor="#D8DDD5"
+                        thumbTintColor="#526D5D"
+                        style={styles.thicknessSlider}
+                      />
+                      <View style={styles.thicknessLabels}>
+                        {PEN_THICKNESSES.map(({ label, width }) => (
+                          <Text
+                            key={label}
+                            style={[
+                              styles.thicknessLabel,
+                              penWidth === width && styles.activeThicknessLabel,
+                            ]}
+                          >
+                            {label}
+                          </Text>
+                        ))}
+                      </View>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </View>
           </Modal>
 
           <View style={styles.workspace}>
@@ -1826,14 +1847,6 @@ const styles = StyleSheet.create({
     fontSize: 17,
     lineHeight: 20,
   },
-  drawingControlsContent: {
-    paddingHorizontal: 12,
-    paddingBottom: 6,
-  },
-  landscapeDrawingControlsContent: {
-    paddingHorizontal: 8,
-    paddingBottom: 2,
-  },
   landscapeColorPicker: {
     minHeight: 34,
     marginBottom: 4,
@@ -1867,6 +1880,96 @@ const styles = StyleSheet.create({
   activeThicknessLabel: {
     color: '#394A3F',
     fontWeight: '600',
+  },
+  inkSettingsBackdrop: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(38, 49, 43, 0.28)',
+  },
+  landscapeInkSettingsBackdrop: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  inkSettingsSheet: {
+    backgroundColor: '#FFFEFC',
+    borderColor: '#E4E6DF',
+  },
+  portraitInkSettingsSheet: {
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 24,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    borderWidth: 1,
+    borderBottomWidth: 0,
+  },
+  landscapeInkSettingsDialog: {
+    width: 440,
+    maxWidth: '82%',
+    paddingHorizontal: 18,
+    paddingTop: 10,
+    paddingBottom: 18,
+    borderRadius: 18,
+    borderWidth: 1,
+  },
+  inkSettingsHeader: {
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  inkSettingsTitle: {
+    color: '#26312B',
+    fontSize: 17,
+    fontWeight: '700',
+  },
+  inkSettingsDone: {
+    minWidth: 48,
+    minHeight: 36,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  inkSettingsDoneText: {
+    color: '#526D5D',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  inkSettingsContent: {
+    gap: 12,
+  },
+  modalColorPicker: {
+    minHeight: 50,
+  },
+  modalSectionTitle: {
+    color: '#53655A',
+    fontSize: 12,
+    fontWeight: '700',
+    marginBottom: 8,
+  },
+  modalColorOptions: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  modalColorOption: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    borderWidth: 2,
+    borderColor: 'transparent',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modalColorSwatch: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
+  },
+  modalThicknessPicker: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
   },
   guideToolbar: {
     minHeight: 48,

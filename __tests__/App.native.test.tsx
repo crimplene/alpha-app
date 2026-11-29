@@ -66,13 +66,15 @@ describe('drawing canvas', () => {
       'drawing-preferences',
       JSON.stringify({ inkColor: '#4577A8', penWidth: 7 }),
     );
-    const { getByLabelText } = await render(<App />);
+    const { getByLabelText, getByTestId } = await render(<App />);
     await fireEvent.press(getByLabelText('Ink and pen settings'));
 
     await waitFor(() => {
       expect(getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
       expect(getByLabelText('Pen thickness').props.accessibilityValue.now).toBe(2);
     });
+    expect(getByTestId('ink-settings-modal')).toBeTruthy();
+    await fireEvent.press(getByLabelText('Done'));
   });
 
   it('saves ink and pen size choices for the next session', async () => {
