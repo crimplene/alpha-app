@@ -21,6 +21,12 @@ import {
   saveDrawingPreferences,
 } from './drawingPreferences';
 import { QUIZ_TEMPLATES } from './quizTemplates';
+import {
+  loadFlashcardStats,
+  recordFlashcardAttempt,
+  saveFlashcardStats,
+  type FlashcardStats,
+} from './flashcardStats';
 
 type Point = {
   x: number;
@@ -39,7 +45,6 @@ type Stroke = {
   points: (Point | null)[];
 };
 
-type Tool = 'draw' | 'erase';
 type CharacterSource = 'alphabet' | 'matras' | 'virama' | 'samyuktakshara' | 'words';
 type CharacterTemplate = {
   letter: string;
@@ -145,6 +150,30 @@ export const getNextQuizCharacter = (
   const alphabetCharacters = CHARACTER_GROUPS.flatMap(({ characters }) => characters);
   const options = alphabetCharacters.filter(({ letter }) => letter !== currentLetter);
   return options[Math.floor(random() * options.length)];
+};
+
+export const getFlashcardOptions = (
+  target: CharacterTemplate,
+  random: () => number = Math.random,
+) => {
+  const alphabetCharacters = CHARACTER_GROUPS.flatMap(({ characters }) => characters);
+  const distractors = alphabetCharacters.filter(({ letter }) => letter !== target.letter);
+  const selected: CharacterTemplate[] = [];
+
+  while (selected.length < 2 && distractors.length > 0) {
+    const index = Math.min(
+      distractors.length - 1,
+      Math.floor(random() * distractors.length),
+    );
+    selected.push(distractors.splice(index, 1)[0]);
+  }
+
+  const options = [target, ...selected];
+  for (let index = options.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.min(index, Math.floor(random() * (index + 1)));
+    [options[index], options[swapIndex]] = [options[swapIndex], options[index]];
+  }
+  return options;
 };
 
 const MATRA_GROUPS: { title: string; characters: CharacterTemplate[] }[] = [
@@ -344,7 +373,6 @@ const CHARACTER_SOURCES: Record<
   words: { title: 'Words', groups: WORD_GROUPS },
 };
 const DRAW_POINT_SPACING = 3;
-const ERASER_RADIUS = 12;
 const VOWEL_SWIPE_DISTANCE = 72;
 const DRAW_GESTURE_DISTANCE = 6;
 
@@ -438,17 +466,6 @@ const interpolatePoints = (start: Point, end: Point, spacing: number): Point[] =
   });
 };
 
-const distanceToSegment = (point: Point, start: Point, end: Point) => {
-  const dx = end.x - start.x;
-  const dy = end.y - start.y;
-  const lengthSquared = dx * dx + dy * dy;
-  const progress =
-    lengthSquared === 0
-      ? 0
-      : Math.max(0, Math.min(1, ((point.x - start.x) * dx + (point.y - start.y) * dy) / lengthSquared));
-  return Math.hypot(point.x - (start.x + progress * dx), point.y - (start.y + progress * dy));
-};
-
 const splitStroke = (stroke: Stroke): Point[][] => {
   const segments: Point[][] = [];
   let segment: Point[] = [];
@@ -472,7 +489,6 @@ export default function App() {
   const [strokes, setStrokes] = useState<Stroke[]>([]);
   const strokesRef = useRef<Stroke[]>([]);
   const nextStrokeId = useRef(0);
-  const [tool, setTool] = useState<Tool>('draw');
   const [inkColor, setInkColor] = useState<string>(INK_COLORS[0].value);
   const [penWidth, setPenWidth] = useState<number>(PEN_THICKNESSES[1].width);
   const [preferencesReady, setPreferencesReady] = useState(false);
@@ -481,8 +497,23 @@ export default function App() {
   const [showDrawingControls, setShowDrawingControls] = useState(false);
   const [guideCharacter, setGuideCharacter] = useState<string | null>(null);
   const [isQuizMode, setIsQuizMode] = useState(false);
+  const [isFlashcardMode, setIsFlashcardMode] = useState(false);
   const [quizCharacter, setQuizCharacter] = useState<CharacterTemplate | null>(null);
   const [showQuizAnswer, setShowQuizAnswer] = useState(false);
+  const [flashcardCharacter, setFlashcardCharacter] =
+    useState<CharacterTemplate | null>(null);
+  const [flashcardOptions, setFlashcardOptions] = useState<CharacterTemplate[]>([]);
+  const [selectedFlashcardAnswer, setSelectedFlashcardAnswer] = useState<string | null>(
+    null,
+  );
+  const [flashcardSessionScore, setFlashcardSessionScore] = useState({
+    successes: 0,
+    failures: 0,
+  });
+  const [flashcardStats, setFlashcardStats] = useState<FlashcardStats>({});
+  const [flashcardStatsReady, setFlashcardStatsReady] = useState(false);
+  const [flashcardStatsError, setFlashcardStatsError] = useState<string | null>(null);
+  const flashcardStatsSaveQueue = useRef<Promise<void>>(Promise.resolve());
   const [characterSource, setCharacterSource] = useState<CharacterSource>('alphabet');
   const [selectedLesson, setSelectedLesson] = useState(0);
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
@@ -492,7 +523,7 @@ export default function App() {
   const lastTouchRef = useRef<Point | null>(null);
   const gestureStartRef = useRef<Point | null>(null);
   const gestureModeRef = useRef<
-    'pending' | 'draw' | 'erase' | 'navigate' | 'navigated' | null
+    'pending' | 'draw' | 'navigate' | 'navigated' | null
   >(null);
   const hasSelectableLessons =
     characterSource === 'samyuktakshara' || characterSource === 'words';
@@ -579,6 +610,39 @@ export default function App() {
       active = false;
     };
   }, [inkColor, penWidth, preferencesReady]);
+
+  useEffect(() => {
+    let active = true;
+    void loadFlashcardStats()
+      .then((stats) => {
+        if (active) {
+          setFlashcardStats(stats);
+          setFlashcardStatsReady(true);
+        }
+      })
+      .catch((error: unknown) => {
+        console.error('Unable to load flashcard statistics.', error);
+        if (active) {
+          setFlashcardStatsError('Saved flashcard progress could not be loaded.');
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const retryLoadFlashcardStats = () => {
+    setFlashcardStatsError(null);
+    void loadFlashcardStats()
+      .then((stats) => {
+        setFlashcardStats(stats);
+        setFlashcardStatsReady(true);
+      })
+      .catch((error: unknown) => {
+        console.error('Unable to load flashcard statistics.', error);
+        setFlashcardStatsError('Saved flashcard progress could not be loaded.');
+      });
+  };
 
   const updateInkColor = (color: string) => {
     preferencesChangedRef.current = true;
@@ -798,15 +862,9 @@ export default function App() {
 
       if (Math.hypot(deltaX, deltaY) < DRAW_GESTURE_DISTANCE) return;
 
-      activeMode = tool;
+      activeMode = 'draw';
       gestureModeRef.current = activeMode;
-      if (activeMode === 'draw') beginStroke(gestureStart);
-    }
-
-    if (activeMode === 'erase') {
-      eraseAlong(previousPoint, point);
-      lastTouchRef.current = point;
-      return;
+      beginStroke(gestureStart);
     }
 
     const currentStrokes = strokesRef.current;
@@ -828,22 +886,6 @@ export default function App() {
     lastTouchRef.current = point;
   };
 
-  const eraseAlong = (start: Point, end: Point) => {
-    const nextStrokes = strokesRef.current
-      .map((stroke) => ({
-        ...stroke,
-        points: stroke.points.map((point) =>
-          point &&
-          distanceToSegment(point, start, end) <= ERASER_RADIUS + stroke.width / 2
-            ? null
-            : point,
-        ),
-      }))
-      .filter((stroke) => stroke.points.some((point) => point !== null));
-    strokesRef.current = nextStrokes;
-    setStrokes(nextStrokes);
-  };
-
   const clearCanvas = () => {
     strokesRef.current = [];
     setStrokes([]);
@@ -852,6 +894,7 @@ export default function App() {
   const startQuiz = () => {
     setQuizCharacter(getNextQuizCharacter());
     setShowQuizAnswer(false);
+    setIsFlashcardMode(false);
     setIsQuizMode(true);
     clearCanvas();
   };
@@ -862,8 +905,60 @@ export default function App() {
     clearCanvas();
   };
 
+  const startFlashcards = () => {
+    const firstCharacter = getNextQuizCharacter();
+    setFlashcardCharacter(firstCharacter);
+    setFlashcardOptions(getFlashcardOptions(firstCharacter));
+    setSelectedFlashcardAnswer(null);
+    setFlashcardSessionScore({ successes: 0, failures: 0 });
+    setIsQuizMode(false);
+    setShowQuizAnswer(false);
+    setIsFlashcardMode(true);
+    clearCanvas();
+  };
+
+  const nextFlashcard = () => {
+    if (!flashcardCharacter) return;
+    const nextCharacter = getNextQuizCharacter(flashcardCharacter.letter);
+    setFlashcardCharacter(nextCharacter);
+    setFlashcardOptions(getFlashcardOptions(nextCharacter));
+    setSelectedFlashcardAnswer(null);
+  };
+
+  const answerFlashcard = (option: CharacterTemplate) => {
+    if (
+      !flashcardStatsReady ||
+      !flashcardCharacter ||
+      selectedFlashcardAnswer !== null
+    ) {
+      return;
+    }
+    const success = option.letter === flashcardCharacter.letter;
+    setSelectedFlashcardAnswer(option.letter);
+    setFlashcardSessionScore((current) => ({
+      successes: current.successes + (success ? 1 : 0),
+      failures: current.failures + (success ? 0 : 1),
+    }));
+
+    const nextStats = recordFlashcardAttempt(
+      flashcardStats,
+      flashcardCharacter.letter,
+      success,
+    );
+    setFlashcardStats(nextStats);
+    setFlashcardStatsError(null);
+    flashcardStatsSaveQueue.current = flashcardStatsSaveQueue.current
+      .then(() => saveFlashcardStats(nextStats))
+      .then(() => setFlashcardStatsError(null))
+      .catch((error: unknown) => {
+        console.error('Unable to save flashcard statistics.', error);
+        setFlashcardStatsError('Flashcard progress could not be saved.');
+      });
+  };
+
   const returnToPractice = () => {
     setIsQuizMode(false);
+    setIsFlashcardMode(false);
     setShowQuizAnswer(false);
     clearCanvas();
   };
@@ -887,11 +982,7 @@ export default function App() {
 
   const stopDrawing = () => {
     if (gestureModeRef.current === 'pending' && gestureStartRef.current) {
-      if (tool === 'draw') {
-        beginStroke(gestureStartRef.current);
-      } else {
-        eraseAlong(gestureStartRef.current, gestureStartRef.current);
-      }
+      beginStroke(gestureStartRef.current);
     }
     gestureModeRef.current = null;
     gestureStartRef.current = null;
@@ -937,15 +1028,20 @@ export default function App() {
               <Pressable
                 accessibilityRole="tab"
                 accessibilityLabel="Practice mode"
-                accessibilityState={{ selected: !isQuizMode }}
+                accessibilityState={{ selected: !isQuizMode && !isFlashcardMode }}
                 onPress={returnToPractice}
                 style={({ pressed }) => [
                   styles.modeButton,
-                  !isQuizMode && styles.activeModeButton,
+                  !isQuizMode && !isFlashcardMode && styles.activeModeButton,
                   pressed && styles.vowelButtonPressed,
                 ]}
               >
-                <Text style={[styles.modeText, !isQuizMode && styles.activeModeText]}>
+                <Text
+                  style={[
+                    styles.modeText,
+                    !isQuizMode && !isFlashcardMode && styles.activeModeText,
+                  ]}
+                >
                   Practice
                 </Text>
               </Pressable>
@@ -964,9 +1060,26 @@ export default function App() {
                   Quiz
                 </Text>
               </Pressable>
+              <Pressable
+                accessibilityRole="tab"
+                accessibilityLabel="Flashcards mode"
+                accessibilityState={{ selected: isFlashcardMode }}
+                onPress={startFlashcards}
+                style={({ pressed }) => [
+                  styles.modeButton,
+                  isFlashcardMode && styles.activeModeButton,
+                  pressed && styles.vowelButtonPressed,
+                ]}
+              >
+                <Text
+                  style={[styles.modeText, isFlashcardMode && styles.activeModeText]}
+                >
+                  Cards
+                </Text>
+              </Pressable>
             </View>
 
-            {!isQuizMode && (
+            {!isQuizMode && !isFlashcardMode && (
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Choose Sanskrit character template"
@@ -998,39 +1111,43 @@ export default function App() {
             )}
           </View>
 
-          <View style={styles.drawingControlsPanel}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Ink and pen settings"
-              accessibilityHint="Opens ink color and pen thickness settings"
-              accessibilityState={{ expanded: showDrawingControls }}
-              onPress={() => setShowDrawingControls(true)}
-              style={({ pressed }) => [
-                styles.drawingControlsHeader,
-                pressed && styles.colorOptionPressed,
-              ]}
-            >
-              <Text
-                style={[
-                  styles.drawingControlsTitle,
-                  isLandscape && styles.landscapeControlTitle,
-                ]}
-              >
-                Ink & pen
-              </Text>
-              <View style={styles.drawingControlsSummary}>
-                <View style={[styles.summarySwatch, { backgroundColor: inkColor }]} />
-                <Text style={styles.summaryText}>
-                  {PEN_THICKNESSES[selectedThicknessIndex].label}
-                </Text>
-                <Text style={styles.disclosureIcon}>›</Text>
+          {!isFlashcardMode && (
+            <>
+              <View style={styles.drawingControlsPanel}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Ink and pen settings"
+                  accessibilityHint="Opens ink color and pen thickness settings"
+                  accessibilityState={{ expanded: showDrawingControls }}
+                  onPress={() => setShowDrawingControls(true)}
+                  style={({ pressed }) => [
+                    styles.drawingControlsHeader,
+                    pressed && styles.colorOptionPressed,
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.drawingControlsTitle,
+                      isLandscape && styles.landscapeControlTitle,
+                    ]}
+                  >
+                    Ink & pen
+                  </Text>
+                  <View style={styles.drawingControlsSummary}>
+                    <View style={[styles.summarySwatch, { backgroundColor: inkColor }]} />
+                    <Text style={styles.summaryText}>
+                      {PEN_THICKNESSES[selectedThicknessIndex].label}
+                    </Text>
+                    <Text style={styles.disclosureIcon}>›</Text>
+                  </View>
+                </Pressable>
               </View>
-            </Pressable>
-          </View>
-          {preferencesError && (
-            <Text accessibilityRole="alert" style={styles.preferencesError}>
-              {preferencesError}
-            </Text>
+              {preferencesError && (
+                <Text accessibilityRole="alert" style={styles.preferencesError}>
+                  {preferencesError}
+                </Text>
+              )}
+            </>
           )}
 
             </ScrollView>
@@ -1332,6 +1449,152 @@ export default function App() {
           </Modal>
 
           <View style={styles.workspace}>
+            {isFlashcardMode && flashcardCharacter && (
+              <View testID="flashcard-screen" style={styles.flashcardScreen}>
+                <View style={styles.flashcardScoreRow}>
+                  <Text style={styles.flashcardScore}>
+                    Success {flashcardSessionScore.successes}
+                  </Text>
+                  <Text style={styles.flashcardScore}>
+                    Failure {flashcardSessionScore.failures}
+                  </Text>
+                </View>
+
+                <View style={styles.flashcardCard}>
+                  <Text
+                    testID="flashcard-character"
+                    accessibilityLabel={`Flashcard character ${flashcardCharacter.letter}`}
+                    style={[
+                      styles.flashcardCharacter,
+                      isLandscape && styles.landscapeFlashcardCharacter,
+                    ]}
+                  >
+                    {flashcardCharacter.letter}
+                  </Text>
+                  <Text style={styles.flashcardCharacterStats}>
+                    Correctly identified{' '}
+                    {flashcardStats[flashcardCharacter.letter]?.successes ?? 0} of{' '}
+                    {flashcardStats[flashcardCharacter.letter]?.attempts ?? 0} times
+                  </Text>
+                </View>
+
+                {!flashcardStatsReady && (
+                  <View style={styles.flashcardProgressMessage}>
+                    {flashcardStatsError ? (
+                      <>
+                        <Text accessibilityRole="alert" style={styles.flashcardError}>
+                          {flashcardStatsError}
+                        </Text>
+                        <Pressable
+                          accessibilityRole="button"
+                          accessibilityLabel="Retry loading flashcard progress"
+                          onPress={retryLoadFlashcardStats}
+                          style={({ pressed }) => [
+                            styles.flashcardRetryButton,
+                            pressed && styles.vowelButtonPressed,
+                          ]}
+                        >
+                          <Text style={styles.flashcardRetryText}>Retry</Text>
+                        </Pressable>
+                      </>
+                    ) : (
+                      <Text style={styles.flashcardProgressText}>
+                        Loading saved progress…
+                      </Text>
+                    )}
+                  </View>
+                )}
+
+                <View
+                  style={[
+                    styles.flashcardOptions,
+                    isLandscape && styles.landscapeFlashcardOptions,
+                  ]}
+                >
+                  {flashcardOptions.map((option) => {
+                    const selected = selectedFlashcardAnswer === option.letter;
+                    const correct =
+                      selectedFlashcardAnswer !== null &&
+                      option.letter === flashcardCharacter.letter;
+                    const incorrect =
+                      selected && option.letter !== flashcardCharacter.letter;
+                    return (
+                      <Pressable
+                        key={option.letter}
+                        accessibilityRole="radio"
+                        accessibilityLabel={`Flashcard option ${option.transliteration}`}
+                        accessibilityState={{
+                          checked: selected,
+                          disabled:
+                            !flashcardStatsReady ||
+                            selectedFlashcardAnswer !== null,
+                        }}
+                        disabled={
+                          !flashcardStatsReady ||
+                          selectedFlashcardAnswer !== null
+                        }
+                        onPress={() => answerFlashcard(option)}
+                        style={({ pressed }) => [
+                          styles.flashcardOption,
+                          isLandscape && styles.landscapeFlashcardOption,
+                          correct && styles.flashcardCorrectOption,
+                          incorrect && styles.flashcardIncorrectOption,
+                          pressed && styles.vowelButtonPressed,
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            styles.flashcardOptionText,
+                            (correct || incorrect) && styles.flashcardOptionTextAnswered,
+                          ]}
+                        >
+                          {option.transliteration}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+
+                {selectedFlashcardAnswer !== null && (
+                  <Text
+                    testID="flashcard-feedback"
+                    accessibilityRole="alert"
+                    style={[
+                      styles.flashcardFeedback,
+                      selectedFlashcardAnswer === flashcardCharacter.letter
+                        ? styles.flashcardSuccessText
+                        : styles.flashcardFailureText,
+                    ]}
+                  >
+                    {selectedFlashcardAnswer === flashcardCharacter.letter
+                      ? 'Correct!'
+                      : `Not quite. The answer is ${flashcardCharacter.transliteration}.`}
+                  </Text>
+                )}
+
+                {flashcardStatsError && flashcardStatsReady && (
+                  <Text accessibilityRole="alert" style={styles.flashcardError}>
+                    {flashcardStatsError}
+                  </Text>
+                )}
+
+                {selectedFlashcardAnswer !== null && (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Next flashcard"
+                    onPress={nextFlashcard}
+                    style={({ pressed }) => [
+                      styles.flashcardNextButton,
+                      pressed && styles.vowelButtonPressed,
+                    ]}
+                  >
+                    <Text style={styles.flashcardNextText}>Next card</Text>
+                  </Pressable>
+                )}
+              </View>
+            )}
+            {!isFlashcardMode && (
+              <>
             {isQuizMode && quizCharacter && (
               <View
                 testID="quiz-prompt-layer"
@@ -1462,8 +1725,8 @@ export default function App() {
             onResponderMove={continueDrawing}
             onResponderRelease={stopDrawing}
             onResponderTerminate={stopDrawing}
-            accessibilityLabel={tool === 'draw' ? 'Drawing canvas' : 'Eraser canvas'}
-            accessibilityHint="Use one finger to draw or erase. With a template selected, use two fingers to swipe to another template."
+            accessibilityLabel="Drawing canvas"
+            accessibilityHint="Use one finger to draw. With a template selected, use two fingers to swipe to another template."
           >
             {showVectorGuide && vectorGuideTemplate && vectorGuideBounds && (
               <Svg
@@ -1553,41 +1816,13 @@ export default function App() {
                 <Text style={styles.hintText}>
                   {isQuizMode
                     ? 'Draw the Devanāgarī character for the prompt'
-                    : tool === 'draw'
-                  ? 'One finger to draw · two fingers to change template'
-                  : 'One finger to erase · two fingers to change template'}
+                    : 'One finger to draw · two fingers to change template'}
                 </Text>
               </View>
             )}
           </View>
 
           <View style={[styles.footer, isLandscape && styles.landscapeFooter]}>
-            <View style={styles.toolSelector} accessibilityRole="tablist">
-              <Pressable
-                accessibilityRole="tab"
-                accessibilityState={{ selected: tool === 'draw' }}
-                onPress={() => setTool('draw')}
-                style={({ pressed }) => [
-                  styles.toolButton,
-                  tool === 'draw' && styles.activeToolButton,
-                  pressed && styles.toolButtonPressed,
-                ]}
-              >
-                <Text style={[styles.toolText, tool === 'draw' && styles.activeToolText]}>Draw</Text>
-              </Pressable>
-              <Pressable
-                accessibilityRole="tab"
-                accessibilityState={{ selected: tool === 'erase' }}
-                onPress={() => setTool('erase')}
-                style={({ pressed }) => [
-                  styles.toolButton,
-                  tool === 'erase' && styles.activeToolButton,
-                  pressed && styles.toolButtonPressed,
-                ]}
-              >
-                <Text style={[styles.toolText, tool === 'erase' && styles.activeToolText]}>Erase</Text>
-              </Pressable>
-            </View>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Clear drawing"
@@ -1604,6 +1839,8 @@ export default function App() {
               <Text style={[styles.clearText, strokes.length === 0 && styles.disabledText]}>Clear</Text>
             </Pressable>
           </View>
+              </>
+            )}
           </View>
           </View>
         </View>
@@ -1715,6 +1952,145 @@ const styles = StyleSheet.create({
   },
   activeModeText: {
     color: '#394A3F',
+  },
+  flashcardScreen: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 16,
+    gap: 16,
+  },
+  flashcardScoreRow: {
+    width: '100%',
+    maxWidth: 520,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 4,
+  },
+  flashcardScore: {
+    color: '#53655A',
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  flashcardCard: {
+    width: '100%',
+    maxWidth: 520,
+    minHeight: 180,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 18,
+    borderRadius: 20,
+    backgroundColor: '#FFFEFC',
+  },
+  flashcardCharacter: {
+    color: '#26312B',
+    fontSize: 78,
+    lineHeight: 104,
+    textAlign: 'center',
+  },
+  landscapeFlashcardCharacter: {
+    fontSize: 56,
+    lineHeight: 72,
+  },
+  flashcardCharacterStats: {
+    marginTop: 6,
+    color: '#858B84',
+    fontSize: 12,
+    textAlign: 'center',
+  },
+  flashcardProgressMessage: {
+    alignItems: 'center',
+    gap: 8,
+  },
+  flashcardProgressText: {
+    color: '#858B84',
+    fontSize: 12,
+  },
+  flashcardError: {
+    color: '#A33B32',
+    fontSize: 12,
+    textAlign: 'center',
+  },
+  flashcardRetryButton: {
+    minHeight: 36,
+    minWidth: 80,
+    paddingHorizontal: 14,
+    borderRadius: 10,
+    backgroundColor: '#E9ECE6',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  flashcardRetryText: {
+    color: '#394A3F',
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  flashcardOptions: {
+    width: '100%',
+    maxWidth: 520,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  landscapeFlashcardOptions: {
+    gap: 12,
+  },
+  flashcardOption: {
+    flex: 1,
+    minHeight: 60,
+    paddingHorizontal: 8,
+    paddingVertical: 10,
+    borderRadius: 13,
+    borderWidth: 1,
+    borderColor: '#E8E8E2',
+    backgroundColor: '#FFFEFC',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  landscapeFlashcardOption: {
+    minHeight: 50,
+  },
+  flashcardOptionText: {
+    color: '#394A3F',
+    fontSize: 16,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  flashcardOptionTextAnswered: {
+    color: '#26312B',
+  },
+  flashcardCorrectOption: {
+    borderColor: '#718F72',
+    backgroundColor: '#E2EEE0',
+  },
+  flashcardIncorrectOption: {
+    borderColor: '#C77A70',
+    backgroundColor: '#F6E5E1',
+  },
+  flashcardFeedback: {
+    fontSize: 14,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  flashcardSuccessText: {
+    color: '#446C48',
+  },
+  flashcardFailureText: {
+    color: '#A33B32',
+  },
+  flashcardNextButton: {
+    minHeight: 46,
+    minWidth: 150,
+    paddingHorizontal: 18,
+    borderRadius: 12,
+    backgroundColor: '#DDE8DD',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  flashcardNextText: {
+    color: '#394A3F',
+    fontSize: 14,
+    fontWeight: '600',
   },
   practiceControlRow: {
     flexDirection: 'row',
@@ -2471,40 +2847,11 @@ const styles = StyleSheet.create({
     minHeight: 76,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'flex-end',
   },
   landscapeFooter: {
     minHeight: 54,
     paddingTop: 6,
-  },
-  toolSelector: {
-    flexDirection: 'row',
-    padding: 4,
-    borderRadius: 16,
-    backgroundColor: '#E9ECE6',
-    gap: 2,
-  },
-  toolButton: {
-    height: 38,
-    minWidth: 70,
-    paddingHorizontal: 14,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  activeToolButton: {
-    backgroundColor: '#FFFEFC',
-  },
-  toolButtonPressed: {
-    opacity: 0.7,
-  },
-  toolText: {
-    color: '#7E877F',
-    fontSize: 13,
-    fontWeight: '600',
-  },
-  activeToolText: {
-    color: '#394A3F',
   },
   clearButton: {
     height: 42,

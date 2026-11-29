@@ -5,8 +5,13 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import App, { getNextQuizCharacter } from '../App';
+import App, { getFlashcardOptions, getNextQuizCharacter } from '../App';
 import { loadDrawingPreferences } from '../drawingPreferences';
+import {
+  loadFlashcardStats,
+  recordFlashcardAttempt,
+  saveFlashcardStats,
+} from '../flashcardStats';
 import { QUIZ_TEMPLATES } from '../quizTemplates';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -134,23 +139,100 @@ describe('drawing canvas', () => {
     expect(queryAllByTestId('svg-shape')).toHaveLength(0);
   });
 
-  it('selects the eraser tool and removes a touched mark', async () => {
-    const { getByLabelText, getByText } = await render(<App />);
-    let canvas = getByLabelText('Drawing canvas');
+});
 
-    await fireEvent(canvas, 'responderGrant', {
-      nativeEvent: { locationX: 40, locationY: 50, touches: [] },
-    });
-    await fireEvent(canvas, 'responderRelease');
-    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(false);
+describe('flashcards', () => {
+  beforeEach(async () => {
+    await AsyncStorage.clear();
+  });
 
-    await fireEvent.press(getByText('Erase'));
-    canvas = getByLabelText('Eraser canvas');
-    await fireEvent(canvas, 'responderGrant', {
-      nativeEvent: { locationX: 40, locationY: 50, touches: [] },
+  it('creates three distinct choices with exactly one correct answer', () => {
+    const target = getNextQuizCharacter(undefined, () => 0);
+    const options = getFlashcardOptions(target, () => 0);
+
+    expect(options).toHaveLength(3);
+    expect(new Set(options.map(({ letter }) => letter)).size).toBe(3);
+    expect(options.filter(({ letter }) => letter === target.letter)).toHaveLength(1);
+  });
+
+  it('persists per-character attempts and validates saved statistics', async () => {
+    const afterSuccess = recordFlashcardAttempt({}, 'अ', true);
+    const afterFailure = recordFlashcardAttempt(afterSuccess, 'अ', false);
+    await saveFlashcardStats(afterFailure);
+
+    await expect(loadFlashcardStats()).resolves.toEqual({
+      अ: { attempts: 2, successes: 1 },
     });
-    await fireEvent(canvas, 'responderRelease');
-    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
+
+    await AsyncStorage.setItem(
+      'flashcard-character-stats',
+      JSON.stringify({
+        अ: { attempts: -1, successes: 0 },
+        आ: { attempts: 1, successes: 2 },
+        इ: { attempts: 3, successes: 2 },
+      }),
+    );
+    await expect(loadFlashcardStats()).resolves.toEqual({
+      इ: { attempts: 3, successes: 2 },
+    });
+  });
+
+  it('records answers, locks the choices, and offers the next card', async () => {
+    const {
+      getAllByLabelText,
+      getByLabelText,
+      getByTestId,
+      getByText,
+      queryByLabelText,
+    } = await render(<App />);
+    const deterministicRandom = jest.spyOn(Math, 'random').mockReturnValue(0);
+    await fireEvent.press(getByLabelText('Flashcards mode'));
+    deterministicRandom.mockRestore();
+
+    const firstTarget = getNextQuizCharacter(undefined, () => 0);
+    await waitFor(() => {
+      expect(getByTestId('flashcard-screen')).toBeTruthy();
+      expect(getAllByLabelText(/^Flashcard option /)).toHaveLength(3);
+      expect(
+        getByLabelText(`Flashcard option ${firstTarget.transliteration}`).props
+          .accessibilityState.disabled,
+      ).toBe(false);
+    });
+    expect(queryByLabelText('Drawing canvas')).toBeNull();
+    expect(queryByLabelText('Ink and pen settings')).toBeNull();
+
+    await fireEvent.press(
+      getByLabelText(`Flashcard option ${firstTarget.transliteration}`),
+    );
+    expect(getByTestId('flashcard-feedback').props.children).toBe('Correct!');
+    expect(
+      getByLabelText(`Flashcard option ${firstTarget.transliteration}`).props
+        .accessibilityState.disabled,
+    ).toBe(true);
+    expect(getByLabelText('Next flashcard')).toBeTruthy();
+
+    const secondTarget = getNextQuizCharacter(firstTarget.letter, () => 0);
+    const nextRandom = jest.spyOn(Math, 'random').mockReturnValue(0);
+    await fireEvent.press(getByLabelText('Next flashcard'));
+    nextRandom.mockRestore();
+    const wrongOption = getFlashcardOptions(secondTarget, () => 0).find(
+      ({ letter }) => letter !== secondTarget.letter,
+    );
+    if (!wrongOption) throw new Error('Expected a flashcard distractor.');
+    await fireEvent.press(
+      getByLabelText(`Flashcard option ${wrongOption.transliteration}`),
+    );
+
+    expect(getByText('Success 1')).toBeTruthy();
+    expect(getByText('Failure 1')).toBeTruthy();
+    expect(getByTestId('flashcard-feedback').props.children).toContain('Not quite');
+    await waitFor(async () => {
+      const saved = JSON.parse(
+        (await AsyncStorage.getItem('flashcard-character-stats')) ?? '{}',
+      ) as Record<string, { attempts: number; successes: number }>;
+      expect(saved[firstTarget.letter]).toEqual({ attempts: 1, successes: 1 });
+      expect(saved[secondTarget.letter]).toEqual({ attempts: 1, successes: 0 });
+    });
   });
 });
 

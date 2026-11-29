@@ -47,6 +47,18 @@ describe('web template picker', () => {
     expect(screen.getAllByText(/[\u0900-\u097f]/).length).toBeGreaterThan(0);
   });
 
+  it('shows three flashcard choices without the drawing workspace', async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Flashcards mode' }));
+
+    await waitFor(() => {
+      expect(screen.getByTestId('flashcard-screen')).toBeTruthy();
+      expect(screen.getAllByRole('radio', { name: /^Flashcard option / })).toHaveLength(3);
+    });
+    expect(screen.queryByLabelText('Drawing canvas')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Clear drawing' })).toBeNull();
+  });
+
   it('restores drawing preferences in a browser session', async () => {
     await AsyncStorage.setItem(
       'drawing-preferences',

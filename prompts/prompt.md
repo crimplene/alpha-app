@@ -281,8 +281,25 @@ Refactor the ink & pen control so that less screen space is used by it. Would it
 
 ---
 
-Move the sanksrikt templates selector close to the Practce / quiz button
+Move the sanksrikt templates selector close to the Practice / quiz button
 
 --
+
+Remove the Draw / Erase button & associated code - not needed 
+
+
+----
+
+Implement a new mode - flashcards
+Present a letter of the alphabet the user should be given 3 options to choose from, one of which must be the correct answer
+
+Keep a score - success / failure
+
+record how often the user successfully identifies a character 
+
+Break the task down & present as iterative steps if necessary
+
+----
+?Prioritize characters I fail at?
 
 
