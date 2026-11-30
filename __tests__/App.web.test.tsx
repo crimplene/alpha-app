@@ -1,6 +1,6 @@
 // Runtime validation coverage for template picking in the browser renderer.
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { describe, expect, it, jest } from '@jest/globals';
+import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -34,9 +34,21 @@ jest.mock('react-native-svg', () => ({
   Path: () => null,
 }));
 
+const renderReadyApp = async () => {
+  render(<App />);
+  await waitFor(async () => {
+    expect(await AsyncStorage.getItem('app-theme')).not.toBeNull();
+    expect(await AsyncStorage.getItem('drawing-preferences')).not.toBeNull();
+  });
+};
+
 describe('web template picker', () => {
-  it('starts a quiz with a hidden Devanāgarī answer and reveals it on request', () => {
-    render(<App />);
+  beforeEach(async () => {
+    await AsyncStorage.clear();
+  });
+
+  it('starts a quiz with a hidden Devanāgarī answer and reveals it on request', async () => {
+    await renderReadyApp();
 
     fireEvent.click(screen.getByRole('tab', { name: 'Quiz mode' }));
     expect(screen.getByLabelText(/^Quiz prompt:/)).toBeTruthy();
@@ -48,7 +60,7 @@ describe('web template picker', () => {
   });
 
   it('shows three flashcard choices without the drawing workspace', async () => {
-    render(<App />);
+    await renderReadyApp();
     fireEvent.click(screen.getByRole('tab', { name: 'Flashcards mode' }));
 
     await waitFor(() => {
@@ -59,12 +71,27 @@ describe('web template picker', () => {
     expect(screen.queryByRole('button', { name: 'Clear drawing' })).toBeNull();
   });
 
+  it('switches appearance from the settings dialog and persists dark mode', async () => {
+    await renderReadyApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Ink and pen settings' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Dark theme' }));
+
+    await waitFor(async () => {
+      expect(await AsyncStorage.getItem('app-theme')).toBe('dark');
+    });
+    await waitFor(() => {
+      expect(
+        screen.getByRole('radio', { name: 'Dark theme' }).getAttribute('style'),
+      ).toContain('rgb(32, 40, 36)');
+    });
+  });
+
   it('restores drawing preferences in a browser session', async () => {
     await AsyncStorage.setItem(
       'drawing-preferences',
       JSON.stringify({ inkColor: '#4577A8', penWidth: 7 }),
     );
-    render(<App />);
+    await renderReadyApp();
     fireEvent.click(screen.getByRole('button', { name: 'Ink and pen settings' }));
 
     await waitFor(() => {
@@ -75,8 +102,8 @@ describe('web template picker', () => {
     });
   });
 
-  it('opens the picker and applies a selected word template', () => {
-    render(<App />);
+  it('opens the picker and applies a selected word template', async () => {
+    await renderReadyApp();
 
     fireEvent.click(screen.getByRole('button', { name: 'Choose Sanskrit character template' }));
     fireEvent.click(screen.getByRole('radio', { name: 'Words' }));

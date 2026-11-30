@@ -12,6 +12,7 @@ import {
   recordFlashcardAttempt,
   saveFlashcardStats,
 } from '../flashcardStats';
+import { loadAppTheme, saveAppTheme } from '../appearancePreferences';
 import { QUIZ_TEMPLATES } from '../quizTemplates';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -232,6 +233,55 @@ describe('flashcards', () => {
       ) as Record<string, { attempts: number; successes: number }>;
       expect(saved[firstTarget.letter]).toEqual({ attempts: 1, successes: 1 });
       expect(saved[secondTarget.letter]).toEqual({ attempts: 1, successes: 0 });
+    });
+  });
+});
+
+describe('appearance settings', () => {
+  beforeEach(async () => {
+    await AsyncStorage.clear();
+  });
+
+  it('persists the selected theme and falls back for invalid values', async () => {
+    await expect(loadAppTheme()).resolves.toBe('light');
+    await saveAppTheme('dark');
+    await expect(loadAppTheme()).resolves.toBe('dark');
+
+    await AsyncStorage.setItem('app-theme', 'invalid');
+    await expect(loadAppTheme()).resolves.toBe('light');
+  });
+
+  it('restores dark mode and lets the user switch back in settings', async () => {
+    await saveAppTheme('dark');
+    const {
+      getByLabelText,
+      getByTestId,
+      queryByLabelText,
+    } = await render(<App />);
+
+    await waitFor(() => {
+      expect(
+        StyleSheet.flatten(getByTestId('safe-area-view').props.style).backgroundColor,
+      ).toBe('#151B17');
+    });
+    expect(queryByLabelText('Dark theme')).toBeNull();
+    const canvas = getByLabelText('Drawing canvas');
+    await fireEvent(canvas, 'responderGrant', {
+      nativeEvent: { locationX: 40, locationY: 50, touches: [] },
+    });
+    await fireEvent(canvas, 'responderRelease');
+    expect(getByTestId('svg-shape').props.fill).toBe('#F1F1E9');
+
+    await fireEvent.press(getByLabelText('Ink and pen settings'));
+    expect(getByLabelText('Dark theme').props.accessibilityState.checked).toBe(true);
+    await fireEvent.press(getByLabelText('Light theme'));
+
+    await waitFor(async () => {
+      expect(
+        StyleSheet.flatten(getByTestId('safe-area-view').props.style).backgroundColor,
+      ).toBe('#F4EFE4');
+      expect(getByTestId('svg-shape').props.fill).toBe('#27312D');
+      await expect(loadAppTheme()).resolves.toBe('light');
     });
   });
 });

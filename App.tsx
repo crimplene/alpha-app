@@ -1,6 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import Slider from '@react-native-community/slider';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Modal,
   Pressable,
@@ -27,6 +27,11 @@ import {
   saveFlashcardStats,
   type FlashcardStats,
 } from './flashcardStats';
+import {
+  loadAppTheme,
+  saveAppTheme,
+  type AppTheme,
+} from './appearancePreferences';
 
 type Point = {
   x: number;
@@ -51,6 +56,21 @@ type CharacterTemplate = {
   transliteration: string;
   components?: string;
 };
+
+const DARK_THEME_INK_COLORS: Record<string, string> = {
+  '#27312D': '#F1F1E9',
+  '#4577A8': '#78ACDD',
+  '#C45B4D': '#F08373',
+  '#548267': '#85C99E',
+  '#C18A35': '#F0BD65',
+};
+const APP_THEMES: { value: AppTheme; label: string }[] = [
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+];
+
+const getThemeInkColor = (color: string, isDarkMode: boolean) =>
+  isDarkMode ? DARK_THEME_INK_COLORS[color] ?? color : color;
 
 const CHARACTER_GROUPS: { title: string; characters: CharacterTemplate[] }[] = [
   {
@@ -494,6 +514,11 @@ export default function App() {
   const [preferencesReady, setPreferencesReady] = useState(false);
   const [preferencesError, setPreferencesError] = useState<string | null>(null);
   const preferencesChangedRef = useRef(false);
+  const [appTheme, setAppTheme] = useState<AppTheme>('light');
+  const isDarkMode = appTheme === 'dark';
+  const [appThemeReady, setAppThemeReady] = useState(false);
+  const [appThemeError, setAppThemeError] = useState<string | null>(null);
+  const appThemeChangedRef = useRef(false);
   const [showDrawingControls, setShowDrawingControls] = useState(false);
   const [guideCharacter, setGuideCharacter] = useState<string | null>(null);
   const [isQuizMode, setIsQuizMode] = useState(false);
@@ -514,6 +539,7 @@ export default function App() {
   const [flashcardStatsReady, setFlashcardStatsReady] = useState(false);
   const [flashcardStatsError, setFlashcardStatsError] = useState<string | null>(null);
   const flashcardStatsSaveQueue = useRef<Promise<void>>(Promise.resolve());
+  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const [characterSource, setCharacterSource] = useState<CharacterSource>('alphabet');
   const [selectedLesson, setSelectedLesson] = useState(0);
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
@@ -562,6 +588,7 @@ export default function App() {
   const vectorGuideBounds = quizTemplate ? quizTemplateBounds : practiceTemplateBounds;
   const showVectorGuide = isQuizMode ? showQuizAnswer : Boolean(practiceVectorTemplate);
   const selectedThicknessIndex = PEN_THICKNESSES.findIndex(({ width }) => width === penWidth);
+  const effectiveInkColor = getThemeInkColor(inkColor, isDarkMode);
 
   useEffect(() => {
     let active = true;
@@ -613,6 +640,40 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
+    void loadAppTheme()
+      .then((theme) => {
+        if (active && !appThemeChangedRef.current) setAppTheme(theme);
+      })
+      .catch((error: unknown) => {
+        console.error('Unable to load appearance preference.', error);
+        if (active) setAppThemeError('Appearance preference could not be loaded.');
+      })
+      .finally(() => {
+        if (active) setAppThemeReady(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!appThemeReady) return;
+    let active = true;
+    void saveAppTheme(appTheme)
+      .then(() => {
+        if (active) setAppThemeError(null);
+      })
+      .catch((error: unknown) => {
+        console.error('Unable to save appearance preference.', error);
+        if (active) setAppThemeError('Appearance preference could not be saved.');
+      });
+    return () => {
+      active = false;
+    };
+  }, [appTheme, appThemeReady]);
+
+  useEffect(() => {
+    let active = true;
     void loadFlashcardStats()
       .then((stats) => {
         if (active) {
@@ -647,6 +708,12 @@ export default function App() {
   const updateInkColor = (color: string) => {
     preferencesChangedRef.current = true;
     setInkColor(color);
+  };
+
+  const updateAppTheme = (theme: AppTheme) => {
+    appThemeChangedRef.current = true;
+    setAppTheme(theme);
+    setAppThemeError(null);
   };
 
   const updatePenWidth = (width: number) => {
@@ -823,7 +890,12 @@ export default function App() {
   const beginStroke = (point: Point) => {
     const nextStrokes = [
       ...strokesRef.current,
-      { id: nextStrokeId.current++, color: inkColor, width: penWidth, points: [point] },
+      {
+        id: nextStrokeId.current++,
+        color: inkColor,
+        width: penWidth,
+        points: [point],
+      },
     ];
     strokesRef.current = nextStrokes;
     setStrokes(nextStrokes);
@@ -992,7 +1064,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.screen}>
-        <StatusBar style="dark" />
+        <StatusBar style={isDarkMode ? 'light' : 'dark'} />
         <View style={[styles.content, isLandscape && styles.landscapeContent]}>
           <View style={[styles.mainLayout, isLandscape && styles.landscapeMainLayout]}>
             <ScrollView
@@ -1134,7 +1206,12 @@ export default function App() {
                     Ink & pen
                   </Text>
                   <View style={styles.drawingControlsSummary}>
-                    <View style={[styles.summarySwatch, { backgroundColor: inkColor }]} />
+                    <View
+                      style={[
+                        styles.summarySwatch,
+                        { backgroundColor: effectiveInkColor },
+                      ]}
+                    />
                     <Text style={styles.summaryText}>
                       {PEN_THICKNESSES[selectedThicknessIndex].label}
                     </Text>
@@ -1340,6 +1417,11 @@ export default function App() {
               testID="ink-settings-backdrop"
               style={[
                 styles.inkSettingsBackdrop,
+                {
+                  backgroundColor: isDarkMode
+                    ? 'rgba(0, 0, 0, 0.68)'
+                    : 'rgba(38, 49, 43, 0.28)',
+                },
                 isLandscape && styles.landscapeInkSettingsBackdrop,
               ]}
             >
@@ -1373,11 +1455,53 @@ export default function App() {
                 </View>
 
                 <View style={styles.inkSettingsContent}>
+                  <View style={styles.appearancePicker}>
+                    <Text style={styles.modalSectionTitle}>Appearance</Text>
+                    <View
+                      style={styles.themeSelector}
+                      accessibilityRole="radiogroup"
+                      accessibilityLabel="Appearance"
+                    >
+                      {APP_THEMES.map(({ value, label }) => {
+                        const selected = appTheme === value;
+                        return (
+                          <Pressable
+                            key={value}
+                            accessibilityRole="radio"
+                            accessibilityLabel={`${label} theme`}
+                            accessibilityState={{ checked: selected }}
+                            onPress={() => updateAppTheme(value)}
+                            style={({ pressed }) => [
+                              styles.themeOption,
+                              selected && styles.selectedThemeOption,
+                              pressed && styles.vowelButtonPressed,
+                            ]}
+                          >
+                            <Text
+                              style={[
+                                styles.themeOptionText,
+                                selected && styles.selectedThemeOptionText,
+                              ]}
+                            >
+                              {label}
+                            </Text>
+                          </Pressable>
+                        );
+                      })}
+                    </View>
+                    {appThemeError && (
+                      <Text accessibilityRole="alert" style={styles.appearanceError}>
+                        {appThemeError}
+                      </Text>
+                    )}
+                  </View>
+
                   <View style={styles.modalColorPicker}>
                     <Text style={styles.modalSectionTitle}>Ink</Text>
                     <View style={styles.modalColorOptions}>
                       {INK_COLORS.map((color) => {
                         const selected = inkColor === color.value;
+                        const swatchColor = getThemeInkColor(color.value, isDarkMode);
                         return (
                           <Pressable
                             key={color.value}
@@ -1394,7 +1518,7 @@ export default function App() {
                             <View
                               style={[
                                 styles.modalColorSwatch,
-                                { backgroundColor: color.value },
+                              { backgroundColor: swatchColor },
                               ]}
                             />
                           </Pressable>
@@ -1423,9 +1547,9 @@ export default function App() {
                         onValueChange={(value) =>
                           updatePenWidth(PEN_THICKNESSES[Math.round(value)].width)
                         }
-                        minimumTrackTintColor="#758B79"
-                        maximumTrackTintColor="#D8DDD5"
-                        thumbTintColor="#526D5D"
+                        minimumTrackTintColor={isDarkMode ? '#8FAF96' : '#758B79'}
+                        maximumTrackTintColor={isDarkMode ? '#48544B' : '#D8DDD5'}
+                        thumbTintColor={isDarkMode ? '#A8C6AE' : '#526D5D'}
                         style={styles.thicknessSlider}
                       />
                       <View style={styles.thicknessLabels}>
@@ -1743,7 +1867,11 @@ export default function App() {
                   },
                 ]}
               >
-                <Path d={vectorGuideTemplate.path} fill="#718477" opacity={0.38} />
+                <Path
+                  d={vectorGuideTemplate.path}
+                  fill={isDarkMode ? '#A1BFA7' : '#718477'}
+                  opacity={0.38}
+                />
               </Svg>
             )}
             {!isQuizMode && practiceVectorTemplate && guideTransliteration && (
@@ -1780,6 +1908,7 @@ export default function App() {
             <Svg style={StyleSheet.absoluteFill}>
               {strokes.flatMap((stroke) =>
                 splitStroke(stroke).map((segment, segmentIndex) => {
+                  const strokeColor = getThemeInkColor(stroke.color, isDarkMode);
                   if (segment.length === 1) {
                     return (
                       <Circle
@@ -1787,7 +1916,7 @@ export default function App() {
                         cx={segment[0].x}
                         cy={segment[0].y}
                         r={stroke.width / 2}
-                        fill={stroke.color}
+                        fill={strokeColor}
                       />
                     );
                   }
@@ -1798,7 +1927,7 @@ export default function App() {
                     <Path
                       key={`${stroke.id}-${segmentIndex}`}
                       d={path}
-                      stroke={stroke.color}
+                      stroke={strokeColor}
                       strokeWidth={stroke.width}
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -1849,7 +1978,7 @@ export default function App() {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: '#F4EFE4',
@@ -1952,6 +2081,41 @@ const styles = StyleSheet.create({
   },
   activeModeText: {
     color: '#394A3F',
+  },
+  appearancePicker: {
+    gap: 2,
+  },
+  themeSelector: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    padding: 3,
+    borderRadius: 12,
+    backgroundColor: '#E9ECE6',
+    gap: 3,
+  },
+  themeOption: {
+    minWidth: 82,
+    minHeight: 34,
+    paddingHorizontal: 12,
+    borderRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  selectedThemeOption: {
+    backgroundColor: '#FFFEFC',
+  },
+  themeOptionText: {
+    color: '#7E877F',
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  selectedThemeOptionText: {
+    color: '#394A3F',
+  },
+  appearanceError: {
+    marginTop: 6,
+    color: '#A33B32',
+    fontSize: 12,
   },
   flashcardScreen: {
     flex: 1,
@@ -2883,3 +3047,74 @@ const styles = StyleSheet.create({
     color: '#B8BCB5',
   },
 });
+
+const darkBackgroundColors: Record<string, string> = {
+  '#F4EFE4': '#151B17',
+  '#F4F4F0': '#1B221E',
+  '#F3F4EF': '#2B332D',
+  '#FFFEFC': '#202824',
+  '#E9ECE6': '#2D3630',
+  '#ECEDE8': '#28302B',
+  '#ECEDE9': '#292F2B',
+  '#DDE8DD': '#344A3B',
+  '#E2EEE0': '#304837',
+  '#F6E5E1': '#4E3030',
+  '#A6ADA4': '#46514A',
+};
+
+const darkTextColors: Record<string, string> = {
+  '#26312B': '#F1F1E9',
+  '#394A3F': '#E1E9E0',
+  '#39443E': '#DCE5DD',
+  '#526D5D': '#A8C4AB',
+  '#53655A': '#B7C6B8',
+  '#718477': '#A1BFA7',
+  '#7E877F': '#AAB5AB',
+  '#858B84': '#9BA69D',
+  '#929790': '#A5AFA6',
+  '#A0A49D': '#9DA8A0',
+  '#A33B32': '#F18C81',
+  '#446C48': '#9BCB9D',
+  '#B8BCB5': '#7E8980',
+};
+
+const darkBorderColors: Record<string, string> = {
+  '#E8E8E2': '#3A443D',
+  '#E4E6DF': '#3B443F',
+  '#9EAF9F': '#627967',
+  '#718F72': '#6E9974',
+  '#C77A70': '#B86F67',
+  '#B9C6B9': '#607663',
+};
+
+const getThemeStyles = (
+  styles: typeof baseStyles,
+  isDarkMode: boolean,
+): typeof baseStyles => {
+  if (!isDarkMode) return styles;
+
+  const themedStyles = Object.fromEntries(
+    Object.entries(styles).map(([name, style]) => {
+      const flattenedStyle = StyleSheet.flatten(style);
+      if (!flattenedStyle) return [name, {}];
+      const themedStyle = Object.fromEntries(
+        Object.entries(flattenedStyle).map(([property, value]) => {
+          if (typeof value !== 'string') return [property, value];
+          if (property === 'backgroundColor') {
+            return [property, darkBackgroundColors[value] ?? value];
+          }
+          if (property === 'color') {
+            return [property, darkTextColors[value] ?? value];
+          }
+          if (property.toLowerCase().endsWith('color')) {
+            return [property, darkBorderColors[value] ?? value];
+          }
+          return [property, value];
+        }),
+      );
+      return [name, themedStyle];
+    }),
+  );
+
+  return themedStyles as typeof baseStyles;
+};

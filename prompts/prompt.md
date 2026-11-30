@@ -300,6 +300,11 @@ record how often the user successfully identifies a character
 Break the task down & present as iterative steps if necessary
 
 ----
-?Prioritize characters I fail at?
+Implement dark mode - use an appropriate control - possibly somewhere off the main screen
+----
+
+
+---
+TODO ?Prioritize characters I fail at?
 
 
