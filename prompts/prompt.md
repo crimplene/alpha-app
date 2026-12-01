@@ -300,13 +300,37 @@ record how often the user successfully identifies a character
 Break the task down & present as iterative steps if necessary
 
 ----
+
 Implement dark mode - use an appropriate control - possibly somewhere off the main screen
+
 ----
 Manual testing on an Ipad - the pen thickness is too thin, even on bold. Can you scale the pen thickness to the size of the screen?
 
 ---
 
 BUG - iPad in practice mode, the template is cut off at the bottom - template is not centered. I haver verfiied in portrait & landacape mode 
+
+---
+
+Tried speech was poor...reverted
+
+---
+
+The app already offers free drawing, character templates, quiz prompts, and flashcards with saved per-character identification counts (App.tsx, flashcardStats.ts). The biggest learning gaps I see are:
+
+Adaptive review: prioritize characters the learner gets wrong, then revisit them at increasing intervals. This builds on the existing flashcard stats and matches the “prioritize characters I fail at” note in prompt.md.
+Guided stroke order: show where to start and the order/direction of strokes, with an optional step-by-step trace before free practice.
+Useful writing feedback: offer optional, clearly labeled trace similarity feedback. The quiz currently tests recall, but doesn’t assess the written character; any score should be presented as approximate similarity, not handwriting quality.
+Practice for commonly confused characters: use contrast questions and targeted feedback for pairs such as dental vs. retroflex consonants, aspirated vs. unaspirated sounds, and the sibilants.
+A learning path: guide learners from vowels and consonants through mātrā and virāma, then conjuncts, words, and short reading exercises, with progress or mastery checkpoints.
+Reliable pronunciation support: since the earlier speech attempt sounded poor, use curated recordings rather than generic text-to-speech if audio is revisited.
+Best next step: build the adaptive review queue first. It addresses a known need and can use progress data the app already records.
+
+22:34
+17s
+•
+
+
 ---
 TODO ?Prioritize characters I fail at?
 

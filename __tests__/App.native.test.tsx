@@ -8,10 +8,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import App, {
   getFlashcardOptions,
   getGuideFontSize,
+  getNextReviewCharacter,
   getNextQuizCharacter,
 } from '../App';
 import { getScaledPenWidth, loadDrawingPreferences } from '../drawingPreferences';
 import {
+  getDueFlashcardCharacters,
+  INCORRECT_RETRY_DELAY_MS,
   loadFlashcardStats,
   recordFlashcardAttempt,
   saveFlashcardStats,
@@ -213,12 +216,25 @@ describe('flashcards', () => {
   });
 
   it('persists per-character attempts and validates saved statistics', async () => {
-    const afterSuccess = recordFlashcardAttempt({}, 'अ', true);
-    const afterFailure = recordFlashcardAttempt(afterSuccess, 'अ', false);
+    const reviewedAt = new Date('2026-01-01T00:00:00.000Z');
+    const afterSuccess = recordFlashcardAttempt({}, 'अ', true, reviewedAt);
+    const afterFailure = recordFlashcardAttempt(
+      afterSuccess,
+      'अ',
+      false,
+      new Date('2026-01-02T00:00:00.000Z'),
+    );
     await saveFlashcardStats(afterFailure);
 
-    await expect(loadFlashcardStats()).resolves.toEqual({
-      अ: { attempts: 2, successes: 1 },
+    await expect(loadFlashcardStats()).resolves.toMatchObject({
+      अ: {
+        attempts: 2,
+        successes: 1,
+        reviewLevel: 0,
+        dueAt: '2026-01-02T00:10:00.000Z',
+        lastReviewedAt: '2026-01-02T00:00:00.000Z',
+        consecutiveCorrect: 0,
+      },
     });
 
     await AsyncStorage.setItem(
@@ -232,6 +248,110 @@ describe('flashcards', () => {
     await expect(loadFlashcardStats()).resolves.toEqual({
       इ: { attempts: 3, successes: 2 },
     });
+  });
+
+  it('increases correct-answer intervals and delays missed cards', () => {
+    const firstReviewAt = new Date('2026-01-01T00:00:00.000Z');
+    const firstSuccess = recordFlashcardAttempt({}, 'अ', true, firstReviewAt);
+    expect(firstSuccess['अ']).toMatchObject({
+      reviewLevel: 1,
+      dueAt: '2026-01-02T00:00:00.000Z',
+      consecutiveCorrect: 1,
+    });
+
+    const secondSuccess = recordFlashcardAttempt(
+      firstSuccess,
+      'अ',
+      true,
+      new Date('2026-01-02T00:00:00.000Z'),
+    );
+    expect(secondSuccess['अ']).toMatchObject({
+      reviewLevel: 2,
+      dueAt: '2026-01-05T00:00:00.000Z',
+      consecutiveCorrect: 2,
+    });
+
+    const missed = recordFlashcardAttempt(
+      secondSuccess,
+      'अ',
+      false,
+      new Date('2026-01-05T00:00:00.000Z'),
+    );
+    expect(missed['अ']).toMatchObject({
+      reviewLevel: 0,
+      dueAt: new Date(
+        new Date('2026-01-05T00:00:00.000Z').getTime() +
+          INCORRECT_RETRY_DELAY_MS,
+      ).toISOString(),
+      consecutiveCorrect: 0,
+    });
+  });
+
+  it('selects only due attempted characters, prioritizing the oldest due card', () => {
+    const now = new Date('2026-01-10T00:00:00.000Z');
+    const characters = [
+      { letter: 'अ' },
+      { letter: 'आ' },
+      { letter: 'इ' },
+      { letter: 'ई' },
+    ];
+    const stats = {
+      अ: { attempts: 1, successes: 0 },
+      आ: {
+        attempts: 3,
+        successes: 2,
+        reviewLevel: 2,
+        dueAt: '2026-01-08T00:00:00.000Z',
+      },
+      इ: {
+        attempts: 2,
+        successes: 1,
+        reviewLevel: 1,
+        dueAt: '2026-01-12T00:00:00.000Z',
+      },
+      ई: {
+        attempts: 2,
+        successes: 1,
+        reviewLevel: 0,
+        dueAt: '2026-01-08T00:00:00.000Z',
+      },
+    };
+
+    expect(getDueFlashcardCharacters(characters, stats, now).map(({ letter }) => letter))
+      .toEqual(['अ', 'ई', 'आ']);
+    expect(getNextReviewCharacter(stats, undefined, now)?.letter).toBe('अ');
+    expect(getNextReviewCharacter(stats, 'अ', now)?.letter).toBe('ई');
+  });
+
+  it('starts with due cards and switches to mixed practice when the queue is clear', async () => {
+    await AsyncStorage.setItem(
+      'flashcard-character-stats',
+      JSON.stringify({ अ: { attempts: 1, successes: 0 } }),
+    );
+    const { getByLabelText, getByTestId } = await render(<App />);
+    await fireEvent.press(getByLabelText('Flashcards mode'));
+    await waitFor(() => {
+      expect(
+        getByLabelText('Review due cards').props.accessibilityState.disabled,
+      ).toBe(false);
+    });
+
+    await fireEvent.press(getByLabelText('Review due cards'));
+    expect(getByTestId('flashcard-character').props.children).toBe('अ');
+    expect(
+      getByLabelText('Review due cards').props.accessibilityState.selected,
+    ).toBe(true);
+
+    await fireEvent.press(getByLabelText('Flashcard option a'));
+    await waitFor(() => {
+      expect(getByLabelText('Continue mixed practice')).toBeTruthy();
+    });
+    await fireEvent.press(getByLabelText('Continue mixed practice'));
+
+    expect(getByTestId('flashcard-review-complete')).toBeTruthy();
+    expect(
+      getByLabelText('Mixed practice').props.accessibilityState.selected,
+    ).toBe(true);
   });
 
   it('records answers, locks the choices, and offers the next card', async () => {
@@ -286,9 +406,28 @@ describe('flashcards', () => {
     await waitFor(async () => {
       const saved = JSON.parse(
         (await AsyncStorage.getItem('flashcard-character-stats')) ?? '{}',
-      ) as Record<string, { attempts: number; successes: number }>;
-      expect(saved[firstTarget.letter]).toEqual({ attempts: 1, successes: 1 });
-      expect(saved[secondTarget.letter]).toEqual({ attempts: 1, successes: 0 });
+      ) as Record<
+        string,
+        {
+          attempts: number;
+          successes: number;
+          reviewLevel: number;
+          consecutiveCorrect: number;
+          dueAt: string;
+        }
+      >;
+      expect(saved[firstTarget.letter]).toMatchObject({
+        attempts: 1,
+        successes: 1,
+        reviewLevel: 1,
+        consecutiveCorrect: 1,
+      });
+      expect(saved[secondTarget.letter]).toMatchObject({
+        attempts: 1,
+        successes: 0,
+        reviewLevel: 0,
+        consecutiveCorrect: 0,
+      });
     });
   });
 });
