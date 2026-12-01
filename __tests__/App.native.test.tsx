@@ -1,12 +1,16 @@
 // Runtime validation coverage for drawing, templates, and orientation behavior.
-import { fireEvent, render, waitFor } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
+import { fireEvent, render, waitFor, within } from '@testing-library/react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import App, { getFlashcardOptions, getNextQuizCharacter } from '../App';
-import { loadDrawingPreferences } from '../drawingPreferences';
+import App, {
+  getFlashcardOptions,
+  getGuideFontSize,
+  getNextQuizCharacter,
+} from '../App';
+import { getScaledPenWidth, loadDrawingPreferences } from '../drawingPreferences';
 import {
   loadFlashcardStats,
   recordFlashcardAttempt,
@@ -67,6 +71,57 @@ describe('drawing canvas', () => {
     await expect(loadDrawingPreferences()).resolves.toEqual({});
   });
 
+  it('scales pen width with the screen short side and caps tablet scaling', () => {
+    expect(getScaledPenWidth(7, 390, 844)).toBe(7);
+    expect(getScaledPenWidth(7, 1024, 768)).toBeCloseTo((7 * 768) / 390);
+    expect(getScaledPenWidth(7, 768, 1024)).toBeCloseTo((7 * 768) / 390);
+    expect(getScaledPenWidth(7, 1366, 1024)).toBe(17.5);
+  });
+
+  it('keeps practice templates within the canvas height on iPad layouts', () => {
+    const canvasSizes = [
+      { width: 900, height: 540 },
+      { width: 1100, height: 480 },
+    ];
+    const guides = [
+      { source: 'virama', character: 'क्' },
+      { source: 'matras', character: 'कॣ' },
+      { source: 'samyuktakshara', character: 'स्त्र' },
+      { source: 'words', character: 'प्रत्याहार' },
+    ] as const;
+
+    for (const canvasSize of canvasSizes) {
+      for (const { source, character } of guides) {
+        const fontSize = getGuideFontSize(canvasSize, source, character);
+        expect(fontSize * 1.2).toBeLessThanOrEqual(canvasSize.height * 0.75);
+      }
+    }
+  });
+
+  it('centers a practice template with safe vertical margins in both iPad orientations', async () => {
+    const { getByLabelText } = await render(<App />);
+    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText('Virāma'));
+
+    const canvas = getByLabelText('Drawing canvas');
+    const layouts = [
+      { width: 900, height: 540 },
+      { width: 1100, height: 480 },
+    ];
+    for (const { width, height } of layouts) {
+      await fireEvent(canvas, 'layout', {
+        nativeEvent: { layout: { width, height, x: 0, y: 0 } },
+      });
+      const guide = within(canvas).getByText('क्');
+      const guideStyle = StyleSheet.flatten(guide.props.style);
+      expect(guideStyle.lineHeight).toBeLessThanOrEqual(height * 0.75);
+      expect(StyleSheet.flatten(guide.parent?.props.style)).toMatchObject({
+        alignItems: 'center',
+        justifyContent: 'center',
+      });
+    }
+  });
+
   it('restores selected ink and pen size from a previous session', async () => {
     await AsyncStorage.setItem(
       'drawing-preferences',
@@ -114,9 +169,10 @@ describe('drawing canvas', () => {
     });
     await fireEvent(canvas, 'responderRelease');
 
+    const { width, height } = Dimensions.get('window');
     expect(getAllByTestId('svg-shape')[0].props).toMatchObject({
       fill: '#4577A8',
-      r: 3.5,
+      r: getScaledPenWidth(7, width, height) / 2,
     });
   });
 

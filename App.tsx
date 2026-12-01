@@ -17,6 +17,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 import {
   INK_COLORS,
   PEN_THICKNESSES,
+  getScaledPenWidth,
   loadDrawingPreferences,
   saveDrawingPreferences,
 } from './drawingPreferences';
@@ -427,7 +428,7 @@ const countDevanagariClusters = (text: string) => {
   return Math.max(count, 1);
 };
 
-const getGuideFontSize = (
+export const getGuideFontSize = (
   size: CanvasSize,
   source: CharacterSource,
   character: string | null,
@@ -437,13 +438,13 @@ const getGuideFontSize = (
     const clusterCount = countDevanagariClusters(character);
     return Math.min(
       (size.width * 0.9) / (clusterCount * 0.92),
-      size.height * 0.64,
+      size.height * 0.52,
     );
   }
 
   return Math.min(
-    size.width * (isComplexGuide ? 0.62 : 1.22),
-    size.height * (isComplexGuide ? 0.68 : 0.76),
+    size.width * (isComplexGuide ? 0.56 : 1.22),
+    size.height * (isComplexGuide ? 0.55 : 0.58),
   );
 };
 
@@ -1086,7 +1087,7 @@ export default function App() {
 
           <View style={[styles.heading, isLandscape && styles.landscapeHeading]}>
             <Text style={[styles.title, isLandscape && styles.landscapeTitle]}>
-              Practice Devanagri
+              Devanāgarī practice
             </Text>
           </View>
 
@@ -1146,7 +1147,7 @@ export default function App() {
                 <Text
                   style={[styles.modeText, isFlashcardMode && styles.activeModeText]}
                 >
-                  Cards
+                  Flashcards
                 </Text>
               </Pressable>
             </View>
@@ -1892,7 +1893,7 @@ export default function App() {
                       styles.guideGlyph,
                       {
                         fontSize: guideFontSize,
-                        lineHeight: guideFontSize * 1.4,
+                        lineHeight: guideFontSize * 1.2,
                       },
                     ]}
                   >
@@ -1909,13 +1910,18 @@ export default function App() {
               {strokes.flatMap((stroke) =>
                 splitStroke(stroke).map((segment, segmentIndex) => {
                   const strokeColor = getThemeInkColor(stroke.color, isDarkMode);
+                  const strokeWidth = getScaledPenWidth(
+                    stroke.width,
+                    windowWidth,
+                    windowHeight,
+                  );
                   if (segment.length === 1) {
                     return (
                       <Circle
                         key={`${stroke.id}-${segmentIndex}`}
                         cx={segment[0].x}
                         cy={segment[0].y}
-                        r={stroke.width / 2}
+                        r={strokeWidth / 2}
                         fill={strokeColor}
                       />
                     );
@@ -1928,7 +1934,7 @@ export default function App() {
                       key={`${stroke.id}-${segmentIndex}`}
                       d={path}
                       stroke={strokeColor}
-                      strokeWidth={stroke.width}
+                      strokeWidth={strokeWidth}
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       fill="none"
@@ -2064,9 +2070,9 @@ const baseStyles = StyleSheet.create({
     gap: 3,
   },
   modeButton: {
-    minWidth: 82,
+    minWidth: 68,
     minHeight: 34,
-    paddingHorizontal: 12,
+    paddingHorizontal: 6,
     borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
@@ -2971,7 +2977,7 @@ const baseStyles = StyleSheet.create({
     color: '#718477',
     opacity: 0.38,
     textAlign: 'center',
-    includeFontPadding: true,
+    includeFontPadding: false,
   },
   guideTransliteration: {
     position: 'absolute',

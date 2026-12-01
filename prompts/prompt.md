@@ -302,8 +302,11 @@ Break the task down & present as iterative steps if necessary
 ----
 Implement dark mode - use an appropriate control - possibly somewhere off the main screen
 ----
+Manual testing on an Ipad - the pen thickness is too thin, even on bold. Can you scale the pen thickness to the size of the screen?
 
+---
 
+BUG - iPad in practice mode, the template is cut off at the bottom - template is not centered. I haver verfiied in portrait & landacape mode 
 ---
 TODO ?Prioritize characters I fail at?
 

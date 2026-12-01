@@ -14,6 +14,21 @@ export const PEN_THICKNESSES = [
   { label: 'Bold', width: 7 },
 ] as const;
 
+const PEN_REFERENCE_SHORT_SIDE = 390;
+const MAX_PEN_SCREEN_SCALE = 2.5;
+
+export const getScaledPenWidth = (
+  width: number,
+  screenWidth: number,
+  screenHeight: number,
+): number => {
+  const scale = Math.min(
+    MAX_PEN_SCREEN_SCALE,
+    Math.max(1, Math.min(screenWidth, screenHeight) / PEN_REFERENCE_SHORT_SIDE),
+  );
+  return width * scale;
+};
+
 export type DrawingPreferences = {
   inkColor: string;
   penWidth: number;
