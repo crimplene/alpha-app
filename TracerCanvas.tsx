@@ -63,6 +63,10 @@ export const getGuideFontSize = (
   source: CharacterSource,
   character: string | null,
 ) => {
+  if (source === 'virama') {
+    return Math.min(size.width * 0.8, size.height * 0.5);
+  }
+
   const isComplexGuide = source === 'matras' || source === 'samyuktakshara';
   if (source === 'words' && character !== null) {
     const clusterCount = countDevanagariClusters(character);
@@ -359,10 +363,10 @@ export function TracerCanvas({
               <Text
                 style={[
                   styles.guideGlyph,
-                  {
-                    fontSize: guideFontSize,
-                    lineHeight: guideFontSize * 1.2,
-                  },
+                    { fontSize: guideFontSize },
+                    guide.source === 'virama'
+                      ? styles.viramaGlyph
+                      : { lineHeight: guideFontSize * 1.2 },
                 ]}
               >
                 {guide.letter}
@@ -470,6 +474,9 @@ const baseStyles = StyleSheet.create({
     opacity: 0.38,
     textAlign: 'center',
     includeFontPadding: false,
+  },
+  viramaGlyph: {
+    includeFontPadding: true,
   },
   guideTransliteration: {
     position: 'absolute',

@@ -114,11 +114,32 @@ describe('drawing canvas', () => {
       });
       const guide = within(canvas).getByText('क्');
       const guideStyle = StyleSheet.flatten(guide.props.style);
-      expect(guideStyle.lineHeight).toBeLessThanOrEqual(height * 0.75);
+      expect(guideStyle.fontSize).toBeLessThanOrEqual(height * 0.5);
       expect(StyleSheet.flatten(guide.parent?.props.style)).toMatchObject({
         alignItems: 'center',
         justifyContent: 'center',
       });
+    }
+  });
+
+  it('leaves room for the full Virāma kh guide in portrait and landscape', async () => {
+    const { getByLabelText } = await render(<App />);
+    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText('Virāma'));
+    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText('kh, ख्'));
+
+    const canvas = getByLabelText('Drawing canvas');
+    for (const [width, height] of [[280, 640], [640, 280]]) {
+      await fireEvent(canvas, 'layout', {
+        nativeEvent: { layout: { width, height, x: 0, y: 0 } },
+      });
+      const glyph = within(canvas).getByText('ख्');
+      const style = StyleSheet.flatten(glyph.props.style);
+      expect(style.fontSize).toBeLessThanOrEqual(width * 0.8);
+      expect(style.fontSize).toBeLessThanOrEqual(height * 0.5);
+      expect(style.lineHeight).toBeUndefined();
+      expect(style.includeFontPadding).toBe(true);
     }
   });
 
