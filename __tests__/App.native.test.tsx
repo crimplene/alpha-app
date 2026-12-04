@@ -5,12 +5,9 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import App, {
-  getFlashcardOptions,
-  getGuideFontSize,
-  getNextReviewCharacter,
-  getNextQuizCharacter,
-} from '../App';
+import App from '../App';
+import { getGuideFontSize } from '../TracerCanvas';
+import { getFlashcardOptions, getNextQuizCharacter, getNextReviewCharacter } from '../characterQuestions';
 import { getScaledPenWidth, loadDrawingPreferences } from '../drawingPreferences';
 import {
   getDueFlashcardCharacters,
@@ -47,7 +44,7 @@ jest.mock('react-native-svg', () => {
       'svg-element',
       {
         ...props,
-        testID: 'r' in props ? 'svg-shape' : 'svg-root',
+        testID: props.testID ?? ('r' in props ? 'svg-shape' : 'svg-root'),
       },
       children,
     );
@@ -123,6 +120,29 @@ describe('drawing canvas', () => {
         justifyContent: 'center',
       });
     }
+  });
+
+  it('keeps ink at the same relative position on an alphabet guide after rotation', async () => {
+    const { getByLabelText, getByTestId, getAllByTestId } = await render(<App />);
+    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText('Alphabet'));
+
+    const canvas = getByLabelText('Drawing canvas');
+    const resize = (width: number, height: number) =>
+      fireEvent(canvas, 'layout', { nativeEvent: { layout: { width, height } } });
+
+    await resize(360, 640);
+    const before = getByTestId('vector-template-guide').props.height;
+    await fireEvent(canvas, 'responderGrant', {
+      nativeEvent: { locationX: 180, locationY: 320 + before / 4, touches: [] },
+    });
+    await fireEvent(canvas, 'responderRelease');
+
+    await resize(640, 360);
+    const after = getByTestId('vector-template-guide').props.height;
+    const [stroke] = getAllByTestId('svg-shape').filter((shape) => shape.props.cy !== undefined);
+    expect(stroke.props.cx).toBeCloseTo(320);
+    expect(stroke.props.cy).toBeCloseTo(180 + after / 4);
   });
 
   it('restores selected ink and pen size from a previous session', async () => {

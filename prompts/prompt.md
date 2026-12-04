@@ -334,4 +334,19 @@ Best next step: build the adaptive review queue first. It addresses a known need
 ---
 TODO ?Prioritize characters I fail at?
 
+--- 
+
+I'm not sure the UX is up to scratch for a modern application. Needs a review
+
+---
+
+Review the architecture - look for a tracer model of architecture & modular
+
+---
+
+think about a mark sequence guide - the order that the character should be traced in
+
+---
+
+
 
