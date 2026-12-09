@@ -18,15 +18,13 @@ import {
   loadDrawingPreferences,
   saveDrawingPreferences,
 } from './drawingPreferences';
-import { QUIZ_TEMPLATES } from './quizTemplates';
-import { VIRAMA_GUIDES } from './viramaGuides';
 import {
   loadAppTheme,
   saveAppTheme,
   type AppTheme,
 } from './appearancePreferences';
 
-import { getActiveCharacterGroups, type CharacterSource } from './characterCatalog';
+import { getActiveCharacterGroups, getCharacterTemplate, type CharacterSource } from './characterCatalog';
 import { useWritingQuiz, WritingQuizPrompt } from './WritingQuiz';
 import { FlashcardsScreen } from './FlashcardsScreen';
 import { CharacterPicker } from './CharacterPicker';
@@ -52,7 +50,7 @@ export default function App() {
   const [appThemeError, setAppThemeError] = useState<string | null>(null);
   const appThemeChangedRef = useRef(false);
   const [showDrawingControls, setShowDrawingControls] = useState(false);
-  const [guideCharacter, setGuideCharacter] = useState<string | null>(null);
+  const [selectedTemplateId, setSelectedTemplateId] = useState<string | null>(null);
   const [mode, setMode] = useState<'practice' | 'quiz' | 'flashcards'>('practice');
   const isQuizMode = mode === 'quiz';
   const isFlashcardMode = mode === 'flashcards';
@@ -64,25 +62,23 @@ export default function App() {
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
   const activeCharacterGroups = getActiveCharacterGroups(characterSource, selectedLesson);
   const activeCharacters = activeCharacterGroups.flatMap(({ characters }) => characters);
-  const guideTransliteration = activeCharacters.find(
-    ({ letter }) => letter === guideCharacter,
-  )?.transliteration;
+  const selectedTemplate = selectedTemplateId === null
+    ? undefined
+    : getCharacterTemplate(selectedTemplateId);
   const tracerRef = useRef<{ clear: () => void }>(null);
   const clearCanvas = () => tracerRef.current?.clear();
   const guide: TracerGuide | null = isQuizMode
     ? quiz.character && {
         source: 'alphabet',
         letter: quiz.character.letter,
-        vector: QUIZ_TEMPLATES[quiz.character.letter],
+        vector: quiz.character.vector,
         visible: quiz.answerVisible,
       }
-    : guideCharacter !== null ? {
+    : selectedTemplate ? {
         source: characterSource,
-        letter: guideCharacter,
-        transliteration: guideTransliteration,
-        vector: characterSource === 'alphabet'
-          ? QUIZ_TEMPLATES[guideCharacter]
-          : characterSource === 'virama' ? VIRAMA_GUIDES[guideCharacter] : undefined,
+        letter: selectedTemplate.letter,
+        transliteration: selectedTemplate.transliteration,
+        vector: selectedTemplate.vector,
         visible: true,
       } : null;
   const selectedThicknessIndex = PEN_THICKNESSES.findIndex(({ width }) => width === penWidth);
@@ -203,21 +199,21 @@ export default function App() {
     clearCanvas();
   };
 
-  const selectGuideCharacter = (letter: string) => {
+  const selectGuideCharacter = (id: string) => {
     clearCanvas();
-    setGuideCharacter(letter);
+    setSelectedTemplateId(id);
     setCharacterPickerVisible(false);
   };
 
   const changeGuideBySwipe = (direction: 1 | -1) => {
-    const currentIndex = activeCharacters.findIndex(({ letter }) => letter === guideCharacter);
+    const currentIndex = activeCharacters.findIndex(({ id }) => id === selectedTemplateId);
     const nextIndex =
       currentIndex === -1
         ? direction === 1
           ? 0
           : activeCharacters.length - 1
         : (currentIndex + direction + activeCharacters.length) % activeCharacters.length;
-    selectGuideCharacter(activeCharacters[nextIndex].letter);
+    selectGuideCharacter(activeCharacters[nextIndex].id);
   };
 
   return (
@@ -336,7 +332,7 @@ export default function App() {
                     isLandscape && styles.landscapeCompactTemplateCharacter,
                   ]}
                 >
-                  {guideCharacter ?? 'Choose'}
+                  {selectedTemplate?.letter ?? 'Choose'}
                 </Text>
               </Pressable>
             )}
@@ -392,12 +388,12 @@ export default function App() {
             visible={isCharacterPickerVisible}
             characterSource={characterSource}
             selectedLesson={selectedLesson}
-            guideCharacter={guideCharacter}
+            selectedTemplateId={selectedTemplateId}
             onClose={() => setCharacterPickerVisible(false)}
-            onSelect={(source, lesson, letter) => {
+            onSelect={(source, lesson, id) => {
               setCharacterSource(source);
               setSelectedLesson(lesson);
-              selectGuideCharacter(letter);
+              selectGuideCharacter(id);
             }}
             isDarkMode={isDarkMode}
           />
@@ -605,7 +601,7 @@ export default function App() {
                   penWidth={penWidth}
                   viewport={{ width: windowWidth, height: windowHeight }}
                   isDarkMode={isDarkMode}
-                  onSwipe={!isQuizMode && guideCharacter ? changeGuideBySwipe : undefined}
+                  onSwipe={!isQuizMode && selectedTemplate ? changeGuideBySwipe : undefined}
                 />
               </>
             )}

@@ -5,7 +5,7 @@ import { getNextQuizCharacter } from './characterQuestions';
 import { getThemeStyles } from './themeStyles';
 
 export function useWritingQuiz() {
-  const [character, setCharacter] = useState<CharacterTemplate | null>(null);
+  const [character, setCharacter] = useState<ReturnType<typeof getNextQuizCharacter> | null>(null);
   const [answerVisible, setAnswerVisible] = useState(false);
 
   return {
@@ -16,7 +16,7 @@ export function useWritingQuiz() {
       setAnswerVisible(false);
     },
     next: () => {
-      setCharacter((previous) => getNextQuizCharacter(previous?.letter));
+      setCharacter((previous) => getNextQuizCharacter(previous?.id));
       setAnswerVisible(false);
     },
     reveal: () => setAnswerVisible(true),

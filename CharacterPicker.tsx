@@ -8,14 +8,14 @@ type CharacterPickerProps = {
   visible: boolean;
   characterSource: CharacterSource;
   selectedLesson: number;
-  guideCharacter: string | null;
+  selectedTemplateId: string | null;
   isDarkMode: boolean;
   onClose: () => void;
-  onSelect: (source: CharacterSource, lesson: number, letter: string) => void;
+  onSelect: (source: CharacterSource, lesson: number, id: string) => void;
 };
 
 export function CharacterPicker({
-  visible, characterSource, selectedLesson, guideCharacter, isDarkMode, onClose, onSelect,
+  visible, characterSource, selectedLesson, selectedTemplateId, isDarkMode, onClose, onSelect,
 }: CharacterPickerProps) {
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const [pickerSize, setPickerSize] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
@@ -48,7 +48,7 @@ export function CharacterPicker({
               accessibilityRole="radio"
               accessibilityLabel={`Lesson ${index + 1}, ${group.title}`}
               accessibilityState={{ checked: selected }}
-              onPress={() => onSelect(characterSource, index, group.characters[0].letter)}
+              onPress={() => onSelect(characterSource, index, group.characters[0].id)}
               style={({ pressed }) => [
                 styles.lessonOption,
                 isPickerLandscape && styles.landscapeLessonOption,
@@ -100,7 +100,7 @@ export function CharacterPicker({
               accessibilityRole="radio"
               accessibilityLabel={CHARACTER_SOURCES[source].title}
               accessibilityState={{ checked: selected }}
-              onPress={() => onSelect(source, 0, CHARACTER_SOURCES[source].groups[0].characters[0].letter)}
+              onPress={() => onSelect(source, 0, CHARACTER_SOURCES[source].groups[0].characters[0].id)}
               style={({ pressed }) => [
                 styles.characterSourceButton,
                 isPickerLandscape && styles.landscapeCharacterSourceButton,
@@ -273,15 +273,15 @@ export function CharacterPicker({
                     isPickerLandscape && styles.landscapeCharacterGrid,
                   ]}
                 >
-                  {characters.map(({ letter, transliteration, components }) => {
-                    const selected = guideCharacter === letter;
+                  {characters.map(({ id, letter, transliteration, components }) => {
+                    const selected = selectedTemplateId === id;
                     return (
                       <Pressable
-                        key={letter}
+                        key={id}
                         accessibilityRole="radio"
                         accessibilityLabel={`${transliteration}, ${letter}${components ? `, components ${components}` : ''}`}
                         accessibilityState={{ checked: selected }}
-                        onPress={() => onSelect(characterSource, selectedLesson, letter)}
+                        onPress={() => onSelect(characterSource, selectedLesson, id)}
                         style={({ pressed }) => [
                           styles.characterOption,
                           isPickerLandscape && styles.landscapeCharacterOption,

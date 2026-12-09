@@ -1,289 +1,302 @@
+import { QUIZ_TEMPLATES, type QuizTemplate } from './quizTemplates';
+import { VIRAMA_GUIDES } from './viramaGuides';
+
 export type CharacterSource = 'alphabet' | 'matras' | 'virama' | 'samyuktakshara' | 'words';
+export type VectorGuide = {
+  aspectRatio: number;
+  path: string;
+};
+
 export type CharacterTemplate = {
+  id: string;
+  vector?: VectorGuide;
   letter: string;
   transliteration: string;
   components?: string;
 };
 
-const CHARACTER_GROUPS: { title: string; characters: CharacterTemplate[] }[] = [
+type CharacterGroup<T extends CharacterTemplate = CharacterTemplate> = {
+  title: string;
+  characters: T[];
+};
+
+// Artwork keys refer to the authored outlines independently of editable display text.
+const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { vector: QuizTemplate }>[] = [
   {
     title: 'Vowels',
     characters: [
-      { letter: 'अ', transliteration: 'a' },
-      { letter: 'आ', transliteration: 'ā' },
-      { letter: 'इ', transliteration: 'i' },
-      { letter: 'ई', transliteration: 'ī' },
-      { letter: 'उ', transliteration: 'u' },
-      { letter: 'ऊ', transliteration: 'ū' },
-      { letter: 'ऋ', transliteration: 'ṛ' },
-      { letter: 'ॠ', transliteration: 'ṝ' },
-      { letter: 'ऌ', transliteration: 'ḷ' },
-      { letter: 'ॡ', transliteration: 'ḹ' },
-      { letter: 'ए', transliteration: 'e' },
-      { letter: 'ऐ', transliteration: 'ai' },
-      { letter: 'ओ', transliteration: 'o' },
-      { letter: 'औ', transliteration: 'au' },
+      { id: 'alphabet:a', letter: 'अ', transliteration: 'a', vector: QUIZ_TEMPLATES['अ'] },
+      { id: 'alphabet:ā', letter: 'आ', transliteration: 'ā', vector: QUIZ_TEMPLATES['आ'] },
+      { id: 'alphabet:i', letter: 'इ', transliteration: 'i', vector: QUIZ_TEMPLATES['इ'] },
+      { id: 'alphabet:ī', letter: 'ई', transliteration: 'ī', vector: QUIZ_TEMPLATES['ई'] },
+      { id: 'alphabet:u', letter: 'उ', transliteration: 'u', vector: QUIZ_TEMPLATES['उ'] },
+      { id: 'alphabet:ū', letter: 'ऊ', transliteration: 'ū', vector: QUIZ_TEMPLATES['ऊ'] },
+      { id: 'alphabet:ṛ', letter: 'ऋ', transliteration: 'ṛ', vector: QUIZ_TEMPLATES['ऋ'] },
+      { id: 'alphabet:ṝ', letter: 'ॠ', transliteration: 'ṝ', vector: QUIZ_TEMPLATES['ॠ'] },
+      { id: 'alphabet:ḷ', letter: 'ऌ', transliteration: 'ḷ', vector: QUIZ_TEMPLATES['ऌ'] },
+      { id: 'alphabet:ḹ', letter: 'ॡ', transliteration: 'ḹ', vector: QUIZ_TEMPLATES['ॡ'] },
+      { id: 'alphabet:e', letter: 'ए', transliteration: 'e', vector: QUIZ_TEMPLATES['ए'] },
+      { id: 'alphabet:ai', letter: 'ऐ', transliteration: 'ai', vector: QUIZ_TEMPLATES['ऐ'] },
+      { id: 'alphabet:o', letter: 'ओ', transliteration: 'o', vector: QUIZ_TEMPLATES['ओ'] },
+      { id: 'alphabet:au', letter: 'औ', transliteration: 'au', vector: QUIZ_TEMPLATES['औ'] },
     ],
   },
   {
     title: 'Velar',
     characters: [
-      { letter: 'क', transliteration: 'ka' },
-      { letter: 'ख', transliteration: 'kha' },
-      { letter: 'ग', transliteration: 'ga' },
-      { letter: 'घ', transliteration: 'gha' },
-      { letter: 'ङ', transliteration: 'ṅa' },
+      { id: 'alphabet:ka', letter: 'क', transliteration: 'ka', vector: QUIZ_TEMPLATES['क'] },
+      { id: 'alphabet:kha', letter: 'ख', transliteration: 'kha', vector: QUIZ_TEMPLATES['ख'] },
+      { id: 'alphabet:ga', letter: 'ग', transliteration: 'ga', vector: QUIZ_TEMPLATES['ग'] },
+      { id: 'alphabet:gha', letter: 'घ', transliteration: 'gha', vector: QUIZ_TEMPLATES['घ'] },
+      { id: 'alphabet:ṅa', letter: 'ङ', transliteration: 'ṅa', vector: QUIZ_TEMPLATES['ङ'] },
     ],
   },
   {
     title: 'Palatal',
     characters: [
-      { letter: 'च', transliteration: 'ca' },
-      { letter: 'छ', transliteration: 'cha' },
-      { letter: 'ज', transliteration: 'ja' },
-      { letter: 'झ', transliteration: 'jha' },
-      { letter: 'ञ', transliteration: 'ña' },
+      { id: 'alphabet:ca', letter: 'च', transliteration: 'ca', vector: QUIZ_TEMPLATES['च'] },
+      { id: 'alphabet:cha', letter: 'छ', transliteration: 'cha', vector: QUIZ_TEMPLATES['छ'] },
+      { id: 'alphabet:ja', letter: 'ज', transliteration: 'ja', vector: QUIZ_TEMPLATES['ज'] },
+      { id: 'alphabet:jha', letter: 'झ', transliteration: 'jha', vector: QUIZ_TEMPLATES['झ'] },
+      { id: 'alphabet:ña', letter: 'ञ', transliteration: 'ña', vector: QUIZ_TEMPLATES['ञ'] },
     ],
   },
   {
     title: 'Retroflex',
     characters: [
-      { letter: 'ट', transliteration: 'ṭa' },
-      { letter: 'ठ', transliteration: 'ṭha' },
-      { letter: 'ड', transliteration: 'ḍa' },
-      { letter: 'ढ', transliteration: 'ḍha' },
-      { letter: 'ण', transliteration: 'ṇa' },
+      { id: 'alphabet:ṭa', letter: 'ट', transliteration: 'ṭa', vector: QUIZ_TEMPLATES['ट'] },
+      { id: 'alphabet:ṭha', letter: 'ठ', transliteration: 'ṭha', vector: QUIZ_TEMPLATES['ठ'] },
+      { id: 'alphabet:ḍa', letter: 'ड', transliteration: 'ḍa', vector: QUIZ_TEMPLATES['ड'] },
+      { id: 'alphabet:ḍha', letter: 'ढ', transliteration: 'ḍha', vector: QUIZ_TEMPLATES['ढ'] },
+      { id: 'alphabet:ṇa', letter: 'ण', transliteration: 'ṇa', vector: QUIZ_TEMPLATES['ण'] },
     ],
   },
   {
     title: 'Dental',
     characters: [
-      { letter: 'त', transliteration: 'ta' },
-      { letter: 'थ', transliteration: 'tha' },
-      { letter: 'द', transliteration: 'da' },
-      { letter: 'ध', transliteration: 'dha' },
-      { letter: 'न', transliteration: 'na' },
+      { id: 'alphabet:ta', letter: 'त', transliteration: 'ta', vector: QUIZ_TEMPLATES['त'] },
+      { id: 'alphabet:tha', letter: 'थ', transliteration: 'tha', vector: QUIZ_TEMPLATES['थ'] },
+      { id: 'alphabet:da', letter: 'द', transliteration: 'da', vector: QUIZ_TEMPLATES['द'] },
+      { id: 'alphabet:dha', letter: 'ध', transliteration: 'dha', vector: QUIZ_TEMPLATES['ध'] },
+      { id: 'alphabet:na', letter: 'न', transliteration: 'na', vector: QUIZ_TEMPLATES['न'] },
     ],
   },
   {
     title: 'Labial',
     characters: [
-      { letter: 'प', transliteration: 'pa' },
-      { letter: 'फ', transliteration: 'pha' },
-      { letter: 'ब', transliteration: 'ba' },
-      { letter: 'भ', transliteration: 'bha' },
-      { letter: 'म', transliteration: 'ma' },
+      { id: 'alphabet:pa', letter: 'प', transliteration: 'pa', vector: QUIZ_TEMPLATES['प'] },
+      { id: 'alphabet:pha', letter: 'फ', transliteration: 'pha', vector: QUIZ_TEMPLATES['फ'] },
+      { id: 'alphabet:ba', letter: 'ब', transliteration: 'ba', vector: QUIZ_TEMPLATES['ब'] },
+      { id: 'alphabet:bha', letter: 'भ', transliteration: 'bha', vector: QUIZ_TEMPLATES['भ'] },
+      { id: 'alphabet:ma', letter: 'म', transliteration: 'ma', vector: QUIZ_TEMPLATES['म'] },
     ],
   },
   {
     title: 'Approximants',
     characters: [
-      { letter: 'य', transliteration: 'ya' },
-      { letter: 'र', transliteration: 'ra' },
-      { letter: 'ल', transliteration: 'la' },
-      { letter: 'व', transliteration: 'va' },
+      { id: 'alphabet:ya', letter: 'य', transliteration: 'ya', vector: QUIZ_TEMPLATES['य'] },
+      { id: 'alphabet:ra', letter: 'र', transliteration: 'ra', vector: QUIZ_TEMPLATES['र'] },
+      { id: 'alphabet:la', letter: 'ल', transliteration: 'la', vector: QUIZ_TEMPLATES['ल'] },
+      { id: 'alphabet:va', letter: 'व', transliteration: 'va', vector: QUIZ_TEMPLATES['व'] },
     ],
   },
   {
     title: 'Sibilants and other',
     characters: [
-      { letter: 'श', transliteration: 'śa' },
-      { letter: 'ष', transliteration: 'ṣa' },
-      { letter: 'स', transliteration: 'sa' },
-      { letter: 'ह', transliteration: 'ha' },
-      { letter: 'ळ', transliteration: 'ḷa' },
+      { id: 'alphabet:śa', letter: 'श', transliteration: 'śa', vector: QUIZ_TEMPLATES['श'] },
+      { id: 'alphabet:ṣa', letter: 'ष', transliteration: 'ṣa', vector: QUIZ_TEMPLATES['ष'] },
+      { id: 'alphabet:sa', letter: 'स', transliteration: 'sa', vector: QUIZ_TEMPLATES['स'] },
+      { id: 'alphabet:ha', letter: 'ह', transliteration: 'ha', vector: QUIZ_TEMPLATES['ह'] },
+      { id: 'alphabet:ḷa', letter: 'ळ', transliteration: 'ḷa', vector: QUIZ_TEMPLATES['ळ'] },
     ],
   },
 ];
 
 export const FLASHCARD_CHARACTERS = CHARACTER_GROUPS.flatMap(({ characters }) => characters);
 
-const MATRA_GROUPS: { title: string; characters: CharacterTemplate[] }[] = [
+const MATRA_GROUPS: CharacterGroup[] = [
   {
     title: 'Mātrā (क + vowel sign)',
     characters: [
-      { letter: 'का', transliteration: 'kā' },
-      { letter: 'कि', transliteration: 'ki' },
-      { letter: 'की', transliteration: 'kī' },
-      { letter: 'कु', transliteration: 'ku' },
-      { letter: 'कू', transliteration: 'kū' },
-      { letter: 'कृ', transliteration: 'kṛ' },
-      { letter: 'कॄ', transliteration: 'kṝ' },
-      { letter: 'कॢ', transliteration: 'kḷ' },
-      { letter: 'कॣ', transliteration: 'kḹ' },
-      { letter: 'के', transliteration: 'ke' },
-      { letter: 'कै', transliteration: 'kai' },
-      { letter: 'को', transliteration: 'ko' },
-      { letter: 'कौ', transliteration: 'kau' },
+      { id: 'matras:kā', letter: 'का', transliteration: 'kā' },
+      { id: 'matras:ki', letter: 'कि', transliteration: 'ki' },
+      { id: 'matras:kī', letter: 'की', transliteration: 'kī' },
+      { id: 'matras:ku', letter: 'कु', transliteration: 'ku' },
+      { id: 'matras:kū', letter: 'कू', transliteration: 'kū' },
+      { id: 'matras:kṛ', letter: 'कृ', transliteration: 'kṛ' },
+      { id: 'matras:kṝ', letter: 'कॄ', transliteration: 'kṝ' },
+      { id: 'matras:kḷ', letter: 'कॢ', transliteration: 'kḷ' },
+      { id: 'matras:kḹ', letter: 'कॣ', transliteration: 'kḹ' },
+      { id: 'matras:ke', letter: 'के', transliteration: 'ke' },
+      { id: 'matras:kai', letter: 'कै', transliteration: 'kai' },
+      { id: 'matras:ko', letter: 'को', transliteration: 'ko' },
+      { id: 'matras:kau', letter: 'कौ', transliteration: 'kau' },
     ],
   },
 ];
-const VIRAMA_GROUPS: { title: string; characters: CharacterTemplate[] }[] = [
+const VIRAMA_GROUPS: CharacterGroup<CharacterTemplate & { vector: VectorGuide }>[] = [
   {
     title: 'Consonants with Virāma (no vowel)',
     characters: [
-      { letter: 'क्', transliteration: 'k' },
-      { letter: 'ख्', transliteration: 'kh' },
-      { letter: 'ग्', transliteration: 'g' },
-      { letter: 'घ्', transliteration: 'gh' },
-      { letter: 'ङ्', transliteration: 'ṅ' },
-      { letter: 'च्', transliteration: 'c' },
-      { letter: 'छ्', transliteration: 'ch' },
-      { letter: 'ज्', transliteration: 'j' },
-      { letter: 'झ्', transliteration: 'jh' },
-      { letter: 'ञ्', transliteration: 'ñ' },
-      { letter: 'ट्', transliteration: 'ṭ' },
-      { letter: 'ठ्', transliteration: 'ṭh' },
-      { letter: 'ड्', transliteration: 'ḍ' },
-      { letter: 'ढ्', transliteration: 'ḍh' },
-      { letter: 'ण्', transliteration: 'ṇ' },
-      { letter: 'त्', transliteration: 't' },
-      { letter: 'थ्', transliteration: 'th' },
-      { letter: 'द्', transliteration: 'd' },
-      { letter: 'ध्', transliteration: 'dh' },
-      { letter: 'न्', transliteration: 'n' },
-      { letter: 'प्', transliteration: 'p' },
-      { letter: 'फ्', transliteration: 'ph' },
-      { letter: 'ब्', transliteration: 'b' },
-      { letter: 'भ्', transliteration: 'bh' },
-      { letter: 'म्', transliteration: 'm' },
-      { letter: 'य्', transliteration: 'y' },
-      { letter: 'र्', transliteration: 'r' },
-      { letter: 'ल्', transliteration: 'l' },
-      { letter: 'व्', transliteration: 'v' },
-      { letter: 'श्', transliteration: 'ś' },
-      { letter: 'ष्', transliteration: 'ṣ' },
-      { letter: 'स्', transliteration: 's' },
-      { letter: 'ह्', transliteration: 'h' },
-      { letter: 'ळ्', transliteration: 'ḷ' },
+      { id: 'virama:ka', letter: 'क्', transliteration: 'k', vector: VIRAMA_GUIDES['क्'] },
+      { id: 'virama:kha', letter: 'ख्', transliteration: 'kh', vector: VIRAMA_GUIDES['ख्'] },
+      { id: 'virama:ga', letter: 'ग्', transliteration: 'g', vector: VIRAMA_GUIDES['ग्'] },
+      { id: 'virama:gha', letter: 'घ्', transliteration: 'gh', vector: VIRAMA_GUIDES['घ्'] },
+      { id: 'virama:ṅa', letter: 'ङ्', transliteration: 'ṅ', vector: VIRAMA_GUIDES['ङ्'] },
+      { id: 'virama:ca', letter: 'च्', transliteration: 'c', vector: VIRAMA_GUIDES['च्'] },
+      { id: 'virama:cha', letter: 'छ्', transliteration: 'ch', vector: VIRAMA_GUIDES['छ्'] },
+      { id: 'virama:ja', letter: 'ज्', transliteration: 'j', vector: VIRAMA_GUIDES['ज्'] },
+      { id: 'virama:jha', letter: 'झ्', transliteration: 'jh', vector: VIRAMA_GUIDES['झ्'] },
+      { id: 'virama:ña', letter: 'ञ्', transliteration: 'ñ', vector: VIRAMA_GUIDES['ञ्'] },
+      { id: 'virama:ṭa', letter: 'ट्', transliteration: 'ṭ', vector: VIRAMA_GUIDES['ट्'] },
+      { id: 'virama:ṭha', letter: 'ठ्', transliteration: 'ṭh', vector: VIRAMA_GUIDES['ठ्'] },
+      { id: 'virama:ḍa', letter: 'ड्', transliteration: 'ḍ', vector: VIRAMA_GUIDES['ड्'] },
+      { id: 'virama:ḍha', letter: 'ढ्', transliteration: 'ḍh', vector: VIRAMA_GUIDES['ढ्'] },
+      { id: 'virama:ṇa', letter: 'ण्', transliteration: 'ṇ', vector: VIRAMA_GUIDES['ण्'] },
+      { id: 'virama:ta', letter: 'त्', transliteration: 't', vector: VIRAMA_GUIDES['त्'] },
+      { id: 'virama:tha', letter: 'थ्', transliteration: 'th', vector: VIRAMA_GUIDES['थ्'] },
+      { id: 'virama:da', letter: 'द्', transliteration: 'd', vector: VIRAMA_GUIDES['द्'] },
+      { id: 'virama:dha', letter: 'ध्', transliteration: 'dh', vector: VIRAMA_GUIDES['ध्'] },
+      { id: 'virama:na', letter: 'न्', transliteration: 'n', vector: VIRAMA_GUIDES['न्'] },
+      { id: 'virama:pa', letter: 'प्', transliteration: 'p', vector: VIRAMA_GUIDES['प्'] },
+      { id: 'virama:pha', letter: 'फ्', transliteration: 'ph', vector: VIRAMA_GUIDES['फ्'] },
+      { id: 'virama:ba', letter: 'ब्', transliteration: 'b', vector: VIRAMA_GUIDES['ब्'] },
+      { id: 'virama:bha', letter: 'भ्', transliteration: 'bh', vector: VIRAMA_GUIDES['भ्'] },
+      { id: 'virama:ma', letter: 'म्', transliteration: 'm', vector: VIRAMA_GUIDES['म्'] },
+      { id: 'virama:ya', letter: 'य्', transliteration: 'y', vector: VIRAMA_GUIDES['य्'] },
+      { id: 'virama:ra', letter: 'र्', transliteration: 'r', vector: VIRAMA_GUIDES['र्'] },
+      { id: 'virama:la', letter: 'ल्', transliteration: 'l', vector: VIRAMA_GUIDES['ल्'] },
+      { id: 'virama:va', letter: 'व्', transliteration: 'v', vector: VIRAMA_GUIDES['व्'] },
+      { id: 'virama:śa', letter: 'श्', transliteration: 'ś', vector: VIRAMA_GUIDES['श्'] },
+      { id: 'virama:ṣa', letter: 'ष्', transliteration: 'ṣ', vector: VIRAMA_GUIDES['ष्'] },
+      { id: 'virama:sa', letter: 'स्', transliteration: 's', vector: VIRAMA_GUIDES['स्'] },
+      { id: 'virama:ha', letter: 'ह्', transliteration: 'h', vector: VIRAMA_GUIDES['ह्'] },
+      { id: 'virama:ḷa', letter: 'ळ्', transliteration: 'ḷ', vector: VIRAMA_GUIDES['ळ्'] },
     ],
   },
 ];
-const SAMYUKTAKSHARA_GROUPS: {
-  title: string;
-  characters: CharacterTemplate[];
-}[] = [
+const SAMYUKTAKSHARA_GROUPS: CharacterGroup[] = [
   {
     title: 'Important and common conjuncts',
     characters: [
-      { letter: 'क्ष', transliteration: 'kṣa', components: 'क् + ष' },
-      { letter: 'त्र', transliteration: 'tra', components: 'त् + र' },
-      { letter: 'ज्ञ', transliteration: 'jña', components: 'ज् + ञ' },
-      { letter: 'श्र', transliteration: 'śra', components: 'श् + र' },
-      { letter: 'क्त', transliteration: 'kta', components: 'क् + त' },
-      { letter: 'त्त', transliteration: 'tta', components: 'त् + त' },
-      { letter: 'द्ध', transliteration: 'ddha', components: 'द् + ध' },
-      { letter: 'द्य', transliteration: 'dya', components: 'द् + य' },
-      { letter: 'द्व', transliteration: 'dva', components: 'द् + व' },
-      { letter: 'त्व', transliteration: 'tva', components: 'त् + व' },
+      { id: 'samyuktakshara:kṣa', letter: 'क्ष', transliteration: 'kṣa', components: 'क् + ष' },
+      { id: 'samyuktakshara:tra', letter: 'त्र', transliteration: 'tra', components: 'त् + र' },
+      { id: 'samyuktakshara:jña', letter: 'ज्ञ', transliteration: 'jña', components: 'ज् + ञ' },
+      { id: 'samyuktakshara:śra', letter: 'श्र', transliteration: 'śra', components: 'श् + र' },
+      { id: 'samyuktakshara:kta', letter: 'क्त', transliteration: 'kta', components: 'क् + त' },
+      { id: 'samyuktakshara:tta', letter: 'त्त', transliteration: 'tta', components: 'त् + त' },
+      { id: 'samyuktakshara:ddha', letter: 'द्ध', transliteration: 'ddha', components: 'द् + ध' },
+      { id: 'samyuktakshara:dya', letter: 'द्य', transliteration: 'dya', components: 'द् + य' },
+      { id: 'samyuktakshara:dva', letter: 'द्व', transliteration: 'dva', components: 'द् + व' },
+      { id: 'samyuktakshara:tva', letter: 'त्व', transliteration: 'tva', components: 'त् + व' },
     ],
   },
   {
     title: 'Conjuncts involving र (ra)',
     characters: [
-      { letter: 'क्र', transliteration: 'kra', components: 'क् + र' },
-      { letter: 'ग्र', transliteration: 'gra', components: 'ग् + र' },
-      { letter: 'प्र', transliteration: 'pra', components: 'प् + र' },
-      { letter: 'ब्र', transliteration: 'bra', components: 'ब् + र' },
-      { letter: 'द्र', transliteration: 'dra', components: 'द् + र' },
-      { letter: 'भ्र', transliteration: 'bhra', components: 'भ् + र' },
-      { letter: 'फ्र', transliteration: 'phra', components: 'फ् + र' },
-      { letter: 'व्र', transliteration: 'vra', components: 'व् + र' },
-      { letter: 'र्क', transliteration: 'rka', components: 'र् + क' },
-      { letter: 'र्म', transliteration: 'rma', components: 'र् + म' },
+      { id: 'samyuktakshara:kra', letter: 'क्र', transliteration: 'kra', components: 'क् + र' },
+      { id: 'samyuktakshara:gra', letter: 'ग्र', transliteration: 'gra', components: 'ग् + र' },
+      { id: 'samyuktakshara:pra', letter: 'प्र', transliteration: 'pra', components: 'प् + र' },
+      { id: 'samyuktakshara:bra', letter: 'ब्र', transliteration: 'bra', components: 'ब् + र' },
+      { id: 'samyuktakshara:dra', letter: 'द्र', transliteration: 'dra', components: 'द् + र' },
+      { id: 'samyuktakshara:bhra', letter: 'भ्र', transliteration: 'bhra', components: 'भ् + र' },
+      { id: 'samyuktakshara:phra', letter: 'फ्र', transliteration: 'phra', components: 'फ् + र' },
+      { id: 'samyuktakshara:vra', letter: 'व्र', transliteration: 'vra', components: 'व् + र' },
+      { id: 'samyuktakshara:rka', letter: 'र्क', transliteration: 'rka', components: 'र् + क' },
+      { id: 'samyuktakshara:rma', letter: 'र्म', transliteration: 'rma', components: 'र् + म' },
     ],
   },
   {
     title: 'Nasal consonant combinations',
     characters: [
-      { letter: 'न्त', transliteration: 'nta', components: 'न् + त' },
-      { letter: 'न्द', transliteration: 'nda', components: 'न् + द' },
-      { letter: 'न्ध', transliteration: 'ndha', components: 'न् + ध' },
-      { letter: 'न्न', transliteration: 'nna', components: 'न् + न' },
-      { letter: 'म्प', transliteration: 'mpa', components: 'म् + प' },
-      { letter: 'म्ब', transliteration: 'mba', components: 'म् + ब' },
-      { letter: 'म्भ', transliteration: 'mbha', components: 'म् + भ' },
-      { letter: 'ङ्क', transliteration: 'ṅka', components: 'ङ् + क' },
-      { letter: 'ङ्ग', transliteration: 'ṅga', components: 'ङ् + ग' },
-      { letter: 'ञ्च', transliteration: 'ñca', components: 'ञ् + च' },
+      { id: 'samyuktakshara:nta', letter: 'न्त', transliteration: 'nta', components: 'न् + त' },
+      { id: 'samyuktakshara:nda', letter: 'न्द', transliteration: 'nda', components: 'न् + द' },
+      { id: 'samyuktakshara:ndha', letter: 'न्ध', transliteration: 'ndha', components: 'न् + ध' },
+      { id: 'samyuktakshara:nna', letter: 'न्न', transliteration: 'nna', components: 'न् + न' },
+      { id: 'samyuktakshara:mpa', letter: 'म्प', transliteration: 'mpa', components: 'म् + प' },
+      { id: 'samyuktakshara:mba', letter: 'म्ब', transliteration: 'mba', components: 'म् + ब' },
+      { id: 'samyuktakshara:mbha', letter: 'म्भ', transliteration: 'mbha', components: 'म् + भ' },
+      { id: 'samyuktakshara:ṅka', letter: 'ङ्क', transliteration: 'ṅka', components: 'ङ् + क' },
+      { id: 'samyuktakshara:ṅga', letter: 'ङ्ग', transliteration: 'ṅga', components: 'ङ् + ग' },
+      { id: 'samyuktakshara:ñca', letter: 'ञ्च', transliteration: 'ñca', components: 'ञ् + च' },
     ],
   },
   {
     title: 'Conjuncts involving स, श and ष',
     characters: [
-      { letter: 'स्त', transliteration: 'sta', components: 'स् + त' },
-      { letter: 'स्थ', transliteration: 'stha', components: 'स् + थ' },
-      { letter: 'स्न', transliteration: 'sna', components: 'स् + न' },
-      { letter: 'स्म', transliteration: 'sma', components: 'स् + म' },
-      { letter: 'स्व', transliteration: 'sva', components: 'स् + व' },
-      { letter: 'स्क', transliteration: 'ska', components: 'स् + क' },
-      { letter: 'श्च', transliteration: 'śca', components: 'श् + च' },
-      { letter: 'श्न', transliteration: 'śna', components: 'श् + न' },
-      { letter: 'ष्ट', transliteration: 'ṣṭa', components: 'ष् + ट' },
-      { letter: 'ष्ठ', transliteration: 'ṣṭha', components: 'ष् + ठ' },
+      { id: 'samyuktakshara:sta', letter: 'स्त', transliteration: 'sta', components: 'स् + त' },
+      { id: 'samyuktakshara:stha', letter: 'स्थ', transliteration: 'stha', components: 'स् + थ' },
+      { id: 'samyuktakshara:sna', letter: 'स्न', transliteration: 'sna', components: 'स् + न' },
+      { id: 'samyuktakshara:sma', letter: 'स्म', transliteration: 'sma', components: 'स् + म' },
+      { id: 'samyuktakshara:sva', letter: 'स्व', transliteration: 'sva', components: 'स् + व' },
+      { id: 'samyuktakshara:ska', letter: 'स्क', transliteration: 'ska', components: 'स् + क' },
+      { id: 'samyuktakshara:śca', letter: 'श्च', transliteration: 'śca', components: 'श् + च' },
+      { id: 'samyuktakshara:śna', letter: 'श्न', transliteration: 'śna', components: 'श् + न' },
+      { id: 'samyuktakshara:ṣṭa', letter: 'ष्ट', transliteration: 'ṣṭa', components: 'ष् + ट' },
+      { id: 'samyuktakshara:ṣṭha', letter: 'ष्ठ', transliteration: 'ṣṭha', components: 'ष् + ठ' },
     ],
   },
   {
     title: 'Other useful conjuncts',
     characters: [
-      { letter: 'च्च', transliteration: 'cca', components: 'च् + च' },
-      { letter: 'च्छ', transliteration: 'ccha', components: 'च् + छ' },
-      { letter: 'ज्ज', transliteration: 'jja', components: 'ज् + ज' },
-      { letter: 'त्न', transliteration: 'tna', components: 'त् + न' },
-      { letter: 'त्म', transliteration: 'tma', components: 'त् + म' },
-      { letter: 'त्य', transliteration: 'tya', components: 'त् + य' },
-      { letter: 'न्य', transliteration: 'nya', components: 'न् + य' },
-      { letter: 'प्य', transliteration: 'pya', components: 'प् + य' },
-      { letter: 'ल्ल', transliteration: 'lla', components: 'ल् + ल' },
-      { letter: 'स्त्र', transliteration: 'stra', components: 'स् + त् + र' },
+      { id: 'samyuktakshara:cca', letter: 'च्च', transliteration: 'cca', components: 'च् + च' },
+      { id: 'samyuktakshara:ccha', letter: 'च्छ', transliteration: 'ccha', components: 'च् + छ' },
+      { id: 'samyuktakshara:jja', letter: 'ज्ज', transliteration: 'jja', components: 'ज् + ज' },
+      { id: 'samyuktakshara:tna', letter: 'त्न', transliteration: 'tna', components: 'त् + न' },
+      { id: 'samyuktakshara:tma', letter: 'त्म', transliteration: 'tma', components: 'त् + म' },
+      { id: 'samyuktakshara:tya', letter: 'त्य', transliteration: 'tya', components: 'त् + य' },
+      { id: 'samyuktakshara:nya', letter: 'न्य', transliteration: 'nya', components: 'न् + य' },
+      { id: 'samyuktakshara:pya', letter: 'प्य', transliteration: 'pya', components: 'प् + य' },
+      { id: 'samyuktakshara:lla', letter: 'ल्ल', transliteration: 'lla', components: 'ल् + ल' },
+      { id: 'samyuktakshara:stra', letter: 'स्त्र', transliteration: 'stra', components: 'स् + त् + र' },
     ],
   },
 ];
-const WORD_GROUPS: { title: string; characters: CharacterTemplate[] }[] = [
+const WORD_GROUPS: CharacterGroup[] = [
   {
     title: 'Words 1–5',
     characters: [
-      { letter: 'अहिंसा', transliteration: 'ahiṃsā' },
-      { letter: 'अष्टाङ्ग', transliteration: 'aṣṭāṅga' },
-      { letter: 'अविद्या', transliteration: 'avidyā' },
-      { letter: 'भक्ति', transliteration: 'bhakti' },
-      { letter: 'देवनागरी', transliteration: 'devanāgarī' },
+      { id: 'words:ahiṃsā', letter: 'अहिंसा', transliteration: 'ahiṃsā' },
+      { id: 'words:aṣṭāṅga', letter: 'अष्टाङ्ग', transliteration: 'aṣṭāṅga' },
+      { id: 'words:avidyā', letter: 'अविद्या', transliteration: 'avidyā' },
+      { id: 'words:bhakti', letter: 'भक्ति', transliteration: 'bhakti' },
+      { id: 'words:devanāgarī', letter: 'देवनागरी', transliteration: 'devanāgarī' },
     ],
   },
   {
     title: 'Words 6–10',
     characters: [
-      { letter: 'धन', transliteration: 'dhana' },
-      { letter: 'कर्म', transliteration: 'karma' },
-      { letter: 'मन्त्र', transliteration: 'mantra' },
-      { letter: 'मुद्रा', transliteration: 'mudrā' },
-      { letter: 'नियम', transliteration: 'niyama' },
+      { id: 'words:dhana', letter: 'धन', transliteration: 'dhana' },
+      { id: 'words:karma', letter: 'कर्म', transliteration: 'karma' },
+      { id: 'words:mantra', letter: 'मन्त्र', transliteration: 'mantra' },
+      { id: 'words:mudrā', letter: 'मुद्रा', transliteration: 'mudrā' },
+      { id: 'words:niyama', letter: 'नियम', transliteration: 'niyama' },
     ],
   },
   {
     title: 'Words 11–15',
     characters: [
-      { letter: 'प्रकृति', transliteration: 'prakṛti' },
-      { letter: 'प्राणायाम', transliteration: 'prāṇāyāma' },
-      { letter: 'प्रत्याहार', transliteration: 'pratyāhāra' },
-      { letter: 'पुरुष', transliteration: 'puruṣa' },
-      { letter: 'संस्कार', transliteration: 'saṃskāra' },
+      { id: 'words:prakṛti', letter: 'प्रकृति', transliteration: 'prakṛti' },
+      { id: 'words:prāṇāyāma', letter: 'प्राणायाम', transliteration: 'prāṇāyāma' },
+      { id: 'words:pratyāhāra', letter: 'प्रत्याहार', transliteration: 'pratyāhāra' },
+      { id: 'words:puruṣa', letter: 'पुरुष', transliteration: 'puruṣa' },
+      { id: 'words:saṃskāra', letter: 'संस्कार', transliteration: 'saṃskāra' },
     ],
   },
   {
     title: 'Words 16–20',
     characters: [
-      { letter: 'सङ्घ', transliteration: 'saṅgha' },
-      { letter: 'सूत्र', transliteration: 'sūtra' },
-      { letter: 'यम', transliteration: 'yama' },
-      { letter: 'योग', transliteration: 'yoga' },
-      { letter: 'योगी', transliteration: 'yogī' },
+      { id: 'words:saṅgha', letter: 'सङ्घ', transliteration: 'saṅgha' },
+      { id: 'words:sūtra', letter: 'सूत्र', transliteration: 'sūtra' },
+      { id: 'words:yama', letter: 'यम', transliteration: 'yama' },
+      { id: 'words:yoga', letter: 'योग', transliteration: 'yoga' },
+      { id: 'words:yogī', letter: 'योगी', transliteration: 'yogī' },
     ],
   },
 ];
 export const CHARACTER_SOURCES: Record<
   CharacterSource,
-  { title: string; groups: { title: string; characters: CharacterTemplate[] }[] }
+  { title: string; groups: CharacterGroup[] }
 > = {
   alphabet: { title: 'Alphabet', groups: CHARACTER_GROUPS },
   matras: { title: 'Mātrā', groups: MATRA_GROUPS },
@@ -294,6 +307,15 @@ export const CHARACTER_SOURCES: Record<
   },
   words: { title: 'Words', groups: WORD_GROUPS },
 };
+
+export function getCharacterTemplate(id: string) {
+  for (const { groups } of Object.values(CHARACTER_SOURCES)) {
+    for (const { characters } of groups) {
+      const template = characters.find((character) => character.id === id);
+      if (template) return template;
+    }
+  }
+}
 
 export function getLessonGroups(source: CharacterSource) {
   return source === 'samyuktakshara' || source === 'words'

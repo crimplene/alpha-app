@@ -17,9 +17,7 @@ import {
   saveFlashcardStats,
 } from '../flashcardStats';
 import { loadAppTheme, saveAppTheme } from '../appearancePreferences';
-import { QUIZ_TEMPLATES } from '../quizTemplates';
-import { getActiveCharacterGroups } from '../characterCatalog';
-import { VIRAMA_GUIDES } from '../viramaGuides';
+import { CHARACTER_SOURCES, FLASHCARD_CHARACTERS, getActiveCharacterGroups, getCharacterTemplate, getLessonGroups } from '../characterCatalog';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -99,10 +97,67 @@ describe('drawing canvas', () => {
     }
   });
 
-  it('provides a vector guide for every Virāma template', () => {
-    const letters = getActiveCharacterGroups('virama', 0)
-      .flatMap(({ characters }) => characters.map(({ letter }) => letter));
-    expect(Object.keys(VIRAMA_GUIDES).sort()).toEqual(letters.sort());
+  it.each(['alphabet', 'virama'] as const)('supplies a vector guide for every %s template', (source) => {
+    const templates = getActiveCharacterGroups(source, 0)
+      .flatMap(({ characters }) => characters);
+    expect(templates.length).toBeGreaterThan(0);
+    for (const { vector } of templates) {
+      expect(vector?.path).toBeTruthy();
+      expect(vector?.aspectRatio).toBeGreaterThan(0);
+    }
+  });
+
+  it('assigns a unique template ID across every character set and lesson', () => {
+    const templates = Object.values(CHARACTER_SOURCES).flatMap(({ groups }) =>
+      groups.flatMap(({ characters }) => characters),
+    );
+    const ids = templates.map(({ id }) => id);
+    expect(ids.every(Boolean)).toBe(true);
+    expect(new Set(ids).size).toBe(templates.length);
+  });
+
+  it('shows distinct guides for the same display text in different sets', async () => {
+    const virama = getActiveCharacterGroups('virama', 0)[0].characters[0];
+    const displayText = jest.replaceProperty(virama, 'letter', 'क');
+    try {
+      const { getByLabelText, getByTestId } = await render(<App />);
+      const openPicker = () => fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await openPicker();
+      await fireEvent.press(getByLabelText('ka, क'));
+      await fireEvent(getByLabelText('Drawing canvas'), 'layout', {
+        nativeEvent: { layout: { width: 300, height: 500 } },
+      });
+      const guidePath = () =>
+        within(getByTestId('vector-template-guide')).getByTestId('svg-root').props.d;
+      const alphabetPath = guidePath();
+      await openPicker();
+      await fireEvent.press(getByLabelText('Virāma'));
+      expect(guidePath()).toBe(virama.vector?.path);
+      expect(guidePath()).not.toBe(alphabetPath);
+    } finally {
+      displayText.restore();
+    }
+  });
+
+  it('finds the same template after changing its display text, outline, and lesson', () => {
+    const [firstLesson, secondLesson] = getLessonGroups('samyuktakshara');
+    const [original, ...remaining] = firstLesson.characters;
+    const revised = {
+      ...original,
+      letter: 'क्ष्',
+      vector: { aspectRatio: 1, path: 'M0 0 L10 10' },
+    };
+    const first = jest.replaceProperty(firstLesson, 'characters', remaining);
+    const second = jest.replaceProperty(secondLesson, 'characters', [...secondLesson.characters, revised]);
+    try {
+      expect(getCharacterTemplate(original.id)).toMatchObject({
+        letter: 'क्ष्',
+        vector: { aspectRatio: 1, path: 'M0 0 L10 10' },
+      });
+    } finally {
+      second.restore();
+      first.restore();
+    }
   });
 
   it('fits the complete Virāma kh outline on phone and tablet canvases', async () => {
@@ -430,7 +485,7 @@ describe('flashcards', () => {
     ).toBe(true);
     expect(getByLabelText('Next flashcard')).toBeTruthy();
 
-    const secondTarget = getNextQuizCharacter(firstTarget.letter, () => 0);
+    const secondTarget = getNextQuizCharacter(firstTarget.id, () => 0);
     const nextRandom = jest.spyOn(Math, 'random').mockReturnValue(0);
     await fireEvent.press(getByLabelText('Next flashcard'));
     nextRandom.mockRestore();
@@ -543,7 +598,7 @@ describe('template picker', () => {
   describe('Devanāgarī quiz', () => {
     it('chooses alphabet characters without immediately repeating the previous prompt', () => {
       const first = getNextQuizCharacter(undefined, () => 0);
-      const next = getNextQuizCharacter(first.letter, () => 0);
+      const next = getNextQuizCharacter(first.id, () => 0);
 
       expect(first).toMatchObject({ letter: 'अ', transliteration: 'a' });
       expect(next.letter).not.toBe(first.letter);
@@ -551,17 +606,42 @@ describe('template picker', () => {
     });
 
     it('provides a fixed vector guide and scoring reference for every quiz character', () => {
-      const templateCount = Object.keys(QUIZ_TEMPLATES).length;
+      const templateCount = FLASHCARD_CHARACTERS.length;
       for (let index = 0; index < templateCount; index += 1) {
         const character = getNextQuizCharacter(
           undefined,
           () => (index + 0.1) / templateCount,
         );
-        const template = QUIZ_TEMPLATES[character.letter];
+        const template = character.vector;
 
         expect(template.path.startsWith('M')).toBe(true);
+        expect(template.aspectRatio).toBeGreaterThan(0);
         expect(template.referencePoints.length).toBeGreaterThan(0);
       }
+    });
+
+    it('reveals the same Alphabet outline that practice shows', async () => {
+      const { getByLabelText, getByTestId, queryByTestId } = await render(<App />);
+      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText('Alphabet'));
+      const canvas = getByLabelText('Drawing canvas');
+      await fireEvent(canvas, 'layout', {
+        nativeEvent: { layout: { width: 300, height: 500 } },
+      });
+      const practiceOutline = getByTestId('vector-template-guide');
+      const practicePath = within(practiceOutline).getByTestId('svg-root').props.d;
+
+      const random = jest.spyOn(Math, 'random').mockReturnValue(0);
+      try {
+        await fireEvent.press(getByLabelText('Quiz mode'));
+      } finally {
+        random.mockRestore();
+      }
+      expect(queryByTestId('vector-template-guide')).toBeNull();
+      await fireEvent.press(getByLabelText('Show answer'));
+      const quizOutline = getByTestId('vector-template-guide');
+      expect(within(quizOutline).getByTestId('svg-root').props.d).toBe(practicePath);
+      expect(quizOutline.props.viewBox).toBe(practiceOutline.props.viewBox);
     });
 
     it('hides the answer until Show is pressed and clears the canvas for the next prompt', async () => {
@@ -612,7 +692,7 @@ describe('template picker', () => {
     expect(getByText('ahiṃsā')).toBeTruthy();
   });
 
-  it('selects a lesson and displays its first template', async () => {
+  it('starts at the lesson default and wraps swipes within that lesson', async () => {
     const { getByLabelText, getByText } = await render(<App />);
     await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
     await fireEvent.press(getByLabelText('Saṃyuktākṣara'));
@@ -623,6 +703,25 @@ describe('template picker', () => {
     await fireEvent(getByLabelText('Drawing canvas'), 'layout', {
       nativeEvent: { layout: { width: 800, height: 600, x: 0, y: 0 } },
     });
+    expect(getByText('kra')).toBeTruthy();
+
+    const canvas = getByLabelText('Drawing canvas');
+    const swipe = async (pageX: number) => {
+      const touches = (x: number) => [{ pageX: x, pageY: 50 }, { pageX: x + 10, pageY: 60 }];
+      await fireEvent(canvas, 'responderGrant', {
+        nativeEvent: { locationX: 150, locationY: 50, touches: touches(150) },
+      });
+      await fireEvent(canvas, 'responderStart', { nativeEvent: { touches: touches(150) } });
+      await fireEvent(canvas, 'responderMove', { nativeEvent: { touches: touches(pageX) } });
+      await fireEvent(canvas, 'responderRelease');
+    };
+    await swipe(50);
+    expect(getByText('gra')).toBeTruthy();
+    await swipe(250);
+    expect(getByText('kra')).toBeTruthy();
+    await swipe(250);
+    expect(getByText('rma')).toBeTruthy();
+    await swipe(50);
     expect(getByText('kra')).toBeTruthy();
   });
 

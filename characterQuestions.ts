@@ -2,10 +2,10 @@ import { FLASHCARD_CHARACTERS, type CharacterTemplate } from './characterCatalog
 import { getDueFlashcardCharacters, type FlashcardStats } from './flashcardStats';
 
 export const getNextQuizCharacter = (
-  currentLetter?: string,
+  currentId?: string,
   random: () => number = Math.random,
-): CharacterTemplate => {
-  const options = FLASHCARD_CHARACTERS.filter(({ letter }) => letter !== currentLetter);
+) => {
+  const options = FLASHCARD_CHARACTERS.filter(({ id }) => id !== currentId);
   return options[Math.floor(random() * options.length)];
 };
 

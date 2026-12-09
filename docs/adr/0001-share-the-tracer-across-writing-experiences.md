@@ -8,7 +8,7 @@ Every selectable template in the current Devanagari Alphabet and Virāma sets re
 
 The catalog refactor preserves the existing picker groups, default character for each lesson, swipe order and wrapping, and Alphabet Quiz character pool.
 
-The catalog identifies each character template by its character set and a stable entry ID. Different sets can use the same display text while supplying their own guide and stroke sequence.
+The catalog identifies each character template by a stable ID that is unique across all character sets and lessons. Different sets can use the same display text while supplying their own guide and stroke sequence.
 
 An entry keeps its ID when its display text or outline changes or when it moves to another lesson within the same set. The picker, swipe navigation, and Quiz use template IDs for selection. Persisted Flashcard progress keeps its current format. Revisit that format when Flashcards needs to distinguish entries across character sets.
 

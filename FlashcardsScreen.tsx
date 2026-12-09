@@ -113,7 +113,7 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
     const reviewComplete =
       flashcardPracticeMode === 'review' && nextReviewCharacter === null;
     const nextCharacter =
-      nextReviewCharacter ?? getNextQuizCharacter(flashcardCharacter.letter);
+      nextReviewCharacter ?? getNextQuizCharacter(flashcardCharacter.id);
     if (reviewComplete) {
       setFlashcardPracticeMode('mixed');
       setFlashcardReviewComplete(true);
@@ -132,7 +132,7 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
     const nextCharacter =
       mode === 'review'
         ? getNextReviewCharacter(flashcardStats, undefined, now)
-        : getNextQuizCharacter(flashcardCharacter?.letter);
+        : getNextQuizCharacter(flashcardCharacter?.id);
     if (!nextCharacter) return;
 
     setFlashcardReviewNow(now.getTime());

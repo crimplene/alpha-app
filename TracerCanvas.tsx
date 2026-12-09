@@ -1,7 +1,7 @@
 import { useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
 import { Pressable, StyleSheet, Text, View, type GestureResponderEvent, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
-import { type CharacterSource } from './characterCatalog';
+import { type CharacterSource, type VectorGuide } from './characterCatalog';
 import { getScaledPenWidth } from './drawingPreferences';
 import { getThemeInkColor, getThemeStyles } from './themeStyles';
 
@@ -114,11 +114,6 @@ const interpolatePoints = (start: Point, end: Point, spacing: number): Point[] =
       y: start.y + (end.y - start.y) * progress,
     };
   });
-};
-
-export type VectorGuide = {
-  aspectRatio: number;
-  path: string;
 };
 
 export type TracerGuide = {
