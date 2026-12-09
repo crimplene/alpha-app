@@ -18,6 +18,8 @@ import {
 } from '../flashcardStats';
 import { loadAppTheme, saveAppTheme } from '../appearancePreferences';
 import { QUIZ_TEMPLATES } from '../quizTemplates';
+import { getActiveCharacterGroups } from '../characterCatalog';
+import { VIRAMA_GUIDES } from '../viramaGuides';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -84,7 +86,6 @@ describe('drawing canvas', () => {
       { width: 1100, height: 480 },
     ];
     const guides = [
-      { source: 'virama', character: 'क्' },
       { source: 'matras', character: 'कॣ' },
       { source: 'samyuktakshara', character: 'स्त्र' },
       { source: 'words', character: 'प्रत्याहार' },
@@ -98,31 +99,13 @@ describe('drawing canvas', () => {
     }
   });
 
-  it('centers a practice template with safe vertical margins in both iPad orientations', async () => {
-    const { getByLabelText } = await render(<App />);
-    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
-    await fireEvent.press(getByLabelText('Virāma'));
-
-    const canvas = getByLabelText('Drawing canvas');
-    const layouts = [
-      { width: 900, height: 540 },
-      { width: 1100, height: 480 },
-    ];
-    for (const { width, height } of layouts) {
-      await fireEvent(canvas, 'layout', {
-        nativeEvent: { layout: { width, height, x: 0, y: 0 } },
-      });
-      const guide = within(canvas).getByText('क्');
-      const guideStyle = StyleSheet.flatten(guide.props.style);
-      expect(guideStyle.fontSize).toBeLessThanOrEqual(height * 0.5);
-      expect(StyleSheet.flatten(guide.parent?.props.style)).toMatchObject({
-        alignItems: 'center',
-        justifyContent: 'center',
-      });
-    }
+  it('provides a vector guide for every Virāma template', () => {
+    const letters = getActiveCharacterGroups('virama', 0)
+      .flatMap(({ characters }) => characters.map(({ letter }) => letter));
+    expect(Object.keys(VIRAMA_GUIDES).sort()).toEqual(letters.sort());
   });
 
-  it('leaves room for the full Virāma kh guide in portrait and landscape', async () => {
+  it('fits the complete Virāma kh outline on phone and tablet canvases', async () => {
     const { getByLabelText } = await render(<App />);
     await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
     await fireEvent.press(getByLabelText('Virāma'));
@@ -130,16 +113,34 @@ describe('drawing canvas', () => {
     await fireEvent.press(getByLabelText('kh, ख्'));
 
     const canvas = getByLabelText('Drawing canvas');
-    for (const [width, height] of [[280, 640], [640, 280]]) {
+    for (const [width, height] of [[280, 640], [640, 280], [768, 900], [1100, 480]]) {
       await fireEvent(canvas, 'layout', {
         nativeEvent: { layout: { width, height, x: 0, y: 0 } },
       });
-      const glyph = within(canvas).getByText('ख्');
-      const style = StyleSheet.flatten(glyph.props.style);
-      expect(style.fontSize).toBeLessThanOrEqual(width * 0.8);
-      expect(style.fontSize).toBeLessThanOrEqual(height * 0.5);
-      expect(style.lineHeight).toBeUndefined();
-      expect(style.includeFontPadding).toBe(true);
+      const outline = within(canvas).getByTestId('vector-template-guide');
+      const { left, top } = StyleSheet.flatten(outline.props.style);
+      expect(left).toBeGreaterThan(0);
+      expect(top).toBeGreaterThan(0);
+      expect(left * 2 + outline.props.width).toBeCloseTo(width);
+      expect(top * 2 + outline.props.height).toBeCloseTo(height);
+      expect(within(canvas).getByText('kh')).toBeTruthy();
+
+      const [, , viewBoxWidth, viewBoxHeight] = outline.props.viewBox.split(' ').map(Number);
+      const path = outline.children[0];
+      if (typeof path === 'string') throw new Error('Expected a Virāma outline');
+      const subpaths: string[] = path.props.d.match(/M[^M]+/g);
+      expect(subpaths.length).toBeGreaterThan(1);
+      const bounds = subpaths.map((subpath) => {
+        const coordinates = (subpath.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+        const xs = coordinates.filter((_, index) => index % 2 === 0);
+        const ys = coordinates.filter((_, index) => index % 2 === 1);
+        expect(Math.min(...xs)).toBeGreaterThan(0);
+        expect(Math.max(...xs)).toBeLessThan(viewBoxWidth);
+        expect(Math.min(...ys)).toBeGreaterThan(0);
+        expect(Math.max(...ys)).toBeLessThan(viewBoxHeight);
+        return { top: Math.min(...ys), bottom: Math.max(...ys) };
+      });
+      expect(bounds[bounds.length - 1].top).toBeGreaterThan(bounds[0].bottom);
     }
   });
 

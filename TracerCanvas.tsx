@@ -3,7 +3,6 @@ import { Pressable, StyleSheet, Text, View, type GestureResponderEvent, type Lay
 import Svg, { Circle, Path } from 'react-native-svg';
 import { type CharacterSource } from './characterCatalog';
 import { getScaledPenWidth } from './drawingPreferences';
-import { type QuizTemplate } from './quizTemplates';
 import { getThemeInkColor, getThemeStyles } from './themeStyles';
 
 type Point = {
@@ -63,10 +62,6 @@ export const getGuideFontSize = (
   source: CharacterSource,
   character: string | null,
 ) => {
-  if (source === 'virama') {
-    return Math.min(size.width * 0.8, size.height * 0.5);
-  }
-
   const isComplexGuide = source === 'matras' || source === 'samyuktakshara';
   if (source === 'words' && character !== null) {
     const clusterCount = countDevanagariClusters(character);
@@ -82,7 +77,7 @@ export const getGuideFontSize = (
   );
 };
 
-const getQuizTemplateBounds = (
+const getVectorGuideBounds = (
   size: CanvasSize,
   aspectRatio: number,
 ): { left: number; top: number; width: number; height: number } | null => {
@@ -121,11 +116,16 @@ const interpolatePoints = (start: Point, end: Point, spacing: number): Point[] =
   });
 };
 
+export type VectorGuide = {
+  aspectRatio: number;
+  path: string;
+};
+
 export type TracerGuide = {
   source: CharacterSource;
   letter: string;
   transliteration?: string;
-  vector?: QuizTemplate;
+  vector?: VectorGuide;
   visible: boolean;
 };
 
@@ -158,7 +158,7 @@ export function TracerCanvas({
 
   const vectorGuideTemplate = guide?.vector;
   const vectorGuideBounds = vectorGuideTemplate
-    ? getQuizTemplateBounds(canvasSize, vectorGuideTemplate.aspectRatio)
+    ? getVectorGuideBounds(canvasSize, vectorGuideTemplate.aspectRatio)
     : null;
   const guideFontSize = guide ? getGuideFontSize(canvasSize, guide.source, guide.letter) : 0;
   const guideTransliteration = guide?.transliteration;
@@ -172,7 +172,7 @@ export function TracerCanvas({
     if (previousSize.width > 0 && previousSize.height > 0) {
       const getScale = (size: CanvasSize) => {
         if (vectorGuideTemplate) {
-          return getQuizTemplateBounds(size, vectorGuideTemplate.aspectRatio)?.height ?? 0;
+          return getVectorGuideBounds(size, vectorGuideTemplate.aspectRatio)?.height ?? 0;
         }
         if (guide) return getGuideFontSize(size, guide.source, guide.letter);
         return Math.min(size.width, size.height);
@@ -363,10 +363,10 @@ export function TracerCanvas({
               <Text
                 style={[
                   styles.guideGlyph,
-                    { fontSize: guideFontSize },
-                    guide.source === 'virama'
-                      ? styles.viramaGlyph
-                      : { lineHeight: guideFontSize * 1.2 },
+                    {
+                      fontSize: guideFontSize,
+                      lineHeight: guideFontSize * 1.2,
+                    },
                 ]}
               >
                 {guide.letter}
@@ -474,9 +474,6 @@ const baseStyles = StyleSheet.create({
     opacity: 0.38,
     textAlign: 'center',
     includeFontPadding: false,
-  },
-  viramaGlyph: {
-    includeFontPadding: true,
   },
   guideTransliteration: {
     position: 'absolute',

@@ -2,16 +2,43 @@
 
 Guided Tracing, Free Practice, and Quiz use one tracer across Alphabet, Mātrā, Virāma, conjuncts, and words. Character sets supply templates, the tracer owns drawing and guide alignment, and each experience controls prompts, guide visibility, and feedback. This gives learners consistent controls and makes rotation behavior a single responsibility across all experiences.
 
+The character catalog supplies the same Alphabet outlines to Guided Tracing and Quiz and supplies Virāma outlines through the same catalog. When designing the catalog, account for future character sets such as Latin, Runic, and Ancient Greek. Adding those sets is future work.
+
+Every selectable template in the current Devanagari Alphabet and Virāma sets requires a vector outline. The other current sets may continue to use text guides. A template can offer an outline for tracing before its stroke sequence is authored.
+
+The catalog refactor preserves the existing picker groups, default character for each lesson, swipe order and wrapping, and Alphabet Quiz character pool.
+
+The catalog identifies each character template by its character set and a stable entry ID. Different sets can use the same display text while supplying their own guide and stroke sequence.
+
+An entry keeps its ID when its display text or outline changes or when it moves to another lesson within the same set. The picker, swipe navigation, and Quiz use template IDs for selection. Persisted Flashcard progress keeps its current format. Revisit that format when Flashcards needs to distinguish entries across character sets.
+
 ## Implementation approach
 
 Prefer tracer-bullet implementation. Start with one character in one experience and build the thinnest working path through character selection, guide rendering, drawing input, and rotation. Verify that path through the app on iOS and Android, then add the other experiences and character sets in small end-to-end slices through the same tracer. This lets real device behavior and the needs of each experience shape the shared interface as it grows.
 
+Start with Alphabet and refine the rollout in these increments:
+
+1. Use one Alphabet character in Guided Tracing. Verify selection, outline rendering, and drawing through the normal app flow.
+2. Rotate that drawing on iOS and Android. Verify that the ink stays aligned with the outline, then extend the verified path to the remaining Alphabet characters in small groups.
+3. Use one Alphabet character to verify the stroke-order toggle once its sequence is authored. Start with static numbered cues and check their order and placement before extending coverage. Verify that toggling preserves the outline and ink and that the preference survives a relaunch.
+4. Apply the shared guide path to Alphabet Free Practice and Quiz in separate increments. Verify ink retention when toggling the Free Practice guide, then verify Quiz reveal and retry.
+5. Add Virāma outlines to drawing practice in the increments described below.
+
 ## Experience behavior
 
 - Guided Tracing shows the guide. Stroke-order cues start enabled, remember the learner's preference across launches, and are available for templates with an authored sequence. Hiding the cues keeps the guide visible.
+- Stroke-order animation is a future goal. The first version presents the authored sequence with static numbered cues.
 - Free Practice lets learners toggle the guide while retaining their ink.
 - Quiz shows the prompt before submission and reveals the guide alongside the submitted drawing. Retry starts a fresh attempt with the guide hidden. Next advances the quiz. The first version uses visual comparison and defers similarity scoring until its meaning and implementation are settled.
 - Changing the character or experience starts a fresh drawing after confirmation when ink is present. Changing guide or cue visibility preserves the drawing.
+
+## Virāma guides
+
+Every selectable Virāma character template supplies a vector outline of the full consonant with its Virāma mark, such as ख्. The shared tracer sizes and positions the outline and keeps the learner's ink aligned with it. A coverage test checks that each selectable character has a vector guide.
+
+After Alphabet, start with one Virāma outline in drawing practice. Verify that ink drawn near the Virāma mark stays aligned with the outline across portrait and landscape, including on iOS and Android. Extend coverage to the remaining selectable Virāma characters. Virāma Quiz prompts are a later slice.
+
+Virāma outlines are available for tracing as soon as they are added. When a template has an authored stroke sequence, Guided Tracing lets learners turn the cues on or off. The toggle preserves the outline and existing ink and uses the saved Guided Tracing stroke-order preference.
 
 ## Native layout and rotation
 

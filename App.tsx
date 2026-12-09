@@ -19,6 +19,7 @@ import {
   saveDrawingPreferences,
 } from './drawingPreferences';
 import { QUIZ_TEMPLATES } from './quizTemplates';
+import { VIRAMA_GUIDES } from './viramaGuides';
 import {
   loadAppTheme,
   saveAppTheme,
@@ -79,7 +80,9 @@ export default function App() {
         source: characterSource,
         letter: guideCharacter,
         transliteration: guideTransliteration,
-        vector: characterSource === 'alphabet' ? QUIZ_TEMPLATES[guideCharacter] : undefined,
+        vector: characterSource === 'alphabet'
+          ? QUIZ_TEMPLATES[guideCharacter]
+          : characterSource === 'virama' ? VIRAMA_GUIDES[guideCharacter] : undefined,
         visible: true,
       } : null;
   const selectedThicknessIndex = PEN_THICKNESSES.findIndex(({ width }) => width === penWidth);
