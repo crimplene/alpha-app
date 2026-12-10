@@ -1,7 +1,7 @@
-import { useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
+import { Fragment, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
 import { Pressable, StyleSheet, Text, View, type GestureResponderEvent, type LayoutChangeEvent } from 'react-native';
-import Svg, { Circle, Path } from 'react-native-svg';
-import { type CharacterSource, type VectorGuide } from './characterCatalog';
+import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
+import { type CharacterSource, type CharacterTemplate, type VectorGuide } from './characterCatalog';
 import { getScaledPenWidth } from './drawingPreferences';
 import { getThemeInkColor, getThemeStyles } from './themeStyles';
 
@@ -121,11 +121,12 @@ export type TracerGuide = {
   letter: string;
   transliteration?: string;
   vector?: VectorGuide;
+  strokeOrder?: CharacterTemplate['strokeOrder'];
   visible: boolean;
 };
 
 type TracerCanvasProps = {
-  ref: Ref<{ clear: () => void }>;
+  ref: Ref<{ clear: () => void; hasInk: () => boolean }>;
   guide: TracerGuide | null;
   inkColor: string;
   penWidth: number;
@@ -140,6 +141,7 @@ export function TracerCanvas({
   const { width: windowWidth, height: windowHeight } = viewport;
   const isLandscape = windowWidth > windowHeight;
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
+  const [tool, setTool] = useState<'pen' | 'eraser'>('pen');
   const [strokes, setStrokes] = useState<Stroke[]>([]);
   const strokesRef = useRef<Stroke[]>([]);
   const nextStrokeId = useRef(0);
@@ -157,6 +159,7 @@ export function TracerCanvas({
     : null;
   const guideFontSize = guide ? getGuideFontSize(canvasSize, guide.source, guide.letter) : 0;
   const guideTransliteration = guide?.transliteration;
+  const strokeCueColor = isDarkMode ? '#A1BFA7' : '#315746';
 
   const resizeCanvas = ({ nativeEvent: { layout } }: LayoutChangeEvent) => {
     const nextSize = { width: layout.width, height: layout.height };
@@ -230,6 +233,25 @@ export function TracerCanvas({
     setStrokes(nextStrokes);
   };
 
+  const eraseStrokes = (start: Point, end: Point) => {
+    const dx = end.x - start.x;
+    const dy = end.y - start.y;
+    const lengthSquared = dx * dx + dy * dy;
+    const remaining = strokesRef.current.filter((stroke) => {
+      const radius = 12 + getScaledPenWidth(stroke.width, windowWidth, windowHeight) / 2;
+      return !stroke.points.some(({ x, y }) => {
+        const progress = lengthSquared === 0
+          ? 0
+          : Math.max(0, Math.min(1, ((x - start.x) * dx + (y - start.y) * dy) / lengthSquared));
+        return Math.hypot(x - start.x - progress * dx, y - start.y - progress * dy) <= radius;
+      });
+    });
+    if (remaining.length !== strokesRef.current.length) {
+      strokesRef.current = remaining;
+      setStrokes(remaining);
+    }
+  };
+
   const continueDrawing = (event: GestureResponderEvent) => {
     const mode = gestureModeRef.current;
     const gestureStart = gestureStartRef.current;
@@ -263,7 +285,13 @@ export function TracerCanvas({
       if (Math.hypot(deltaX, deltaY) < DRAW_GESTURE_DISTANCE) return;
 
       gestureModeRef.current = 'draw';
-      beginStroke(gestureStart);
+      if (tool === 'pen') beginStroke(gestureStart);
+    }
+
+    if (tool === 'eraser') {
+      eraseStrokes(previousPoint, point);
+      lastTouchRef.current = point;
+      return;
     }
 
     const currentStrokes = strokesRef.current;
@@ -293,7 +321,11 @@ export function TracerCanvas({
 
   const stopDrawing = () => {
     if (gestureModeRef.current === 'pending' && gestureStartRef.current) {
-      beginStroke(gestureStartRef.current);
+      if (tool === 'eraser') {
+        eraseStrokes(gestureStartRef.current, gestureStartRef.current);
+      } else {
+        beginStroke(gestureStartRef.current);
+      }
     }
     resetGesture();
   };
@@ -304,7 +336,7 @@ export function TracerCanvas({
     lastTouchRef.current = null;
   };
 
-  useImperativeHandle(ref, () => ({ clear: clearCanvas }));
+  useImperativeHandle(ref, () => ({ clear: clearCanvas, hasInk: () => strokesRef.current.length > 0 }));
 
   return (
     <>
@@ -316,7 +348,7 @@ export function TracerCanvas({
         onResponderStart={startTwoFingerNavigation}
         onResponderMove={continueDrawing}
         onResponderRelease={stopDrawing}
-        onResponderTerminate={stopDrawing}
+        onResponderTerminate={resetGesture}
         accessibilityLabel="Drawing canvas"
         accessibilityHint="Use one finger to draw. With a template selected, use two fingers to swipe to another template."
       >
@@ -340,6 +372,42 @@ export function TracerCanvas({
               fill={isDarkMode ? '#A1BFA7' : '#718477'}
               opacity={0.38}
             />
+            {guide.strokeOrder?.map(({ path, arrow, label }, index) => (
+              <Fragment key={index}>
+                <Path
+                  testID="stroke-order-path"
+                  d={path}
+                  fill="none"
+                  stroke={strokeCueColor}
+                  strokeWidth={1.6}
+                  strokeDasharray="3 2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <Path
+                  testID="stroke-order-arrow"
+                  d={arrow}
+                  fill="none"
+                  stroke={strokeCueColor}
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <Circle cx={label.x} cy={label.y} r={5.5} fill={strokeCueColor} />
+                <SvgText
+                  testID="stroke-order-number"
+                  x={label.x}
+                  y={label.y}
+                  alignmentBaseline="central"
+                  textAnchor="middle"
+                  fontSize={8}
+                  fontWeight="bold"
+                  fill={isDarkMode ? '#172720' : '#FFFFFF'}
+                >
+                  {index + 1}
+                </SvgText>
+              </Fragment>
+            ))}
           </Svg>
         )}
         {guide?.visible && vectorGuideTemplate && guideTransliteration && (
@@ -422,6 +490,17 @@ export function TracerCanvas({
       </View>
 
       <View style={[styles.footer, isLandscape && styles.landscapeFooter]}>
+        {(['pen', 'eraser'] as const).map((option) => (
+          <Pressable
+            key={option}
+            accessibilityRole="button"
+            accessibilityState={{ selected: tool === option }}
+            onPress={() => setTool(option)}
+            style={[styles.clearButton, tool === option && styles.selectedTool]}
+          >
+            <Text style={styles.clearText}>{option === 'pen' ? 'Pen' : 'Eraser'}</Text>
+          </Pressable>
+        ))}
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Clear drawing"
@@ -509,6 +588,7 @@ const baseStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-end',
+    gap: 8,
   },
   landscapeFooter: {
     minHeight: 54,
@@ -522,6 +602,9 @@ const baseStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
+  },
+  selectedTool: {
+    backgroundColor: '#DDE8DD',
   },
   clearButtonDisabled: {
     backgroundColor: '#ECEDE9',

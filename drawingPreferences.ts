@@ -32,6 +32,7 @@ export const getScaledPenWidth = (
 export type DrawingPreferences = {
   inkColor: string;
   penWidth: number;
+  showStrokeOrder: boolean;
 };
 
 const STORAGE_KEY = 'drawing-preferences';
@@ -60,6 +61,10 @@ export const loadDrawingPreferences = async (): Promise<Partial<DrawingPreferenc
     PEN_THICKNESSES.some(({ width }) => width === parsed.penWidth)
   ) {
     result.penWidth = parsed.penWidth;
+  }
+
+  if (typeof parsed.showStrokeOrder === 'boolean') {
+    result.showStrokeOrder = parsed.showStrokeOrder;
   }
 
   return result;

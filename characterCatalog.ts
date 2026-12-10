@@ -10,6 +10,12 @@ export type VectorGuide = {
 export type CharacterTemplate = {
   id: string;
   vector?: VectorGuide;
+  // Stroke paths, arrows, and label positions use the vector guide's viewBox.
+  strokeOrder?: readonly {
+    path: string;
+    arrow: string;
+    label: { x: number; y: number };
+  }[];
   letter: string;
   transliteration: string;
   components?: string;
@@ -64,7 +70,24 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { vector: QuizTemplat
   {
     title: 'Retroflex',
     characters: [
-      { id: 'alphabet:ṭa', letter: 'ट', transliteration: 'ṭa', vector: QUIZ_TEMPLATES['ट'] },
+      {
+        id: 'alphabet:ṭa',
+        letter: 'ट',
+        transliteration: 'ṭa',
+        vector: QUIZ_TEMPLATES['ट'],
+        strokeOrder: [
+          {
+            path: 'M58 12 V37 H50 C26 37 14 48 14 65 C14 84 28 94 45 94 Q62 94 75 84',
+            arrow: 'M67 85 L75 84 L72 91',
+            label: { x: 68, y: 17 },
+          },
+          {
+            path: 'M3 5.7 H77',
+            arrow: 'M71 1.7 L77 5.7 L71 9.7',
+            label: { x: 8, y: 17 },
+          },
+        ],
+      },
       { id: 'alphabet:ṭha', letter: 'ठ', transliteration: 'ṭha', vector: QUIZ_TEMPLATES['ठ'] },
       { id: 'alphabet:ḍa', letter: 'ड', transliteration: 'ḍa', vector: QUIZ_TEMPLATES['ड'] },
       { id: 'alphabet:ḍha', letter: 'ढ', transliteration: 'ḍha', vector: QUIZ_TEMPLATES['ढ'] },

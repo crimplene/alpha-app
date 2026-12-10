@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CHARACTER_SOURCES, getActiveCharacterGroups, getLessonGroups, type CharacterSource } from './characterCatalog';
@@ -11,11 +11,12 @@ type CharacterPickerProps = {
   selectedTemplateId: string | null;
   isDarkMode: boolean;
   onClose: () => void;
+  confirmation?: ReactNode;
   onSelect: (source: CharacterSource, lesson: number, id: string) => void;
 };
 
 export function CharacterPicker({
-  visible, characterSource, selectedLesson, selectedTemplateId, isDarkMode, onClose, onSelect,
+  visible, characterSource, selectedLesson, selectedTemplateId, isDarkMode, onClose, onSelect, confirmation,
 }: CharacterPickerProps) {
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const [pickerSize, setPickerSize] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
@@ -169,6 +170,7 @@ export function CharacterPicker({
       ]}
       onRequestClose={onClose}
     >
+      {confirmation ?? (
       <SafeAreaView
         style={styles.characterPickerScreen}
         onLayout={({ nativeEvent }) =>
@@ -323,6 +325,7 @@ export function CharacterPicker({
           </ScrollView>
         </View>
       </SafeAreaView>
+      )}
     </Modal>
   );
 }

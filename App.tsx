@@ -6,6 +6,7 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   View,
   Image,
@@ -41,6 +42,8 @@ export default function App() {
   const isLandscape = windowWidth > windowHeight;
   const [inkColor, setInkColor] = useState<string>(INK_COLORS[0].value);
   const [penWidth, setPenWidth] = useState<number>(PEN_THICKNESSES[1].width);
+  const [showStrokeOrder, setShowStrokeOrder] = useState(true);
+  const strokeOrderChangedRef = useRef(false);
   const [preferencesReady, setPreferencesReady] = useState(false);
   const [preferencesError, setPreferencesError] = useState<string | null>(null);
   const preferencesChangedRef = useRef(false);
@@ -60,13 +63,19 @@ export default function App() {
   const [characterSource, setCharacterSource] = useState<CharacterSource>('alphabet');
   const [selectedLesson, setSelectedLesson] = useState(0);
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
+  const [pendingTemplate, setPendingTemplate] = useState<{
+    source: CharacterSource;
+    lesson: number;
+    id: string;
+  } | null>(null);
   const activeCharacterGroups = getActiveCharacterGroups(characterSource, selectedLesson);
   const activeCharacters = activeCharacterGroups.flatMap(({ characters }) => characters);
   const selectedTemplate = selectedTemplateId === null
     ? undefined
     : getCharacterTemplate(selectedTemplateId);
-  const tracerRef = useRef<{ clear: () => void }>(null);
+  const tracerRef = useRef<{ clear: () => void; hasInk: () => boolean }>(null);
   const clearCanvas = () => tracerRef.current?.clear();
+  const strokeOrder = mode === 'practice' ? selectedTemplate?.strokeOrder : undefined;
   const guide: TracerGuide | null = isQuizMode
     ? quiz.character && {
         source: 'alphabet',
@@ -79,6 +88,7 @@ export default function App() {
         letter: selectedTemplate.letter,
         transliteration: selectedTemplate.transliteration,
         vector: selectedTemplate.vector,
+        strokeOrder: showStrokeOrder ? strokeOrder : undefined,
         visible: true,
       } : null;
   const selectedThicknessIndex = PEN_THICKNESSES.findIndex(({ width }) => width === penWidth);
@@ -95,6 +105,9 @@ export default function App() {
         if (!preferencesChangedRef.current) {
           if (preferences.inkColor) setInkColor(preferences.inkColor);
           if (preferences.penWidth) setPenWidth(preferences.penWidth);
+        }
+        if (!strokeOrderChangedRef.current && preferences.showStrokeOrder !== undefined) {
+          setShowStrokeOrder(preferences.showStrokeOrder);
         }
       } catch (error) {
         console.error('Unable to load drawing preferences.', error);
@@ -116,7 +129,7 @@ export default function App() {
     if (!preferencesReady) return;
 
     let active = true;
-    void saveDrawingPreferences({ inkColor, penWidth })
+    void saveDrawingPreferences({ inkColor, penWidth, showStrokeOrder })
       .then(() => {
         if (active) setPreferencesError(null);
       })
@@ -130,7 +143,7 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, [inkColor, penWidth, preferencesReady]);
+  }, [inkColor, penWidth, showStrokeOrder, preferencesReady]);
 
   useEffect(() => {
     let active = true;
@@ -199,9 +212,28 @@ export default function App() {
     clearCanvas();
   };
 
-  const selectGuideCharacter = (id: string) => {
+  const selectGuideCharacter = (source: CharacterSource, lesson: number, id: string) => {
     clearCanvas();
+    setCharacterSource(source);
+    setSelectedLesson(lesson);
     setSelectedTemplateId(id);
+  };
+
+  const requestGuideChange = (source: CharacterSource, lesson: number, id: string) => {
+    if (id === selectedTemplateId) {
+      setCharacterPickerVisible(false);
+      return;
+    }
+    if (tracerRef.current?.hasInk()) {
+      setPendingTemplate({ source, lesson, id });
+      return;
+    }
+    selectGuideCharacter(source, lesson, id);
+    setCharacterPickerVisible(false);
+  };
+
+  const dismissTemplateConfirmation = () => {
+    setPendingTemplate(null);
     setCharacterPickerVisible(false);
   };
 
@@ -213,8 +245,116 @@ export default function App() {
           ? 0
           : activeCharacters.length - 1
         : (currentIndex + direction + activeCharacters.length) % activeCharacters.length;
-    selectGuideCharacter(activeCharacters[nextIndex].id);
+    requestGuideChange(characterSource, selectedLesson, activeCharacters[nextIndex].id);
   };
+
+  const showInlineInkControls = isLandscape && windowWidth >= 1000;
+  const inkControls = (
+    <>
+      <View style={styles.modalColorPicker}>
+        <Text style={styles.modalSectionTitle}>Ink</Text>
+        <View style={styles.modalColorOptions}>
+          {INK_COLORS.map((color) => {
+            const selected = inkColor === color.value;
+            const swatchColor = getThemeInkColor(color.value, isDarkMode);
+            return (
+              <Pressable
+                key={color.value}
+                accessibilityRole="radio"
+                accessibilityLabel={`${color.name} ink`}
+                accessibilityState={{ checked: selected }}
+                onPress={() => updateInkColor(color.value)}
+                style={({ pressed }) => [
+                  styles.modalColorOption,
+                  selected && styles.selectedColorOption,
+                  pressed && styles.colorOptionPressed,
+                ]}
+              >
+                <View
+                  style={[
+                    styles.modalColorSwatch,
+                  { backgroundColor: swatchColor },
+                  ]}
+                />
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+
+      <View style={styles.modalThicknessPicker}>
+        <Text style={styles.modalSectionTitle}>Pen</Text>
+        <View style={styles.thicknessSliderArea}>
+          <Slider
+            accessibilityRole="adjustable"
+            accessibilityLabel="Pen thickness"
+            accessibilityHint="Swipe up or down to change between Fine, Medium, and Bold."
+            accessibilityValue={{
+              min: 0,
+              max: PEN_THICKNESSES.length - 1,
+              now: selectedThicknessIndex,
+              text: PEN_THICKNESSES[selectedThicknessIndex].label,
+            }}
+            minimumValue={0}
+            maximumValue={PEN_THICKNESSES.length - 1}
+            step={1}
+            value={selectedThicknessIndex}
+            onValueChange={(value) =>
+              updatePenWidth(PEN_THICKNESSES[Math.round(value)].width)
+            }
+            minimumTrackTintColor={isDarkMode ? '#8FAF96' : '#758B79'}
+            maximumTrackTintColor={isDarkMode ? '#48544B' : '#D8DDD5'}
+            thumbTintColor={isDarkMode ? '#A8C6AE' : '#526D5D'}
+            style={styles.thicknessSlider}
+          />
+          <View style={styles.thicknessLabels}>
+            {PEN_THICKNESSES.map(({ label, width }) => (
+              <Text
+                key={label}
+                style={[
+                  styles.thicknessLabel,
+                  penWidth === width && styles.activeThicknessLabel,
+                ]}
+              >
+                {label}
+              </Text>
+            ))}
+          </View>
+        </View>
+      </View>
+    </>
+  );
+
+  const templateConfirmation = pendingTemplate && (
+    <View style={[styles.inkSettingsBackdrop, styles.landscapeInkSettingsBackdrop]}>
+      <View
+        style={[styles.inkSettingsSheet, styles.landscapeInkSettingsDialog]}
+        accessibilityViewIsModal
+      >
+        <Text accessibilityRole="header" style={styles.modalSectionTitle}>Change template?</Text>
+        <Text style={styles.drawingControlsTitle}>Changing templates clears your drawing.</Text>
+        <View style={styles.templateConfirmationActions}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={dismissTemplateConfirmation}
+            style={styles.templateConfirmationButton}
+          >
+            <Text style={styles.drawingControlsTitle}>Keep drawing</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => {
+              selectGuideCharacter(pendingTemplate.source, pendingTemplate.lesson, pendingTemplate.id);
+              dismissTemplateConfirmation();
+            }}
+            style={[styles.templateConfirmationButton, styles.templateConfirmationPrimaryButton]}
+          >
+            <Text style={styles.drawingControlsTitle}>Change template</Text>
+          </Pressable>
+        </View>
+      </View>
+    </View>
+  );
 
   return (
     <SafeAreaProvider>
@@ -340,11 +480,14 @@ export default function App() {
 
           {!isFlashcardMode && (
             <>
+              {showInlineInkControls && (
+                <View style={styles.inlineInkControls}>{inkControls}</View>
+              )}
               <View style={styles.drawingControlsPanel}>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Ink and pen settings"
-                  accessibilityHint="Opens ink color and pen thickness settings"
+                  accessibilityLabel={showInlineInkControls ? 'Appearance settings' : 'Ink and pen settings'}
+                  accessibilityHint={showInlineInkControls ? undefined : 'Opens ink color and pen thickness settings'}
                   accessibilityState={{ expanded: showDrawingControls }}
                   onPress={() => setShowDrawingControls(true)}
                   style={({ pressed }) => [
@@ -358,22 +501,35 @@ export default function App() {
                       isLandscape && styles.landscapeControlTitle,
                     ]}
                   >
-                    Ink & pen
+                    {showInlineInkControls ? 'Appearance' : 'Ink & pen'}
                   </Text>
                   <View style={styles.drawingControlsSummary}>
-                    <View
-                      style={[
-                        styles.summarySwatch,
-                        { backgroundColor: effectiveInkColor },
-                      ]}
-                    />
-                    <Text style={styles.summaryText}>
-                      {PEN_THICKNESSES[selectedThicknessIndex].label}
-                    </Text>
+                    {!showInlineInkControls && (
+                      <>
+                        <View style={[styles.summarySwatch, { backgroundColor: effectiveInkColor }]} />
+                        <Text style={styles.summaryText}>
+                          {PEN_THICKNESSES[selectedThicknessIndex].label}
+                        </Text>
+                      </>
+                    )}
                     <Text style={styles.disclosureIcon}>›</Text>
                   </View>
                 </Pressable>
               </View>
+              {strokeOrder && (
+                <View style={styles.drawingControlsHeader}>
+                  <Text style={styles.drawingControlsTitle}>Stroke order</Text>
+                  <Switch
+                    accessibilityLabel="Stroke order"
+                    accessibilityState={{ checked: showStrokeOrder }}
+                    value={showStrokeOrder}
+                    onValueChange={(enabled) => {
+                      strokeOrderChangedRef.current = true;
+                      setShowStrokeOrder(enabled);
+                    }}
+                  />
+                </View>
+              )}
               {preferencesError && (
                 <Text accessibilityRole="alert" style={styles.preferencesError}>
                   {preferencesError}
@@ -389,14 +545,23 @@ export default function App() {
             characterSource={characterSource}
             selectedLesson={selectedLesson}
             selectedTemplateId={selectedTemplateId}
-            onClose={() => setCharacterPickerVisible(false)}
-            onSelect={(source, lesson, id) => {
-              setCharacterSource(source);
-              setSelectedLesson(lesson);
-              selectGuideCharacter(id);
-            }}
+            onClose={dismissTemplateConfirmation}
+            onSelect={requestGuideChange}
+            confirmation={templateConfirmation}
             isDarkMode={isDarkMode}
           />
+
+          {!isCharacterPickerVisible && pendingTemplate && (
+            <Modal
+              transparent
+              animationType="fade"
+              visible
+              supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
+              onRequestClose={dismissTemplateConfirmation}
+            >
+              {templateConfirmation}
+            </Modal>
+          )}
 
           <Modal
             animationType={isLandscape ? 'fade' : 'slide'}
@@ -426,7 +591,7 @@ export default function App() {
             >
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Close ink and pen settings"
+                accessibilityLabel={showInlineInkControls ? 'Close appearance settings' : 'Close ink and pen settings'}
                 onPress={() => setShowDrawingControls(false)}
                 style={StyleSheet.absoluteFill}
               />
@@ -495,77 +660,7 @@ export default function App() {
                     )}
                   </View>
 
-                  <View style={styles.modalColorPicker}>
-                    <Text style={styles.modalSectionTitle}>Ink</Text>
-                    <View style={styles.modalColorOptions}>
-                      {INK_COLORS.map((color) => {
-                        const selected = inkColor === color.value;
-                        const swatchColor = getThemeInkColor(color.value, isDarkMode);
-                        return (
-                          <Pressable
-                            key={color.value}
-                            accessibilityRole="radio"
-                            accessibilityLabel={`${color.name} ink`}
-                            accessibilityState={{ checked: selected }}
-                            onPress={() => updateInkColor(color.value)}
-                            style={({ pressed }) => [
-                              styles.modalColorOption,
-                              selected && styles.selectedColorOption,
-                              pressed && styles.colorOptionPressed,
-                            ]}
-                          >
-                            <View
-                              style={[
-                                styles.modalColorSwatch,
-                              { backgroundColor: swatchColor },
-                              ]}
-                            />
-                          </Pressable>
-                        );
-                      })}
-                    </View>
-                  </View>
-
-                  <View style={styles.modalThicknessPicker}>
-                    <Text style={styles.modalSectionTitle}>Pen</Text>
-                    <View style={styles.thicknessSliderArea}>
-                      <Slider
-                        accessibilityRole="adjustable"
-                        accessibilityLabel="Pen thickness"
-                        accessibilityHint="Swipe up or down to change between Fine, Medium, and Bold."
-                        accessibilityValue={{
-                          min: 0,
-                          max: PEN_THICKNESSES.length - 1,
-                          now: selectedThicknessIndex,
-                          text: PEN_THICKNESSES[selectedThicknessIndex].label,
-                        }}
-                        minimumValue={0}
-                        maximumValue={PEN_THICKNESSES.length - 1}
-                        step={1}
-                        value={selectedThicknessIndex}
-                        onValueChange={(value) =>
-                          updatePenWidth(PEN_THICKNESSES[Math.round(value)].width)
-                        }
-                        minimumTrackTintColor={isDarkMode ? '#8FAF96' : '#758B79'}
-                        maximumTrackTintColor={isDarkMode ? '#48544B' : '#D8DDD5'}
-                        thumbTintColor={isDarkMode ? '#A8C6AE' : '#526D5D'}
-                        style={styles.thicknessSlider}
-                      />
-                      <View style={styles.thicknessLabels}>
-                        {PEN_THICKNESSES.map(({ label, width }) => (
-                          <Text
-                            key={label}
-                            style={[
-                              styles.thicknessLabel,
-                              penWidth === width && styles.activeThicknessLabel,
-                            ]}
-                          >
-                            {label}
-                          </Text>
-                        ))}
-                      </View>
-                    </View>
-                  </View>
+                  {!showInlineInkControls && inkControls}
                 </View>
               </View>
             </View>
@@ -813,6 +908,13 @@ const baseStyles = StyleSheet.create({
   colorOptionPressed: {
     opacity: 0.7,
   },
+  inlineInkControls: {
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    marginBottom: 8,
+    borderRadius: 14,
+    backgroundColor: '#ECEDE8',
+  },
   drawingControlsPanel: {
     marginBottom: 8,
     borderRadius: 14,
@@ -880,6 +982,23 @@ const baseStyles = StyleSheet.create({
   activeThicknessLabel: {
     color: '#394A3F',
     fontWeight: '600',
+  },
+  templateConfirmationActions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    gap: 8,
+    marginTop: 12,
+  },
+  templateConfirmationButton: {
+    minHeight: 48,
+    justifyContent: 'center',
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    backgroundColor: '#ECEDE8',
+  },
+  templateConfirmationPrimaryButton: {
+    backgroundColor: '#DDE8DD',
   },
   inkSettingsBackdrop: {
     flex: 1,

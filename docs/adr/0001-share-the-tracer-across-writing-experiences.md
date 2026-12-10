@@ -20,17 +20,17 @@ Start with Alphabet and refine the rollout in these increments:
 
 1. Use one Alphabet character in Guided Tracing. Verify selection, outline rendering, and drawing through the normal app flow.
 2. Rotate that drawing on iOS and Android. Verify that the ink stays aligned with the outline, then extend the verified path to the remaining Alphabet characters in small groups.
-3. Use one Alphabet character to verify the stroke-order toggle once its sequence is authored. Start with static numbered cues and check their order and placement before extending coverage. Verify that toggling preserves the outline and ink and that the preference survives a relaunch.
+3. Use one Alphabet character to verify the stroke-order toggle once its sequence is authored. Start with static numbered cues that show the start, traceable path, and direction of each stroke. Verify those cues before extending coverage. Verify that toggling preserves the outline and ink and that the preference survives a relaunch.
 4. Apply the shared guide path to Alphabet Free Practice and Quiz in separate increments. Verify ink retention when toggling the Free Practice guide, then verify Quiz reveal and retry.
 5. Add Virāma outlines to drawing practice in the increments described below.
 
 ## Experience behavior
 
 - Guided Tracing shows the guide. Stroke-order cues start enabled, remember the learner's preference across launches, and are available for templates with an authored sequence. Hiding the cues keeps the guide visible.
-- Stroke-order animation is a future goal. The first version presents the authored sequence with static numbered cues.
+- Stroke-order animation is a future goal. The first version presents the authored sequence with static paths, numbered starts, and direction arrows.
 - Free Practice lets learners toggle the guide while retaining their ink.
 - Quiz shows the prompt before submission and reveals the guide alongside the submitted drawing. Retry starts a fresh attempt with the guide hidden. Next advances the quiz. The first version uses visual comparison and defers similarity scoring until its meaning and implementation are settled.
-- Changing the character or experience starts a fresh drawing after confirmation when ink is present. Changing guide or cue visibility preserves the drawing.
+- Choosing another character in the picker or changing the writing experience starts a fresh drawing after confirmation when ink is present. A two-finger swipe to another character starts a fresh drawing immediately. Changing guide or cue visibility preserves the drawing.
 
 ## Virāma guides
 

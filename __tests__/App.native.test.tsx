@@ -54,6 +54,7 @@ jest.mock('react-native-svg', () => {
     default: SvgElement,
     Circle: SvgElement,
     Path: SvgElement,
+    Text: jest.requireActual<typeof import('react-native')>('react-native').Text,
   };
 });
 
@@ -222,6 +223,48 @@ describe('drawing canvas', () => {
     expect(stroke.props.cy).toBeCloseTo(180 + after / 4);
   });
 
+  it('toggles authored stroke order without clearing ink and restores the choice on relaunch', async () => {
+    const selectAuthoredTemplate = async (app: Awaited<ReturnType<typeof render>>) => {
+      await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(app.getByLabelText('ṭa, ट'));
+      const canvas = app.getByLabelText('Drawing canvas');
+      await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 300, height: 500 } } });
+      return canvas;
+    };
+
+    const app = await render(<App />);
+    expect(app.queryByLabelText('Stroke order')).toBeNull();
+    const canvas = await selectAuthoredTemplate(app);
+    expect(app.getAllByTestId('stroke-order-number').map((cue) => cue.children[0])).toEqual(['1', '2']);
+    const [body, headline] = app.getAllByTestId('stroke-order-path');
+    expect(body.props.d).toContain('M58 12 V37');
+    expect(headline.props.d).toBe('M3 5.7 H77');
+    expect(app.getAllByTestId('stroke-order-arrow').map((cue) => cue.props.d)).toEqual([
+      'M67 85 L75 84 L72 91',
+      'M71 1.7 L77 5.7 L71 9.7',
+    ]);
+    await fireEvent(canvas, 'responderGrant', {
+      nativeEvent: { locationX: 30, locationY: 40, touches: [] },
+    });
+    await fireEvent(canvas, 'responderRelease');
+
+    await fireEvent(app.getByLabelText('Stroke order'), 'valueChange', false);
+    expect(app.queryByTestId('stroke-order-number')).toBeNull();
+    expect(app.queryByTestId('stroke-order-path')).toBeNull();
+    expect(app.queryByTestId('stroke-order-arrow')).toBeNull();
+    expect(app.getByTestId('vector-template-guide')).toBeTruthy();
+    expect(app.getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(false);
+    await waitFor(async () => {
+      expect(await AsyncStorage.getItem('drawing-preferences')).toContain('"showStrokeOrder":false');
+    });
+    await app.unmount();
+
+    const relaunched = await render(<App />);
+    await selectAuthoredTemplate(relaunched);
+    expect(relaunched.getByLabelText('Stroke order').props.accessibilityState.checked).toBe(false);
+    expect(relaunched.queryByTestId('stroke-order-number')).toBeNull();
+  });
+
   it('restores selected ink and pen size from a previous session', async () => {
     await AsyncStorage.setItem(
       'drawing-preferences',
@@ -248,7 +291,7 @@ describe('drawing canvas', () => {
 
     await waitFor(async () => {
       expect(await AsyncStorage.getItem('drawing-preferences')).toBe(
-        JSON.stringify({ inkColor: '#4577A8', penWidth: 2 }),
+        JSON.stringify({ inkColor: '#4577A8', penWidth: 2, showStrokeOrder: true }),
       );
     });
   });
@@ -274,6 +317,28 @@ describe('drawing canvas', () => {
       fill: '#4577A8',
       r: getScaledPenWidth(7, width, height) / 2,
     });
+  });
+
+  it('erases a touched stroke and returns to drawing when Pen is selected', async () => {
+    const { getByLabelText, getByText, getAllByTestId } = await render(<App />);
+    const canvas = getByLabelText('Drawing canvas');
+    const touch = async (locationX: number, locationY: number) => {
+      await fireEvent(canvas, 'responderGrant', { nativeEvent: { locationX, locationY, touches: [] } });
+      await fireEvent(canvas, 'responderRelease');
+    };
+    await touch(30, 40);
+    await touch(100, 100);
+    await fireEvent.press(getByText('Eraser'));
+    await fireEvent(canvas, 'responderGrant', {
+      nativeEvent: { locationX: 30, locationY: 40, touches: [] },
+    });
+    await fireEvent(canvas, 'responderTerminate');
+    expect(getAllByTestId('svg-shape').map((shape) => shape.props.cx)).toEqual([30, 100]);
+    await touch(30, 40);
+    expect(getAllByTestId('svg-shape').map((shape) => shape.props.cx)).toEqual([100]);
+    await fireEvent.press(getByText('Pen'));
+    await touch(60, 60);
+    expect(getAllByTestId('svg-shape').map((shape) => shape.props.cx)).toEqual([100, 60]);
   });
 
   it('starts empty and draws and clears a mark', async () => {
@@ -690,6 +755,33 @@ describe('template picker', () => {
       nativeEvent: { layout: { width: 800, height: 600, x: 0, y: 0 } },
     });
     expect(getByText('ahiṃsā')).toBeTruthy();
+  });
+
+  it('keeps the drawing when a template change is cancelled and clears it after confirmation', async () => {
+    const { getByLabelText, getByText, getByTestId } = await render(<App />);
+    const choose = async (label: string) => {
+      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText(label));
+    };
+    await choose('a, अ');
+    const canvas = getByLabelText('Drawing canvas');
+    await fireEvent(canvas, 'responderGrant', {
+      nativeEvent: { locationX: 30, locationY: 40, touches: [] },
+    });
+    await fireEvent(canvas, 'responderRelease');
+
+    await choose('ā, आ');
+    const picker = getByTestId('character-picker-modal');
+    const keepDrawing = within(picker).getByRole('button', { name: 'Keep drawing' });
+    expect(StyleSheet.flatten(keepDrawing.props.style).minHeight).toBeGreaterThanOrEqual(48);
+    await fireEvent.press(keepDrawing);
+    expect(getByText('अ')).toBeTruthy();
+    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(false);
+
+    await choose('ā, आ');
+    await fireEvent.press(getByText('Change template'));
+    expect(getByText('आ')).toBeTruthy();
+    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
   });
 
   it('starts at the lesson default and wraps swipes within that lesson', async () => {
