@@ -245,7 +245,10 @@ export default function App() {
           ? 0
           : activeCharacters.length - 1
         : (currentIndex + direction + activeCharacters.length) % activeCharacters.length;
-    requestGuideChange(characterSource, selectedLesson, activeCharacters[nextIndex].id);
+    const nextTemplate = activeCharacters[nextIndex];
+    if (nextTemplate && nextTemplate.id !== selectedTemplateId) {
+      selectGuideCharacter(characterSource, selectedLesson, nextTemplate.id);
+    }
   };
 
   const showInlineInkControls = isLandscape && windowWidth >= 1000;
@@ -550,18 +553,6 @@ export default function App() {
             confirmation={templateConfirmation}
             isDarkMode={isDarkMode}
           />
-
-          {!isCharacterPickerVisible && pendingTemplate && (
-            <Modal
-              transparent
-              animationType="fade"
-              visible
-              supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
-              onRequestClose={dismissTemplateConfirmation}
-            >
-              {templateConfirmation}
-            </Modal>
-          )}
 
           <Modal
             animationType={isLandscape ? 'fade' : 'slide'}

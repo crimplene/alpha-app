@@ -784,8 +784,8 @@ describe('template picker', () => {
     expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
   });
 
-  it('starts at the lesson default and wraps swipes within that lesson', async () => {
-    const { getByLabelText, getByText } = await render(<App />);
+  it('swipes through a lesson and clears ink without prompting', async () => {
+    const { getByLabelText, getByText, queryByText } = await render(<App />);
     await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
     await fireEvent.press(getByLabelText('Saṃyuktākṣara'));
     await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
@@ -807,10 +807,24 @@ describe('template picker', () => {
       await fireEvent(canvas, 'responderMove', { nativeEvent: { touches: touches(pageX) } });
       await fireEvent(canvas, 'responderRelease');
     };
+    const draw = async () => {
+      await fireEvent(canvas, 'responderGrant', {
+        nativeEvent: { locationX: 30, locationY: 40, touches: [] },
+      });
+      await fireEvent(canvas, 'responderRelease');
+      expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(false);
+    };
+    await draw();
     await swipe(50);
+    expect(queryByText('Change template?')).toBeNull();
     expect(getByText('gra')).toBeTruthy();
+    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
+
+    await draw();
     await swipe(250);
+    expect(queryByText('Change template?')).toBeNull();
     expect(getByText('kra')).toBeTruthy();
+    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
     await swipe(250);
     expect(getByText('rma')).toBeTruthy();
     await swipe(50);
