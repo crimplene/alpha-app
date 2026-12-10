@@ -126,7 +126,7 @@ export type TracerGuide = {
 };
 
 type TracerCanvasProps = {
-  ref: Ref<{ clear: () => void; hasInk: () => boolean }>;
+  ref: Ref<{ clear: () => void }>;
   guide: TracerGuide | null;
   inkColor: string;
   penWidth: number;
@@ -336,7 +336,7 @@ export function TracerCanvas({
     lastTouchRef.current = null;
   };
 
-  useImperativeHandle(ref, () => ({ clear: clearCanvas, hasInk: () => strokesRef.current.length > 0 }));
+  useImperativeHandle(ref, () => ({ clear: clearCanvas }));
 
   return (
     <>

@@ -223,6 +223,27 @@ describe('drawing canvas', () => {
     expect(stroke.props.cy).toBeCloseTo(180 + after / 4);
   });
 
+  it('switches from Practice to Quiz immediately and clears the previous drawing', async () => {
+    const { getByLabelText, queryByText } = await render(<App />);
+    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText('Virāma'));
+
+    const canvas = getByLabelText('Drawing canvas');
+    await fireEvent(canvas, 'responderGrant', {
+      nativeEvent: { locationX: 30, locationY: 40, touches: [] },
+    });
+    await fireEvent(canvas, 'responderRelease');
+
+    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(false);
+    await fireEvent.press(getByLabelText('Quiz mode'));
+    expect(queryByText('Change experience?')).toBeNull();
+    expect(getByLabelText('Quiz mode').props.accessibilityState.selected).toBe(true);
+    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
+
+    await fireEvent.press(getByLabelText('Practice mode'));
+    expect(queryByText('क्')).toBeTruthy();
+  });
+
   it('toggles authored stroke order without clearing ink and restores the choice on relaunch', async () => {
     const selectAuthoredTemplate = async (app: Awaited<ReturnType<typeof render>>) => {
       await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
@@ -757,8 +778,8 @@ describe('template picker', () => {
     expect(getByText('ahiṃsā')).toBeTruthy();
   });
 
-  it('keeps the drawing when a template change is cancelled and clears it after confirmation', async () => {
-    const { getByLabelText, getByText, getByTestId } = await render(<App />);
+  it('keeps ink for the current template and clears it immediately for a different template', async () => {
+    const { getByLabelText, getByText, queryByText } = await render(<App />);
     const choose = async (label: string) => {
       await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
       await fireEvent.press(getByLabelText(label));
@@ -770,16 +791,12 @@ describe('template picker', () => {
     });
     await fireEvent(canvas, 'responderRelease');
 
-    await choose('ā, आ');
-    const picker = getByTestId('character-picker-modal');
-    const keepDrawing = within(picker).getByRole('button', { name: 'Keep drawing' });
-    expect(StyleSheet.flatten(keepDrawing.props.style).minHeight).toBeGreaterThanOrEqual(48);
-    await fireEvent.press(keepDrawing);
+    await choose('a, अ');
     expect(getByText('अ')).toBeTruthy();
     expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(false);
 
     await choose('ā, आ');
-    await fireEvent.press(getByText('Change template'));
+    expect(queryByText('Change template?')).toBeNull();
     expect(getByText('आ')).toBeTruthy();
     expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
   });

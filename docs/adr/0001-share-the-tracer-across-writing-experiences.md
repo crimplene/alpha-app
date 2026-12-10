@@ -1,6 +1,6 @@
 # Share the tracer across writing experiences
 
-Guided Tracing, Free Practice, and Quiz use one tracer across Alphabet, Mātrā, Virāma, conjuncts, and words. Character sets supply templates, the tracer owns drawing and guide alignment, and each experience controls prompts, guide visibility, and feedback. This gives learners consistent controls and makes rotation behavior a single responsibility across all experiences.
+Guided Tracing and Quiz use one tracer across Alphabet, Mātrā, Virāma, conjuncts, and words. Character sets supply templates, the tracer owns drawing and guide alignment, and each experience controls prompts, guide visibility, and feedback. This gives learners consistent controls and makes rotation behavior a single responsibility across all experiences.
 
 The character catalog supplies the same Alphabet outlines to Guided Tracing and Quiz and supplies Virāma outlines through the same catalog. When designing the catalog, account for future character sets such as Latin, Runic, and Ancient Greek. Adding those sets is future work.
 
@@ -21,16 +21,16 @@ Start with Alphabet and refine the rollout in these increments:
 1. Use one Alphabet character in Guided Tracing. Verify selection, outline rendering, and drawing through the normal app flow.
 2. Rotate that drawing on iOS and Android. Verify that the ink stays aligned with the outline, then extend the verified path to the remaining Alphabet characters in small groups.
 3. Use one Alphabet character to verify the stroke-order toggle once its sequence is authored. Start with static numbered cues that show the start, traceable path, and direction of each stroke. Verify those cues before extending coverage. Verify that toggling preserves the outline and ink and that the preference survives a relaunch.
-4. Apply the shared guide path to Alphabet Free Practice and Quiz in separate increments. Verify ink retention when toggling the Free Practice guide, then verify Quiz reveal and retry.
+4. Apply the shared guide path to Alphabet Quiz. Verify reveal and retry.
 5. Add Virāma outlines to drawing practice in the increments described below.
 
 ## Experience behavior
 
 - Guided Tracing shows the guide. Stroke-order cues start enabled, remember the learner's preference across launches, and are available for templates with an authored sequence. Hiding the cues keeps the guide visible.
 - Stroke-order animation is a future goal. The first version presents the authored sequence with static paths, numbered starts, and direction arrows.
-- Free Practice lets learners toggle the guide while retaining their ink.
+- Guided Tracing covers writing with a guide, and Quiz covers writing from memory. The separate Free Practice experience was removed.
 - Quiz shows the prompt before submission and reveals the guide alongside the submitted drawing. Retry starts a fresh attempt with the guide hidden. Next advances the quiz. The first version uses visual comparison and defers similarity scoring until its meaning and implementation are settled.
-- Choosing another character in the picker or changing the writing experience starts a fresh drawing after confirmation when ink is present. A two-finger swipe to another character starts a fresh drawing immediately. Changing guide or cue visibility preserves the drawing.
+- Changing the writing experience or moving to another character through the picker or a swipe starts a fresh drawing immediately. Changing guide or cue visibility preserves the drawing.
 
 ## Virāma guides
 
@@ -42,6 +42,6 @@ Virāma outlines are available for tracing as soon as they are added. When a tem
 
 ## Native layout and rotation
 
-- Verify all three experiences in portrait and landscape on iPhone, iPad, Android phones, and Android tablets. Web is outside this verification scope.
+- Verify both writing experiences in portrait and landscape on iPhone, iPad, Android phones, and Android tablets. Web is outside this verification scope.
 - Rotation preserves completed ink, its alignment with the guide, the selected character, tool settings, and quiz state, including a revealed answer.
 - Adapt controls to available space. Keep pen, eraser, and clear directly accessible. Group pen width and colour in Ink settings on compact layouts and expose them beside the canvas when space permits. Keep the guide visible while learners access drawing tools and quiz actions.

@@ -37,6 +37,14 @@ const APP_THEMES: { value: AppTheme; label: string }[] = [
   { value: 'dark', label: 'Dark' },
 ];
 
+const WRITING_MODES = [
+  { id: 'practice', label: 'Practice', accessibilityLabel: 'Practice mode' },
+  { id: 'quiz', label: 'Quiz', accessibilityLabel: 'Quiz mode' },
+  { id: 'flashcards', label: 'Flashcards', accessibilityLabel: 'Flashcards mode' },
+] as const;
+
+type WritingMode = (typeof WRITING_MODES)[number]['id'];
+
 export default function App() {
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
   const isLandscape = windowWidth > windowHeight;
@@ -54,7 +62,7 @@ export default function App() {
   const appThemeChangedRef = useRef(false);
   const [showDrawingControls, setShowDrawingControls] = useState(false);
   const [selectedTemplateId, setSelectedTemplateId] = useState<string | null>(null);
-  const [mode, setMode] = useState<'practice' | 'quiz' | 'flashcards'>('practice');
+  const [mode, setMode] = useState<WritingMode>('practice');
   const isQuizMode = mode === 'quiz';
   const isFlashcardMode = mode === 'flashcards';
   const flashcardsRef = useRef<{ start: () => void }>(null);
@@ -63,17 +71,12 @@ export default function App() {
   const [characterSource, setCharacterSource] = useState<CharacterSource>('alphabet');
   const [selectedLesson, setSelectedLesson] = useState(0);
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
-  const [pendingTemplate, setPendingTemplate] = useState<{
-    source: CharacterSource;
-    lesson: number;
-    id: string;
-  } | null>(null);
   const activeCharacterGroups = getActiveCharacterGroups(characterSource, selectedLesson);
   const activeCharacters = activeCharacterGroups.flatMap(({ characters }) => characters);
   const selectedTemplate = selectedTemplateId === null
     ? undefined
     : getCharacterTemplate(selectedTemplateId);
-  const tracerRef = useRef<{ clear: () => void; hasInk: () => boolean }>(null);
+  const tracerRef = useRef<{ clear: () => void }>(null);
   const clearCanvas = () => tracerRef.current?.clear();
   const strokeOrder = mode === 'practice' ? selectedTemplate?.strokeOrder : undefined;
   const guide: TracerGuide | null = isQuizMode
@@ -195,21 +198,12 @@ export default function App() {
     setPenWidth(width);
   };
 
-  const startQuiz = () => {
-    quiz.start();
-    setMode('quiz');
+  const enterMode = (nextMode: WritingMode) => {
+    if (nextMode === mode) return;
     clearCanvas();
-  };
-
-  const startFlashcards = () => {
-    flashcardsRef.current?.start();
-    setMode('flashcards');
-    clearCanvas();
-  };
-
-  const returnToPractice = () => {
-    setMode('practice');
-    clearCanvas();
+    if (nextMode === 'quiz') quiz.start();
+    if (nextMode === 'flashcards') flashcardsRef.current?.start();
+    setMode(nextMode);
   };
 
   const selectGuideCharacter = (source: CharacterSource, lesson: number, id: string) => {
@@ -219,21 +213,10 @@ export default function App() {
     setSelectedTemplateId(id);
   };
 
-  const requestGuideChange = (source: CharacterSource, lesson: number, id: string) => {
-    if (id === selectedTemplateId) {
-      setCharacterPickerVisible(false);
-      return;
+  const chooseGuideCharacter = (source: CharacterSource, lesson: number, id: string) => {
+    if (id !== selectedTemplateId) {
+      selectGuideCharacter(source, lesson, id);
     }
-    if (tracerRef.current?.hasInk()) {
-      setPendingTemplate({ source, lesson, id });
-      return;
-    }
-    selectGuideCharacter(source, lesson, id);
-    setCharacterPickerVisible(false);
-  };
-
-  const dismissTemplateConfirmation = () => {
-    setPendingTemplate(null);
     setCharacterPickerVisible(false);
   };
 
@@ -328,37 +311,6 @@ export default function App() {
     </>
   );
 
-  const templateConfirmation = pendingTemplate && (
-    <View style={[styles.inkSettingsBackdrop, styles.landscapeInkSettingsBackdrop]}>
-      <View
-        style={[styles.inkSettingsSheet, styles.landscapeInkSettingsDialog]}
-        accessibilityViewIsModal
-      >
-        <Text accessibilityRole="header" style={styles.modalSectionTitle}>Change template?</Text>
-        <Text style={styles.drawingControlsTitle}>Changing templates clears your drawing.</Text>
-        <View style={styles.templateConfirmationActions}>
-          <Pressable
-            accessibilityRole="button"
-            onPress={dismissTemplateConfirmation}
-            style={styles.templateConfirmationButton}
-          >
-            <Text style={styles.drawingControlsTitle}>Keep drawing</Text>
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => {
-              selectGuideCharacter(pendingTemplate.source, pendingTemplate.lesson, pendingTemplate.id);
-              dismissTemplateConfirmation();
-            }}
-            style={[styles.templateConfirmationButton, styles.templateConfirmationPrimaryButton]}
-          >
-            <Text style={styles.drawingControlsTitle}>Change template</Text>
-          </Pressable>
-        </View>
-      </View>
-    </View>
-  );
-
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.screen}>
@@ -395,58 +347,24 @@ export default function App() {
             ]}
           >
             <View style={styles.modeSelector} accessibilityRole="tablist">
-              <Pressable
-                accessibilityRole="tab"
-                accessibilityLabel="Practice mode"
-                accessibilityState={{ selected: !isQuizMode && !isFlashcardMode }}
-                onPress={returnToPractice}
-                style={({ pressed }) => [
-                  styles.modeButton,
-                  !isQuizMode && !isFlashcardMode && styles.activeModeButton,
-                  pressed && styles.vowelButtonPressed,
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.modeText,
-                    !isQuizMode && !isFlashcardMode && styles.activeModeText,
+              {WRITING_MODES.map(({ id, label, accessibilityLabel }) => (
+                <Pressable
+                  key={id}
+                  accessibilityRole="tab"
+                  accessibilityLabel={accessibilityLabel}
+                  accessibilityState={{ selected: mode === id }}
+                  onPress={() => enterMode(id)}
+                  style={({ pressed }) => [
+                    styles.modeButton,
+                    mode === id && styles.activeModeButton,
+                    pressed && styles.vowelButtonPressed,
                   ]}
                 >
-                  Practice
-                </Text>
-              </Pressable>
-              <Pressable
-                accessibilityRole="tab"
-                accessibilityLabel="Quiz mode"
-                accessibilityState={{ selected: isQuizMode }}
-                onPress={startQuiz}
-                style={({ pressed }) => [
-                  styles.modeButton,
-                  isQuizMode && styles.activeModeButton,
-                  pressed && styles.vowelButtonPressed,
-                ]}
-              >
-                <Text style={[styles.modeText, isQuizMode && styles.activeModeText]}>
-                  Quiz
-                </Text>
-              </Pressable>
-              <Pressable
-                accessibilityRole="tab"
-                accessibilityLabel="Flashcards mode"
-                accessibilityState={{ selected: isFlashcardMode }}
-                onPress={startFlashcards}
-                style={({ pressed }) => [
-                  styles.modeButton,
-                  isFlashcardMode && styles.activeModeButton,
-                  pressed && styles.vowelButtonPressed,
-                ]}
-              >
-                <Text
-                  style={[styles.modeText, isFlashcardMode && styles.activeModeText]}
-                >
-                  Flashcards
-                </Text>
-              </Pressable>
+                  <Text style={[styles.modeText, mode === id && styles.activeModeText]}>
+                    {label}
+                  </Text>
+                </Pressable>
+              ))}
             </View>
 
             {!isQuizMode && !isFlashcardMode && (
@@ -548,9 +466,8 @@ export default function App() {
             characterSource={characterSource}
             selectedLesson={selectedLesson}
             selectedTemplateId={selectedTemplateId}
-            onClose={dismissTemplateConfirmation}
-            onSelect={requestGuideChange}
-            confirmation={templateConfirmation}
+            onClose={() => setCharacterPickerVisible(false)}
+            onSelect={chooseGuideCharacter}
             isDarkMode={isDarkMode}
           />
 
@@ -973,23 +890,6 @@ const baseStyles = StyleSheet.create({
   activeThicknessLabel: {
     color: '#394A3F',
     fontWeight: '600',
-  },
-  templateConfirmationActions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'flex-end',
-    gap: 8,
-    marginTop: 12,
-  },
-  templateConfirmationButton: {
-    minHeight: 48,
-    justifyContent: 'center',
-    paddingHorizontal: 12,
-    borderRadius: 12,
-    backgroundColor: '#ECEDE8',
-  },
-  templateConfirmationPrimaryButton: {
-    backgroundColor: '#DDE8DD',
   },
   inkSettingsBackdrop: {
     flex: 1,

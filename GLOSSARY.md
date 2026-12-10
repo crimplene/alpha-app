@@ -10,8 +10,5 @@ A selectable entry in a character set for practising a written form, with a guid
 **Guided Tracing**:
 Writing practice with a visible character guide and optional stroke-order cues.
 
-**Free Practice**:
-Writing practice in which learners can show or hide the guide while preserving their drawing.
-
 **Quiz**:
 Writing recall from a prompt, with the guide revealed alongside the learner's drawing after submission.
