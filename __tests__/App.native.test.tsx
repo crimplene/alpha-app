@@ -761,6 +761,20 @@ describe('template picker', () => {
       expect(quizOutline.props.viewBox).toBe(practiceOutline.props.viewBox);
     });
 
+    it('closes docked ink settings when switching from Quiz to Flashcards', async () => {
+      await setViewport(844, 390);
+      const { getByLabelText, getByTestId, queryByTestId } = await render(<App />);
+      await fireEvent.press(getByLabelText('Quiz mode'));
+      await fireEvent.press(getByLabelText('Ink and pen settings'));
+      expect(getByTestId('docked-ink-settings')).toBeTruthy();
+
+      await fireEvent.press(getByLabelText('Flashcards mode'));
+      expect(queryByTestId('ink-settings-modal')).toBeNull();
+
+      await fireEvent.press(getByLabelText('Quiz mode'));
+      expect(queryByTestId('docked-ink-settings')).toBeNull();
+    });
+
     it.each([
       { width: 300, height: 500 },
       { width: 760, height: 1100 },

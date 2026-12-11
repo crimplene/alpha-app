@@ -202,7 +202,10 @@ export default function App() {
     if (nextMode === mode) return;
     clearCanvas();
     if (nextMode === 'quiz') quiz.start();
-    if (nextMode === 'flashcards') flashcardsRef.current?.start();
+    if (nextMode === 'flashcards') {
+      setShowDrawingControls(false);
+      flashcardsRef.current?.start();
+    }
     setMode(nextMode);
   };
 
@@ -527,7 +530,7 @@ export default function App() {
           <Modal
             animationType={isLandscape ? 'fade' : 'slide'}
             transparent
-            visible={showDrawingControls && !dockInkSettings}
+            visible={!isFlashcardMode && showDrawingControls && !dockInkSettings}
             testID="ink-settings-modal"
             supportedOrientations={[
               'portrait',
