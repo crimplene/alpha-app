@@ -770,7 +770,7 @@ describe('template picker', () => {
       expect(next.transliteration).toBeTruthy();
     });
 
-    it('provides a fixed vector guide and scoring reference for every quiz character', () => {
+    it('provides a fixed vector guide for every quiz character', () => {
       const templateCount = FLASHCARD_CHARACTERS.length;
       for (let index = 0; index < templateCount; index += 1) {
         const character = getNextQuizCharacter(
@@ -781,7 +781,6 @@ describe('template picker', () => {
 
         expect(template.path.startsWith('M')).toBe(true);
         expect(template.aspectRatio).toBeGreaterThan(0);
-        expect(template.referencePoints.length).toBeGreaterThan(0);
       }
     });
 

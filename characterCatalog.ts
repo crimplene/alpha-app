@@ -1,11 +1,6 @@
-import { QUIZ_TEMPLATES, type QuizTemplate } from './quizTemplates';
-import { VIRAMA_GUIDES } from './viramaGuides';
+import { ALPHABET_GUIDES, VIRAMA_GUIDES, type VectorGuide } from './characterGuideArtwork';
 
 export type CharacterSource = 'alphabet' | 'matras' | 'virama' | 'samyuktakshara' | 'words';
-export type VectorGuide = {
-  aspectRatio: number;
-  path: string;
-};
 
 export type CharacterTemplate = {
   id: string;
@@ -27,44 +22,44 @@ type CharacterGroup<T extends CharacterTemplate = CharacterTemplate> = {
 };
 
 // Artwork keys refer to the authored outlines independently of editable display text.
-const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { vector: QuizTemplate }>[] = [
+const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { vector: VectorGuide }>[] = [
   {
     title: 'Vowels',
     characters: [
-      { id: 'alphabet:a', letter: 'अ', transliteration: 'a', vector: QUIZ_TEMPLATES['अ'] },
-      { id: 'alphabet:ā', letter: 'आ', transliteration: 'ā', vector: QUIZ_TEMPLATES['आ'] },
-      { id: 'alphabet:i', letter: 'इ', transliteration: 'i', vector: QUIZ_TEMPLATES['इ'] },
-      { id: 'alphabet:ī', letter: 'ई', transliteration: 'ī', vector: QUIZ_TEMPLATES['ई'] },
-      { id: 'alphabet:u', letter: 'उ', transliteration: 'u', vector: QUIZ_TEMPLATES['उ'] },
-      { id: 'alphabet:ū', letter: 'ऊ', transliteration: 'ū', vector: QUIZ_TEMPLATES['ऊ'] },
-      { id: 'alphabet:ṛ', letter: 'ऋ', transliteration: 'ṛ', vector: QUIZ_TEMPLATES['ऋ'] },
-      { id: 'alphabet:ṝ', letter: 'ॠ', transliteration: 'ṝ', vector: QUIZ_TEMPLATES['ॠ'] },
-      { id: 'alphabet:ḷ', letter: 'ऌ', transliteration: 'ḷ', vector: QUIZ_TEMPLATES['ऌ'] },
-      { id: 'alphabet:ḹ', letter: 'ॡ', transliteration: 'ḹ', vector: QUIZ_TEMPLATES['ॡ'] },
-      { id: 'alphabet:e', letter: 'ए', transliteration: 'e', vector: QUIZ_TEMPLATES['ए'] },
-      { id: 'alphabet:ai', letter: 'ऐ', transliteration: 'ai', vector: QUIZ_TEMPLATES['ऐ'] },
-      { id: 'alphabet:o', letter: 'ओ', transliteration: 'o', vector: QUIZ_TEMPLATES['ओ'] },
-      { id: 'alphabet:au', letter: 'औ', transliteration: 'au', vector: QUIZ_TEMPLATES['औ'] },
+      { id: 'alphabet:a', letter: 'अ', transliteration: 'a', vector: ALPHABET_GUIDES['अ'] },
+      { id: 'alphabet:ā', letter: 'आ', transliteration: 'ā', vector: ALPHABET_GUIDES['आ'] },
+      { id: 'alphabet:i', letter: 'इ', transliteration: 'i', vector: ALPHABET_GUIDES['इ'] },
+      { id: 'alphabet:ī', letter: 'ई', transliteration: 'ī', vector: ALPHABET_GUIDES['ई'] },
+      { id: 'alphabet:u', letter: 'उ', transliteration: 'u', vector: ALPHABET_GUIDES['उ'] },
+      { id: 'alphabet:ū', letter: 'ऊ', transliteration: 'ū', vector: ALPHABET_GUIDES['ऊ'] },
+      { id: 'alphabet:ṛ', letter: 'ऋ', transliteration: 'ṛ', vector: ALPHABET_GUIDES['ऋ'] },
+      { id: 'alphabet:ṝ', letter: 'ॠ', transliteration: 'ṝ', vector: ALPHABET_GUIDES['ॠ'] },
+      { id: 'alphabet:ḷ', letter: 'ऌ', transliteration: 'ḷ', vector: ALPHABET_GUIDES['ऌ'] },
+      { id: 'alphabet:ḹ', letter: 'ॡ', transliteration: 'ḹ', vector: ALPHABET_GUIDES['ॡ'] },
+      { id: 'alphabet:e', letter: 'ए', transliteration: 'e', vector: ALPHABET_GUIDES['ए'] },
+      { id: 'alphabet:ai', letter: 'ऐ', transliteration: 'ai', vector: ALPHABET_GUIDES['ऐ'] },
+      { id: 'alphabet:o', letter: 'ओ', transliteration: 'o', vector: ALPHABET_GUIDES['ओ'] },
+      { id: 'alphabet:au', letter: 'औ', transliteration: 'au', vector: ALPHABET_GUIDES['औ'] },
     ],
   },
   {
     title: 'Velar',
     characters: [
-      { id: 'alphabet:ka', letter: 'क', transliteration: 'ka', vector: QUIZ_TEMPLATES['क'] },
-      { id: 'alphabet:kha', letter: 'ख', transliteration: 'kha', vector: QUIZ_TEMPLATES['ख'] },
-      { id: 'alphabet:ga', letter: 'ग', transliteration: 'ga', vector: QUIZ_TEMPLATES['ग'] },
-      { id: 'alphabet:gha', letter: 'घ', transliteration: 'gha', vector: QUIZ_TEMPLATES['घ'] },
-      { id: 'alphabet:ṅa', letter: 'ङ', transliteration: 'ṅa', vector: QUIZ_TEMPLATES['ङ'] },
+      { id: 'alphabet:ka', letter: 'क', transliteration: 'ka', vector: ALPHABET_GUIDES['क'] },
+      { id: 'alphabet:kha', letter: 'ख', transliteration: 'kha', vector: ALPHABET_GUIDES['ख'] },
+      { id: 'alphabet:ga', letter: 'ग', transliteration: 'ga', vector: ALPHABET_GUIDES['ग'] },
+      { id: 'alphabet:gha', letter: 'घ', transliteration: 'gha', vector: ALPHABET_GUIDES['घ'] },
+      { id: 'alphabet:ṅa', letter: 'ङ', transliteration: 'ṅa', vector: ALPHABET_GUIDES['ङ'] },
     ],
   },
   {
     title: 'Palatal',
     characters: [
-      { id: 'alphabet:ca', letter: 'च', transliteration: 'ca', vector: QUIZ_TEMPLATES['च'] },
-      { id: 'alphabet:cha', letter: 'छ', transliteration: 'cha', vector: QUIZ_TEMPLATES['छ'] },
-      { id: 'alphabet:ja', letter: 'ज', transliteration: 'ja', vector: QUIZ_TEMPLATES['ज'] },
-      { id: 'alphabet:jha', letter: 'झ', transliteration: 'jha', vector: QUIZ_TEMPLATES['झ'] },
-      { id: 'alphabet:ña', letter: 'ञ', transliteration: 'ña', vector: QUIZ_TEMPLATES['ञ'] },
+      { id: 'alphabet:ca', letter: 'च', transliteration: 'ca', vector: ALPHABET_GUIDES['च'] },
+      { id: 'alphabet:cha', letter: 'छ', transliteration: 'cha', vector: ALPHABET_GUIDES['छ'] },
+      { id: 'alphabet:ja', letter: 'ज', transliteration: 'ja', vector: ALPHABET_GUIDES['ज'] },
+      { id: 'alphabet:jha', letter: 'झ', transliteration: 'jha', vector: ALPHABET_GUIDES['झ'] },
+      { id: 'alphabet:ña', letter: 'ञ', transliteration: 'ña', vector: ALPHABET_GUIDES['ञ'] },
     ],
   },
   {
@@ -74,7 +69,7 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { vector: QuizTemplat
         id: 'alphabet:ṭa',
         letter: 'ट',
         transliteration: 'ṭa',
-        vector: QUIZ_TEMPLATES['ट'],
+        vector: ALPHABET_GUIDES['ट'],
         strokeOrder: [
           {
             path: 'M58 12 V37 H50 C26 37 14 48 14 65 C14 84 28 94 45 94 Q62 94 75 84',
@@ -88,49 +83,49 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { vector: QuizTemplat
           },
         ],
       },
-      { id: 'alphabet:ṭha', letter: 'ठ', transliteration: 'ṭha', vector: QUIZ_TEMPLATES['ठ'] },
-      { id: 'alphabet:ḍa', letter: 'ड', transliteration: 'ḍa', vector: QUIZ_TEMPLATES['ड'] },
-      { id: 'alphabet:ḍha', letter: 'ढ', transliteration: 'ḍha', vector: QUIZ_TEMPLATES['ढ'] },
-      { id: 'alphabet:ṇa', letter: 'ण', transliteration: 'ṇa', vector: QUIZ_TEMPLATES['ण'] },
+      { id: 'alphabet:ṭha', letter: 'ठ', transliteration: 'ṭha', vector: ALPHABET_GUIDES['ठ'] },
+      { id: 'alphabet:ḍa', letter: 'ड', transliteration: 'ḍa', vector: ALPHABET_GUIDES['ड'] },
+      { id: 'alphabet:ḍha', letter: 'ढ', transliteration: 'ḍha', vector: ALPHABET_GUIDES['ढ'] },
+      { id: 'alphabet:ṇa', letter: 'ण', transliteration: 'ṇa', vector: ALPHABET_GUIDES['ण'] },
     ],
   },
   {
     title: 'Dental',
     characters: [
-      { id: 'alphabet:ta', letter: 'त', transliteration: 'ta', vector: QUIZ_TEMPLATES['त'] },
-      { id: 'alphabet:tha', letter: 'थ', transliteration: 'tha', vector: QUIZ_TEMPLATES['थ'] },
-      { id: 'alphabet:da', letter: 'द', transliteration: 'da', vector: QUIZ_TEMPLATES['द'] },
-      { id: 'alphabet:dha', letter: 'ध', transliteration: 'dha', vector: QUIZ_TEMPLATES['ध'] },
-      { id: 'alphabet:na', letter: 'न', transliteration: 'na', vector: QUIZ_TEMPLATES['न'] },
+      { id: 'alphabet:ta', letter: 'त', transliteration: 'ta', vector: ALPHABET_GUIDES['त'] },
+      { id: 'alphabet:tha', letter: 'थ', transliteration: 'tha', vector: ALPHABET_GUIDES['थ'] },
+      { id: 'alphabet:da', letter: 'द', transliteration: 'da', vector: ALPHABET_GUIDES['द'] },
+      { id: 'alphabet:dha', letter: 'ध', transliteration: 'dha', vector: ALPHABET_GUIDES['ध'] },
+      { id: 'alphabet:na', letter: 'न', transliteration: 'na', vector: ALPHABET_GUIDES['न'] },
     ],
   },
   {
     title: 'Labial',
     characters: [
-      { id: 'alphabet:pa', letter: 'प', transliteration: 'pa', vector: QUIZ_TEMPLATES['प'] },
-      { id: 'alphabet:pha', letter: 'फ', transliteration: 'pha', vector: QUIZ_TEMPLATES['फ'] },
-      { id: 'alphabet:ba', letter: 'ब', transliteration: 'ba', vector: QUIZ_TEMPLATES['ब'] },
-      { id: 'alphabet:bha', letter: 'भ', transliteration: 'bha', vector: QUIZ_TEMPLATES['भ'] },
-      { id: 'alphabet:ma', letter: 'म', transliteration: 'ma', vector: QUIZ_TEMPLATES['म'] },
+      { id: 'alphabet:pa', letter: 'प', transliteration: 'pa', vector: ALPHABET_GUIDES['प'] },
+      { id: 'alphabet:pha', letter: 'फ', transliteration: 'pha', vector: ALPHABET_GUIDES['फ'] },
+      { id: 'alphabet:ba', letter: 'ब', transliteration: 'ba', vector: ALPHABET_GUIDES['ब'] },
+      { id: 'alphabet:bha', letter: 'भ', transliteration: 'bha', vector: ALPHABET_GUIDES['भ'] },
+      { id: 'alphabet:ma', letter: 'म', transliteration: 'ma', vector: ALPHABET_GUIDES['म'] },
     ],
   },
   {
     title: 'Approximants',
     characters: [
-      { id: 'alphabet:ya', letter: 'य', transliteration: 'ya', vector: QUIZ_TEMPLATES['य'] },
-      { id: 'alphabet:ra', letter: 'र', transliteration: 'ra', vector: QUIZ_TEMPLATES['र'] },
-      { id: 'alphabet:la', letter: 'ल', transliteration: 'la', vector: QUIZ_TEMPLATES['ल'] },
-      { id: 'alphabet:va', letter: 'व', transliteration: 'va', vector: QUIZ_TEMPLATES['व'] },
+      { id: 'alphabet:ya', letter: 'य', transliteration: 'ya', vector: ALPHABET_GUIDES['य'] },
+      { id: 'alphabet:ra', letter: 'र', transliteration: 'ra', vector: ALPHABET_GUIDES['र'] },
+      { id: 'alphabet:la', letter: 'ल', transliteration: 'la', vector: ALPHABET_GUIDES['ल'] },
+      { id: 'alphabet:va', letter: 'व', transliteration: 'va', vector: ALPHABET_GUIDES['व'] },
     ],
   },
   {
     title: 'Sibilants and other',
     characters: [
-      { id: 'alphabet:śa', letter: 'श', transliteration: 'śa', vector: QUIZ_TEMPLATES['श'] },
-      { id: 'alphabet:ṣa', letter: 'ष', transliteration: 'ṣa', vector: QUIZ_TEMPLATES['ष'] },
-      { id: 'alphabet:sa', letter: 'स', transliteration: 'sa', vector: QUIZ_TEMPLATES['स'] },
-      { id: 'alphabet:ha', letter: 'ह', transliteration: 'ha', vector: QUIZ_TEMPLATES['ह'] },
-      { id: 'alphabet:ḷa', letter: 'ळ', transliteration: 'ḷa', vector: QUIZ_TEMPLATES['ळ'] },
+      { id: 'alphabet:śa', letter: 'श', transliteration: 'śa', vector: ALPHABET_GUIDES['श'] },
+      { id: 'alphabet:ṣa', letter: 'ष', transliteration: 'ṣa', vector: ALPHABET_GUIDES['ष'] },
+      { id: 'alphabet:sa', letter: 'स', transliteration: 'sa', vector: ALPHABET_GUIDES['स'] },
+      { id: 'alphabet:ha', letter: 'ह', transliteration: 'ha', vector: ALPHABET_GUIDES['ह'] },
+      { id: 'alphabet:ḷa', letter: 'ळ', transliteration: 'ḷa', vector: ALPHABET_GUIDES['ळ'] },
     ],
   },
 ];

@@ -27,3 +27,15 @@ Verify vector guides, text guides, and drawings without a guide. Include rotatio
 **Worth exploring.** [App](../App.tsx) coordinates restoration, saves, and errors for both drawing and appearance preferences. A shared edit flag for ink colour and pen width can suppress restoration of the untouched field when the learner edits the other field before loading finishes.
 
 Give one preferences module ownership of merging edits during restoration, ordering saves, and reporting errors. Preserve the existing [drawing preferences](../drawingPreferences.ts) and [appearance preferences](../appearancePreferences.ts) storage formats. Verify a delayed read with one field edited, rapid changes followed by relaunch, and read and write failures.
+
+## Give Character Template artwork a guide-only module
+
+**Implemented locally.** [The artwork module](../characterGuideArtwork.ts) holds the Alphabet and Virāma outlines. The scoring reference points had no runtime consumer and were removed. All 82 paths and aspect ratios were verified against the original assets.
+
+## Verify guide assets through the catalog and fit through the tracer
+
+**Worth exploring.** Check every Virāma guide through the catalog. Verify representative phone and tablet fit and alignment through the shared tracer, and keep an app-level picker test and native visual checks. This would reduce repeated picker setup while retaining coverage for all 34 forms.
+
+## Give Quiz ownership of prompt selection and history
+
+**Worth exploring.** Give Quiz its own eligible prompt pool and session history so Next and the proposed swipe navigation in [#24](https://github.com/crimplene/alpha-app/issues/24) share progression. Preserve the current Alphabet pool and prevent immediate repeats. Keep the canvas reset policy with [#16](https://github.com/crimplene/alpha-app/issues/16).

@@ -1,7 +1,8 @@
 import { Fragment, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
 import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
-import { type CharacterSource, type CharacterTemplate, type VectorGuide } from './characterCatalog';
+import { type CharacterSource, type CharacterTemplate } from './characterCatalog';
+import { type VectorGuide } from './characterGuideArtwork';
 import { getScaledPenWidth } from './drawingPreferences';
 import { getThemeInkColor, getThemeStyles } from './themeStyles';
 
