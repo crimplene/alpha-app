@@ -235,6 +235,7 @@ export default function App() {
   };
 
   const showInlineInkControls = isLandscape && windowWidth >= 1000;
+  const dockInkSettings = isQuizMode && isLandscape && !showInlineInkControls;
   const inkControls = (
     <>
       <View style={styles.modalColorPicker}>
@@ -309,6 +310,53 @@ export default function App() {
         </View>
       </View>
     </>
+  );
+
+  const inkSettingsContent = (
+    <View style={styles.inkSettingsContent}>
+      <View style={styles.appearancePicker}>
+        <Text style={styles.modalSectionTitle}>Appearance</Text>
+        <View
+          style={styles.themeSelector}
+          accessibilityRole="radiogroup"
+          accessibilityLabel="Appearance"
+        >
+          {APP_THEMES.map(({ value, label }) => {
+            const selected = appTheme === value;
+            return (
+              <Pressable
+                key={value}
+                accessibilityRole="radio"
+                accessibilityLabel={`${label} theme`}
+                accessibilityState={{ checked: selected }}
+                onPress={() => updateAppTheme(value)}
+                style={({ pressed }) => [
+                  styles.themeOption,
+                  selected && styles.selectedThemeOption,
+                  pressed && styles.vowelButtonPressed,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.themeOptionText,
+                    selected && styles.selectedThemeOptionText,
+                  ]}
+                >
+                  {label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+        {appThemeError && (
+          <Text accessibilityRole="alert" style={styles.appearanceError}>
+            {appThemeError}
+          </Text>
+        )}
+      </View>
+
+      {!showInlineInkControls && inkControls}
+    </View>
   );
 
   return (
@@ -410,7 +458,7 @@ export default function App() {
                   accessibilityLabel={showInlineInkControls ? 'Appearance settings' : 'Ink and pen settings'}
                   accessibilityHint={showInlineInkControls ? undefined : 'Opens ink color and pen thickness settings'}
                   accessibilityState={{ expanded: showDrawingControls }}
-                  onPress={() => setShowDrawingControls(true)}
+                  onPress={() => setShowDrawingControls((open) => dockInkSettings ? !open : true)}
                   style={({ pressed }) => [
                     styles.drawingControlsHeader,
                     pressed && styles.colorOptionPressed,
@@ -433,9 +481,14 @@ export default function App() {
                         </Text>
                       </>
                     )}
-                    <Text style={styles.disclosureIcon}>›</Text>
+                    <Text style={styles.disclosureIcon}>{dockInkSettings && showDrawingControls ? '⌄' : '›'}</Text>
                   </View>
                 </Pressable>
+                {dockInkSettings && showDrawingControls && (
+                  <View testID="docked-ink-settings" style={styles.dockedInkSettings}>
+                    {inkSettingsContent}
+                  </View>
+                )}
               </View>
               {strokeOrder && (
                 <View style={styles.drawingControlsHeader}>
@@ -474,7 +527,7 @@ export default function App() {
           <Modal
             animationType={isLandscape ? 'fade' : 'slide'}
             transparent
-            visible={showDrawingControls}
+            visible={showDrawingControls && !dockInkSettings}
             testID="ink-settings-modal"
             supportedOrientations={[
               'portrait',
@@ -526,50 +579,7 @@ export default function App() {
                   </Pressable>
                 </View>
 
-                <View style={styles.inkSettingsContent}>
-                  <View style={styles.appearancePicker}>
-                    <Text style={styles.modalSectionTitle}>Appearance</Text>
-                    <View
-                      style={styles.themeSelector}
-                      accessibilityRole="radiogroup"
-                      accessibilityLabel="Appearance"
-                    >
-                      {APP_THEMES.map(({ value, label }) => {
-                        const selected = appTheme === value;
-                        return (
-                          <Pressable
-                            key={value}
-                            accessibilityRole="radio"
-                            accessibilityLabel={`${label} theme`}
-                            accessibilityState={{ checked: selected }}
-                            onPress={() => updateAppTheme(value)}
-                            style={({ pressed }) => [
-                              styles.themeOption,
-                              selected && styles.selectedThemeOption,
-                              pressed && styles.vowelButtonPressed,
-                            ]}
-                          >
-                            <Text
-                              style={[
-                                styles.themeOptionText,
-                                selected && styles.selectedThemeOptionText,
-                              ]}
-                            >
-                              {label}
-                            </Text>
-                          </Pressable>
-                        );
-                      })}
-                    </View>
-                    {appThemeError && (
-                      <Text accessibilityRole="alert" style={styles.appearanceError}>
-                        {appThemeError}
-                      </Text>
-                    )}
-                  </View>
-
-                  {!showInlineInkControls && inkControls}
-                </View>
+                {inkSettingsContent}
               </View>
             </View>
           </Modal>
@@ -588,7 +598,11 @@ export default function App() {
                   <WritingQuizPrompt
                     character={quiz.character}
                     answerVisible={quiz.answerVisible}
-                    onShow={quiz.reveal}
+                    onReveal={quiz.reveal}
+                    onRetry={() => {
+                      quiz.retry();
+                      clearCanvas();
+                    }}
                     onNext={() => {
                       quiz.next();
                       clearCanvas();
@@ -944,6 +958,10 @@ const baseStyles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
   },
+  dockedInkSettings: {
+    paddingHorizontal: 12,
+    paddingBottom: 12,
+  },
   inkSettingsContent: {
     gap: 12,
   },
@@ -957,6 +975,7 @@ const baseStyles = StyleSheet.create({
     marginBottom: 8,
   },
   modalColorOptions: {
+    flexWrap: 'wrap',
     flexDirection: 'row',
     justifyContent: 'space-between',
   },

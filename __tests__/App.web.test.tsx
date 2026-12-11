@@ -54,8 +54,8 @@ describe('web template picker', () => {
     expect(screen.getByLabelText(/^Quiz prompt:/)).toBeTruthy();
     expect(screen.queryByText(/[\u0900-\u097f]/)).toBeNull();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Show answer' }));
-    expect(screen.getByLabelText('Answer shown')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Reveal answer' }));
+    expect(screen.getByLabelText('Devanāgarī answer')).toBeTruthy();
     expect(screen.getAllByText(/[\u0900-\u097f]/).length).toBeGreaterThan(0);
   });
 

@@ -20,13 +20,15 @@ export function useWritingQuiz() {
       setAnswerVisible(false);
     },
     reveal: () => setAnswerVisible(true),
+    retry: () => setAnswerVisible(false),
   };
 }
 
 type WritingQuizPromptProps = {
   character: CharacterTemplate;
   answerVisible: boolean;
-  onShow: () => void;
+  onReveal: () => void;
+  onRetry: () => void;
   onNext: () => void;
   isLandscape: boolean;
   isDarkMode: boolean;
@@ -35,7 +37,8 @@ type WritingQuizPromptProps = {
 export function WritingQuizPrompt({
   character,
   answerVisible,
-  onShow,
+  onReveal,
+  onRetry,
   onNext,
   isLandscape,
   isDarkMode,
@@ -86,17 +89,14 @@ export function WritingQuizPrompt({
       <View style={styles.quizActions}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={answerVisible ? 'Answer shown' : 'Show answer'}
-          accessibilityState={{ disabled: answerVisible }}
-          disabled={answerVisible}
-          onPress={onShow}
+          accessibilityLabel={answerVisible ? 'Retry quiz question' : 'Reveal answer'}
+          onPress={answerVisible ? onRetry : onReveal}
           style={({ pressed }) => [
             styles.quizActionButton,
-            answerVisible && styles.quizActionButtonDisabled,
-            pressed && !answerVisible && styles.vowelButtonPressed,
+            pressed && styles.vowelButtonPressed,
           ]}
         >
-          <Text style={styles.quizActionText}>Show</Text>
+          <Text style={styles.quizActionText}>{answerVisible ? 'Retry' : 'Reveal'}</Text>
         </Pressable>
         <Pressable
           accessibilityRole="button"
@@ -123,9 +123,6 @@ const baseStyles = StyleSheet.create({
     backgroundColor: '#DDE8DD',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  quizActionButtonDisabled: {
-    backgroundColor: '#ECEDE8',
   },
   quizActionText: {
     color: '#394A3F',

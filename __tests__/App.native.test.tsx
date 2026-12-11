@@ -1,7 +1,7 @@
 // Runtime validation coverage for drawing, templates, and orientation behavior.
-import { fireEvent, render, waitFor, within } from '@testing-library/react-native';
+import { act, fireEvent, render, waitFor, within } from '@testing-library/react-native';
 import { Dimensions, StyleSheet } from 'react-native';
-import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -161,7 +161,7 @@ describe('drawing canvas', () => {
     }
   });
 
-  it('fits the complete Virāma kh outline on phone and tablet canvases', async () => {
+  it('fits the complete Virāma kh outline and keeps ink aligned with its mark on resize', async () => {
     const { getByLabelText } = await render(<App />);
     await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
     await fireEvent.press(getByLabelText('Virāma'));
@@ -169,7 +169,7 @@ describe('drawing canvas', () => {
     await fireEvent.press(getByLabelText('kh, ख्'));
 
     const canvas = getByLabelText('Drawing canvas');
-    for (const [width, height] of [[280, 640], [640, 280], [768, 900], [1100, 480]]) {
+    for (const [index, [width, height]] of [[280, 640], [640, 280], [768, 900], [1100, 480]].entries()) {
       await fireEvent(canvas, 'layout', {
         nativeEvent: { layout: { width, height, x: 0, y: 0 } },
       });
@@ -194,9 +194,26 @@ describe('drawing canvas', () => {
         expect(Math.max(...xs)).toBeLessThan(viewBoxWidth);
         expect(Math.min(...ys)).toBeGreaterThan(0);
         expect(Math.max(...ys)).toBeLessThan(viewBoxHeight);
-        return { top: Math.min(...ys), bottom: Math.max(...ys) };
+        return {
+          centerX: (Math.min(...xs) + Math.max(...xs)) / 2,
+          top: Math.min(...ys),
+          bottom: Math.max(...ys),
+        };
       });
-      expect(bounds[bounds.length - 1].top).toBeGreaterThan(bounds[0].bottom);
+      const mark = bounds[bounds.length - 1];
+      expect(mark.top).toBeGreaterThan(bounds[0].bottom);
+      const markX = left + outline.props.width * mark.centerX / viewBoxWidth;
+      const markY = top + outline.props.height * (mark.top + mark.bottom) / 2 / viewBoxHeight;
+      if (index === 0) {
+        await fireEvent(canvas, 'responderGrant', {
+          nativeEvent: { locationX: markX, locationY: markY, touches: [] },
+        });
+        await fireEvent(canvas, 'responderRelease');
+      }
+
+      const ink = within(canvas).getByTestId('svg-shape');
+      expect(ink.props.cx).toBeCloseTo(markX);
+      expect(ink.props.cy).toBeCloseTo(markY);
     }
   });
 
@@ -682,6 +699,20 @@ describe('template picker', () => {
   });
 
   describe('Devanāgarī quiz', () => {
+    const originalWindow = Dimensions.get('window');
+    const originalScreen = Dimensions.get('screen');
+    const setViewport = (width: number, height: number) =>
+      act(() => {
+        const window = { ...originalWindow, width, height };
+        Dimensions.set({ window, screen: window });
+      });
+
+    afterEach(async () => {
+      await act(() => {
+        Dimensions.set({ window: originalWindow, screen: originalScreen });
+      });
+    });
+
     it('chooses alphabet characters without immediately repeating the previous prompt', () => {
       const first = getNextQuizCharacter(undefined, () => 0);
       const next = getNextQuizCharacter(first.id, () => 0);
@@ -724,44 +755,90 @@ describe('template picker', () => {
         random.mockRestore();
       }
       expect(queryByTestId('vector-template-guide')).toBeNull();
-      await fireEvent.press(getByLabelText('Show answer'));
+      await fireEvent.press(getByLabelText('Reveal answer'));
       const quizOutline = getByTestId('vector-template-guide');
       expect(within(quizOutline).getByTestId('svg-root').props.d).toBe(practicePath);
       expect(quizOutline.props.viewBox).toBe(practiceOutline.props.viewBox);
     });
 
-    it('hides the answer until Show is pressed and clears the canvas for the next prompt', async () => {
-      const { getByLabelText, getAllByText, getByTestId, queryByText } = await render(<App />);
+    it.each([
+      { width: 300, height: 500 },
+      { width: 760, height: 1100 },
+    ])('preserves a revealed attempt through rotation on a $width-wide canvas', async ({ width, height }) => {
+      await setViewport(width, height);
+      const { getByLabelText, getByRole, getByTestId, getAllByTestId, queryByTestId } = await render(<App />);
       await fireEvent.press(getByLabelText('Quiz mode'));
+      await fireEvent.press(getByLabelText('Ink and pen settings'));
+      await fireEvent.press(getByLabelText('Blue ink'));
+      await fireEvent(getByLabelText('Pen thickness'), 'valueChange', 2);
+      await fireEvent.press(getByLabelText('Done'));
 
-      const prompt = getByLabelText(/^Quiz prompt:/).props.accessibilityLabel as string;
-      expect(prompt).toMatch(/^Quiz prompt: /);
-      expect(getByTestId('quiz-prompt-layer')).toBeTruthy();
-      expect(StyleSheet.flatten(getByTestId('quiz-prompt').props.style).fontSize).toBe(34);
-      expect(queryByText(/[\u0900-\u097f]/)).toBeNull();
-      expect(queryByText('Check')).toBeNull();
-      expect(queryByText(/Looks (most like|more like)/)).toBeNull();
+      const prompt = getByLabelText(/^Quiz prompt:/).props.accessibilityLabel;
       const canvas = getByLabelText('Drawing canvas');
-      await fireEvent(canvas, 'layout', {
-        nativeEvent: { layout: { width: 300, height: 500, x: 0, y: 0 } },
-      });
+      const resize = (width: number, height: number) =>
+        fireEvent(canvas, 'layout', { nativeEvent: { layout: { width, height } } });
+      const draw = async () => {
+        await fireEvent(canvas, 'responderGrant', {
+          nativeEvent: { locationX: width / 2, locationY: height * 0.6, touches: [] },
+        });
+        await fireEvent(canvas, 'responderRelease');
+      };
+      const ink = () => getAllByTestId('svg-shape')[0].props;
+      const guideHeight = () => getByTestId('vector-template-guide').props.height;
 
-      await fireEvent.press(getByLabelText('Show answer'));
-      expect(getByLabelText('Answer shown')).toBeTruthy();
-      expect(getAllByText(/[\u0900-\u097f]/).length).toBeGreaterThan(0);
+      await resize(width, height);
+      expect(queryByTestId('vector-template-guide')).toBeNull();
+      await draw();
+      const originalInk = ink();
 
-      await fireEvent(canvas, 'responderGrant', {
-        nativeEvent: { locationX: 40, locationY: 50, touches: [] },
-      });
-      await fireEvent(canvas, 'responderRelease');
-      expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(false);
+      await fireEvent.press(getByLabelText('Reveal answer'));
+      expect(getByLabelText('Devanāgarī answer')).toBeTruthy();
+      expect(ink()).toMatchObject({ cx: originalInk.cx, cy: originalInk.cy, fill: originalInk.fill });
+      const portraitGuideHeight = guideHeight();
 
-      await fireEvent.press(getByLabelText('Next quiz question'));
-      expect(queryByText('Choose a template to trace')).toBeNull();
-      expect(getByLabelText('Show answer')).toBeTruthy();
+      await fireEvent.press(getByRole('button', { name: 'Eraser' }));
+      await setViewport(height, width);
+      await resize(height, width);
+      expect(getByRole('button', { name: 'Eraser' }).props.accessibilityState.selected).toBe(true);
+      expect(StyleSheet.flatten(getByTestId('quiz-prompt-layer').props.style).minHeight).toBe(58);
+      expect(getByLabelText(/^Quiz prompt:/).props.accessibilityLabel).toBe(prompt);
+      expect(getByLabelText('Retry quiz question')).toBeTruthy();
+      expect(ink().cx).toBeCloseTo(height / 2);
+      expect((ink().cy - width / 2) / guideHeight()).toBeCloseTo(
+        (originalInk.cy - height / 2) / portraitGuideHeight,
+      );
+      expect(ink().fill).toBe('#4577A8');
+
+      if (height < 1000) {
+        const settings = getByLabelText('Ink and pen settings');
+        await fireEvent.press(settings);
+        expect(queryByTestId('ink-settings-modal')).toBeNull();
+        const dockedSettings = within(getByTestId('docked-ink-settings'));
+        expect(dockedSettings.getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
+        expect(dockedSettings.getByLabelText('Pen thickness').props.accessibilityValue.now).toBe(2);
+        expect(getByTestId('vector-template-guide')).toBeTruthy();
+        await fireEvent.press(settings);
+      } else {
+        expect(getByLabelText('Appearance settings')).toBeTruthy();
+        expect(getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
+        expect(getByLabelText('Pen thickness').props.accessibilityValue.now).toBe(2);
+      }
+
+      await fireEvent.press(getByLabelText('Retry quiz question'));
+      expect(getByLabelText(/^Quiz prompt:/).props.accessibilityLabel).toBe(prompt);
+      expect(queryByTestId('vector-template-guide')).toBeNull();
       expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
-      expect(queryByText('Check')).toBeNull();
+
+      await fireEvent.press(getByRole('button', { name: 'Pen' }));
+      await setViewport(width, height);
+      await resize(width, height);
+      await draw();
+      await fireEvent.press(getByLabelText('Reveal answer'));
+      await fireEvent.press(getByLabelText('Next quiz question'));
       expect(getByLabelText(/^Quiz prompt:/).props.accessibilityLabel).not.toBe(prompt);
+      expect(getByLabelText('Reveal answer')).toBeTruthy();
+      expect(queryByTestId('vector-template-guide')).toBeNull();
+      expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
     });
   });
 
