@@ -25,11 +25,12 @@ import {
   type AppTheme,
 } from './appearancePreferences';
 
-import { getActiveCharacterGroups, getCharacterTemplate, type CharacterSource } from './characterCatalog';
-import { useWritingQuiz, WritingQuizPrompt } from './WritingQuiz';
+import { type CharacterSource } from './characterCatalog';
+import { WritingQuizPrompt } from './WritingQuiz';
 import { FlashcardsScreen } from './FlashcardsScreen';
 import { CharacterPicker } from './CharacterPicker';
-import { TracerCanvas, type TracerGuide } from './TracerCanvas';
+import { TracerCanvas } from './TracerCanvas';
+import { useWritingAttempt, type WritingMode } from './useWritingAttempt';
 import { getThemeInkColor, getThemeStyles } from './themeStyles';
 
 const APP_THEMES: { value: AppTheme; label: string }[] = [
@@ -42,8 +43,6 @@ const WRITING_MODES = [
   { id: 'quiz', label: 'Quiz', accessibilityLabel: 'Quiz mode' },
   { id: 'flashcards', label: 'Flashcards', accessibilityLabel: 'Flashcards mode' },
 ] as const;
-
-type WritingMode = (typeof WRITING_MODES)[number]['id'];
 
 export default function App() {
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
@@ -61,39 +60,13 @@ export default function App() {
   const [appThemeError, setAppThemeError] = useState<string | null>(null);
   const appThemeChangedRef = useRef(false);
   const [showDrawingControls, setShowDrawingControls] = useState(false);
-  const [selectedTemplateId, setSelectedTemplateId] = useState<string | null>(null);
-  const [mode, setMode] = useState<WritingMode>('practice');
+  const writing = useWritingAttempt(showStrokeOrder);
+  const { mode, selection, selectedTemplate, strokeOrder, quiz } = writing;
   const isQuizMode = mode === 'quiz';
   const isFlashcardMode = mode === 'flashcards';
   const flashcardsRef = useRef<{ start: () => void }>(null);
-  const quiz = useWritingQuiz();
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
-  const [characterSource, setCharacterSource] = useState<CharacterSource>('alphabet');
-  const [selectedLesson, setSelectedLesson] = useState(0);
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
-  const activeCharacterGroups = getActiveCharacterGroups(characterSource, selectedLesson);
-  const activeCharacters = activeCharacterGroups.flatMap(({ characters }) => characters);
-  const selectedTemplate = selectedTemplateId === null
-    ? undefined
-    : getCharacterTemplate(selectedTemplateId);
-  const tracerRef = useRef<{ clear: () => void }>(null);
-  const clearCanvas = () => tracerRef.current?.clear();
-  const strokeOrder = mode === 'practice' ? selectedTemplate?.strokeOrder : undefined;
-  const guide: TracerGuide | null = isQuizMode
-    ? quiz.character && {
-        source: 'alphabet',
-        letter: quiz.character.letter,
-        vector: quiz.character.vector,
-        visible: quiz.answerVisible,
-      }
-    : selectedTemplate ? {
-        source: characterSource,
-        letter: selectedTemplate.letter,
-        transliteration: selectedTemplate.transliteration,
-        vector: selectedTemplate.vector,
-        strokeOrder: showStrokeOrder ? strokeOrder : undefined,
-        visible: true,
-      } : null;
   const selectedThicknessIndex = PEN_THICKNESSES.findIndex(({ width }) => width === penWidth);
   const effectiveInkColor = getThemeInkColor(inkColor, isDarkMode);
 
@@ -199,51 +172,17 @@ export default function App() {
   };
 
   const enterMode = (nextMode: WritingMode) => {
-    if (nextMode === mode) return;
-    clearCanvas();
-    if (nextMode === 'quiz') quiz.start();
-    if (nextMode === 'flashcards') {
+    if (writing.enterMode(nextMode) && nextMode === 'flashcards') {
       setShowDrawingControls(false);
       flashcardsRef.current?.start();
     }
-    setMode(nextMode);
-  };
-
-  const selectGuideCharacter = (source: CharacterSource, lesson: number, id: string) => {
-    clearCanvas();
-    setCharacterSource(source);
-    setSelectedLesson(lesson);
-    setSelectedTemplateId(id);
   };
 
   const chooseGuideCharacter = (source: CharacterSource, lesson: number, id: string) => {
-    if (id !== selectedTemplateId) {
-      selectGuideCharacter(source, lesson, id);
-    }
+    writing.selectTemplate(source, lesson, id);
     setCharacterPickerVisible(false);
   };
 
-  const changeGuideBySwipe = (direction: 1 | -1) => {
-    const currentIndex = activeCharacters.findIndex(({ id }) => id === selectedTemplateId);
-    const nextIndex =
-      currentIndex === -1
-        ? direction === 1
-          ? 0
-          : activeCharacters.length - 1
-        : (currentIndex + direction + activeCharacters.length) % activeCharacters.length;
-    const nextTemplate = activeCharacters[nextIndex];
-    if (nextTemplate && nextTemplate.id !== selectedTemplateId) {
-      selectGuideCharacter(characterSource, selectedLesson, nextTemplate.id);
-    }
-  };
-
-  const moveQuiz = (direction: 1 | -1) => {
-    if (direction === -1 && !quiz.canGoBack) return;
-    quiz.move(direction);
-    clearCanvas();
-  };
-
-  const swipeBetweenCharacters = isQuizMode ? moveQuiz : selectedTemplate ? changeGuideBySwipe : undefined;
   const showInlineInkControls = isLandscape && windowWidth >= 1000;
   const dockInkSettings = isQuizMode && isLandscape && !showInlineInkControls;
   const inkControls = (
@@ -526,9 +465,9 @@ export default function App() {
 
           <CharacterPicker
             visible={isCharacterPickerVisible}
-            characterSource={characterSource}
-            selectedLesson={selectedLesson}
-            selectedTemplateId={selectedTemplateId}
+            characterSource={selection.source}
+            selectedLesson={selection.lesson}
+            selectedTemplateId={selection.id}
             onClose={() => setCharacterPickerVisible(false)}
             onSelect={chooseGuideCharacter}
             isDarkMode={isDarkMode}
@@ -609,23 +548,20 @@ export default function App() {
                     character={quiz.character}
                     answerVisible={quiz.answerVisible}
                     onReveal={quiz.reveal}
-                    onRetry={() => {
-                      quiz.retry();
-                      clearCanvas();
-                    }}
-                    onNext={() => moveQuiz(1)}
+                    onRetry={quiz.retry}
+                    onNext={quiz.next}
                     isLandscape={isLandscape}
                     isDarkMode={isDarkMode}
                   />
                 )}
                 <TracerCanvas
-                  ref={tracerRef}
-                  guide={guide}
+                  attemptId={writing.attemptId}
+                  guide={writing.guide}
                   inkColor={inkColor}
                   penWidth={penWidth}
                   viewport={{ width: windowWidth, height: windowHeight }}
                   isDarkMode={isDarkMode}
-                  onSwipe={swipeBetweenCharacters}
+                  onSwipe={writing.onSwipe}
                 />
               </>
             )}

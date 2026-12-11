@@ -1,4 +1,4 @@
-import { Fragment, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
+import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { type CharacterSource, type CharacterTemplate } from './characterCatalog';
@@ -112,7 +112,7 @@ export type TracerGuide = {
 };
 
 type TracerCanvasProps = {
-  ref: Ref<{ clear: () => void }>;
+  attemptId: number;
   guide: TracerGuide | null;
   inkColor: string;
   penWidth: number;
@@ -122,13 +122,18 @@ type TracerCanvasProps = {
 };
 
 export function TracerCanvas({
-  ref, guide, inkColor, penWidth, viewport, isDarkMode, onSwipe,
+  attemptId, guide, inkColor, penWidth, viewport, isDarkMode, onSwipe,
 }: TracerCanvasProps) {
   const { width: windowWidth, height: windowHeight } = viewport;
   const isLandscape = windowWidth > windowHeight;
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const [tool, setTool] = useState<'pen' | 'eraser'>('pen');
   const [strokes, setStrokes] = useState<Stroke[]>([]);
+  const [drawingAttemptId, setDrawingAttemptId] = useState(attemptId);
+  if (drawingAttemptId !== attemptId) {
+    setDrawingAttemptId(attemptId);
+    setStrokes([]);
+  }
   const strokesRef = useRef<Stroke[]>([]);
   const nextStrokeId = useRef(0);
   const [canvasSize, setCanvasSize] = useState<CanvasSize>({ width: 0, height: 0 });
@@ -251,7 +256,10 @@ export function TracerCanvas({
     gestures.cancel();
   };
 
-  useImperativeHandle(ref, () => ({ clear: clearCanvas }));
+  useLayoutEffect(() => {
+    strokesRef.current = [];
+    gestures.cancel();
+  }, [attemptId, gestures]);
 
   return (
     <>

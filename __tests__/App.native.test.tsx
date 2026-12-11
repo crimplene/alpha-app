@@ -289,6 +289,22 @@ describe('drawing canvas', () => {
     expect(stroke.props.cy).toBeCloseTo(180 + after / 4);
   });
 
+  it('cancels a pending pen gesture on a new attempt and preserves the selected tool', async () => {
+    const { getByLabelText, getByRole } = await render(<App />);
+    const canvas = getByLabelText('Drawing canvas');
+    await fireEvent(canvas, 'responderGrant', {
+      nativeEvent: { locationX: 30, locationY: 40, touches: [] },
+    });
+
+    await fireEvent.press(getByLabelText('Quiz mode'));
+    await fireEvent(canvas, 'responderRelease');
+    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
+
+    await fireEvent.press(getByRole('button', { name: 'Eraser' }));
+    await fireEvent.press(getByLabelText('Practice mode'));
+    expect(getByRole('button', { name: 'Eraser' }).props.accessibilityState.selected).toBe(true);
+  });
+
   it('switches from Practice to Quiz immediately and clears the previous drawing', async () => {
     const { getByLabelText, queryByText } = await render(<App />);
     await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
