@@ -237,6 +237,13 @@ export default function App() {
     }
   };
 
+  const moveQuiz = (direction: 1 | -1) => {
+    if (direction === -1 && !quiz.canGoBack) return;
+    quiz.move(direction);
+    clearCanvas();
+  };
+
+  const swipeBetweenCharacters = isQuizMode ? moveQuiz : selectedTemplate ? changeGuideBySwipe : undefined;
   const showInlineInkControls = isLandscape && windowWidth >= 1000;
   const dockInkSettings = isQuizMode && isLandscape && !showInlineInkControls;
   const inkControls = (
@@ -606,10 +613,7 @@ export default function App() {
                       quiz.retry();
                       clearCanvas();
                     }}
-                    onNext={() => {
-                      quiz.next();
-                      clearCanvas();
-                    }}
+                    onNext={() => moveQuiz(1)}
                     isLandscape={isLandscape}
                     isDarkMode={isDarkMode}
                   />
@@ -621,7 +625,7 @@ export default function App() {
                   penWidth={penWidth}
                   viewport={{ width: windowWidth, height: windowHeight }}
                   isDarkMode={isDarkMode}
-                  onSwipe={!isQuizMode && selectedTemplate ? changeGuideBySwipe : undefined}
+                  onSwipe={swipeBetweenCharacters}
                 />
               </>
             )}

@@ -130,7 +130,8 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { vector: VectorGuide
   },
 ];
 
-export const FLASHCARD_CHARACTERS = CHARACTER_GROUPS.flatMap(({ characters }) => characters);
+export const ALPHABET_CHARACTERS = CHARACTER_GROUPS.flatMap(({ characters }) => characters);
+export const FLASHCARD_CHARACTERS = ALPHABET_CHARACTERS;
 
 const MATRA_GROUPS: CharacterGroup[] = [
   {

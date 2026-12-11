@@ -1,13 +1,17 @@
 import { FLASHCARD_CHARACTERS, type CharacterTemplate } from './characterCatalog';
 import { getDueFlashcardCharacters, type FlashcardStats } from './flashcardStats';
 
-export const getNextQuizCharacter = (
+export const chooseDifferentCharacter = <Character extends CharacterTemplate>(
+  characters: readonly Character[],
   currentId?: string,
   random: () => number = Math.random,
 ) => {
-  const options = FLASHCARD_CHARACTERS.filter(({ id }) => id !== currentId);
+  const options = characters.filter(({ id }) => id !== currentId);
   return options[Math.floor(random() * options.length)];
 };
+
+export const getNextFlashcardCharacter = (currentId?: string, random = Math.random) =>
+  chooseDifferentCharacter(FLASHCARD_CHARACTERS, currentId, random);
 
 export const getNextReviewCharacter = (
   stats: FlashcardStats,

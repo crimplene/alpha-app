@@ -1,23 +1,43 @@
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { type CharacterTemplate } from './characterCatalog';
-import { getNextQuizCharacter } from './characterQuestions';
+import { ALPHABET_CHARACTERS, type CharacterTemplate } from './characterCatalog';
+import { chooseDifferentCharacter } from './characterQuestions';
 import { getThemeStyles } from './themeStyles';
 
+export const getNextQuizCharacter = (currentId?: string, random = Math.random) =>
+  chooseDifferentCharacter(ALPHABET_CHARACTERS, currentId, random);
+
+type QuizSession = {
+  prompts: ReturnType<typeof getNextQuizCharacter>[];
+  index: number;
+  answerVisible: boolean;
+};
+
 export function useWritingQuiz() {
-  const [character, setCharacter] = useState<ReturnType<typeof getNextQuizCharacter> | null>(null);
-  const [answerVisible, setAnswerVisible] = useState(false);
+  const [session, setSession] = useState<QuizSession | null>(null);
+
+  const setAnswerVisible = (answerVisible: boolean) =>
+    setSession((current) => current && { ...current, answerVisible });
 
   return {
-    character,
-    answerVisible,
+    character: session?.prompts[session.index] ?? null,
+    answerVisible: session?.answerVisible ?? false,
+    canGoBack: (session?.index ?? 0) > 0,
     start: () => {
-      setCharacter(getNextQuizCharacter());
-      setAnswerVisible(false);
+      setSession({ prompts: [getNextQuizCharacter()], index: 0, answerVisible: false });
     },
-    next: () => {
-      setCharacter((previous) => getNextQuizCharacter(previous?.id));
-      setAnswerVisible(false);
+    move: (direction: 1 | -1) => {
+      const roll = direction === 1 ? Math.random() : 0;
+      setSession((current) => {
+        if (!current) return current;
+        const index = current.index + direction;
+        if (index < 0) return current;
+
+        const prompts = index === current.prompts.length
+          ? [...current.prompts, getNextQuizCharacter(current.prompts[current.index].id, () => roll)]
+          : current.prompts;
+        return { prompts, index, answerVisible: false };
+      });
     },
     reveal: () => setAnswerVisible(true),
     retry: () => setAnswerVisible(false),

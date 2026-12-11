@@ -265,7 +265,9 @@ export function TracerCanvas({
         onResponderRelease={() => applyGesture(gestures.release())}
         onResponderTerminate={gestures.cancel}
         accessibilityLabel="Drawing canvas"
-        accessibilityHint="Use one finger to draw. With a template selected, use two fingers to swipe to another template."
+        accessibilityHint={onSwipe
+          ? 'Use one finger to draw or erase. Swipe with two fingers to move between characters.'
+          : 'Use one finger to draw or erase.'}
       >
         {guide?.visible && vectorGuideTemplate && vectorGuideBounds && (
           <Svg

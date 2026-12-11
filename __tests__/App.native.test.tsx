@@ -7,7 +7,8 @@ import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import App from '../App';
 import { getGuideFontSize } from '../TracerCanvas';
-import { getFlashcardOptions, getNextQuizCharacter, getNextReviewCharacter } from '../characterQuestions';
+import { getFlashcardOptions, getNextFlashcardCharacter, getNextReviewCharacter } from '../characterQuestions';
+import { getNextQuizCharacter } from '../WritingQuiz';
 import { getScaledPenWidth, loadDrawingPreferences } from '../drawingPreferences';
 import {
   getDueFlashcardCharacters,
@@ -17,7 +18,7 @@ import {
   saveFlashcardStats,
 } from '../flashcardStats';
 import { loadAppTheme, saveAppTheme } from '../appearancePreferences';
-import { CHARACTER_SOURCES, FLASHCARD_CHARACTERS, getActiveCharacterGroups, getCharacterTemplate, getLessonGroups } from '../characterCatalog';
+import { ALPHABET_CHARACTERS, CHARACTER_SOURCES, getActiveCharacterGroups, getCharacterTemplate, getLessonGroups } from '../characterCatalog';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -455,7 +456,7 @@ describe('flashcards', () => {
   });
 
   it('creates three distinct choices with exactly one correct answer', () => {
-    const target = getNextQuizCharacter(undefined, () => 0);
+    const target = getNextFlashcardCharacter(undefined, () => 0);
     const options = getFlashcardOptions(target, () => 0);
 
     expect(options).toHaveLength(3);
@@ -614,7 +615,7 @@ describe('flashcards', () => {
     await fireEvent.press(getByLabelText('Flashcards mode'));
     deterministicRandom.mockRestore();
 
-    const firstTarget = getNextQuizCharacter(undefined, () => 0);
+    const firstTarget = getNextFlashcardCharacter(undefined, () => 0);
     await waitFor(() => {
       expect(getByTestId('flashcard-screen')).toBeTruthy();
       expect(getAllByLabelText(/^Flashcard option /)).toHaveLength(3);
@@ -636,7 +637,7 @@ describe('flashcards', () => {
     ).toBe(true);
     expect(getByLabelText('Next flashcard')).toBeTruthy();
 
-    const secondTarget = getNextQuizCharacter(firstTarget.id, () => 0);
+    const secondTarget = getNextFlashcardCharacter(firstTarget.id, () => 0);
     const nextRandom = jest.spyOn(Math, 'random').mockReturnValue(0);
     await fireEvent.press(getByLabelText('Next flashcard'));
     nextRandom.mockRestore();
@@ -771,7 +772,7 @@ describe('template picker', () => {
     });
 
     it('provides a fixed vector guide for every quiz character', () => {
-      const templateCount = FLASHCARD_CHARACTERS.length;
+      const templateCount = ALPHABET_CHARACTERS.length;
       for (let index = 0; index < templateCount; index += 1) {
         const character = getNextQuizCharacter(
           undefined,
@@ -806,6 +807,60 @@ describe('template picker', () => {
       const quizOutline = getByTestId('vector-template-guide');
       expect(within(quizOutline).getByTestId('svg-root').props.d).toBe(practicePath);
       expect(quizOutline.props.viewBox).toBe(practiceOutline.props.viewBox);
+    });
+
+    it('shares prompt history between Next and two-finger swipes', async () => {
+      const { getByLabelText, queryByLabelText } = await render(<App />);
+      await fireEvent.press(getByLabelText('Quiz mode'));
+      const canvas = getByLabelText('Drawing canvas');
+      const prompt = () => getByLabelText(/^Quiz prompt:/).props.accessibilityLabel;
+      const clearDrawing = () => getByLabelText('Clear drawing').props.accessibilityState.disabled;
+      const touches = (pageX: number) => [
+        { identifier: 0, pageX, pageY: 50 },
+        { identifier: 1, pageX: pageX + 10, pageY: 60 },
+      ];
+      const swipe = async (direction: 'left' | 'right') => {
+        await fireEvent(canvas, 'responderGrant', {
+          nativeEvent: { locationX: 150, locationY: 50, touches: touches(150) },
+        });
+        await fireEvent(canvas, 'responderStart', { nativeEvent: { touches: touches(150) } });
+        const endX = direction === 'left' ? 50 : 250;
+        await fireEvent(canvas, 'responderMove', { nativeEvent: { touches: touches(endX) } });
+        await fireEvent(canvas, 'responderRelease');
+      };
+
+      const first = prompt();
+      await fireEvent(canvas, 'responderGrant', {
+        nativeEvent: { locationX: 40, locationY: 50, touches: [] },
+      });
+      await fireEvent(canvas, 'responderRelease');
+      await fireEvent.press(getByLabelText('Reveal answer'));
+
+      await swipe('right');
+      expect(prompt()).toBe(first);
+      expect(clearDrawing()).toBe(false);
+      expect(getByLabelText('Devanāgarī answer')).toBeTruthy();
+
+      await swipe('left');
+      const second = prompt();
+      expect(second).not.toBe(first);
+      expect(clearDrawing()).toBe(true);
+      expect(queryByLabelText('Devanāgarī answer')).toBeNull();
+
+      await fireEvent.press(getByLabelText('Next quiz question'));
+      const third = prompt();
+      expect(third).not.toBe(second);
+
+      await swipe('right');
+      expect(prompt()).toBe(second);
+      await swipe('right');
+      expect(prompt()).toBe(first);
+
+      await fireEvent.press(getByLabelText('Next quiz question'));
+      expect(prompt()).toBe(second);
+      await swipe('left');
+      expect(prompt()).toBe(third);
+      expect(clearDrawing()).toBe(true);
     });
 
     it('closes docked ink settings when switching from Quiz to Flashcards', async () => {

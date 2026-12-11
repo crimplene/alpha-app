@@ -1,7 +1,7 @@
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { FLASHCARD_CHARACTERS, type CharacterTemplate } from './characterCatalog';
-import { getFlashcardOptions, getNextQuizCharacter, getNextReviewCharacter } from './characterQuestions';
+import { getFlashcardOptions, getNextFlashcardCharacter, getNextReviewCharacter } from './characterQuestions';
 import { getThemeStyles } from './themeStyles';
 import {
   getDueFlashcardCharacters,
@@ -88,7 +88,7 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
       ? getNextReviewCharacter(flashcardStats, undefined, now)
       : null;
     const nextMode: FlashcardPracticeMode = firstReviewCharacter ? 'review' : 'mixed';
-    const firstCharacter = firstReviewCharacter ?? getNextQuizCharacter();
+    const firstCharacter = firstReviewCharacter ?? getNextFlashcardCharacter();
     setFlashcardReviewNow(now.getTime());
     setFlashcardPracticeMode(nextMode);
     setFlashcardReviewComplete(false);
@@ -113,7 +113,7 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
     const reviewComplete =
       flashcardPracticeMode === 'review' && nextReviewCharacter === null;
     const nextCharacter =
-      nextReviewCharacter ?? getNextQuizCharacter(flashcardCharacter.id);
+      nextReviewCharacter ?? getNextFlashcardCharacter(flashcardCharacter.id);
     if (reviewComplete) {
       setFlashcardPracticeMode('mixed');
       setFlashcardReviewComplete(true);
@@ -132,7 +132,7 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
     const nextCharacter =
       mode === 'review'
         ? getNextReviewCharacter(flashcardStats, undefined, now)
-        : getNextQuizCharacter(flashcardCharacter?.id);
+        : getNextFlashcardCharacter(flashcardCharacter?.id);
     if (!nextCharacter) return;
 
     setFlashcardReviewNow(now.getTime());
