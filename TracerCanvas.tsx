@@ -1,14 +1,11 @@
 import { Fragment, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
-import { Pressable, StyleSheet, Text, View, type GestureResponderEvent, type LayoutChangeEvent } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { type CharacterSource, type CharacterTemplate, type VectorGuide } from './characterCatalog';
 import { getScaledPenWidth } from './drawingPreferences';
 import { getThemeInkColor, getThemeStyles } from './themeStyles';
 
-type Point = {
-  x: number;
-  y: number;
-};
+import { createTracerGestures, type Point, type TracerGestureAction } from './tracerGestures';
 
 type CanvasSize = {
   width: number;
@@ -23,8 +20,6 @@ type Stroke = {
 };
 
 const DRAW_POINT_SPACING = 3;
-const TEMPLATE_SWIPE_DISTANCE = 72;
-const DRAW_GESTURE_DISTANCE = 6;
 
 const countDevanagariClusters = (text: string) => {
   let count = 0;
@@ -93,16 +88,6 @@ const getVectorGuideBounds = (
   };
 };
 
-const getTouchCenter = (event: GestureResponderEvent): Point | null => {
-  const { touches } = event.nativeEvent;
-  if (touches.length < 2) return null;
-
-  return {
-    x: touches.reduce((total, touch) => total + touch.pageX, 0) / touches.length,
-    y: touches.reduce((total, touch) => total + touch.pageY, 0) / touches.length,
-  };
-};
-
 const interpolatePoints = (start: Point, end: Point, spacing: number): Point[] => {
   const distance = Math.hypot(end.x - start.x, end.y - start.y);
   const steps = Math.max(1, Math.ceil(distance / spacing));
@@ -147,11 +132,7 @@ export function TracerCanvas({
   const nextStrokeId = useRef(0);
   const [canvasSize, setCanvasSize] = useState<CanvasSize>({ width: 0, height: 0 });
   const canvasSizeRef = useRef(canvasSize);
-  const lastTouchRef = useRef<Point | null>(null);
-  const gestureStartRef = useRef<Point | null>(null);
-  const gestureModeRef = useRef<
-    'pending' | 'draw' | 'navigate' | 'navigated' | null
-  >(null);
+  const [gestures] = useState(createTracerGestures);
 
   const vectorGuideTemplate = guide?.vector;
   const vectorGuideBounds = vectorGuideTemplate
@@ -190,33 +171,10 @@ export function TracerCanvas({
         strokesRef.current = nextStrokes;
         setStrokes(nextStrokes);
       }
-      resetGesture();
+      gestures.cancel();
     }
     canvasSizeRef.current = nextSize;
     setCanvasSize(nextSize);
-  };
-
-  const startDrawing = (event: GestureResponderEvent) => {
-    const { locationX, locationY } = event.nativeEvent;
-    const point = { x: locationX, y: locationY };
-    gestureStartRef.current = point;
-    lastTouchRef.current = point;
-    gestureModeRef.current = 'pending';
-  };
-
-  const startTwoFingerNavigation = (event: GestureResponderEvent) => {
-    const center = getTouchCenter(event);
-    if (
-      !center ||
-      !onSwipe ||
-      gestureModeRef.current !== 'pending'
-    ) {
-      return;
-    }
-
-    gestureStartRef.current = center;
-    lastTouchRef.current = null;
-    gestureModeRef.current = 'navigate';
   };
 
   const beginStroke = (point: Point) => {
@@ -252,47 +210,21 @@ export function TracerCanvas({
     }
   };
 
-  const continueDrawing = (event: GestureResponderEvent) => {
-    const mode = gestureModeRef.current;
-    const gestureStart = gestureStartRef.current;
-    if (!mode || !gestureStart || mode === 'navigated') return;
-
-    if (mode === 'navigate') {
-      const center = getTouchCenter(event);
-      if (!center) return;
-
-      const deltaX = center.x - gestureStart.x;
-      const deltaY = center.y - gestureStart.y;
-      if (
-        Math.abs(deltaX) >= TEMPLATE_SWIPE_DISTANCE &&
-        Math.abs(deltaX) > Math.abs(deltaY) * 1.5
-      ) {
-        gestureModeRef.current = 'navigated';
-        onSwipe?.(deltaX < 0 ? 1 : -1);
-      }
+  const applyGesture = (action: TracerGestureAction | undefined) => {
+    if (!action) return;
+    if (action.type === 'swipe') {
+      onSwipe?.(action.direction);
       return;
     }
 
-    const previousPoint = lastTouchRef.current;
-    if (!previousPoint) return;
-
-    const point = { x: event.nativeEvent.locationX, y: event.nativeEvent.locationY };
-
-    if (mode === 'pending') {
-      const deltaX = point.x - gestureStart.x;
-      const deltaY = point.y - gestureStart.y;
-
-      if (Math.hypot(deltaX, deltaY) < DRAW_GESTURE_DISTANCE) return;
-
-      gestureModeRef.current = 'draw';
-      if (tool === 'pen') beginStroke(gestureStart);
-    }
-
+    const { from, to, startsStroke } = action;
     if (tool === 'eraser') {
-      eraseStrokes(previousPoint, point);
-      lastTouchRef.current = point;
+      eraseStrokes(from, to);
       return;
     }
+
+    if (startsStroke) beginStroke(from);
+    if (from.x === to.x && from.y === to.y) return;
 
     const currentStrokes = strokesRef.current;
     const currentStroke = currentStrokes[currentStrokes.length - 1];
@@ -304,36 +236,18 @@ export function TracerCanvas({
         ...currentStroke,
         points: [
           ...currentStroke.points,
-          ...interpolatePoints(previousPoint, point, DRAW_POINT_SPACING),
+          ...interpolatePoints(from, to, DRAW_POINT_SPACING),
         ],
       },
     ];
     strokesRef.current = nextStrokes;
     setStrokes(nextStrokes);
-    lastTouchRef.current = point;
   };
 
   const clearCanvas = () => {
     strokesRef.current = [];
     setStrokes([]);
-    resetGesture();
-  };
-
-  const stopDrawing = () => {
-    if (gestureModeRef.current === 'pending' && gestureStartRef.current) {
-      if (tool === 'eraser') {
-        eraseStrokes(gestureStartRef.current, gestureStartRef.current);
-      } else {
-        beginStroke(gestureStartRef.current);
-      }
-    }
-    resetGesture();
-  };
-
-  const resetGesture = () => {
-    gestureModeRef.current = null;
-    gestureStartRef.current = null;
-    lastTouchRef.current = null;
+    gestures.cancel();
   };
 
   useImperativeHandle(ref, () => ({ clear: clearCanvas }));
@@ -344,11 +258,11 @@ export function TracerCanvas({
         style={[styles.canvas, isLandscape && styles.landscapeCanvas]}
         onLayout={resizeCanvas}
         onStartShouldSetResponder={() => true}
-        onResponderGrant={startDrawing}
-        onResponderStart={startTwoFingerNavigation}
-        onResponderMove={continueDrawing}
-        onResponderRelease={stopDrawing}
-        onResponderTerminate={resetGesture}
+        onResponderGrant={({ nativeEvent }) => gestures.grant(nativeEvent, canvasSizeRef.current)}
+        onResponderStart={({ nativeEvent }) => gestures.start(nativeEvent.touches, Boolean(onSwipe))}
+        onResponderMove={({ nativeEvent }) => applyGesture(gestures.move(nativeEvent, canvasSizeRef.current))}
+        onResponderRelease={() => applyGesture(gestures.release())}
+        onResponderTerminate={gestures.cancel}
         accessibilityLabel="Drawing canvas"
         accessibilityHint="Use one finger to draw. With a template selected, use two fingers to swipe to another template."
       >
@@ -441,7 +355,7 @@ export function TracerCanvas({
               )}
             </View>
           )}
-        <Svg style={StyleSheet.absoluteFill}>
+        <Svg pointerEvents="none" style={StyleSheet.absoluteFill}>
           {strokes.map((stroke) => {
               const points = stroke.points;
               const strokeColor = getThemeInkColor(stroke.color, isDarkMode);

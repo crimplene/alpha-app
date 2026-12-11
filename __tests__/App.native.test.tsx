@@ -217,6 +217,54 @@ describe('drawing canvas', () => {
     }
   });
 
+  it.each(CHARACTER_SOURCES.virama.groups.flatMap(({ characters }) => characters))(
+    'fits the complete $letter guide on phone and tablet canvases',
+    async ({ letter, transliteration, vector }) => {
+      const { getByLabelText } = await render(<App />);
+      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText('Virāma'));
+      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText(`${transliteration}, ${letter}`));
+
+      const canvas = getByLabelText('Drawing canvas');
+      const layout = (width: number, height: number) =>
+        fireEvent(canvas, 'layout', { nativeEvent: { layout: { width, height } } });
+      const guide = () => within(canvas).getByTestId('vector-template-guide');
+
+      await layout(280, 640);
+      const outline = guide();
+      const [, , viewBoxWidth, viewBoxHeight] = outline.props.viewBox.split(' ').map(Number);
+      const path = within(outline).getByTestId('svg-root').props.d;
+      expect(path).toBe(vector?.path);
+      // The generated outlines use absolute M, L, Q, and Z commands and end with the mark.
+      const contours: string[] = path.match(/M[^M]+/g) ?? [];
+      expect(contours.length).toBeGreaterThan(1);
+      const bottomEdges = contours.map((contour) => {
+        const coordinates = (contour.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+        const xs = coordinates.filter((_, index) => index % 2 === 0);
+        const ys = coordinates.filter((_, index) => index % 2 === 1);
+        expect(Math.min(...xs)).toBeGreaterThan(0);
+        expect(Math.max(...xs)).toBeLessThan(viewBoxWidth);
+        expect(Math.min(...ys)).toBeGreaterThan(0);
+        expect(Math.max(...ys)).toBeLessThan(viewBoxHeight);
+        return Math.max(...ys);
+      });
+      const markBottom = bottomEdges.pop();
+      expect(markBottom).toBeGreaterThan(Math.max(...bottomEdges));
+
+      for (const [width, height] of [[280, 640], [640, 280], [768, 900], [1100, 480]]) {
+        await layout(width, height);
+        const { width: guideWidth, height: guideHeight, style } = guide().props;
+        const { left, top } = StyleSheet.flatten(style);
+        expect(left).toBeGreaterThan(0);
+        expect(top).toBeGreaterThan(0);
+        expect(left + guideWidth).toBeLessThan(width);
+        expect(top + guideHeight).toBeLessThan(height);
+        expect(guideWidth / guideHeight).toBeCloseTo(viewBoxWidth / viewBoxHeight);
+      }
+    },
+  );
+
   it('keeps ink at the same relative position on an alphabet guide after rotation', async () => {
     const { getByLabelText, getByTestId, getAllByTestId } = await render(<App />);
     await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
@@ -892,6 +940,43 @@ describe('template picker', () => {
     expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
   });
 
+  it('keeps pen coordinates stable when a move has a different local origin', async () => {
+    const { getByLabelText, getAllByTestId } = await render(<App />);
+    const canvas = getByLabelText('Drawing canvas');
+    await fireEvent(canvas, 'responderGrant', {
+      nativeEvent: { locationX: 30, locationY: 40, pageX: 130, pageY: 240, touches: [] },
+    });
+    await fireEvent(canvas, 'responderMove', {
+      nativeEvent: { locationX: 50, locationY: 300, pageX: 150, pageY: 240, touches: [] },
+    });
+    await fireEvent(canvas, 'responderRelease');
+
+    expect(getAllByTestId('svg-root').flatMap((node) => node.props.d ?? [])).toEqual([
+      expect.stringMatching(/L 50 40$/),
+    ]);
+  });
+
+  it('breaks ink continuity when a pen gesture exits and re-enters the canvas', async () => {
+    const { getByLabelText, getAllByTestId } = await render(<App />);
+    const canvas = getByLabelText('Drawing canvas');
+    await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 120, height: 140 } } });
+    const sample = (locationX: number, locationY: number) => ({
+      nativeEvent: { locationX, locationY, touches: [] },
+    });
+    await fireEvent(canvas, 'responderGrant', sample(30, 30));
+    await fireEvent(canvas, 'responderMove', sample(100, 30));
+    await fireEvent(canvas, 'responderMove', sample(130, 30));
+    await fireEvent(canvas, 'responderMove', sample(130, 100));
+    await fireEvent(canvas, 'responderMove', sample(100, 100));
+    await fireEvent(canvas, 'responderMove', sample(80, 100));
+    await fireEvent(canvas, 'responderRelease');
+
+    const paths = getAllByTestId('svg-root').flatMap((node) => node.props.d ?? []);
+    expect(paths).toHaveLength(2);
+    expect(paths[0]).toMatch(/L 120 30$/);
+    expect(paths[1]).toMatch(/^M 100 100.*L 80 100$/);
+  });
+
   it('swipes through a lesson and clears ink without prompting', async () => {
     const { getByLabelText, getByText, queryByText } = await render(<App />);
     await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
@@ -907,11 +992,15 @@ describe('template picker', () => {
 
     const canvas = getByLabelText('Drawing canvas');
     const swipe = async (pageX: number) => {
-      const touches = (x: number) => [{ pageX: x, pageY: 50 }, { pageX: x + 10, pageY: 60 }];
+      const touches = (x: number) => [
+        { identifier: 0, pageX: x, pageY: 50 },
+        { identifier: 1, pageX: x + 10, pageY: 60 },
+      ];
       await fireEvent(canvas, 'responderGrant', {
         nativeEvent: { locationX: 150, locationY: 50, touches: touches(150) },
       });
       await fireEvent(canvas, 'responderStart', { nativeEvent: { touches: touches(150) } });
+      await fireEvent(canvas, 'responderMove', { nativeEvent: { touches: touches(pageX) } });
       await fireEvent(canvas, 'responderMove', { nativeEvent: { touches: touches(pageX) } });
       await fireEvent(canvas, 'responderRelease');
     };
