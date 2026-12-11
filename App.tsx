@@ -1,12 +1,9 @@
 import { StatusBar } from 'expo-status-bar';
-import Slider from '@react-native-community/slider';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Modal,
   Pressable,
   ScrollView,
   StyleSheet,
-  Switch,
   Text,
   View,
   Image,
@@ -31,12 +28,8 @@ import { FlashcardsScreen } from './FlashcardsScreen';
 import { CharacterPicker } from './CharacterPicker';
 import { TracerCanvas } from './TracerCanvas';
 import { useWritingAttempt, type WritingMode } from './useWritingAttempt';
-import { getThemeInkColor, getThemeStyles } from './themeStyles';
-
-const APP_THEMES: { value: AppTheme; label: string }[] = [
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' },
-];
+import { getThemeStyles } from './themeStyles';
+import { DrawingSettings } from './DrawingSettings';
 
 const WRITING_MODES = [
   { id: 'practice', label: 'Practice', accessibilityLabel: 'Practice mode' },
@@ -59,7 +52,6 @@ export default function App() {
   const [appThemeReady, setAppThemeReady] = useState(false);
   const [appThemeError, setAppThemeError] = useState<string | null>(null);
   const appThemeChangedRef = useRef(false);
-  const [showDrawingControls, setShowDrawingControls] = useState(false);
   const writing = useWritingAttempt(showStrokeOrder);
   const { mode, selection, selectedTemplate, strokeOrder, quiz } = writing;
   const isQuizMode = mode === 'quiz';
@@ -67,8 +59,6 @@ export default function App() {
   const flashcardsRef = useRef<{ start: () => void }>(null);
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
-  const selectedThicknessIndex = PEN_THICKNESSES.findIndex(({ width }) => width === penWidth);
-  const effectiveInkColor = getThemeInkColor(inkColor, isDarkMode);
 
   useEffect(() => {
     let active = true;
@@ -171,9 +161,13 @@ export default function App() {
     setPenWidth(width);
   };
 
+  const updateStrokeOrder = (enabled: boolean) => {
+    strokeOrderChangedRef.current = true;
+    setShowStrokeOrder(enabled);
+  };
+
   const enterMode = (nextMode: WritingMode) => {
     if (writing.enterMode(nextMode) && nextMode === 'flashcards') {
-      setShowDrawingControls(false);
       flashcardsRef.current?.start();
     }
   };
@@ -182,131 +176,6 @@ export default function App() {
     writing.selectTemplate(source, lesson, id);
     setCharacterPickerVisible(false);
   };
-
-  const showInlineInkControls = isLandscape && windowWidth >= 1000;
-  const dockInkSettings = isQuizMode && isLandscape && !showInlineInkControls;
-  const inkControls = (
-    <>
-      <View style={styles.modalColorPicker}>
-        <Text style={styles.modalSectionTitle}>Ink</Text>
-        <View style={styles.modalColorOptions}>
-          {INK_COLORS.map((color) => {
-            const selected = inkColor === color.value;
-            const swatchColor = getThemeInkColor(color.value, isDarkMode);
-            return (
-              <Pressable
-                key={color.value}
-                accessibilityRole="radio"
-                accessibilityLabel={`${color.name} ink`}
-                accessibilityState={{ checked: selected }}
-                onPress={() => updateInkColor(color.value)}
-                style={({ pressed }) => [
-                  styles.modalColorOption,
-                  selected && styles.selectedColorOption,
-                  pressed && styles.colorOptionPressed,
-                ]}
-              >
-                <View
-                  style={[
-                    styles.modalColorSwatch,
-                  { backgroundColor: swatchColor },
-                  ]}
-                />
-              </Pressable>
-            );
-          })}
-        </View>
-      </View>
-
-      <View style={styles.modalThicknessPicker}>
-        <Text style={styles.modalSectionTitle}>Pen</Text>
-        <View style={styles.thicknessSliderArea}>
-          <Slider
-            accessibilityRole="adjustable"
-            accessibilityLabel="Pen thickness"
-            accessibilityHint="Swipe up or down to change between Fine, Medium, and Bold."
-            accessibilityValue={{
-              min: 0,
-              max: PEN_THICKNESSES.length - 1,
-              now: selectedThicknessIndex,
-              text: PEN_THICKNESSES[selectedThicknessIndex].label,
-            }}
-            minimumValue={0}
-            maximumValue={PEN_THICKNESSES.length - 1}
-            step={1}
-            value={selectedThicknessIndex}
-            onValueChange={(value) =>
-              updatePenWidth(PEN_THICKNESSES[Math.round(value)].width)
-            }
-            minimumTrackTintColor={isDarkMode ? '#8FAF96' : '#758B79'}
-            maximumTrackTintColor={isDarkMode ? '#48544B' : '#D8DDD5'}
-            thumbTintColor={isDarkMode ? '#A8C6AE' : '#526D5D'}
-            style={styles.thicknessSlider}
-          />
-          <View style={styles.thicknessLabels}>
-            {PEN_THICKNESSES.map(({ label, width }) => (
-              <Text
-                key={label}
-                style={[
-                  styles.thicknessLabel,
-                  penWidth === width && styles.activeThicknessLabel,
-                ]}
-              >
-                {label}
-              </Text>
-            ))}
-          </View>
-        </View>
-      </View>
-    </>
-  );
-
-  const inkSettingsContent = (
-    <View style={styles.inkSettingsContent}>
-      <View style={styles.appearancePicker}>
-        <Text style={styles.modalSectionTitle}>Appearance</Text>
-        <View
-          style={styles.themeSelector}
-          accessibilityRole="radiogroup"
-          accessibilityLabel="Appearance"
-        >
-          {APP_THEMES.map(({ value, label }) => {
-            const selected = appTheme === value;
-            return (
-              <Pressable
-                key={value}
-                accessibilityRole="radio"
-                accessibilityLabel={`${label} theme`}
-                accessibilityState={{ checked: selected }}
-                onPress={() => updateAppTheme(value)}
-                style={({ pressed }) => [
-                  styles.themeOption,
-                  selected && styles.selectedThemeOption,
-                  pressed && styles.vowelButtonPressed,
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.themeOptionText,
-                    selected && styles.selectedThemeOptionText,
-                  ]}
-                >
-                  {label}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-        {appThemeError && (
-          <Text accessibilityRole="alert" style={styles.appearanceError}>
-            {appThemeError}
-          </Text>
-        )}
-      </View>
-
-      {!showInlineInkControls && inkControls}
-    </View>
-  );
 
   return (
     <SafeAreaProvider>
@@ -396,69 +265,21 @@ export default function App() {
             )}
           </View>
 
-          {!isFlashcardMode && (
-            <>
-              {showInlineInkControls && (
-                <View style={styles.inlineInkControls}>{inkControls}</View>
-              )}
-              <View style={styles.drawingControlsPanel}>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={showInlineInkControls ? 'Appearance settings' : 'Ink and pen settings'}
-                  accessibilityHint={showInlineInkControls ? undefined : 'Opens ink color and pen thickness settings'}
-                  accessibilityState={{ expanded: showDrawingControls }}
-                  onPress={() => setShowDrawingControls((open) => dockInkSettings ? !open : true)}
-                  style={({ pressed }) => [
-                    styles.drawingControlsHeader,
-                    pressed && styles.colorOptionPressed,
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.drawingControlsTitle,
-                      isLandscape && styles.landscapeControlTitle,
-                    ]}
-                  >
-                    {showInlineInkControls ? 'Appearance' : 'Ink & pen'}
-                  </Text>
-                  <View style={styles.drawingControlsSummary}>
-                    {!showInlineInkControls && (
-                      <>
-                        <View style={[styles.summarySwatch, { backgroundColor: effectiveInkColor }]} />
-                        <Text style={styles.summaryText}>
-                          {PEN_THICKNESSES[selectedThicknessIndex].label}
-                        </Text>
-                      </>
-                    )}
-                    <Text style={styles.disclosureIcon}>{dockInkSettings && showDrawingControls ? '⌄' : '›'}</Text>
-                  </View>
-                </Pressable>
-                {dockInkSettings && showDrawingControls && (
-                  <View testID="docked-ink-settings" style={styles.dockedInkSettings}>
-                    {inkSettingsContent}
-                  </View>
-                )}
-              </View>
-              {strokeOrder && (
-                <View style={styles.drawingControlsHeader}>
-                  <Text style={styles.drawingControlsTitle}>Stroke order</Text>
-                  <Switch
-                    accessibilityLabel="Stroke order"
-                    accessibilityState={{ checked: showStrokeOrder }}
-                    value={showStrokeOrder}
-                    onValueChange={(enabled) => {
-                      strokeOrderChangedRef.current = true;
-                      setShowStrokeOrder(enabled);
-                    }}
-                  />
-                </View>
-              )}
-              {preferencesError && (
-                <Text accessibilityRole="alert" style={styles.preferencesError}>
-                  {preferencesError}
-                </Text>
-              )}
-            </>
+          {mode !== 'flashcards' && (
+            <DrawingSettings
+              mode={mode}
+              viewport={{ width: windowWidth, height: windowHeight }}
+              inkColor={inkColor}
+              penWidth={penWidth}
+              appTheme={appTheme}
+              showStrokeOrder={showStrokeOrder}
+              preferencesError={preferencesError}
+              appThemeError={appThemeError}
+              onInkColorChange={updateInkColor}
+              onPenWidthChange={updatePenWidth}
+              onAppThemeChange={updateAppTheme}
+              onStrokeOrderChange={strokeOrder ? updateStrokeOrder : undefined}
+            />
           )}
 
             </ScrollView>
@@ -472,66 +293,6 @@ export default function App() {
             onSelect={chooseGuideCharacter}
             isDarkMode={isDarkMode}
           />
-
-          <Modal
-            animationType={isLandscape ? 'fade' : 'slide'}
-            transparent
-            visible={!isFlashcardMode && showDrawingControls && !dockInkSettings}
-            testID="ink-settings-modal"
-            supportedOrientations={[
-              'portrait',
-              'portrait-upside-down',
-              'landscape',
-              'landscape-left',
-              'landscape-right',
-            ]}
-            onRequestClose={() => setShowDrawingControls(false)}
-          >
-            <View
-              testID="ink-settings-backdrop"
-              style={[
-                styles.inkSettingsBackdrop,
-                {
-                  backgroundColor: isDarkMode
-                    ? 'rgba(0, 0, 0, 0.68)'
-                    : 'rgba(38, 49, 43, 0.28)',
-                },
-                isLandscape && styles.landscapeInkSettingsBackdrop,
-              ]}
-            >
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={showInlineInkControls ? 'Close appearance settings' : 'Close ink and pen settings'}
-                onPress={() => setShowDrawingControls(false)}
-                style={StyleSheet.absoluteFill}
-              />
-              <View
-                style={[
-                  styles.inkSettingsSheet,
-                  isLandscape
-                    ? styles.landscapeInkSettingsDialog
-                    : styles.portraitInkSettingsSheet,
-                ]}
-              >
-                <View style={styles.inkSettingsHeader}>
-                  <Text style={styles.inkSettingsTitle}>Ink & pen</Text>
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel="Done"
-                    onPress={() => setShowDrawingControls(false)}
-                    style={({ pressed }) => [
-                      styles.inkSettingsDone,
-                      pressed && styles.vowelButtonPressed,
-                    ]}
-                  >
-                    <Text style={styles.inkSettingsDoneText}>Done</Text>
-                  </Pressable>
-                </View>
-
-                {inkSettingsContent}
-              </View>
-            </View>
-          </Modal>
 
           <View style={styles.workspace}>
             <FlashcardsScreen
@@ -673,41 +434,6 @@ const baseStyles = StyleSheet.create({
   activeModeText: {
     color: '#394A3F',
   },
-  appearancePicker: {
-    gap: 2,
-  },
-  themeSelector: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    padding: 3,
-    borderRadius: 12,
-    backgroundColor: '#E9ECE6',
-    gap: 3,
-  },
-  themeOption: {
-    minWidth: 82,
-    minHeight: 34,
-    paddingHorizontal: 12,
-    borderRadius: 9,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  selectedThemeOption: {
-    backgroundColor: '#FFFEFC',
-  },
-  themeOptionText: {
-    color: '#7E877F',
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  selectedThemeOptionText: {
-    color: '#394A3F',
-  },
-  appearanceError: {
-    marginTop: 6,
-    color: '#A33B32',
-    fontSize: 12,
-  },
   practiceControlRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -763,185 +489,6 @@ const baseStyles = StyleSheet.create({
   landscapeTitle: {
     fontSize: 20,
     lineHeight: 24,
-  },
-  landscapeControlTitle: {
-    fontSize: 11,
-  },
-  selectedColorOption: {
-    borderColor: '#B9C6B9',
-  },
-  colorOptionPressed: {
-    opacity: 0.7,
-  },
-  inlineInkControls: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    marginBottom: 8,
-    borderRadius: 14,
-    backgroundColor: '#ECEDE8',
-  },
-  drawingControlsPanel: {
-    marginBottom: 8,
-    borderRadius: 14,
-    backgroundColor: '#ECEDE8',
-    overflow: 'hidden',
-  },
-  preferencesError: {
-    marginBottom: 8,
-    color: '#A33B32',
-    fontSize: 12,
-  },
-  drawingControlsHeader: {
-    minHeight: 40,
-    paddingHorizontal: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  drawingControlsTitle: {
-    color: '#53655A',
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  drawingControlsSummary: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  summarySwatch: {
-    width: 13,
-    height: 13,
-    borderRadius: 7,
-    borderWidth: 1,
-    borderColor: '#FFFFFF',
-  },
-  summaryText: {
-    color: '#7E877F',
-    fontSize: 11,
-  },
-  disclosureIcon: {
-    width: 18,
-    color: '#53655A',
-    textAlign: 'right',
-    fontSize: 17,
-    lineHeight: 20,
-  },
-  thicknessSliderArea: {
-    flex: 1,
-    maxWidth: 250,
-  },
-  thicknessSlider: {
-    width: '100%',
-    height: 32,
-  },
-  thicknessLabels: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 10,
-    marginTop: -4,
-  },
-  thicknessLabel: {
-    color: '#929790',
-    fontSize: 10,
-  },
-  activeThicknessLabel: {
-    color: '#394A3F',
-    fontWeight: '600',
-  },
-  inkSettingsBackdrop: {
-    flex: 1,
-    justifyContent: 'flex-end',
-    backgroundColor: 'rgba(38, 49, 43, 0.28)',
-  },
-  landscapeInkSettingsBackdrop: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  inkSettingsSheet: {
-    backgroundColor: '#FFFEFC',
-    borderColor: '#E4E6DF',
-  },
-  portraitInkSettingsSheet: {
-    paddingHorizontal: 20,
-    paddingTop: 12,
-    paddingBottom: 24,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    borderWidth: 1,
-    borderBottomWidth: 0,
-  },
-  landscapeInkSettingsDialog: {
-    width: 440,
-    maxWidth: '82%',
-    paddingHorizontal: 18,
-    paddingTop: 10,
-    paddingBottom: 18,
-    borderRadius: 18,
-    borderWidth: 1,
-  },
-  inkSettingsHeader: {
-    minHeight: 44,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  inkSettingsTitle: {
-    color: '#26312B',
-    fontSize: 17,
-    fontWeight: '700',
-  },
-  inkSettingsDone: {
-    minWidth: 48,
-    minHeight: 36,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  inkSettingsDoneText: {
-    color: '#526D5D',
-    fontSize: 14,
-    fontWeight: '700',
-  },
-  dockedInkSettings: {
-    paddingHorizontal: 12,
-    paddingBottom: 12,
-  },
-  inkSettingsContent: {
-    gap: 12,
-  },
-  modalColorPicker: {
-    minHeight: 50,
-  },
-  modalSectionTitle: {
-    color: '#53655A',
-    fontSize: 12,
-    fontWeight: '700',
-    marginBottom: 8,
-  },
-  modalColorOptions: {
-    flexWrap: 'wrap',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  modalColorOption: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    borderWidth: 2,
-    borderColor: 'transparent',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  modalColorSwatch: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    borderWidth: 2,
-    borderColor: '#FFFFFF',
-  },
-  modalThicknessPicker: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
   },
   vowelButtonPressed: {
     opacity: 0.7,

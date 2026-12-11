@@ -879,6 +879,45 @@ describe('template picker', () => {
       expect(clearDrawing()).toBe(true);
     });
 
+    it('keeps open Quiz settings available across portrait, docked and wide layouts', async () => {
+      await setViewport(390, 844);
+      const { getByLabelText, getByTestId, getByRole, queryByTestId } = await render(<App />);
+      await fireEvent.press(getByLabelText('Quiz mode'));
+      const canvas = getByLabelText('Drawing canvas');
+      await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 300, height: 500 } } });
+      await fireEvent(canvas, 'responderGrant', {
+        nativeEvent: { locationX: 130, locationY: 260, touches: [] },
+      });
+      await fireEvent(canvas, 'responderRelease');
+      await fireEvent.press(getByLabelText('Reveal answer'));
+      await fireEvent.press(getByLabelText('Ink and pen settings'));
+      expect(within(getByTestId('ink-settings-modal')).getByLabelText('Pen thickness')).toBeTruthy();
+      await fireEvent.press(getByLabelText('Blue ink'));
+
+      await setViewport(844, 390);
+      expect(queryByTestId('ink-settings-modal')).toBeNull();
+      const dock = within(getByTestId('docked-ink-settings'));
+      expect(dock.getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
+      expect(getByTestId('vector-template-guide')).toBeTruthy();
+      expect(getByTestId('svg-shape')).toBeTruthy();
+      expect(getByRole('button', { name: 'Pen' })).toBeTruthy();
+      expect(getByRole('button', { name: 'Eraser' })).toBeTruthy();
+      expect(getByLabelText('Clear drawing')).toBeTruthy();
+
+      await setViewport(1100, 760);
+      expect(queryByTestId('docked-ink-settings')).toBeNull();
+      const appearance = within(getByTestId('ink-settings-modal'));
+      expect(appearance.getByLabelText('Light theme')).toBeTruthy();
+      expect(appearance.queryByLabelText('Pen thickness')).toBeNull();
+
+      await setViewport(390, 844);
+      expect(within(getByTestId('ink-settings-modal')).getByLabelText('Pen thickness')).toBeTruthy();
+      expect(getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
+      await fireEvent.press(getByLabelText('Done'));
+      expect(queryByTestId('ink-settings-modal')).toBeNull();
+      expect(getByTestId('vector-template-guide')).toBeTruthy();
+    });
+
     it('closes docked ink settings when switching from Quiz to Flashcards', async () => {
       await setViewport(844, 390);
       const { getByLabelText, getByTestId, queryByTestId } = await render(<App />);
