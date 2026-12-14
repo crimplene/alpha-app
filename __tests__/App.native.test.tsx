@@ -218,6 +218,31 @@ describe('drawing canvas', () => {
     }
   });
 
+  it.each(ALPHABET_CHARACTERS)(
+    'shows the $letter Alphabet guide and accepts ink in Guided Tracing',
+    async ({ letter, transliteration, vector }) => {
+      const { getByLabelText } = await render(<App />);
+      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText(`${transliteration}, ${letter}`));
+
+      const canvas = getByLabelText('Drawing canvas');
+      await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 300, height: 500 } } });
+      const outline = within(canvas).getByTestId('vector-template-guide');
+      expect(within(outline).getAllByTestId('svg-root').map((node) => node.props.d))
+        .toContain(vector.path);
+
+      await fireEvent(canvas, 'responderGrant', {
+        nativeEvent: { locationX: 150, locationY: 250, touches: [] },
+      });
+      await fireEvent(canvas, 'responderRelease');
+      const marks = within(canvas).getAllByTestId('svg-shape');
+      expect(marks.map(({ props }) => props)).toContainEqual(
+        expect.objectContaining({ cx: 150, cy: 250 }),
+      );
+      expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(false);
+    },
+  );
+
   it.each(CHARACTER_SOURCES.virama.groups.flatMap(({ characters }) => characters))(
     'fits the complete $letter guide on phone and tablet canvases',
     async ({ letter, transliteration, vector }) => {
