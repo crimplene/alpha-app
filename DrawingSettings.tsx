@@ -11,7 +11,6 @@ const APP_THEMES: { value: AppTheme; label: string }[] = [
 ];
 
 type DrawingSettingsProps = {
-  mode: 'practice' | 'quiz';
   viewport: { width: number; height: number };
   inkColor: string;
   penWidth: number;
@@ -26,7 +25,7 @@ type DrawingSettingsProps = {
 };
 
 export function DrawingSettings({
-  mode, viewport, inkColor, penWidth, appTheme, showStrokeOrder, preferencesError,
+  viewport, inkColor, penWidth, appTheme, showStrokeOrder, preferencesError,
   appThemeError, onInkColorChange, onPenWidthChange, onAppThemeChange, onStrokeOrderChange,
 }: DrawingSettingsProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -36,7 +35,7 @@ export function DrawingSettings({
   const selectedThicknessIndex = PEN_THICKNESSES.findIndex(({ width }) => width === penWidth);
   const effectiveInkColor = getThemeInkColor(inkColor, isDarkMode);
   const showInlineInkControls = isLandscape && viewport.width >= 1000;
-  const dockInkSettings = mode === 'quiz' && isLandscape && !showInlineInkControls;
+  const dockInkSettings = isLandscape && !showInlineInkControls;
   const inkControls = (
     <>
       <View style={styles.modalColorPicker}>

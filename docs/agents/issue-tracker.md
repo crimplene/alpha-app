@@ -2,6 +2,8 @@
 
 Track issues and specs in [crimplene/alpha-app](https://github.com/crimplene/alpha-app/issues). Use the `gh` CLI for all operations.
 
+For GitHub CLI authentication and sandbox approvals, follow [GitHub access in Codex](github-access.md).
+
 ## Conventions
 
 - **Create an issue**: `gh issue create --title "..." --body "..."`. Use a heredoc for multi-line bodies.

@@ -143,7 +143,6 @@ export default function App() {
 
           {mode !== 'flashcards' && (
             <DrawingSettings
-              mode={mode}
               viewport={{ width: windowWidth, height: windowHeight }}
               inkColor={inkColor}
               penWidth={penWidth}

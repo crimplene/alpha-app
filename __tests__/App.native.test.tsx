@@ -614,6 +614,40 @@ describe('drawing canvas', () => {
     });
   });
 
+  it('keeps the Guided Tracing canvas accessible while adjusting ink in compact landscape', async () => {
+    const originalWindow = Dimensions.get('window');
+    const originalScreen = Dimensions.get('screen');
+    const landscape = { ...originalWindow, width: 844, height: 390 };
+    await act(() => Dimensions.set({ window: landscape, screen: landscape }));
+
+    try {
+      const { getByLabelText, getByRole, getByTestId, queryByTestId } = await render(<App />);
+      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText('a, अ'));
+      const canvas = getByLabelText('Drawing canvas');
+      await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 500, height: 260 } } });
+      await fireEvent(canvas, 'responderGrant', {
+        nativeEvent: { locationX: 100, locationY: 120, touches: [] },
+      });
+      await fireEvent(canvas, 'responderRelease');
+
+      await fireEvent.press(getByLabelText('Ink and pen settings'));
+      expect(queryByTestId('ink-settings-modal')).toBeNull();
+      const dock = within(getByTestId('docked-ink-settings'));
+      await fireEvent.press(dock.getByLabelText('Blue ink'));
+      await fireEvent(dock.getByLabelText('Pen thickness'), 'valueChange', 2);
+      expect(dock.getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
+      expect(dock.getByLabelText('Pen thickness').props.accessibilityValue.now).toBe(2);
+      expect(within(canvas).getByTestId('vector-template-guide')).toBeTruthy();
+      expect(within(canvas).getByTestId('svg-shape').props).toMatchObject({ cx: 100, cy: 120 });
+      expect(getByRole('button', { name: 'Pen' })).toBeTruthy();
+      expect(getByRole('button', { name: 'Eraser' })).toBeTruthy();
+      expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(false);
+    } finally {
+      await act(() => Dimensions.set({ window: originalWindow, screen: originalScreen }));
+    }
+  });
+
   it('applies selected ink and pen thickness to a new stroke', async () => {
     const { getByLabelText, getAllByTestId, getAllByText } = await render(<App />);
     await fireEvent.press(getByLabelText('Ink and pen settings'));
