@@ -1,5 +1,5 @@
-import { useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useImperativeHandle, useMemo, useRef, useState, type ComponentRef, type Ref } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { FLASHCARD_CHARACTERS, type CharacterTemplate } from './characterCatalog';
 import { getFlashcardOptions, getNextFlashcardCharacter, getNextReviewCharacter } from './characterQuestions';
 import { getThemeStyles } from './themeStyles';
@@ -22,6 +22,7 @@ type FlashcardsScreenProps = {
 
 export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: FlashcardsScreenProps) {
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const [flashcardCharacter, setFlashcardCharacter] =
     useState<CharacterTemplate | null>(null);
   const [flashcardOptions, setFlashcardOptions] = useState<CharacterTemplate[]>([]);
@@ -100,6 +101,7 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
 
   const nextFlashcard = () => {
     if (!flashcardCharacter) return;
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
     const now = new Date();
     setFlashcardReviewNow(now.getTime());
     const nextReviewCharacter =
@@ -182,10 +184,12 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
   if (!visible || !flashcardCharacter) return null;
 
   return (
-    <View
+    <ScrollView
+      ref={scrollRef}
       testID="flashcard-screen"
-      style={[
-        styles.flashcardScreen,
+      style={styles.flashcardViewport}
+      contentContainerStyle={[
+        styles.flashcardContent,
         isLandscape && styles.landscapeFlashcardScreen,
       ]}
     >
@@ -422,13 +426,16 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
           </Text>
         </Pressable>
       )}
-    </View>
+    </ScrollView>
   );
 }
 
 const baseStyles = StyleSheet.create({
-  flashcardScreen: {
+  flashcardViewport: {
     flex: 1,
+  },
+  flashcardContent: {
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 16,

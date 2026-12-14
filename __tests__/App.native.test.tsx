@@ -834,6 +834,31 @@ describe('flashcards', () => {
     ).toBe(true);
   });
 
+  it('keeps Flashcards feedback and Next in a scrollable landscape workspace', async () => {
+    const originalWindow = Dimensions.get('window');
+    const originalScreen = Dimensions.get('screen');
+    const viewport = { ...originalWindow, width: 667, height: 320, fontScale: 1.5 };
+    await act(() => Dimensions.set({ window: viewport, screen: viewport }));
+
+    try {
+      const { getByLabelText, getByTestId } = await render(<App />);
+      await fireEvent.press(getByLabelText('Flashcards mode'));
+      const workspace = getByTestId('flashcard-screen');
+      const cards = within(workspace);
+      const option = cards.getAllByLabelText(/^Flashcard option /)[0];
+      await waitFor(() => expect(option.props.accessibilityState.disabled).toBe(false));
+      await fireEvent.press(option);
+
+      expect(workspace.props.contentContainerStyle).toBeDefined();
+      expect(workspace.props.scrollEnabled).not.toBe(false);
+      expect(cards.getByTestId('flashcard-feedback')).toBeTruthy();
+      await fireEvent.press(cards.getByLabelText('Next flashcard'));
+      expect(cards.queryByTestId('flashcard-feedback')).toBeNull();
+    } finally {
+      await act(() => Dimensions.set({ window: originalWindow, screen: originalScreen }));
+    }
+  });
+
   it('records answers, locks the choices, and offers the next card', async () => {
     const {
       getAllByLabelText,
