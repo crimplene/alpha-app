@@ -519,6 +519,26 @@ describe('drawing canvas', () => {
     }
   });
 
+  it('saves new drawing preferences after loading malformed JSON', async () => {
+    const malformed = '{"inkColor":';
+    await AsyncStorage.setItem('drawing-preferences', malformed);
+    const app = await render(<App />);
+    expect(await AsyncStorage.getItem('drawing-preferences')).toBe(malformed);
+
+    await fireEvent.press(app.getByLabelText('Ink and pen settings'));
+    await fireEvent.press(app.getByLabelText('Blue ink'));
+    await waitFor(async () => {
+      expect(await AsyncStorage.getItem('drawing-preferences')).toBe(
+        JSON.stringify({ inkColor: '#4577A8', penWidth: 4, showStrokeOrder: true }),
+      );
+    });
+    await app.unmount();
+
+    const relaunched = await render(<App />);
+    await fireEvent.press(relaunched.getByLabelText('Ink and pen settings'));
+    expect(relaunched.getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
+  });
+
   it('reports a read failure and merges edits when loading succeeds on the next change', async () => {
     await AsyncStorage.setItem(
       'drawing-preferences',

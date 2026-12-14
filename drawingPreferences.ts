@@ -29,7 +29,13 @@ export const loadDrawingPreferences = async (): Promise<Partial<DrawingPreferenc
   const storedValue = await AsyncStorage.getItem(STORAGE_KEY);
   if (storedValue === null) return {};
 
-  const parsed: unknown = JSON.parse(storedValue);
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(storedValue);
+  } catch (error) {
+    if (error instanceof SyntaxError) return {};
+    throw error;
+  }
   if (!isRecord(parsed)) return {};
 
   const result: Partial<DrawingPreferences> = {};
