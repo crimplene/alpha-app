@@ -6,10 +6,10 @@ import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import App from '../App';
-import { getCanvasFrame } from '../tracerGeometry';
+import { getCanvasFrame, getInkWidth } from '../tracerGeometry';
 import { getFlashcardOptions, getNextFlashcardCharacter, getNextReviewCharacter } from '../characterQuestions';
 import { getNextQuizCharacter } from '../WritingQuiz';
-import { getScaledPenWidth, loadDrawingPreferences } from '../drawingPreferences';
+import { loadDrawingPreferences } from '../drawingPreferences';
 import {
   getDueFlashcardCharacters,
   INCORRECT_RETRY_DELAY_MS,
@@ -74,10 +74,10 @@ describe('drawing canvas', () => {
   });
 
   it('scales pen width with the screen short side and caps tablet scaling', () => {
-    expect(getScaledPenWidth(7, 390, 844)).toBe(7);
-    expect(getScaledPenWidth(7, 1024, 768)).toBeCloseTo((7 * 768) / 390);
-    expect(getScaledPenWidth(7, 768, 1024)).toBeCloseTo((7 * 768) / 390);
-    expect(getScaledPenWidth(7, 1366, 1024)).toBe(17.5);
+    expect(getInkWidth(7, { width: 390, height: 844 })).toBe(7);
+    expect(getInkWidth(7, { width: 1024, height: 768 })).toBeCloseTo((7 * 768) / 390);
+    expect(getInkWidth(7, { width: 768, height: 1024 })).toBeCloseTo((7 * 768) / 390);
+    expect(getInkWidth(7, { width: 1366, height: 1024 })).toBe(17.5);
   });
 
   it('keeps practice templates within the canvas height on iPad layouts', () => {
@@ -588,7 +588,7 @@ describe('drawing canvas', () => {
     const { width, height } = Dimensions.get('window');
     expect(getAllByTestId('svg-shape')[0].props).toMatchObject({
       fill: '#4577A8',
-      r: getScaledPenWidth(7, width, height) / 2,
+      r: getInkWidth(7, { width, height }) / 2,
     });
   });
 

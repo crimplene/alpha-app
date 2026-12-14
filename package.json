@@ -63,6 +63,7 @@
       "CharacterPicker.tsx",
       "FlashcardsScreen.tsx",
       "TracerCanvas.tsx",
+      "tracerGeometry.ts",
       "WritingQuiz.tsx",
       "characterCatalog.ts",
       "characterQuestions.ts",

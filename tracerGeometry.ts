@@ -1,6 +1,5 @@
 import { type CharacterSource } from './characterCatalog';
 import { type VectorGuide } from './characterGuideArtwork';
-import { getScaledPenWidth } from './drawingPreferences';
 import { type Point } from './tracerGestures';
 
 export type CanvasSize = {
@@ -113,8 +112,15 @@ export function reprojectStrokes<Stroke extends { points: Point[] }>(
   }));
 }
 
-export function getInkWidth(width: number, viewport: CanvasSize) {
-  return getScaledPenWidth(width, viewport.width, viewport.height);
+const PEN_REFERENCE_SHORT_SIDE = 390;
+const MAX_PEN_SCREEN_SCALE = 2.5;
+
+export function getInkWidth(width: number, viewport: CanvasSize): number {
+  const scale = Math.min(
+    MAX_PEN_SCREEN_SCALE,
+    Math.max(1, Math.min(viewport.width, viewport.height) / PEN_REFERENCE_SHORT_SIDE),
+  );
+  return width * scale;
 }
 
 export function eraseTouchedStrokes<Stroke extends { width: number; points: Point[] }>(
