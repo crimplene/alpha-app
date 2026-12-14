@@ -868,6 +868,36 @@ describe('flashcards', () => {
     ).toBe(true);
   });
 
+  it('honours Continue mixed practice if a card becomes due while feedback is visible', async () => {
+    jest.useFakeTimers({ now: new Date('2026-01-10T12:00:00Z') });
+    try {
+      const nextDueTime = new Date('2026-01-10T12:01:00Z');
+      await AsyncStorage.setItem('flashcard-character-stats', JSON.stringify({
+        अ: { attempts: 1, successes: 0 },
+        आ: { attempts: 1, successes: 0, dueAt: nextDueTime.toISOString() },
+      }));
+      const { getByLabelText, getByTestId } = await render(<App />);
+      await fireEvent.press(getByLabelText('Flashcards mode'));
+      await waitFor(() => {
+        expect(getByLabelText('Review due cards').props.accessibilityState.disabled).toBe(false);
+      });
+      await fireEvent.press(getByLabelText('Review due cards'));
+      expect(getByTestId('flashcard-character').props.children).toBe('अ');
+      await fireEvent.press(getByLabelText('Flashcard option a'));
+
+      jest.setSystemTime(nextDueTime);
+      await fireEvent.press(getByLabelText('Continue mixed practice'));
+
+      expect(getByLabelText('Mixed practice').props.accessibilityState.selected).toBe(true);
+      expect(getByTestId('flashcard-review-complete')).toBeTruthy();
+      expect(getByLabelText('Review due cards').props.accessibilityState.disabled).toBe(false);
+      await fireEvent.press(getByLabelText('Review due cards'));
+      expect(getByTestId('flashcard-character').props.children).toBe('आ');
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it('keeps Flashcards feedback and Next in a scrollable landscape workspace', async () => {
     const originalWindow = Dimensions.get('window');
     const originalScreen = Dimensions.get('screen');

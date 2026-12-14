@@ -50,6 +50,11 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
       ),
     [flashcardReviewNow, flashcardStats],
   );
+  const nextReviewCharacter = flashcardPracticeMode === 'review'
+    ? (dueFlashcardCharacters.find(({ letter }) => letter !== flashcardCharacter?.letter) ??
+      dueFlashcardCharacters[0])
+    : undefined;
+  const continueMixedPractice = flashcardPracticeMode === 'review' && !nextReviewCharacter;
   useEffect(() => {
     let active = true;
     void loadFlashcardStats()
@@ -102,21 +107,10 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
   const nextFlashcard = () => {
     if (!flashcardCharacter) return;
     scrollRef.current?.scrollTo({ y: 0, animated: false });
-    const now = new Date();
-    setFlashcardReviewNow(now.getTime());
-    const nextReviewCharacter =
-      flashcardPracticeMode === 'review'
-        ? getNextReviewCharacter(
-            flashcardStats,
-            flashcardCharacter.letter,
-            now,
-          )
-        : null;
-    const reviewComplete =
-      flashcardPracticeMode === 'review' && nextReviewCharacter === null;
+    setFlashcardReviewNow(Date.now());
     const nextCharacter =
       nextReviewCharacter ?? getNextFlashcardCharacter(flashcardCharacter.id);
-    if (reviewComplete) {
+    if (continueMixedPractice) {
       setFlashcardPracticeMode('mixed');
       setFlashcardReviewComplete(true);
     } else {
@@ -268,7 +262,7 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
           testID="flashcard-review-complete"
           style={styles.flashcardReviewComplete}
         >
-          No more cards are due. Continuing with mixed practice.
+          Review complete. Continuing with mixed practice.
         </Text>
       )}
       <View style={styles.flashcardScoreRow}>
@@ -406,12 +400,7 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
       {selectedFlashcardAnswer !== null && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={
-            flashcardPracticeMode === 'review' &&
-            dueFlashcardCharacters.length === 0
-              ? 'Continue mixed practice'
-              : 'Next flashcard'
-          }
+          accessibilityLabel={continueMixedPractice ? 'Continue mixed practice' : 'Next flashcard'}
           onPress={nextFlashcard}
           style={({ pressed }) => [
             styles.flashcardNextButton,
@@ -419,10 +408,7 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
           ]}
         >
           <Text style={styles.flashcardNextText}>
-            {flashcardPracticeMode === 'review' &&
-            dueFlashcardCharacters.length === 0
-              ? 'Continue mixed practice'
-              : 'Next card'}
+            {continueMixedPractice ? 'Continue mixed practice' : 'Next card'}
           </Text>
         </Pressable>
       )}
