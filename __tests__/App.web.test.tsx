@@ -1,5 +1,5 @@
 // Runtime validation coverage for template picking in the browser renderer.
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
@@ -35,10 +35,8 @@ jest.mock('react-native-svg', () => ({
 }));
 
 const renderReadyApp = async () => {
-  render(<App />);
-  await waitFor(async () => {
-    expect(await AsyncStorage.getItem('app-theme')).not.toBeNull();
-    expect(await AsyncStorage.getItem('drawing-preferences')).not.toBeNull();
+  await act(async () => {
+    render(<App />);
   });
 };
 

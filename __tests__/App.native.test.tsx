@@ -6,7 +6,7 @@ import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import App from '../App';
-import { getGuideFontSize } from '../TracerCanvas';
+import { getCanvasFrame } from '../tracerGeometry';
 import { getFlashcardOptions, getNextFlashcardCharacter, getNextReviewCharacter } from '../characterQuestions';
 import { getNextQuizCharacter } from '../WritingQuiz';
 import { getScaledPenWidth, loadDrawingPreferences } from '../drawingPreferences';
@@ -93,7 +93,7 @@ describe('drawing canvas', () => {
 
     for (const canvasSize of canvasSizes) {
       for (const { source, character } of guides) {
-        const fontSize = getGuideFontSize(canvasSize, source, character);
+        const { fontSize } = getCanvasFrame(canvasSize, { source, letter: character });
         expect(fontSize * 1.2).toBeLessThanOrEqual(canvasSize.height * 0.75);
       }
     }
@@ -289,6 +289,58 @@ describe('drawing canvas', () => {
     expect(stroke.props.cy).toBeCloseTo(180 + after / 4);
   });
 
+  it.each([
+    { guide: 'Mātrā' },
+    { guide: 'no guide' },
+  ])('keeps ink aligned through repeated rotations with $guide', async ({ guide }) => {
+    const { getByLabelText, getByRole, getByTestId, queryByTestId } = await render(<App />);
+    if (guide === 'Mātrā') {
+      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText('Mātrā'));
+    }
+
+    const canvas = getByLabelText('Drawing canvas');
+    const resize = (width: number, height: number) =>
+      fireEvent(canvas, 'layout', { nativeEvent: { layout: { width, height } } });
+    const touch = async (locationX: number, locationY: number) => {
+      await fireEvent(canvas, 'responderGrant', { nativeEvent: { locationX, locationY, touches: [] } });
+      await fireEvent(canvas, 'responderRelease');
+    };
+
+    await resize(300, 500);
+    const scale = () => guide === 'Mātrā'
+      ? StyleSheet.flatten(within(canvas).getByText('का').props.style).fontSize
+      : null;
+    const portraitFontSize = scale();
+    if (guide === 'no guide') {
+      expect(within(canvas).getByText(/One finger to draw/)).toBeTruthy();
+    }
+    await touch(190, 290);
+    await resize(600, 360);
+    const landscapeScale = portraitFontSize ? scale() / portraitFontSize : 360 / 300;
+    const landscapeX = 300 + 40 * landscapeScale;
+    const landscapeY = 180 + 40 * landscapeScale;
+
+    for (let rotation = 0; rotation < 2; rotation++) {
+      await resize(600, 360);
+      expect(getByTestId('svg-shape').props.cx).toBeCloseTo(landscapeX);
+      expect(getByTestId('svg-shape').props.cy).toBeCloseTo(landscapeY);
+      await resize(300, 500);
+      expect(getByTestId('svg-shape').props.cx).toBeCloseTo(190);
+      expect(getByTestId('svg-shape').props.cy).toBeCloseTo(290);
+    }
+
+    await resize(600, 360);
+    await fireEvent.press(getByRole('button', { name: 'Eraser' }));
+    await touch(190, 290);
+    expect(getByTestId('svg-shape')).toBeTruthy();
+    const inkRadius = getByTestId('svg-shape').props.r;
+    await touch(landscapeX + 12 + inkRadius + 1, landscapeY);
+    expect(getByTestId('svg-shape')).toBeTruthy();
+    await touch(landscapeX + 12 + inkRadius / 2, landscapeY);
+    expect(queryByTestId('svg-shape')).toBeNull();
+  });
+
   it('cancels a pending pen gesture on a new attempt and preserves the selected tool', async () => {
     const { getByLabelText, getByRole } = await render(<App />);
     const canvas = getByLabelText('Drawing canvas');
@@ -382,6 +434,124 @@ describe('drawing canvas', () => {
     });
     expect(getByTestId('ink-settings-modal')).toBeTruthy();
     await fireEvent.press(getByLabelText('Done'));
+  });
+
+  it('restores the saved ink when pen width changes during a delayed read', async () => {
+    let finishRead!: (stored: string) => void;
+    const delayedRead = new Promise<string>((resolve) => { finishRead = resolve; });
+    const read = jest.mocked(AsyncStorage.getItem);
+    const originalRead = read.getMockImplementation()!;
+    read.mockImplementation((key) =>
+      key === 'drawing-preferences' ? delayedRead : originalRead(key),
+    );
+
+    try {
+      const { getByLabelText } = await render(<App />);
+      await fireEvent.press(getByLabelText('Ink and pen settings'));
+      await fireEvent(getByLabelText('Pen thickness'), 'valueChange', 0);
+      await act(() => finishRead(JSON.stringify({ inkColor: '#4577A8', penWidth: 7 })));
+
+      expect(getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
+      expect(getByLabelText('Pen thickness').props.accessibilityValue.now).toBe(0);
+    } finally {
+      read.mockImplementation(originalRead);
+    }
+  });
+
+  it('finishes drawing preference writes in order and restores the latest edit on relaunch', async () => {
+    let finishFirstWrite!: () => void;
+    const firstWrite = new Promise<void>((resolve) => { finishFirstWrite = resolve; });
+    const write = jest.mocked(AsyncStorage.setItem);
+    const originalWrite = write.getMockImplementation()!;
+    const writes: string[] = [];
+    write.mockImplementation(async (key, value) => {
+      if (key === 'drawing-preferences') {
+        writes.push(value);
+        if (JSON.parse(value).inkColor === '#4577A8') await firstWrite;
+      }
+      return originalWrite(key, value);
+    });
+
+    try {
+      const app = await render(<App />);
+      await fireEvent.press(app.getByLabelText('Ink and pen settings'));
+      await fireEvent.press(app.getByLabelText('Blue ink'));
+      await waitFor(() => expect(writes.some((value) => value.includes('#4577A8'))).toBe(true));
+      await fireEvent.press(app.getByLabelText('Red ink'));
+      expect(writes.some((value) => value.includes('#C45B4D'))).toBe(false);
+      await app.unmount();
+
+      const relaunched = await render(<App />);
+      await act(() => finishFirstWrite());
+      await fireEvent.press(relaunched.getByLabelText('Ink and pen settings'));
+      await waitFor(() => {
+        expect(relaunched.getByLabelText('Red ink').props.accessibilityState.checked).toBe(true);
+      });
+      expect(await AsyncStorage.getItem('drawing-preferences')).toContain('#C45B4D');
+    } finally {
+      await act(() => finishFirstWrite());
+      write.mockImplementation(originalWrite);
+    }
+  });
+
+  it('reports a read failure and merges edits when loading succeeds on the next change', async () => {
+    await AsyncStorage.setItem(
+      'drawing-preferences',
+      JSON.stringify({ inkColor: '#4577A8', penWidth: 7 }),
+    );
+    const read = jest.mocked(AsyncStorage.getItem);
+    const originalRead = read.getMockImplementation()!;
+    let failDrawingRead = true;
+    read.mockImplementation((key) => {
+      if (key === 'drawing-preferences' && failDrawingRead) {
+        failDrawingRead = false;
+        return Promise.reject(new Error('Read unavailable'));
+      }
+      return originalRead(key);
+    });
+    const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+    try {
+      const { getByLabelText, findByText, queryByText } = await render(<App />);
+      const error = 'Drawing preferences could not be loaded.';
+      expect(await findByText(error)).toBeTruthy();
+      expect(await AsyncStorage.getItem('drawing-preferences')).toContain('#4577A8');
+
+      await fireEvent.press(getByLabelText('Ink and pen settings'));
+      await fireEvent(getByLabelText('Pen thickness'), 'valueChange', 0);
+      await waitFor(async () => {
+        expect(queryByText(error)).toBeNull();
+        expect(getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
+        expect(await AsyncStorage.getItem('drawing-preferences')).toBe(
+          JSON.stringify({ inkColor: '#4577A8', penWidth: 2, showStrokeOrder: true }),
+        );
+      });
+    } finally {
+      read.mockImplementation(originalRead);
+      log.mockRestore();
+    }
+  });
+
+  it('reports a failed save without blocking the next preference edit', async () => {
+    const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+    try {
+      const { getByLabelText, findByText, queryByText } = await render(<App />);
+      await fireEvent.press(getByLabelText('Ink and pen settings'));
+      jest.mocked(AsyncStorage.setItem).mockRejectedValueOnce(new Error('Write unavailable'));
+      await fireEvent.press(getByLabelText('Blue ink'));
+      const error = 'Drawing preferences could not be saved.';
+      expect(await findByText(error)).toBeTruthy();
+      expect(getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
+
+      await fireEvent.press(getByLabelText('Red ink'));
+      await waitFor(async () => {
+        expect(queryByText(error)).toBeNull();
+        expect(await AsyncStorage.getItem('drawing-preferences')).toContain('#C45B4D');
+      });
+    } finally {
+      log.mockRestore();
+    }
   });
 
   it('saves ink and pen size choices for the next session', async () => {
@@ -962,6 +1132,15 @@ describe('template picker', () => {
       await draw();
       const originalInk = ink();
 
+      await setViewport(height, width);
+      await resize(height, width);
+      expect(queryByTestId('vector-template-guide')).toBeNull();
+      const hiddenLandscapeInk = ink();
+      await setViewport(width, height);
+      await resize(width, height);
+      expect(ink().cx).toBeCloseTo(originalInk.cx);
+      expect(ink().cy).toBeCloseTo(originalInk.cy);
+
       await fireEvent.press(getByLabelText('Reveal answer'));
       expect(getByLabelText('Devanāgarī answer')).toBeTruthy();
       expect(ink()).toMatchObject({ cx: originalInk.cx, cy: originalInk.cy, fill: originalInk.fill });
@@ -974,6 +1153,8 @@ describe('template picker', () => {
       expect(StyleSheet.flatten(getByTestId('quiz-prompt-layer').props.style).minHeight).toBe(58);
       expect(getByLabelText(/^Quiz prompt:/).props.accessibilityLabel).toBe(prompt);
       expect(getByLabelText('Retry quiz question')).toBeTruthy();
+      expect(ink().cx).toBeCloseTo(hiddenLandscapeInk.cx);
+      expect(ink().cy).toBeCloseTo(hiddenLandscapeInk.cy);
       expect(ink().cx).toBeCloseTo(height / 2);
       expect((ink().cy - width / 2) / guideHeight()).toBeCloseTo(
         (originalInk.cy - height / 2) / portraitGuideHeight,

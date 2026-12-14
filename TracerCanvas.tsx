@@ -3,15 +3,10 @@ import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { type CharacterSource, type CharacterTemplate } from './characterCatalog';
 import { type VectorGuide } from './characterGuideArtwork';
-import { getScaledPenWidth } from './drawingPreferences';
 import { getThemeInkColor, getThemeStyles } from './themeStyles';
 
+import { eraseTouchedStrokes, getCanvasFrame, getInkWidth, reprojectStrokes, type CanvasSize } from './tracerGeometry';
 import { createTracerGestures, type Point, type TracerGestureAction } from './tracerGestures';
-
-type CanvasSize = {
-  width: number;
-  height: number;
-};
 
 type Stroke = {
   id: number;
@@ -21,73 +16,6 @@ type Stroke = {
 };
 
 const DRAW_POINT_SPACING = 3;
-
-const countDevanagariClusters = (text: string) => {
-  let count = 0;
-  let followsVirama = false;
-
-  for (const character of text) {
-    const codePoint = character.codePointAt(0) ?? 0;
-    const isMark =
-      (codePoint >= 0x0900 && codePoint <= 0x0903) ||
-      (codePoint >= 0x093a && codePoint <= 0x094d) ||
-      (codePoint >= 0x0951 && codePoint <= 0x0957) ||
-      (codePoint >= 0x0962 && codePoint <= 0x0963);
-    if (isMark) {
-      followsVirama = codePoint === 0x094d;
-      continue;
-    }
-
-    const isConsonant =
-      (codePoint >= 0x0915 && codePoint <= 0x0939) ||
-      (codePoint >= 0x0958 && codePoint <= 0x095f);
-    if (isConsonant && followsVirama) {
-      followsVirama = false;
-      continue;
-    }
-
-    followsVirama = false;
-    count += 1;
-  }
-
-  return Math.max(count, 1);
-};
-
-export const getGuideFontSize = (
-  size: CanvasSize,
-  source: CharacterSource,
-  character: string | null,
-) => {
-  const isComplexGuide = source === 'matras' || source === 'samyuktakshara';
-  if (source === 'words' && character !== null) {
-    const clusterCount = countDevanagariClusters(character);
-    return Math.min(
-      (size.width * 0.9) / (clusterCount * 0.92),
-      size.height * 0.52,
-    );
-  }
-
-  return Math.min(
-    size.width * (isComplexGuide ? 0.56 : 1.22),
-    size.height * (isComplexGuide ? 0.55 : 0.58),
-  );
-};
-
-const getVectorGuideBounds = (
-  size: CanvasSize,
-  aspectRatio: number,
-): { left: number; top: number; width: number; height: number } | null => {
-  if (size.width <= 0 || size.height <= 0 || aspectRatio <= 0) return null;
-
-  const height = Math.min(size.height * 0.68, (size.width * 0.9) / aspectRatio);
-  const width = height * aspectRatio;
-  return {
-    left: (size.width - width) / 2,
-    top: (size.height - height) / 2,
-    width,
-    height,
-  };
-};
 
 const interpolatePoints = (start: Point, end: Point, spacing: number): Point[] => {
   const distance = Math.hypot(end.x - start.x, end.y - start.y);
@@ -141,10 +69,7 @@ export function TracerCanvas({
   const [gestures] = useState(createTracerGestures);
 
   const vectorGuideTemplate = guide?.vector;
-  const vectorGuideBounds = vectorGuideTemplate
-    ? getVectorGuideBounds(canvasSize, vectorGuideTemplate.aspectRatio)
-    : null;
-  const guideFontSize = guide ? getGuideFontSize(canvasSize, guide.source, guide.letter) : 0;
+  const { vectorBounds: vectorGuideBounds, fontSize: guideFontSize } = getCanvasFrame(canvasSize, guide);
   const guideTransliteration = guide?.transliteration;
   const strokeCueColor = isDarkMode ? '#A1BFA7' : '#315746';
 
@@ -155,25 +80,13 @@ export function TracerCanvas({
     if (nextSize.width === previousSize.width && nextSize.height === previousSize.height) return;
 
     if (previousSize.width > 0 && previousSize.height > 0) {
-      const getScale = (size: CanvasSize) => {
-        if (vectorGuideTemplate) {
-          return getVectorGuideBounds(size, vectorGuideTemplate.aspectRatio)?.height ?? 0;
-        }
-        if (guide) return getGuideFontSize(size, guide.source, guide.letter);
-        return Math.min(size.width, size.height);
-      };
-      const currentScale = getScale(previousSize);
-      const nextScale = getScale(nextSize);
-
-      if (currentScale > 0 && nextScale > 0) {
-        const ratio = nextScale / currentScale;
-        const nextStrokes = strokesRef.current.map((stroke) => ({
-          ...stroke,
-          points: stroke.points.map(({ x, y }) => ({
-            x: nextSize.width / 2 + (x - previousSize.width / 2) * ratio,
-            y: nextSize.height / 2 + (y - previousSize.height / 2) * ratio,
-          })),
-        }));
+      const currentStrokes = strokesRef.current;
+      const nextStrokes = reprojectStrokes(
+        currentStrokes,
+        getCanvasFrame(previousSize, guide),
+        getCanvasFrame(nextSize, guide),
+      );
+      if (nextStrokes !== currentStrokes) {
         strokesRef.current = nextStrokes;
         setStrokes(nextStrokes);
       }
@@ -198,19 +111,9 @@ export function TracerCanvas({
   };
 
   const eraseStrokes = (start: Point, end: Point) => {
-    const dx = end.x - start.x;
-    const dy = end.y - start.y;
-    const lengthSquared = dx * dx + dy * dy;
-    const remaining = strokesRef.current.filter((stroke) => {
-      const radius = 12 + getScaledPenWidth(stroke.width, windowWidth, windowHeight) / 2;
-      return !stroke.points.some(({ x, y }) => {
-        const progress = lengthSquared === 0
-          ? 0
-          : Math.max(0, Math.min(1, ((x - start.x) * dx + (y - start.y) * dy) / lengthSquared));
-        return Math.hypot(x - start.x - progress * dx, y - start.y - progress * dy) <= radius;
-      });
-    });
-    if (remaining.length !== strokesRef.current.length) {
+    const currentStrokes = strokesRef.current;
+    const remaining = eraseTouchedStrokes(currentStrokes, start, end, viewport);
+    if (remaining !== currentStrokes) {
       strokesRef.current = remaining;
       setStrokes(remaining);
     }
@@ -370,11 +273,7 @@ export function TracerCanvas({
           {strokes.map((stroke) => {
               const points = stroke.points;
               const strokeColor = getThemeInkColor(stroke.color, isDarkMode);
-              const strokeWidth = getScaledPenWidth(
-                stroke.width,
-                windowWidth,
-                windowHeight,
-              );
+              const strokeWidth = getInkWidth(stroke.width, viewport);
               if (points.length === 1) {
                 return (
                   <Circle

@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -10,18 +10,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import {
-  INK_COLORS,
-  PEN_THICKNESSES,
-  loadDrawingPreferences,
-  saveDrawingPreferences,
-} from './drawingPreferences';
-import {
-  loadAppTheme,
-  saveAppTheme,
-  type AppTheme,
-} from './appearancePreferences';
-
+import { usePreferences } from './usePreferences';
 import { type CharacterSource } from './characterCatalog';
 import { WritingQuizPrompt } from './WritingQuiz';
 import { FlashcardsScreen } from './FlashcardsScreen';
@@ -40,18 +29,11 @@ const WRITING_MODES = [
 export default function App() {
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
   const isLandscape = windowWidth > windowHeight;
-  const [inkColor, setInkColor] = useState<string>(INK_COLORS[0].value);
-  const [penWidth, setPenWidth] = useState<number>(PEN_THICKNESSES[1].width);
-  const [showStrokeOrder, setShowStrokeOrder] = useState(true);
-  const strokeOrderChangedRef = useRef(false);
-  const [preferencesReady, setPreferencesReady] = useState(false);
-  const [preferencesError, setPreferencesError] = useState<string | null>(null);
-  const preferencesChangedRef = useRef(false);
-  const [appTheme, setAppTheme] = useState<AppTheme>('light');
+  const {
+    inkColor, penWidth, showStrokeOrder, appTheme, preferencesError, appThemeError,
+    updateInkColor, updatePenWidth, updateStrokeOrder, updateAppTheme,
+  } = usePreferences();
   const isDarkMode = appTheme === 'dark';
-  const [appThemeReady, setAppThemeReady] = useState(false);
-  const [appThemeError, setAppThemeError] = useState<string | null>(null);
-  const appThemeChangedRef = useRef(false);
   const writing = useWritingAttempt(showStrokeOrder);
   const { mode, selection, selectedTemplate, strokeOrder, quiz } = writing;
   const isQuizMode = mode === 'quiz';
@@ -59,112 +41,6 @@ export default function App() {
   const flashcardsRef = useRef<{ start: () => void }>(null);
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-
-    const restorePreferences = async () => {
-      try {
-        const preferences = await loadDrawingPreferences();
-        if (!active) return;
-
-        if (!preferencesChangedRef.current) {
-          if (preferences.inkColor) setInkColor(preferences.inkColor);
-          if (preferences.penWidth) setPenWidth(preferences.penWidth);
-        }
-        if (!strokeOrderChangedRef.current && preferences.showStrokeOrder !== undefined) {
-          setShowStrokeOrder(preferences.showStrokeOrder);
-        }
-      } catch (error) {
-        console.error('Unable to load drawing preferences.', error);
-        if (active) {
-          setPreferencesError('Drawing preferences could not be loaded.');
-        }
-      } finally {
-        if (active) setPreferencesReady(true);
-      }
-    };
-
-    void restorePreferences();
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!preferencesReady) return;
-
-    let active = true;
-    void saveDrawingPreferences({ inkColor, penWidth, showStrokeOrder })
-      .then(() => {
-        if (active) setPreferencesError(null);
-      })
-      .catch((error: unknown) => {
-        console.error('Unable to save drawing preferences.', error);
-        if (active) {
-          setPreferencesError('Drawing preferences could not be saved.');
-        }
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [inkColor, penWidth, showStrokeOrder, preferencesReady]);
-
-  useEffect(() => {
-    let active = true;
-    void loadAppTheme()
-      .then((theme) => {
-        if (active && !appThemeChangedRef.current) setAppTheme(theme);
-      })
-      .catch((error: unknown) => {
-        console.error('Unable to load appearance preference.', error);
-        if (active) setAppThemeError('Appearance preference could not be loaded.');
-      })
-      .finally(() => {
-        if (active) setAppThemeReady(true);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!appThemeReady) return;
-    let active = true;
-    void saveAppTheme(appTheme)
-      .then(() => {
-        if (active) setAppThemeError(null);
-      })
-      .catch((error: unknown) => {
-        console.error('Unable to save appearance preference.', error);
-        if (active) setAppThemeError('Appearance preference could not be saved.');
-      });
-    return () => {
-      active = false;
-    };
-  }, [appTheme, appThemeReady]);
-
-  const updateInkColor = (color: string) => {
-    preferencesChangedRef.current = true;
-    setInkColor(color);
-  };
-
-  const updateAppTheme = (theme: AppTheme) => {
-    appThemeChangedRef.current = true;
-    setAppTheme(theme);
-    setAppThemeError(null);
-  };
-
-  const updatePenWidth = (width: number) => {
-    preferencesChangedRef.current = true;
-    setPenWidth(width);
-  };
-
-  const updateStrokeOrder = (enabled: boolean) => {
-    strokeOrderChangedRef.current = true;
-    setShowStrokeOrder(enabled);
-  };
 
   const enterMode = (nextMode: WritingMode) => {
     if (writing.enterMode(nextMode) && nextMode === 'flashcards') {
