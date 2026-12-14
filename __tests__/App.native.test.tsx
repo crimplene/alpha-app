@@ -1103,9 +1103,9 @@ describe('template picker', () => {
     });
 
     it.each([
-      { width: 300, height: 500 },
-      { width: 760, height: 1100 },
-    ])('preserves a revealed attempt through rotation on a $width-wide canvas', async ({ width, height }) => {
+      { width: 300, height: 500, expectedSettings: 'docked' },
+      { width: 760, height: 1100, expectedSettings: 'inline' },
+    ])('preserves a revealed attempt through rotation with $expectedSettings settings', async ({ width, height, expectedSettings }) => {
       await setViewport(width, height);
       const { getByLabelText, getByRole, getByTestId, getAllByTestId, queryByTestId } = await render(<App />);
       await fireEvent.press(getByLabelText('Quiz mode'));
@@ -1161,7 +1161,7 @@ describe('template picker', () => {
       );
       expect(ink().fill).toBe('#4577A8');
 
-      if (height < 1000) {
+      if (expectedSettings === 'docked') {
         const settings = getByLabelText('Ink and pen settings');
         await fireEvent.press(settings);
         expect(queryByTestId('ink-settings-modal')).toBeNull();
