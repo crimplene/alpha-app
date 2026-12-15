@@ -365,6 +365,56 @@ describe('drawing canvas', () => {
     expect(stroke.props.cy).toBeCloseTo(180 + after / 4);
   });
 
+  it('keeps ink near the canvas edges visible after rotating a wide word guide', async () => {
+    const { getByLabelText, getAllByTestId, getByRole } = await render(<App />);
+    const openPicker = () => fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await openPicker();
+    await fireEvent.press(getByLabelText('Words'));
+    await openPicker();
+    await fireEvent.press(getByLabelText('Lesson 3, Words 11–15'));
+    await openPicker();
+    await fireEvent.press(getByLabelText('pratyāhāra, प्रत्याहार'));
+
+    const canvas = getByLabelText('Drawing canvas');
+    const resize = (width: number, height: number) =>
+      fireEvent(canvas, 'layout', { nativeEvent: { layout: { width, height } } });
+    const ink = () => getAllByTestId('svg-shape').map(({ props }) => [props.cx, props.cy]);
+    const points = [[150, 15], [150, 385], [12, 200], [288, 200]];
+
+    await resize(300, 400);
+    for (const [locationX, locationY] of points) {
+      await fireEvent(canvas, 'responderGrant', {
+        nativeEvent: { locationX, locationY, touches: [] },
+      });
+      await fireEvent(canvas, 'responderRelease');
+    }
+
+    await resize(500, 250);
+    const landscapeInk = ink();
+    expect(landscapeInk).toHaveLength(points.length);
+    for (const [x, y] of landscapeInk) {
+      expect(x).toBeGreaterThan(0);
+      expect(x).toBeLessThan(500);
+      expect(y).toBeGreaterThan(0);
+      expect(y).toBeLessThan(250);
+    }
+    await resize(300, 400);
+    expect(ink()).toHaveLength(points.length);
+    ink().forEach(([x, y], index) => {
+      expect(x).toBeCloseTo(points[index][0]);
+      expect(y).toBeCloseTo(points[index][1]);
+    });
+
+    await resize(500, 250);
+    await fireEvent.press(getByRole('button', { name: 'Eraser' }));
+    const [locationX, locationY] = landscapeInk[0];
+    await fireEvent(canvas, 'responderGrant', {
+      nativeEvent: { locationX, locationY, touches: [] },
+    });
+    await fireEvent(canvas, 'responderRelease');
+    expect(ink()).toHaveLength(points.length - 1);
+  });
+
   it.each([
     { guide: 'Mātrā' },
     { guide: 'Words' },

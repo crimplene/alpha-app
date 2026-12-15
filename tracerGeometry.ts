@@ -43,6 +43,18 @@ export function getCanvasFrame(size: CanvasSize, artwork: GuideArtwork | null) {
 
 type CanvasFrame = ReturnType<typeof getCanvasFrame>;
 
+function projectAxis(fromCenter: number, toCenter: number, fromGuide: number, toGuide: number) {
+  return (coordinate: number) => {
+    const offset = coordinate - fromCenter;
+    const distance = Math.abs(offset);
+    // Preserve alignment over the guide and interpolate the margin to the canvas edge.
+    const projected = distance <= fromGuide
+      ? distance * toGuide / fromGuide
+      : toGuide + (distance - fromGuide) * (toCenter - toGuide) / (fromCenter - fromGuide);
+    return toCenter + Math.sign(offset) * projected;
+  };
+}
+
 export function reprojectStrokes<Stroke extends { points: Point[] }>(
   strokes: Stroke[],
   from: CanvasFrame,
@@ -50,12 +62,23 @@ export function reprojectStrokes<Stroke extends { points: Point[] }>(
 ) {
   if (from.scale <= 0 || to.scale <= 0) return strokes;
 
-  const ratio = to.scale / from.scale;
+  // Text and blank canvases have no outline bounds, so use a centered region
+  // based on the existing ink scale with room to interpolate at each edge.
+  const projectX = projectAxis(
+    from.center.x, to.center.x,
+    from.vectorBounds ? from.vectorBounds.width / 2 : from.scale * 0.45,
+    to.vectorBounds ? to.vectorBounds.width / 2 : to.scale * 0.45,
+  );
+  const projectY = projectAxis(
+    from.center.y, to.center.y,
+    from.vectorBounds ? from.vectorBounds.height / 2 : from.scale * 0.45,
+    to.vectorBounds ? to.vectorBounds.height / 2 : to.scale * 0.45,
+  );
   return strokes.map((stroke) => ({
     ...stroke,
     points: stroke.points.map(({ x, y }) => ({
-      x: to.center.x + (x - from.center.x) * ratio,
-      y: to.center.y + (y - from.center.y) * ratio,
+      x: projectX(x),
+      y: projectY(y),
     })),
   }));
 }

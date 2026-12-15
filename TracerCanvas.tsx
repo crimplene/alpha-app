@@ -4,30 +4,9 @@ import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { type GuideArtwork, type StrokeOrder } from './characterGuideArtwork';
 import { getThemeInkColor, getThemeStyles } from './themeStyles';
 
-import { eraseTouchedStrokes, getCanvasFrame, getInkWidth, reprojectStrokes, type CanvasSize } from './tracerGeometry';
-import { createTracerGestures, type Point, type TracerGestureAction } from './tracerGestures';
-
-type Stroke = {
-  id: number;
-  color: string;
-  width: number;
-  points: Point[];
-};
-
-const DRAW_POINT_SPACING = 3;
-
-const interpolatePoints = (start: Point, end: Point, spacing: number): Point[] => {
-  const distance = Math.hypot(end.x - start.x, end.y - start.y);
-  const steps = Math.max(1, Math.ceil(distance / spacing));
-
-  return Array.from({ length: steps }, (_, index) => {
-    const progress = (index + 1) / steps;
-    return {
-      x: start.x + (end.x - start.x) * progress,
-      y: start.y + (end.y - start.y) * progress,
-    };
-  });
-};
+import { getCanvasFrame, getInkWidth, type CanvasSize } from './tracerGeometry';
+import { createTracerGestures, type TracerGestureAction } from './tracerGestures';
+import { useTracerInk } from './useTracerInk';
 
 export type TracerGuide = {
   artwork: GuideArtwork;
@@ -56,17 +35,14 @@ export function TracerCanvas({
   const { width: windowWidth, height: windowHeight } = viewport;
   const isLandscape = windowWidth > windowHeight;
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
-  const [strokes, setStrokes] = useState<Stroke[]>([]);
+  const ink = useTracerInk(attemptId);
   const [showPenCue, setShowPenCue] = useState(false);
   const [penHighlight] = useState(() => new Animated.Value(1));
   const [drawingAttemptId, setDrawingAttemptId] = useState(attemptId);
   if (drawingAttemptId !== attemptId) {
     setDrawingAttemptId(attemptId);
-    setStrokes([]);
     setShowPenCue(false);
   }
-  const strokesRef = useRef<Stroke[]>([]);
-  const nextStrokeId = useRef(0);
   const [canvasSize, setCanvasSize] = useState<CanvasSize>({ width: 0, height: 0 });
   const canvasSizeRef = useRef(canvasSize);
   const [gestures] = useState(createTracerGestures);
@@ -84,48 +60,14 @@ export function TracerCanvas({
     if (nextSize.width === previousSize.width && nextSize.height === previousSize.height) return;
 
     if (previousSize.width > 0 && previousSize.height > 0) {
-      const currentStrokes = strokesRef.current;
-      const nextStrokes = reprojectStrokes(
-        currentStrokes,
+      ink.resize(
         getCanvasFrame(previousSize, artwork),
         getCanvasFrame(nextSize, artwork),
       );
-      if (nextStrokes !== currentStrokes) {
-        strokesRef.current = nextStrokes;
-        setStrokes(nextStrokes);
-      }
       gestures.cancel();
     }
     canvasSizeRef.current = nextSize;
     setCanvasSize(nextSize);
-  };
-
-  const beginStroke = (point: Point) => {
-    const nextStrokes = [
-      ...strokesRef.current,
-      {
-        id: nextStrokeId.current++,
-        color: inkColor,
-        width: penWidth,
-        points: [point],
-      },
-    ];
-    strokesRef.current = nextStrokes;
-    setStrokes(nextStrokes);
-  };
-
-  const eraseStrokes = (start: Point, end: Point) => {
-    const currentStrokes = strokesRef.current;
-    if (currentStrokes.length === 0) {
-      setShowPenCue(true);
-      return;
-    }
-    const remaining = eraseTouchedStrokes(currentStrokes, start, end, viewport);
-    if (remaining !== currentStrokes) {
-      strokesRef.current = remaining;
-      setStrokes(remaining);
-      if (remaining.length === 0) setShowPenCue(true);
-    }
   };
 
   const applyGesture = (action: TracerGestureAction | undefined) => {
@@ -135,42 +77,21 @@ export function TracerCanvas({
       return;
     }
 
-    const { from, to, startsStroke } = action;
     if (tool === 'eraser') {
-      eraseStrokes(from, to);
+      if (ink.erase(action.from, action.to, viewport)) setShowPenCue(true);
       return;
     }
 
-    if (startsStroke) beginStroke(from);
-    if (from.x === to.x && from.y === to.y) return;
-
-    const currentStrokes = strokesRef.current;
-    const currentStroke = currentStrokes[currentStrokes.length - 1];
-    if (!currentStroke) return;
-
-    const nextStrokes = [
-      ...currentStrokes.slice(0, -1),
-      {
-        ...currentStroke,
-        points: [
-          ...currentStroke.points,
-          ...interpolatePoints(from, to, DRAW_POINT_SPACING),
-        ],
-      },
-    ];
-    strokesRef.current = nextStrokes;
-    setStrokes(nextStrokes);
+    ink.draw(action, inkColor, penWidth);
   };
 
   const clearCanvas = () => {
-    if (tool === 'eraser' && strokesRef.current.length > 0) setShowPenCue(true);
-    strokesRef.current = [];
-    setStrokes([]);
+    const hadInk = ink.clear();
+    if (tool === 'eraser' && hadInk) setShowPenCue(true);
     gestures.cancel();
   };
 
   useLayoutEffect(() => {
-    strokesRef.current = [];
     gestures.cancel();
   }, [attemptId, gestures]);
 
@@ -291,38 +212,34 @@ export function TracerCanvas({
             </View>
           )}
         <Svg pointerEvents="none" style={StyleSheet.absoluteFill}>
-          {strokes.map((stroke) => {
-              const points = stroke.points;
-              const strokeColor = getThemeInkColor(stroke.color, isDarkMode);
-              const strokeWidth = getInkWidth(stroke.width, viewport);
-              if (points.length === 1) {
-                return (
-                  <Circle
-                    key={stroke.id}
-                    cx={points[0].x}
-                    cy={points[0].y}
-                    r={strokeWidth / 2}
-                    fill={strokeColor}
-                  />
-                );
-              }
-              const path = points
-                .map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`)
-                .join(' ');
+          {ink.marks.map((mark) => {
+            const color = getThemeInkColor(mark.color, isDarkMode);
+            const width = getInkWidth(mark.width, viewport);
+            if (mark.type === 'dot') {
               return (
-                <Path
-                  key={stroke.id}
-                  d={path}
-                  stroke={strokeColor}
-                  strokeWidth={strokeWidth}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
+                <Circle
+                  key={mark.id}
+                  cx={mark.point.x}
+                  cy={mark.point.y}
+                  r={width / 2}
+                  fill={color}
                 />
               );
+            }
+            return (
+              <Path
+                key={mark.id}
+                d={mark.path}
+                stroke={color}
+                strokeWidth={width}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+              />
+            );
           })}
         </Svg>
-        {strokes.length === 0 && !guide && (
+        {ink.marks.length === 0 && !guide && (
           <View pointerEvents="none" style={styles.canvasHint}>
             <View style={styles.hintIcon}>
               <View style={styles.hintLine} />
@@ -365,17 +282,17 @@ export function TracerCanvas({
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Clear drawing"
-          accessibilityState={{ disabled: strokes.length === 0 }}
-          disabled={strokes.length === 0}
+          accessibilityState={{ disabled: ink.marks.length === 0 }}
+          disabled={ink.marks.length === 0}
           onPress={clearCanvas}
           style={({ pressed }) => [
             styles.clearButton,
-            strokes.length === 0 && styles.clearButtonDisabled,
-            pressed && strokes.length > 0 && styles.clearButtonPressed,
+            ink.marks.length === 0 && styles.clearButtonDisabled,
+            pressed && ink.marks.length > 0 && styles.clearButtonPressed,
           ]}
         >
-          <Text style={[styles.clearIcon, strokes.length === 0 && styles.disabledText]}>×</Text>
-          <Text style={[styles.clearText, strokes.length === 0 && styles.disabledText]}>Clear</Text>
+          <Text style={[styles.clearIcon, ink.marks.length === 0 && styles.disabledText]}>×</Text>
+          <Text style={[styles.clearText, ink.marks.length === 0 && styles.disabledText]}>Clear</Text>
         </Pressable>
       </View>
     </>

@@ -76,6 +76,7 @@
       "drawingPreferences.ts",
       "useFlashcardSession.ts",
       "usePreferences.ts",
+      "useTracerInk.ts",
       "useWritingAttempt.ts"
     ],
     "coverageReporters": [
