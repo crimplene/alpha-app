@@ -34,6 +34,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
+    "generate:word-guides": "node scripts/generate-word-guides.mjs",
     "test": "jest --coverage --runInBand",
     "eas-build-on-success": "npm test"
   },
