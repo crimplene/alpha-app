@@ -14,9 +14,36 @@ export function FlashcardsScreen({ session, isLandscape, isDarkMode }: Flashcard
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const { fontScale } = useWindowDimensions();
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
-  const { current, progressReady, progressError, retryLoad, changeMode, answer, advance } =
+  const { current, progressError, retryLoad, changeMode, answer, advance } =
     session;
-  if (!current) return null;
+  if (!current) {
+    return (
+      <View style={styles.flashcardProgressMessage}>
+        {progressError ? (
+          <>
+            <Text accessibilityRole="alert" style={styles.flashcardError}>
+              {progressError}
+            </Text>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Retry loading flashcard progress"
+              onPress={retryLoad}
+              style={({ pressed }) => [
+                styles.flashcardRetryButton,
+                pressed && styles.vowelButtonPressed,
+              ]}
+            >
+              <Text style={styles.flashcardRetryText}>Retry</Text>
+            </Pressable>
+          </>
+        ) : (
+          <Text style={styles.flashcardProgressText}>
+            Loading saved progress…
+          </Text>
+        )}
+      </View>
+    );
+  }
 
   const {
     question: { character, options, answer: selectedAnswer },
@@ -153,32 +180,6 @@ export function FlashcardsScreen({ session, isLandscape, isDarkMode }: Flashcard
         </Text>
       </View>
 
-      {!progressReady && (
-        <View style={styles.flashcardProgressMessage}>
-          {progressError ? (
-            <>
-              <Text accessibilityRole="alert" style={styles.flashcardError}>
-                {progressError}
-              </Text>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Retry loading flashcard progress"
-                onPress={retryLoad}
-                style={({ pressed }) => [
-                  styles.flashcardRetryButton,
-                  pressed && styles.vowelButtonPressed,
-                ]}
-              >
-                <Text style={styles.flashcardRetryText}>Retry</Text>
-              </Pressable>
-            </>
-          ) : (
-            <Text style={styles.flashcardProgressText}>
-              Loading saved progress…
-            </Text>
-          )}
-        </View>
-      )}
 
       <View
         style={[
@@ -241,7 +242,7 @@ export function FlashcardsScreen({ session, isLandscape, isDarkMode }: Flashcard
         </Text>
       )}
 
-      {progressError && progressReady && (
+      {progressError && (
         <Text accessibilityRole="alert" style={styles.flashcardError}>
           {progressError}
         </Text>
@@ -367,6 +368,8 @@ const baseStyles = StyleSheet.create({
   flashcardProgressMessage: {
     alignItems: 'center',
     gap: 8,
+    flex: 1,
+    justifyContent: 'center',
   },
   flashcardProgressText: {
     color: '#858B84',

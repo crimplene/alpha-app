@@ -35,7 +35,7 @@ export function useFlashcardSession(active: boolean) {
   const [progressError, setProgressError] = useState<string | null>(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
-  const wasActive = useRef(false);
+  const entryStarted = useRef(false);
 
   useEffect(() => {
     let current = true;
@@ -55,8 +55,9 @@ export function useFlashcardSession(active: boolean) {
   }, [loadAttempt]);
 
   const start = useEffectEvent(() => {
+    if (!stats) return;
     const now = new Date();
-    const due = stats && getNextReviewCharacter(stats, undefined, now);
+    const due = getNextReviewCharacter(stats, undefined, now);
     setSession({
       question: newQuestion(due ?? getNextFlashcardCharacter()),
       score: { successes: 0, failures: 0 },
@@ -66,10 +67,11 @@ export function useFlashcardSession(active: boolean) {
     });
   });
 
+  const canStart = active && stats !== null;
   useLayoutEffect(() => {
-    if (active && !wasActive.current) start();
-    wasActive.current = active;
-  }, [active]);
+    if (canStart && !entryStarted.current) start();
+    entryStarted.current = canStart;
+  }, [canStart]);
 
   const reviewAsOf = session?.reviewAsOf;
   const dueCards = useMemo(
@@ -163,7 +165,6 @@ export function useFlashcardSession(active: boolean) {
       canAnswer,
       nextAction: answered ? (continueMixed ? 'continueMixed' : 'next') : null,
     } : null,
-    progressReady: stats !== null,
     progressError,
     retryLoad: () => {
       setProgressError(null);

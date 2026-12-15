@@ -11,16 +11,55 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
+const routes = {
+  _layout: RootLayout,
+  index: PracticeRoute,
+  quiz: QuizRoute,
+  flashcards: FlashcardsRoute,
+};
+
 describe('mode navigation', () => {
+  it('starts due review when Flashcards is the initial route', async () => {
+    await AsyncStorage.clear();
+    await saveFlashcardStats({ श: { attempts: 1, successes: 0 } });
+
+    const app = await renderRouter(routes, { initialUrl: '/flashcards' });
+    expect(await app.findByLabelText('Flashcard character श')).toBeTruthy();
+    expect(app.getByLabelText('Review due cards').props.accessibilityState.selected).toBe(true);
+    expect(app.getByText('Success 0')).toBeTruthy();
+  });
+
+  it('starts mixed practice on direct entry when no cards are due', async () => {
+    await AsyncStorage.clear();
+
+    const app = await renderRouter(routes, { initialUrl: '/flashcards' });
+    expect(await app.findByLabelText(/^Flashcard character /)).toBeTruthy();
+    expect(app.getByLabelText('Mixed practice').props.accessibilityState.selected).toBe(true);
+  });
+
+  it('starts due review after retrying a failed progress load', async () => {
+    await AsyncStorage.clear();
+    await AsyncStorage.setItem('flashcard-character-stats', '{');
+    const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const app = await renderRouter(routes, { initialUrl: '/flashcards' });
+      const retry = await app.findByLabelText('Retry loading flashcard progress');
+      expect(app.queryByLabelText(/^Flashcard character /)).toBeNull();
+
+      await saveFlashcardStats({ श: { attempts: 1, successes: 0 } });
+      await fireEvent.press(retry);
+
+      expect(await app.findByLabelText('Flashcard character श')).toBeTruthy();
+      expect(app.getByLabelText('Review due cards').props.accessibilityState.selected).toBe(true);
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   it('opens Practice, follows mode tabs, and starts fresh sessions when going back', async () => {
     await AsyncStorage.clear();
     await saveFlashcardStats({ अ: { attempts: 1, successes: 0 } });
-    const app = await renderRouter({
-      _layout: RootLayout,
-      index: PracticeRoute,
-      quiz: QuizRoute,
-      flashcards: FlashcardsRoute,
-    });
+    const app = await renderRouter(routes);
 
     expect(app.getPathname()).toBe('/');
     expect(app.getByLabelText('Practice mode').props.accessibilityState.selected).toBe(true);
