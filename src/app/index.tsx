@@ -1,1 +1,5 @@
-export { default } from '../ModeRoute';
+import { WritingCanvas } from '../WritingCanvas';
+
+export default function PracticeRoute() {
+  return <WritingCanvas />;
+}

@@ -36,6 +36,8 @@ export type TracerGuide = {
   visible: boolean;
 };
 
+export type TracerTool = 'pen' | 'eraser';
+
 type TracerCanvasProps = {
   attemptId: number;
   guide: TracerGuide | null;
@@ -43,16 +45,17 @@ type TracerCanvasProps = {
   penWidth: number;
   viewport: CanvasSize;
   isDarkMode: boolean;
+  tool: TracerTool;
+  onToolChange: (tool: TracerTool) => void;
   onSwipe?: (direction: 1 | -1) => void;
 };
 
 export function TracerCanvas({
-  attemptId, guide, inkColor, penWidth, viewport, isDarkMode, onSwipe,
+  attemptId, guide, inkColor, penWidth, viewport, isDarkMode, tool, onToolChange, onSwipe,
 }: TracerCanvasProps) {
   const { width: windowWidth, height: windowHeight } = viewport;
   const isLandscape = windowWidth > windowHeight;
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
-  const [tool, setTool] = useState<'pen' | 'eraser'>('pen');
   const [strokes, setStrokes] = useState<Stroke[]>([]);
   const [drawingAttemptId, setDrawingAttemptId] = useState(attemptId);
   if (drawingAttemptId !== attemptId) {
@@ -316,7 +319,7 @@ export function TracerCanvas({
             key={option}
             accessibilityRole="button"
             accessibilityState={{ selected: tool === option }}
-            onPress={() => setTool(option)}
+            onPress={() => onToolChange(option)}
             style={[styles.clearButton, tool === option && styles.selectedTool]}
           >
             <Text style={styles.clearText}>{option === 'pen' ? 'Pen' : 'Eraser'}</Text>

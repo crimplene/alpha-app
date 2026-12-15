@@ -2,20 +2,20 @@ import { useMemo, useRef, type ComponentRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { getThemeStyles } from './themeStyles';
-import { useFlashcardSession } from './useFlashcardSession';
+import { type useFlashcardSession } from './useFlashcardSession';
 
 type FlashcardsScreenProps = {
-  visible: boolean;
+  session: ReturnType<typeof useFlashcardSession>;
   isLandscape: boolean;
   isDarkMode: boolean;
 };
 
-export function FlashcardsScreen({ visible, isLandscape, isDarkMode }: FlashcardsScreenProps) {
+export function FlashcardsScreen({ session, isLandscape, isDarkMode }: FlashcardsScreenProps) {
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const { fontScale } = useWindowDimensions();
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const { current, progressReady, progressError, retryLoad, changeMode, answer, advance } =
-    useFlashcardSession(visible);
+    session;
   if (!current) return null;
 
   const {

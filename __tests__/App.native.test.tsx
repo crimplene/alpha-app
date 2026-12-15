@@ -1177,6 +1177,9 @@ describe('template picker', () => {
       } finally {
         random.mockRestore();
       }
+      await fireEvent(getByLabelText('Drawing canvas'), 'layout', {
+        nativeEvent: { layout: { width: 300, height: 500 } },
+      });
       expect(queryByTestId('vector-template-guide')).toBeNull();
       await fireEvent.press(getByLabelText('Reveal answer'));
       const quizOutline = getByTestId('vector-template-guide');

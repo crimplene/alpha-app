@@ -4,6 +4,8 @@ import RootLayout from '../src/app/_layout';
 import PracticeRoute from '../src/app/index';
 import QuizRoute from '../src/app/quiz';
 import FlashcardsRoute from '../src/app/flashcards';
+import { loadFlashcardStats, saveFlashcardStats } from '../flashcardStats';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -11,6 +13,8 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 
 describe('mode navigation', () => {
   it('opens Practice, follows mode tabs, and starts fresh sessions when going back', async () => {
+    await AsyncStorage.clear();
+    await saveFlashcardStats({ अ: { attempts: 1, successes: 0 } });
     const app = await renderRouter({
       _layout: RootLayout,
       index: PracticeRoute,
@@ -21,7 +25,21 @@ describe('mode navigation', () => {
     expect(app.getPathname()).toBe('/');
     expect(app.getByLabelText('Practice mode').props.accessibilityState.selected).toBe(true);
 
+    await fireEvent.press(app.getByLabelText('Ink and pen settings'));
+    await fireEvent.press(app.getByLabelText('Blue ink'));
+    await fireEvent.press(app.getByLabelText('Done'));
+
+    const canvas = app.getByLabelText('Drawing canvas');
+    await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 300, height: 400 } } });
+    await fireEvent(canvas, 'responderGrant', {
+      nativeEvent: { locationX: 150, locationY: 200, touches: [] },
+    });
+    await fireEvent(canvas, 'responderRelease');
+    const clearDisabled = () => app.getByLabelText('Clear drawing').props.accessibilityState.disabled;
+    expect(clearDisabled()).toBe(false);
+
     await fireEvent.press(app.getByLabelText('Quiz mode'));
+    expect(clearDisabled()).toBe(true);
     expect(app.getPathname()).toBe('/quiz');
     expect(app.getByTestId('quiz-prompt')).toBeTruthy();
     await fireEvent.press(app.getByText('Reveal'));
@@ -32,10 +50,23 @@ describe('mode navigation', () => {
     await fireEvent.press(app.getByLabelText('Flashcards mode'));
     expect(app.getPathname()).toBe('/flashcards');
     expect(app.getByTestId('flashcard-screen')).toBeTruthy();
+    expect(app.getByText('Success 0')).toBeTruthy();
+    await fireEvent.press(app.getByLabelText('Flashcard option a'));
+    expect(app.getByText('Success 1')).toBeTruthy();
+    await fireEvent.press(app.getByLabelText('Flashcards mode'));
+    expect(app.getByText('Success 1')).toBeTruthy();
 
     await testRouter.back('/quiz');
     expect(app.getByText('Reveal')).toBeTruthy();
     await testRouter.back('/');
-    expect(app.getByLabelText('Drawing canvas')).toBeTruthy();
+    expect(clearDisabled()).toBe(true);
+    await fireEvent.press(app.getByLabelText('Ink and pen settings'));
+    expect(app.getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
+    await fireEvent.press(app.getByLabelText('Done'));
+
+    await fireEvent.press(app.getByLabelText('Flashcards mode'));
+    expect(app.getByText('Success 0')).toBeTruthy();
+    expect(app.getByText('Review due (0)')).toBeTruthy();
+    expect((await loadFlashcardStats())['अ'].successes).toBe(1);
   });
 });

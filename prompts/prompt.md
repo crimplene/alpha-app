@@ -362,4 +362,12 @@ Fundamentals are the same
 * single characters
 * conjuncts with vowels or other consonants
 
-Consider common sections and per syllabary what you would add for each language
+Consider common sections and per syllabary what you would add for each language.
+
+Note from an implmentation perspectice, lessons, word lists, guides and template assets should be implemented separately so they can be loaded / unloaded into the app as new versions come online or if the business model is to sell them separately as modules to the base app.
+
+consider order of writing & how this impacts both the drawing area and the guides
+consider left - right 
+consider right - left
+consider top to bottom
+consider other modes of writing if any in the alphabet

@@ -12,13 +12,13 @@ import {
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { usePreferences } from './usePreferences';
 import { type CharacterSource } from './characterCatalog';
-import { WritingQuizPrompt } from './WritingQuiz';
-import { FlashcardsScreen } from './FlashcardsScreen';
 import { CharacterPicker } from './CharacterPicker';
-import { TracerCanvas } from './TracerCanvas';
+import { type TracerTool } from './TracerCanvas';
 import { useWritingAttempt, type WritingMode } from './useWritingAttempt';
 import { getThemeStyles } from './themeStyles';
 import { DrawingSettings } from './DrawingSettings';
+import { useFlashcardSession } from './useFlashcardSession';
+import { WorkspaceContext } from './src/WorkspaceContext';
 
 const WRITING_MODES = [
   { id: 'practice', label: 'Practice', accessibilityLabel: 'Practice mode' },
@@ -29,7 +29,7 @@ const WRITING_MODES = [
 type AppProps = {
   mode: WritingMode;
   onModeChange: (mode: WritingMode) => void;
-  children?: ReactNode;
+  children: ReactNode;
 };
 
 export default function App({ mode, onModeChange, children }: AppProps) {
@@ -41,9 +41,13 @@ export default function App({ mode, onModeChange, children }: AppProps) {
   } = usePreferences();
   const isDarkMode = appTheme === 'dark';
   const writing = useWritingAttempt(mode, showStrokeOrder);
-  const { selection, selectedTemplate, strokeOrder, quiz } = writing;
+  const { selection, selectedTemplate, strokeOrder } = writing;
   const isQuizMode = mode === 'quiz';
   const isFlashcardMode = mode === 'flashcards';
+  const flashcards = useFlashcardSession(isFlashcardMode);
+  const [tool, setTool] = useState<TracerTool>('pen');
+  if (isFlashcardMode && tool !== 'pen') setTool('pen');
+  const viewport = { width: windowWidth, height: windowHeight };
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
 
@@ -142,7 +146,7 @@ export default function App({ mode, onModeChange, children }: AppProps) {
 
           {mode !== 'flashcards' && (
             <DrawingSettings
-              viewport={{ width: windowWidth, height: windowHeight }}
+              viewport={viewport}
               inkColor={inkColor}
               penWidth={penWidth}
               appTheme={appTheme}
@@ -169,40 +173,14 @@ export default function App({ mode, onModeChange, children }: AppProps) {
           />
 
           <View style={styles.workspace}>
-            <FlashcardsScreen
-              visible={isFlashcardMode}
-              isLandscape={isLandscape}
-              isDarkMode={isDarkMode}
-            />
-
-            {!isFlashcardMode && (
-              <>
-                {isQuizMode && quiz.character && (
-                  <WritingQuizPrompt
-                    character={quiz.character}
-                    answerVisible={quiz.answerVisible}
-                    onReveal={quiz.reveal}
-                    onRetry={quiz.retry}
-                    onNext={quiz.next}
-                    isLandscape={isLandscape}
-                    isDarkMode={isDarkMode}
-                  />
-                )}
-                <TracerCanvas
-                  attemptId={writing.attemptId}
-                  guide={writing.guide}
-                  inkColor={inkColor}
-                  penWidth={penWidth}
-                  viewport={{ width: windowWidth, height: windowHeight }}
-                  isDarkMode={isDarkMode}
-                  onSwipe={writing.onSwipe}
-                />
-              </>
-            )}
+            <WorkspaceContext.Provider value={{
+              viewport, isLandscape, isDarkMode, writing, flashcards, inkColor, penWidth, tool, setTool,
+            }}>
+              {children}
+            </WorkspaceContext.Provider>
           </View>
           </View>
         </View>
-        {children}
       </SafeAreaView>
     </SafeAreaProvider>
   );
