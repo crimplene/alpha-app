@@ -74,6 +74,7 @@
       "characterQuestions.ts",
       "themeStyles.ts",
       "drawingPreferences.ts",
+      "useFlashcardSession.ts",
       "usePreferences.ts",
       "useWritingAttempt.ts"
     ],

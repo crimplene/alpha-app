@@ -843,6 +843,20 @@ describe('flashcards', () => {
     expect(getNextReviewCharacter(stats, 'अ', now)?.letter).toBe('ई');
   });
 
+  it('renders the catalog outline for the śa Flashcard', async () => {
+    await saveFlashcardStats({ श: { attempts: 1, successes: 0 } });
+    const app = await render(<App />);
+    await fireEvent.press(app.getByLabelText('Flashcards mode'));
+    await waitFor(() => expect(
+      app.getByLabelText('Review due cards').props.accessibilityState.disabled,
+    ).toBe(false));
+    await fireEvent.press(app.getByLabelText('Review due cards'));
+
+    const card = app.getByLabelText('Flashcard character श');
+    expect(within(card).getByTestId('flashcard-outline').props.d)
+      .toBe(ALPHABET_CHARACTERS.find(({ id }) => id === 'alphabet:śa')?.artwork.outline.path);
+  });
+
   it('starts with due cards and switches to mixed practice when the queue is clear', async () => {
     await AsyncStorage.setItem(
       'flashcard-character-stats',
@@ -857,7 +871,7 @@ describe('flashcards', () => {
     });
 
     await fireEvent.press(getByLabelText('Review due cards'));
-    expect(getByTestId('flashcard-character').props.children).toBe('अ');
+    expect(getByLabelText('Flashcard character अ')).toBeTruthy();
     expect(
       getByLabelText('Review due cards').props.accessibilityState.selected,
     ).toBe(true);
@@ -888,7 +902,7 @@ describe('flashcards', () => {
         expect(getByLabelText('Review due cards').props.accessibilityState.disabled).toBe(false);
       });
       await fireEvent.press(getByLabelText('Review due cards'));
-      expect(getByTestId('flashcard-character').props.children).toBe('अ');
+      expect(getByLabelText('Flashcard character अ')).toBeTruthy();
       await fireEvent.press(getByLabelText('Flashcard option a'));
 
       jest.setSystemTime(nextDueTime);
@@ -898,7 +912,7 @@ describe('flashcards', () => {
       expect(getByTestId('flashcard-review-complete')).toBeTruthy();
       expect(getByLabelText('Review due cards').props.accessibilityState.disabled).toBe(false);
       await fireEvent.press(getByLabelText('Review due cards'));
-      expect(getByTestId('flashcard-character').props.children).toBe('आ');
+      expect(getByLabelText('Flashcard character आ')).toBeTruthy();
     } finally {
       jest.useRealTimers();
     }
@@ -926,6 +940,41 @@ describe('flashcards', () => {
       expect(cards.queryByTestId('flashcard-feedback')).toBeNull();
     } finally {
       await act(() => Dimensions.set({ window: originalWindow, screen: originalScreen }));
+    }
+  });
+
+  it('resets the session on re-entry and saves progress after a failed write', async () => {
+    const random = jest.spyOn(Math, 'random').mockReturnValue(0);
+    const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const { getByLabelText, getByText, queryByTestId, queryByText } = await render(<App />);
+      const answer = getNextFlashcardCharacter(undefined, () => 0);
+      await fireEvent.press(getByLabelText('Flashcards mode'));
+      const option = () => getByLabelText(`Flashcard option ${answer.transliteration}`);
+      await waitFor(() => expect(option().props.accessibilityState.disabled).toBe(false));
+
+      jest.mocked(AsyncStorage.setItem).mockRejectedValueOnce(new Error('Write unavailable'));
+      await fireEvent.press(option());
+      const error = 'Flashcard progress could not be saved.';
+      await waitFor(() => expect(getByText(error)).toBeTruthy());
+      expect(getByText('Success 1')).toBeTruthy();
+
+      await fireEvent.press(getByLabelText('Practice mode'));
+      await fireEvent.press(getByLabelText('Flashcards mode'));
+      expect(getByText('Success 0')).toBeTruthy();
+      expect(queryByTestId('flashcard-feedback')).toBeNull();
+      expect(getByText('Correctly identified 1 of 1 times')).toBeTruthy();
+
+      await fireEvent.press(option());
+      await waitFor(async () => {
+        expect(await loadFlashcardStats()).toMatchObject({
+          [answer.letter]: { attempts: 2, successes: 2 },
+        });
+        expect(queryByText(error)).toBeNull();
+      });
+    } finally {
+      random.mockRestore();
+      log.mockRestore();
     }
   });
 

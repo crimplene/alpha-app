@@ -1,17 +1,8 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { FLASHCARD_CHARACTERS, type CharacterTemplate } from './characterCatalog';
-import { getFlashcardOptions, getNextFlashcardCharacter, getNextReviewCharacter } from './characterQuestions';
+import { useMemo, useRef, type ComponentRef } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 import { getThemeStyles } from './themeStyles';
-import {
-  getDueFlashcardCharacters,
-  loadFlashcardStats,
-  recordFlashcardAttempt,
-  saveFlashcardStats,
-  type FlashcardStats,
-} from './flashcardStats';
-
-type FlashcardPracticeMode = 'review' | 'mixed';
+import { useFlashcardSession } from './useFlashcardSession';
 
 type FlashcardsScreenProps = {
   visible: boolean;
@@ -21,164 +12,24 @@ type FlashcardsScreenProps = {
 
 export function FlashcardsScreen({ visible, isLandscape, isDarkMode }: FlashcardsScreenProps) {
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
+  const { fontScale } = useWindowDimensions();
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
-  const [flashcardCharacter, setFlashcardCharacter] =
-    useState<CharacterTemplate | null>(null);
-  const [flashcardOptions, setFlashcardOptions] = useState<CharacterTemplate[]>([]);
-  const [selectedFlashcardAnswer, setSelectedFlashcardAnswer] = useState<string | null>(
-    null,
-  );
-  const [flashcardSessionScore, setFlashcardSessionScore] = useState({
-    successes: 0,
-    failures: 0,
-  });
-  const [flashcardPracticeMode, setFlashcardPracticeMode] =
-    useState<FlashcardPracticeMode>('mixed');
-  const [flashcardReviewComplete, setFlashcardReviewComplete] = useState(false);
-  const [flashcardStats, setFlashcardStats] = useState<FlashcardStats>({});
-  const [flashcardStatsReady, setFlashcardStatsReady] = useState(false);
-  const [flashcardStatsError, setFlashcardStatsError] = useState<string | null>(null);
-  const flashcardStatsSaveQueue = useRef<Promise<void>>(Promise.resolve());
-  const [flashcardReviewNow, setFlashcardReviewNow] = useState(() => Date.now());
-  const dueFlashcardCharacters = useMemo(
-    () =>
-      getDueFlashcardCharacters(
-        FLASHCARD_CHARACTERS,
-        flashcardStats,
-        new Date(flashcardReviewNow),
-      ),
-    [flashcardReviewNow, flashcardStats],
-  );
-  const nextReviewCharacter = flashcardPracticeMode === 'review'
-    ? (dueFlashcardCharacters.find(({ letter }) => letter !== flashcardCharacter?.letter) ??
-      dueFlashcardCharacters[0])
-    : undefined;
-  const continueMixedPractice = flashcardPracticeMode === 'review' && !nextReviewCharacter;
-  useEffect(() => {
-    let active = true;
-    void loadFlashcardStats()
-      .then((stats) => {
-        if (active) {
-          setFlashcardStats(stats);
-          setFlashcardStatsReady(true);
-        }
-      })
-      .catch((error: unknown) => {
-        console.error('Unable to load flashcard statistics.', error);
-        if (active) {
-          setFlashcardStatsError('Saved flashcard progress could not be loaded.');
-        }
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
+  const { current, progressReady, progressError, retryLoad, changeMode, answer, advance } =
+    useFlashcardSession(visible);
+  if (!current) return null;
 
-  const retryLoadFlashcardStats = () => {
-    setFlashcardStatsError(null);
-    void loadFlashcardStats()
-      .then((stats) => {
-        setFlashcardStats(stats);
-        setFlashcardStatsReady(true);
-      })
-      .catch((error: unknown) => {
-        console.error('Unable to load flashcard statistics.', error);
-        setFlashcardStatsError('Saved flashcard progress could not be loaded.');
-      });
-  };
+  const {
+    question: { character, options, answer: selectedAnswer },
+    mode, score, reviewComplete, dueCount, characterProgress,
+    canReview, canChangeToMixed, canAnswer, nextAction,
+  } = current;
 
-  const startFlashcards = useEffectEvent(() => {
-    const now = new Date();
-    const firstReviewCharacter = flashcardStatsReady
-      ? getNextReviewCharacter(flashcardStats, undefined, now)
-      : null;
-    const nextMode: FlashcardPracticeMode = firstReviewCharacter ? 'review' : 'mixed';
-    const firstCharacter = firstReviewCharacter ?? getNextFlashcardCharacter();
-    setFlashcardReviewNow(now.getTime());
-    setFlashcardPracticeMode(nextMode);
-    setFlashcardReviewComplete(false);
-    setFlashcardCharacter(firstCharacter);
-    setFlashcardOptions(getFlashcardOptions(firstCharacter));
-    setSelectedFlashcardAnswer(null);
-    setFlashcardSessionScore({ successes: 0, failures: 0 });
-  });
-
-  const wasVisible = useRef(false);
-  useLayoutEffect(() => {
-    if (visible && !wasVisible.current) startFlashcards();
-    wasVisible.current = visible;
-  }, [visible]);
+  const characterStyle = isLandscape ? styles.landscapeFlashcardCharacter : styles.flashcardCharacter;
+  const outline = character.artwork.kind === 'vector' ? character.artwork.outline : null;
 
   const nextFlashcard = () => {
-    if (!flashcardCharacter) return;
-    scrollRef.current?.scrollTo({ y: 0, animated: false });
-    setFlashcardReviewNow(Date.now());
-    const nextCharacter =
-      nextReviewCharacter ?? getNextFlashcardCharacter(flashcardCharacter.id);
-    if (continueMixedPractice) {
-      setFlashcardPracticeMode('mixed');
-      setFlashcardReviewComplete(true);
-    } else {
-      setFlashcardReviewComplete(false);
-    }
-    setFlashcardCharacter(nextCharacter);
-    setFlashcardOptions(getFlashcardOptions(nextCharacter));
-    setSelectedFlashcardAnswer(null);
+    if (advance()) scrollRef.current?.scrollTo({ y: 0, animated: false });
   };
-
-  const changeFlashcardPracticeMode = (mode: FlashcardPracticeMode) => {
-    if (mode === flashcardPracticeMode || selectedFlashcardAnswer !== null) return;
-
-    const now = new Date();
-    const nextCharacter =
-      mode === 'review'
-        ? getNextReviewCharacter(flashcardStats, undefined, now)
-        : getNextFlashcardCharacter(flashcardCharacter?.id);
-    if (!nextCharacter) return;
-
-    setFlashcardReviewNow(now.getTime());
-    setFlashcardPracticeMode(mode);
-    setFlashcardReviewComplete(false);
-    setFlashcardCharacter(nextCharacter);
-    setFlashcardOptions(getFlashcardOptions(nextCharacter));
-    setSelectedFlashcardAnswer(null);
-  };
-
-  const answerFlashcard = (option: CharacterTemplate) => {
-    if (
-      !flashcardStatsReady ||
-      !flashcardCharacter ||
-      selectedFlashcardAnswer !== null
-    ) {
-      return;
-    }
-    const success = option.letter === flashcardCharacter.letter;
-    setSelectedFlashcardAnswer(option.letter);
-    setFlashcardSessionScore((current) => ({
-      successes: current.successes + (success ? 1 : 0),
-      failures: current.failures + (success ? 0 : 1),
-    }));
-
-    const reviewedAt = new Date();
-    const nextStats = recordFlashcardAttempt(
-      flashcardStats,
-      flashcardCharacter.letter,
-      success,
-      reviewedAt,
-    );
-    setFlashcardReviewNow(reviewedAt.getTime());
-    setFlashcardStats(nextStats);
-    setFlashcardStatsError(null);
-    flashcardStatsSaveQueue.current = flashcardStatsSaveQueue.current
-      .then(() => saveFlashcardStats(nextStats))
-      .then(() => setFlashcardStatsError(null))
-      .catch((error: unknown) => {
-        console.error('Unable to save flashcard statistics.', error);
-        setFlashcardStatsError('Flashcard progress could not be saved.');
-      });
-  };
-
-  if (!visible || !flashcardCharacter) return null;
 
   return (
     <ScrollView
@@ -199,24 +50,16 @@ export function FlashcardsScreen({ visible, isLandscape, isDarkMode }: Flashcard
           accessibilityRole="tab"
           accessibilityLabel="Review due cards"
           accessibilityState={{
-            selected: flashcardPracticeMode === 'review',
-            disabled:
-              !flashcardStatsReady ||
-              dueFlashcardCharacters.length === 0 ||
-              selectedFlashcardAnswer !== null,
+            selected: mode === 'review',
+            disabled: !canReview,
           }}
-          disabled={
-            !flashcardStatsReady ||
-            dueFlashcardCharacters.length === 0 ||
-            selectedFlashcardAnswer !== null
-          }
-          onPress={() => changeFlashcardPracticeMode('review')}
+          disabled={!canReview}
+          onPress={() => changeMode('review')}
           style={({ pressed }) => [
             styles.flashcardPracticeModeButton,
-            flashcardPracticeMode === 'review' &&
+            mode === 'review' &&
               styles.activeFlashcardPracticeModeButton,
-            (dueFlashcardCharacters.length === 0 ||
-              selectedFlashcardAnswer !== null) &&
+            !canReview &&
               styles.disabledFlashcardPracticeModeButton,
             pressed && styles.vowelButtonPressed,
           ]}
@@ -224,27 +67,27 @@ export function FlashcardsScreen({ visible, isLandscape, isDarkMode }: Flashcard
           <Text
             style={[
               styles.flashcardPracticeModeText,
-              flashcardPracticeMode === 'review' &&
+              mode === 'review' &&
                 styles.activeFlashcardPracticeModeText,
             ]}
           >
-            Review due ({dueFlashcardCharacters.length})
+            Review due ({dueCount})
           </Text>
         </Pressable>
         <Pressable
           accessibilityRole="tab"
           accessibilityLabel="Mixed practice"
           accessibilityState={{
-            selected: flashcardPracticeMode === 'mixed',
-            disabled: selectedFlashcardAnswer !== null,
+            selected: mode === 'mixed',
+            disabled: !canChangeToMixed,
           }}
-          disabled={selectedFlashcardAnswer !== null}
-          onPress={() => changeFlashcardPracticeMode('mixed')}
+          disabled={!canChangeToMixed}
+          onPress={() => changeMode('mixed')}
           style={({ pressed }) => [
             styles.flashcardPracticeModeButton,
-            flashcardPracticeMode === 'mixed' &&
+            mode === 'mixed' &&
               styles.activeFlashcardPracticeModeButton,
-            selectedFlashcardAnswer !== null &&
+            !canChangeToMixed &&
               styles.disabledFlashcardPracticeModeButton,
             pressed && styles.vowelButtonPressed,
           ]}
@@ -252,7 +95,7 @@ export function FlashcardsScreen({ visible, isLandscape, isDarkMode }: Flashcard
           <Text
             style={[
               styles.flashcardPracticeModeText,
-              flashcardPracticeMode === 'mixed' &&
+              mode === 'mixed' &&
                 styles.activeFlashcardPracticeModeText,
             ]}
           >
@@ -260,7 +103,7 @@ export function FlashcardsScreen({ visible, isLandscape, isDarkMode }: Flashcard
           </Text>
         </Pressable>
       </View>
-      {flashcardReviewComplete && (
+      {reviewComplete && (
         <Text
           testID="flashcard-review-complete"
           style={styles.flashcardReviewComplete}
@@ -270,10 +113,10 @@ export function FlashcardsScreen({ visible, isLandscape, isDarkMode }: Flashcard
       )}
       <View style={styles.flashcardScoreRow}>
         <Text style={styles.flashcardScore}>
-          Success {flashcardSessionScore.successes}
+          Success {score.successes}
         </Text>
         <Text style={styles.flashcardScore}>
-          Failure {flashcardSessionScore.failures}
+          Failure {score.failures}
         </Text>
       </View>
 
@@ -283,34 +126,44 @@ export function FlashcardsScreen({ visible, isLandscape, isDarkMode }: Flashcard
           isLandscape && styles.landscapeFlashcardCard,
         ]}
       >
-        <Text
+        <View
           testID="flashcard-character"
-          accessibilityLabel={`Flashcard character ${flashcardCharacter.letter}`}
-          style={[
-            styles.flashcardCharacter,
-            isLandscape && styles.landscapeFlashcardCharacter,
-          ]}
+          accessible
+          accessibilityRole="image"
+          accessibilityLabel={`Flashcard character ${character.letter}`}
+          style={[styles.flashcardGlyph, { minHeight: characterStyle.lineHeight * fontScale }]}
         >
-          {flashcardCharacter.letter}
-        </Text>
+          {outline ? (
+            <Svg
+              width="100%"
+              height={characterStyle.fontSize * fontScale}
+              viewBox={`0 0 ${outline.aspectRatio * 100} 100`}
+              accessible={false}
+            >
+              <Path testID="flashcard-outline" d={outline.path} fill={styles.flashcardCharacter.color} />
+            </Svg>
+          ) : (
+            <Text style={[styles.flashcardCharacter, characterStyle]}>{character.letter}</Text>
+          )}
+        </View>
         <Text style={styles.flashcardCharacterStats}>
           Correctly identified{' '}
-          {flashcardStats[flashcardCharacter.letter]?.successes ?? 0} of{' '}
-          {flashcardStats[flashcardCharacter.letter]?.attempts ?? 0} times
+          {characterProgress?.successes ?? 0} of{' '}
+          {characterProgress?.attempts ?? 0} times
         </Text>
       </View>
 
-      {!flashcardStatsReady && (
+      {!progressReady && (
         <View style={styles.flashcardProgressMessage}>
-          {flashcardStatsError ? (
+          {progressError ? (
             <>
               <Text accessibilityRole="alert" style={styles.flashcardError}>
-                {flashcardStatsError}
+                {progressError}
               </Text>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Retry loading flashcard progress"
-                onPress={retryLoadFlashcardStats}
+                onPress={retryLoad}
                 style={({ pressed }) => [
                   styles.flashcardRetryButton,
                   pressed && styles.vowelButtonPressed,
@@ -333,13 +186,12 @@ export function FlashcardsScreen({ visible, isLandscape, isDarkMode }: Flashcard
           isLandscape && styles.landscapeFlashcardOptions,
         ]}
       >
-        {flashcardOptions.map((option) => {
-          const selected = selectedFlashcardAnswer === option.letter;
+        {options.map((option) => {
+          const selected = selectedAnswer?.letter === option.letter;
           const correct =
-            selectedFlashcardAnswer !== null &&
-            option.letter === flashcardCharacter.letter;
-          const incorrect =
-            selected && option.letter !== flashcardCharacter.letter;
+            selectedAnswer !== null &&
+            option.letter === character.letter;
+          const incorrect = selected && !selectedAnswer.correct;
           return (
             <Pressable
               key={option.letter}
@@ -347,15 +199,10 @@ export function FlashcardsScreen({ visible, isLandscape, isDarkMode }: Flashcard
               accessibilityLabel={`Flashcard option ${option.transliteration}`}
               accessibilityState={{
                 checked: selected,
-                disabled:
-                  !flashcardStatsReady ||
-                  selectedFlashcardAnswer !== null,
+                disabled: !canAnswer,
               }}
-              disabled={
-                !flashcardStatsReady ||
-                selectedFlashcardAnswer !== null
-              }
-              onPress={() => answerFlashcard(option)}
+              disabled={!canAnswer}
+              onPress={() => answer(option.letter)}
               style={({ pressed }) => [
                 styles.flashcardOption,
                 isLandscape && styles.landscapeFlashcardOption,
@@ -377,33 +224,33 @@ export function FlashcardsScreen({ visible, isLandscape, isDarkMode }: Flashcard
         })}
       </View>
 
-      {selectedFlashcardAnswer !== null && (
+      {selectedAnswer !== null && (
         <Text
           testID="flashcard-feedback"
           accessibilityRole="alert"
           style={[
             styles.flashcardFeedback,
-            selectedFlashcardAnswer === flashcardCharacter.letter
+            selectedAnswer.correct
               ? styles.flashcardSuccessText
               : styles.flashcardFailureText,
           ]}
         >
-          {selectedFlashcardAnswer === flashcardCharacter.letter
+          {selectedAnswer.correct
             ? 'Correct!'
-            : `Not quite. The answer is ${flashcardCharacter.transliteration}.`}
+            : `Not quite. The answer is ${character.transliteration}.`}
         </Text>
       )}
 
-      {flashcardStatsError && flashcardStatsReady && (
+      {progressError && progressReady && (
         <Text accessibilityRole="alert" style={styles.flashcardError}>
-          {flashcardStatsError}
+          {progressError}
         </Text>
       )}
 
-      {selectedFlashcardAnswer !== null && (
+      {nextAction && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={continueMixedPractice ? 'Continue mixed practice' : 'Next flashcard'}
+          accessibilityLabel={nextAction === 'continueMixed' ? 'Continue mixed practice' : 'Next flashcard'}
           onPress={nextFlashcard}
           style={({ pressed }) => [
             styles.flashcardNextButton,
@@ -411,7 +258,7 @@ export function FlashcardsScreen({ visible, isLandscape, isDarkMode }: Flashcard
           ]}
         >
           <Text style={styles.flashcardNextText}>
-            {continueMixedPractice ? 'Continue mixed practice' : 'Next card'}
+            {nextAction === 'continueMixed' ? 'Continue mixed practice' : 'Next card'}
           </Text>
         </Pressable>
       )}
@@ -496,6 +343,10 @@ const baseStyles = StyleSheet.create({
   landscapeFlashcardCard: {
     minHeight: 120,
     padding: 12,
+  },
+  flashcardGlyph: {
+    width: '100%',
+    justifyContent: 'center',
   },
   flashcardCharacter: {
     color: '#26312B',

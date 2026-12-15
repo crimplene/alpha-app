@@ -354,3 +354,12 @@ Can you add an optional animation to the stroke guide? Think about how this woul
 A future implementation will target other alphabets, for example Latin, greek, cyrillic, old norse, hiranga, katana, hangul  arabic, hebrew, thai, bengali, tamil, tibetan Consider how this will impact the architecture & design of the app. Do the quiz and practices still make sense? Note that some alphabets have upper & lower case
 
 Target Devanagari, Japanese Kana, Korean Hangul, Greek, cyrillic and Arabic initially
+
+Consider that other systems of writing may need different things eg vowel marks, upper & lower cases,  conjuncts, final forms, positional forms, small character forms, syllable composition.
+
+Fundamentals are the same
+
+* single characters
+* conjuncts with vowels or other consonants
+
+Consider common sections and per syllabary what you would add for each language
