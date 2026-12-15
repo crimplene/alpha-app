@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { CHARACTER_SOURCES, getActiveCharacterGroups, getLessonGroups, type CharacterSource } from './characterCatalog';
+import { CHARACTER_SOURCES, CHARACTER_SOURCE_ORDER, getActiveCharacterGroups, getDefaultTemplateId, getLessonGroups, type CharacterSource } from './characterCatalog';
 import { getThemeStyles } from './themeStyles';
 
 type CharacterPickerProps = {
@@ -11,7 +11,7 @@ type CharacterPickerProps = {
   selectedTemplateId: string | null;
   isDarkMode: boolean;
   onClose: () => void;
-  onSelect: (source: CharacterSource, lesson: number, id: string) => void;
+  onSelect: (id: string) => void;
 };
 
 export function CharacterPicker({
@@ -23,6 +23,11 @@ export function CharacterPicker({
   const activeLessonGroups = getLessonGroups(characterSource);
   const hasSelectableLessons = activeLessonGroups.length > 0;
   const activeCharacterGroups = getActiveCharacterGroups(characterSource, selectedLesson);
+
+  const selectDefault = (source: CharacterSource, lesson?: number) => {
+    const id = getDefaultTemplateId(source, lesson);
+    if (id) onSelect(id);
+  };
 
   const lessonSelector = hasSelectableLessons ? (
     <View
@@ -48,7 +53,7 @@ export function CharacterPicker({
               accessibilityRole="radio"
               accessibilityLabel={`Lesson ${index + 1}, ${group.title}`}
               accessibilityState={{ checked: selected }}
-              onPress={() => onSelect(characterSource, index, group.characters[0].id)}
+              onPress={() => selectDefault(characterSource, index)}
               style={({ pressed }) => [
                 styles.lessonOption,
                 isPickerLandscape && styles.landscapeLessonOption,
@@ -90,9 +95,7 @@ export function CharacterPicker({
         accessibilityRole="radiogroup"
         accessibilityLabel="Template source"
       >
-        {(
-          ['alphabet', 'matras', 'virama', 'samyuktakshara', 'words'] as const
-        ).map((source) => {
+        {CHARACTER_SOURCE_ORDER.map((source) => {
           const selected = characterSource === source;
           return (
             <Pressable
@@ -100,7 +103,7 @@ export function CharacterPicker({
               accessibilityRole="radio"
               accessibilityLabel={CHARACTER_SOURCES[source].title}
               accessibilityState={{ checked: selected }}
-              onPress={() => onSelect(source, 0, CHARACTER_SOURCES[source].groups[0].characters[0].id)}
+              onPress={() => selectDefault(source)}
               style={({ pressed }) => [
                 styles.characterSourceButton,
                 isPickerLandscape && styles.landscapeCharacterSourceButton,
@@ -199,15 +202,7 @@ export function CharacterPicker({
                 isPickerLandscape && styles.landscapeCharacterPickerSubtitle,
               ]}
             >
-              {characterSource === 'alphabet'
-                ? 'Choose an alphabet character to trace'
-                : characterSource === 'matras'
-                  ? 'Choose a vowel sign attached to क'
-                  : characterSource === 'virama'
-                    ? 'Choose a consonant without its inherent vowel'
-                    : characterSource === 'samyuktakshara'
-                      ? 'Choose a conjunct to trace'
-                      : 'Choose a Sanskrit word to trace'}
+              {CHARACTER_SOURCES[characterSource].subtitle}
             </Text>
           </View>
           <Pressable
@@ -281,7 +276,7 @@ export function CharacterPicker({
                         accessibilityRole="radio"
                         accessibilityLabel={`${transliteration}, ${letter}${components ? `, components ${components}` : ''}`}
                         accessibilityState={{ checked: selected }}
-                        onPress={() => onSelect(characterSource, selectedLesson, id)}
+                        onPress={() => onSelect(id)}
                         style={({ pressed }) => [
                           styles.characterOption,
                           isPickerLandscape && styles.landscapeCharacterOption,

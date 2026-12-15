@@ -1,5 +1,5 @@
 import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
-import { getActiveCharacterGroups, getCharacterTemplate, type CharacterSource } from './characterCatalog';
+import { getAdjacentTemplateId, resolveTemplateSelection } from './characterCatalog';
 import { useWritingQuiz } from './WritingQuiz';
 import { type TracerGuide } from './TracerCanvas';
 
@@ -7,14 +7,11 @@ export type WritingMode = 'practice' | 'quiz' | 'flashcards';
 
 export function useWritingAttempt(mode: WritingMode, showStrokeOrder: boolean) {
   const [previousMode, setPreviousMode] = useState(mode);
-  const [selection, setSelection] = useState<{
-    source: CharacterSource;
-    lesson: number;
-    id: string | null;
-  }>({ source: 'alphabet', lesson: 0, id: null });
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [attemptId, setAttemptId] = useState(0);
   const quiz = useWritingQuiz();
-  const selectedTemplate = selection.id === null ? undefined : getCharacterTemplate(selection.id);
+  const selection = selectedId === null ? undefined : resolveTemplateSelection(selectedId);
+  const selectedTemplate = selection?.template;
   const strokeOrder = mode === 'practice' ? selectedTemplate?.strokeOrder : undefined;
 
   const startAttempt = () => setAttemptId((previous) => previous + 1);
@@ -32,9 +29,9 @@ export function useWritingAttempt(mode: WritingMode, showStrokeOrder: boolean) {
     quizWasActive.current = isQuizMode;
   }, [isQuizMode]);
 
-  const selectTemplate = (source: CharacterSource, lesson: number, id: string) => {
-    if (id === selection.id) return;
-    setSelection({ source, lesson, id });
+  const selectTemplate = (id: string) => {
+    if (id === selectedId) return;
+    setSelectedId(id);
     startAttempt();
   };
 
@@ -45,14 +42,9 @@ export function useWritingAttempt(mode: WritingMode, showStrokeOrder: boolean) {
   };
 
   const swipePractice = (direction: 1 | -1) => {
-    const characters = getActiveCharacterGroups(selection.source, selection.lesson)
-      .flatMap(({ characters }) => characters);
-    const index = characters.findIndex(({ id }) => id === selection.id);
-    const nextIndex = index === -1
-      ? direction === 1 ? 0 : characters.length - 1
-      : (index + direction + characters.length) % characters.length;
-    const next = characters[nextIndex];
-    if (next) selectTemplate(selection.source, selection.lesson, next.id);
+    if (selectedId === null) return;
+    const nextId = getAdjacentTemplateId(selectedId, direction);
+    if (nextId) selectTemplate(nextId);
   };
 
   const guideTemplate = isQuizMode ? quiz.character : selectedTemplate;

@@ -11,7 +11,6 @@ import {
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { usePreferences } from './usePreferences';
-import { type CharacterSource } from './characterCatalog';
 import { CharacterPicker } from './CharacterPicker';
 import { type TracerTool } from './TracerCanvas';
 import { useWritingAttempt, type WritingMode } from './useWritingAttempt';
@@ -51,8 +50,8 @@ export default function App({ mode, onModeChange, children }: AppProps) {
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
 
-  const chooseGuideCharacter = (source: CharacterSource, lesson: number, id: string) => {
-    writing.selectTemplate(source, lesson, id);
+  const chooseGuideCharacter = (id: string) => {
+    writing.selectTemplate(id);
     setCharacterPickerVisible(false);
   };
 
@@ -164,9 +163,9 @@ export default function App({ mode, onModeChange, children }: AppProps) {
 
           <CharacterPicker
             visible={isCharacterPickerVisible}
-            characterSource={selection.source}
-            selectedLesson={selection.lesson}
-            selectedTemplateId={selection.id}
+            characterSource={selection?.source ?? 'alphabet'}
+            selectedLesson={selection?.lesson ?? 0}
+            selectedTemplateId={selectedTemplate?.id ?? null}
             onClose={() => setCharacterPickerVisible(false)}
             onSelect={chooseGuideCharacter}
             isDarkMode={isDarkMode}

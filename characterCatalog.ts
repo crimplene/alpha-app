@@ -1,7 +1,5 @@
 import { ALPHABET_GUIDES, VIRAMA_GUIDES, WORD_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type TextArtwork, type VectorArtwork } from './characterGuideArtwork';
 
-export type CharacterSource = 'alphabet' | 'matras' | 'virama' | 'samyuktakshara' | 'words';
-
 export type CharacterTemplate = {
   id: string;
   artwork: GuideArtwork;
@@ -330,36 +328,79 @@ const WORD_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork }
     ],
   },
 ];
-export const CHARACTER_SOURCES: Record<
-  CharacterSource,
-  { title: string; groups: CharacterGroup[] }
-> = {
-  alphabet: { title: 'Alphabet', groups: CHARACTER_GROUPS },
-  matras: { title: 'Mātrā', groups: MATRA_GROUPS },
-  virama: { title: 'Virāma', groups: VIRAMA_GROUPS },
+// Catalog order is the order in which sources appear in the picker.
+export const CHARACTER_SOURCES = {
+  alphabet: {
+    title: 'Alphabet',
+    subtitle: 'Choose an alphabet character to trace',
+    hasLessons: false,
+    groups: CHARACTER_GROUPS,
+  },
+  matras: {
+    title: 'Mātrā',
+    subtitle: 'Choose a vowel sign attached to क',
+    hasLessons: false,
+    groups: MATRA_GROUPS,
+  },
+  virama: {
+    title: 'Virāma',
+    subtitle: 'Choose a consonant without its inherent vowel',
+    hasLessons: false,
+    groups: VIRAMA_GROUPS,
+  },
   samyuktakshara: {
     title: 'Saṃyuktākṣara',
+    subtitle: 'Choose a conjunct to trace',
+    hasLessons: true,
     groups: SAMYUKTAKSHARA_GROUPS,
   },
-  words: { title: 'Words', groups: WORD_GROUPS },
-};
+  words: {
+    title: 'Words',
+    subtitle: 'Choose a Sanskrit word to trace',
+    hasLessons: true,
+    groups: WORD_GROUPS,
+  },
+} satisfies Record<string, { title: string; subtitle: string; hasLessons: boolean; groups: CharacterGroup[] }>;
 
-export function getCharacterTemplate(id: string) {
-  for (const { groups } of Object.values(CHARACTER_SOURCES)) {
-    for (const { characters } of groups) {
-      const template = characters.find((character) => character.id === id);
-      if (template) return template;
+export type CharacterSource = keyof typeof CHARACTER_SOURCES;
+export const CHARACTER_SOURCE_ORDER = Object.keys(CHARACTER_SOURCES) as CharacterSource[];
+
+export function resolveTemplateSelection(id: string) {
+  for (const source of CHARACTER_SOURCE_ORDER) {
+    const { groups, hasLessons } = CHARACTER_SOURCES[source];
+    for (const [index, group] of groups.entries()) {
+      const template = group.characters.find((character) => character.id === id);
+      if (template) return { source, lesson: hasLessons ? index : 0, template };
     }
   }
 }
 
-export function getLessonGroups(source: CharacterSource) {
-  return source === 'samyuktakshara' || source === 'words'
-    ? CHARACTER_SOURCES[source].groups
-    : [];
+export function getCharacterTemplate(id: string) {
+  return resolveTemplateSelection(id)?.template;
 }
 
-export function getActiveCharacterGroups(source: CharacterSource, lesson: number) {
-  const lessons = getLessonGroups(source);
-  return lessons.length > 0 ? [lessons[lesson]] : CHARACTER_SOURCES[source].groups;
+export function getLessonGroups(source: CharacterSource): CharacterGroup[] {
+  const { groups, hasLessons } = CHARACTER_SOURCES[source];
+  return hasLessons ? groups : [];
+}
+
+export function getActiveCharacterGroups(source: CharacterSource, lesson: number): CharacterGroup[] {
+  const { groups, hasLessons } = CHARACTER_SOURCES[source];
+  if (!hasLessons) return groups;
+  const group = groups[lesson];
+  return group ? [group] : [];
+}
+
+export function getDefaultTemplateId(source: CharacterSource, lesson = 0) {
+  const group = getActiveCharacterGroups(source, lesson).find(({ characters }) => characters.length > 0);
+  return group?.characters[0].id;
+}
+
+export function getAdjacentTemplateId(id: string, direction: 1 | -1) {
+  const selection = resolveTemplateSelection(id);
+  if (!selection) return;
+  const characters = getActiveCharacterGroups(selection.source, selection.lesson)
+    .flatMap(({ characters }) => characters);
+  const index = characters.findIndex((character) => character.id === id);
+  return characters[(index + direction + characters.length) % characters.length].id;
 }

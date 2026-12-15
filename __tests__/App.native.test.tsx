@@ -18,7 +18,7 @@ import {
   saveFlashcardStats,
 } from '../flashcardStats';
 import { loadAppTheme, saveAppTheme } from '../appearancePreferences';
-import { ALPHABET_CHARACTERS, CHARACTER_SOURCES, getActiveCharacterGroups, getCharacterTemplate, getLessonGroups } from '../characterCatalog';
+import { ALPHABET_CHARACTERS, CHARACTER_SOURCES, getActiveCharacterGroups, getCharacterTemplate, getLessonGroups, resolveTemplateSelection } from '../characterCatalog';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -205,6 +205,7 @@ describe('drawing canvas', () => {
         letter: 'क्ष्',
         artwork: { kind: 'vector' as const, outline: { aspectRatio: 1, path: 'M0 0 L10 10' } },
       });
+      expect(resolveTemplateSelection(original.id)).toMatchObject({ source: 'samyuktakshara', lesson: 1 });
     } finally {
       second.restore();
       first.restore();
@@ -1560,6 +1561,10 @@ describe('template picker', () => {
   it('switches template sources and updates the canvas guide', async () => {
     const { getByLabelText, getByText, queryByText } = await render(<App />);
     await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    expect(within(getByLabelText('Template source')).getAllByRole('radio')
+      .map(({ props }) => props.accessibilityLabel))
+      .toEqual(['Alphabet', 'Mātrā', 'Virāma', 'Saṃyuktākṣara', 'Words']);
+    expect(getByText('Choose an alphabet character to trace')).toBeTruthy();
     await fireEvent.press(getByLabelText('Words'));
 
     expect(queryByText('Choose a template')).toBeNull();
@@ -1568,6 +1573,10 @@ describe('template picker', () => {
       nativeEvent: { layout: { width: 800, height: 600, x: 0, y: 0 } },
     });
     expect(getByText('ahiṃsā')).toBeTruthy();
+
+    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    expect(getByText('Choose a Sanskrit word to trace')).toBeTruthy();
+    expect(getByLabelText('ahiṃsā, अहिंसा').props.accessibilityState.checked).toBe(true);
   });
 
   it('keeps ink for the current template and clears it immediately for a different template', async () => {
