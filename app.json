@@ -2,6 +2,7 @@
   "expo": {
     "name": "alpha-app",
     "slug": "alpha-app",
+    "scheme": "alphappa",
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -27,6 +28,9 @@
       "eas": {
         "projectId": "df50a6d1-4800-439e-95cb-fbbc8a2ead95"
       }
-    }
+    },
+    "plugins": [
+      "expo-router"
+    ]
   }
 }

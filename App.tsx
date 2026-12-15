@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -26,7 +26,13 @@ const WRITING_MODES = [
   { id: 'flashcards', label: 'Flashcards', accessibilityLabel: 'Flashcards mode' },
 ] as const;
 
-export default function App() {
+type AppProps = {
+  mode: WritingMode;
+  onModeChange: (mode: WritingMode) => void;
+  children?: ReactNode;
+};
+
+export default function App({ mode, onModeChange, children }: AppProps) {
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
   const isLandscape = windowWidth > windowHeight;
   const {
@@ -34,19 +40,12 @@ export default function App() {
     updateInkColor, updatePenWidth, updateStrokeOrder, updateAppTheme,
   } = usePreferences();
   const isDarkMode = appTheme === 'dark';
-  const writing = useWritingAttempt(showStrokeOrder);
-  const { mode, selection, selectedTemplate, strokeOrder, quiz } = writing;
+  const writing = useWritingAttempt(mode, showStrokeOrder);
+  const { selection, selectedTemplate, strokeOrder, quiz } = writing;
   const isQuizMode = mode === 'quiz';
   const isFlashcardMode = mode === 'flashcards';
-  const flashcardsRef = useRef<{ start: () => void }>(null);
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
-
-  const enterMode = (nextMode: WritingMode) => {
-    if (writing.enterMode(nextMode) && nextMode === 'flashcards') {
-      flashcardsRef.current?.start();
-    }
-  };
 
   const chooseGuideCharacter = (source: CharacterSource, lesson: number, id: string) => {
     writing.selectTemplate(source, lesson, id);
@@ -95,7 +94,7 @@ export default function App() {
                   accessibilityRole="tab"
                   accessibilityLabel={accessibilityLabel}
                   accessibilityState={{ selected: mode === id }}
-                  onPress={() => enterMode(id)}
+                  onPress={() => onModeChange(id)}
                   style={({ pressed }) => [
                     styles.modeButton,
                     mode === id && styles.activeModeButton,
@@ -171,7 +170,6 @@ export default function App() {
 
           <View style={styles.workspace}>
             <FlashcardsScreen
-              ref={flashcardsRef}
               visible={isFlashcardMode}
               isLandscape={isLandscape}
               isDarkMode={isDarkMode}
@@ -204,6 +202,7 @@ export default function App() {
           </View>
           </View>
         </View>
+        {children}
       </SafeAreaView>
     </SafeAreaProvider>
   );

@@ -1,4 +1,4 @@
-import { useEffect, useImperativeHandle, useMemo, useRef, useState, type ComponentRef, type Ref } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { FLASHCARD_CHARACTERS, type CharacterTemplate } from './characterCatalog';
 import { getFlashcardOptions, getNextFlashcardCharacter, getNextReviewCharacter } from './characterQuestions';
@@ -14,13 +14,12 @@ import {
 type FlashcardPracticeMode = 'review' | 'mixed';
 
 type FlashcardsScreenProps = {
-  ref: Ref<{ start: () => void }>;
   visible: boolean;
   isLandscape: boolean;
   isDarkMode: boolean;
 };
 
-export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: FlashcardsScreenProps) {
+export function FlashcardsScreen({ visible, isLandscape, isDarkMode }: FlashcardsScreenProps) {
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const [flashcardCharacter, setFlashcardCharacter] =
@@ -88,7 +87,7 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
       });
   };
 
-  const startFlashcards = () => {
+  const startFlashcards = useEffectEvent(() => {
     const now = new Date();
     const firstReviewCharacter = flashcardStatsReady
       ? getNextReviewCharacter(flashcardStats, undefined, now)
@@ -102,7 +101,13 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
     setFlashcardOptions(getFlashcardOptions(firstCharacter));
     setSelectedFlashcardAnswer(null);
     setFlashcardSessionScore({ successes: 0, failures: 0 });
-  };
+  });
+
+  const wasVisible = useRef(false);
+  useLayoutEffect(() => {
+    if (visible && !wasVisible.current) startFlashcards();
+    wasVisible.current = visible;
+  }, [visible]);
 
   const nextFlashcard = () => {
     if (!flashcardCharacter) return;
@@ -172,8 +177,6 @@ export function FlashcardsScreen({ ref, visible, isLandscape, isDarkMode }: Flas
         setFlashcardStatsError('Flashcard progress could not be saved.');
       });
   };
-
-  useImperativeHandle(ref, () => ({ start: startFlashcards }));
 
   if (!visible || !flashcardCharacter) return null;
 

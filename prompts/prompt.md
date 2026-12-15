@@ -347,6 +347,6 @@ Review the architecture - look for a tracer model of architecture & modular
 think about a mark sequence guide - the order that the character should be traced in
 
 ---
-
-
+2026-12-15
+Can you add an optional animation to the stroke guide? Think about how this would be implemented
 

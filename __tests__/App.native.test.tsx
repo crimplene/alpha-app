@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import App from '../App';
+import App from '../test-support/TestApp';
 import { getCanvasFrame, getInkWidth } from '../tracerGeometry';
 import { getFlashcardOptions, getNextFlashcardCharacter, getNextReviewCharacter } from '../characterQuestions';
 import { getNextQuizCharacter } from '../WritingQuiz';
@@ -231,14 +231,16 @@ describe('drawing canvas', () => {
       expect(within(outline).getAllByTestId('svg-root').map((node) => node.props.d))
         .toContain(vector.path);
 
+      const tap = { locationX: 150, locationY: 250 };
+      const countMarksAtTap = () => within(canvas).queryAllByTestId('svg-shape')
+        .filter(({ props }) => props.cx === tap.locationX && props.cy === tap.locationY).length;
+      const marksBeforeTap = countMarksAtTap();
+
       await fireEvent(canvas, 'responderGrant', {
-        nativeEvent: { locationX: 150, locationY: 250, touches: [] },
+        nativeEvent: { ...tap, touches: [] },
       });
       await fireEvent(canvas, 'responderRelease');
-      const marks = within(canvas).getAllByTestId('svg-shape');
-      expect(marks.map(({ props }) => props)).toContainEqual(
-        expect.objectContaining({ cx: 150, cy: 250 }),
-      );
+      expect(countMarksAtTap()).toBe(marksBeforeTap + 1);
       expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(false);
     },
   );
@@ -338,7 +340,7 @@ describe('drawing canvas', () => {
       : null;
     const portraitFontSize = scale();
     if (guide === 'no guide') {
-      expect(within(canvas).getByText(/One finger to draw/)).toBeTruthy();
+      expect(canvas.props.accessibilityHint).toBe('Use one finger to draw or erase.');
     }
     await touch(190, 290);
     await resize(600, 360);

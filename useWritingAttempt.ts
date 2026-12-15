@@ -1,12 +1,12 @@
-import { useState } from 'react';
+import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { getActiveCharacterGroups, getCharacterTemplate, type CharacterSource } from './characterCatalog';
 import { useWritingQuiz } from './WritingQuiz';
 import { type TracerGuide } from './TracerCanvas';
 
 export type WritingMode = 'practice' | 'quiz' | 'flashcards';
 
-export function useWritingAttempt(showStrokeOrder: boolean) {
-  const [mode, setMode] = useState<WritingMode>('practice');
+export function useWritingAttempt(mode: WritingMode, showStrokeOrder: boolean) {
+  const [previousMode, setPreviousMode] = useState(mode);
   const [selection, setSelection] = useState<{
     source: CharacterSource;
     lesson: number;
@@ -19,13 +19,18 @@ export function useWritingAttempt(showStrokeOrder: boolean) {
 
   const startAttempt = () => setAttemptId((previous) => previous + 1);
 
-  const enterMode = (nextMode: WritingMode) => {
-    if (nextMode === mode) return false;
-    if (nextMode === 'quiz') quiz.start();
-    setMode(nextMode);
+  if (mode !== previousMode) {
+    setPreviousMode(mode);
     startAttempt();
-    return true;
-  };
+  }
+
+  const isQuizMode = mode === 'quiz';
+  const quizWasActive = useRef(false);
+  const startQuiz = useEffectEvent(quiz.start);
+  useLayoutEffect(() => {
+    if (isQuizMode && !quizWasActive.current) startQuiz();
+    quizWasActive.current = isQuizMode;
+  }, [isQuizMode]);
 
   const selectTemplate = (source: CharacterSource, lesson: number, id: string) => {
     if (id === selection.id) return;
@@ -68,12 +73,10 @@ export function useWritingAttempt(showStrokeOrder: boolean) {
 
   return {
     attemptId,
-    mode,
     selection,
     selectedTemplate,
     strokeOrder,
     guide,
-    enterMode,
     selectTemplate,
     onSwipe: mode === 'quiz' ? moveQuiz : selectedTemplate ? swipePractice : undefined,
     quiz: {
