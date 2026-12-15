@@ -1,16 +1,11 @@
-import { ALPHABET_GUIDES, VIRAMA_GUIDES, type VectorGuide } from './characterGuideArtwork';
+import { ALPHABET_GUIDES, VIRAMA_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type TextArtwork, type VectorArtwork } from './characterGuideArtwork';
 
 export type CharacterSource = 'alphabet' | 'matras' | 'virama' | 'samyuktakshara' | 'words';
 
 export type CharacterTemplate = {
   id: string;
-  vector?: VectorGuide;
-  // Stroke paths, arrows, and label positions use the vector guide's viewBox.
-  strokeOrder?: readonly {
-    path: string;
-    arrow: string;
-    label: { x: number; y: number };
-  }[];
+  artwork: GuideArtwork;
+  strokeOrder?: StrokeOrder;
   letter: string;
   transliteration: string;
   components?: string;
@@ -22,44 +17,44 @@ type CharacterGroup<T extends CharacterTemplate = CharacterTemplate> = {
 };
 
 // Artwork keys refer to the authored outlines independently of editable display text.
-const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { vector: VectorGuide }>[] = [
+const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork }>[] = [
   {
     title: 'Vowels',
     characters: [
-      { id: 'alphabet:a', letter: 'अ', transliteration: 'a', vector: ALPHABET_GUIDES['अ'] },
-      { id: 'alphabet:ā', letter: 'आ', transliteration: 'ā', vector: ALPHABET_GUIDES['आ'] },
-      { id: 'alphabet:i', letter: 'इ', transliteration: 'i', vector: ALPHABET_GUIDES['इ'] },
-      { id: 'alphabet:ī', letter: 'ई', transliteration: 'ī', vector: ALPHABET_GUIDES['ई'] },
-      { id: 'alphabet:u', letter: 'उ', transliteration: 'u', vector: ALPHABET_GUIDES['उ'] },
-      { id: 'alphabet:ū', letter: 'ऊ', transliteration: 'ū', vector: ALPHABET_GUIDES['ऊ'] },
-      { id: 'alphabet:ṛ', letter: 'ऋ', transliteration: 'ṛ', vector: ALPHABET_GUIDES['ऋ'] },
-      { id: 'alphabet:ṝ', letter: 'ॠ', transliteration: 'ṝ', vector: ALPHABET_GUIDES['ॠ'] },
-      { id: 'alphabet:ḷ', letter: 'ऌ', transliteration: 'ḷ', vector: ALPHABET_GUIDES['ऌ'] },
-      { id: 'alphabet:ḹ', letter: 'ॡ', transliteration: 'ḹ', vector: ALPHABET_GUIDES['ॡ'] },
-      { id: 'alphabet:e', letter: 'ए', transliteration: 'e', vector: ALPHABET_GUIDES['ए'] },
-      { id: 'alphabet:ai', letter: 'ऐ', transliteration: 'ai', vector: ALPHABET_GUIDES['ऐ'] },
-      { id: 'alphabet:o', letter: 'ओ', transliteration: 'o', vector: ALPHABET_GUIDES['ओ'] },
-      { id: 'alphabet:au', letter: 'औ', transliteration: 'au', vector: ALPHABET_GUIDES['औ'] },
+      { id: 'alphabet:a', letter: 'अ', transliteration: 'a', artwork: vectorArtwork(ALPHABET_GUIDES['अ']) },
+      { id: 'alphabet:ā', letter: 'आ', transliteration: 'ā', artwork: vectorArtwork(ALPHABET_GUIDES['आ']) },
+      { id: 'alphabet:i', letter: 'इ', transliteration: 'i', artwork: vectorArtwork(ALPHABET_GUIDES['इ']) },
+      { id: 'alphabet:ī', letter: 'ई', transliteration: 'ī', artwork: vectorArtwork(ALPHABET_GUIDES['ई']) },
+      { id: 'alphabet:u', letter: 'उ', transliteration: 'u', artwork: vectorArtwork(ALPHABET_GUIDES['उ']) },
+      { id: 'alphabet:ū', letter: 'ऊ', transliteration: 'ū', artwork: vectorArtwork(ALPHABET_GUIDES['ऊ']) },
+      { id: 'alphabet:ṛ', letter: 'ऋ', transliteration: 'ṛ', artwork: vectorArtwork(ALPHABET_GUIDES['ऋ']) },
+      { id: 'alphabet:ṝ', letter: 'ॠ', transliteration: 'ṝ', artwork: vectorArtwork(ALPHABET_GUIDES['ॠ']) },
+      { id: 'alphabet:ḷ', letter: 'ऌ', transliteration: 'ḷ', artwork: vectorArtwork(ALPHABET_GUIDES['ऌ']) },
+      { id: 'alphabet:ḹ', letter: 'ॡ', transliteration: 'ḹ', artwork: vectorArtwork(ALPHABET_GUIDES['ॡ']) },
+      { id: 'alphabet:e', letter: 'ए', transliteration: 'e', artwork: vectorArtwork(ALPHABET_GUIDES['ए']) },
+      { id: 'alphabet:ai', letter: 'ऐ', transliteration: 'ai', artwork: vectorArtwork(ALPHABET_GUIDES['ऐ']) },
+      { id: 'alphabet:o', letter: 'ओ', transliteration: 'o', artwork: vectorArtwork(ALPHABET_GUIDES['ओ']) },
+      { id: 'alphabet:au', letter: 'औ', transliteration: 'au', artwork: vectorArtwork(ALPHABET_GUIDES['औ']) },
     ],
   },
   {
     title: 'Velar',
     characters: [
-      { id: 'alphabet:ka', letter: 'क', transliteration: 'ka', vector: ALPHABET_GUIDES['क'] },
-      { id: 'alphabet:kha', letter: 'ख', transliteration: 'kha', vector: ALPHABET_GUIDES['ख'] },
-      { id: 'alphabet:ga', letter: 'ग', transliteration: 'ga', vector: ALPHABET_GUIDES['ग'] },
-      { id: 'alphabet:gha', letter: 'घ', transliteration: 'gha', vector: ALPHABET_GUIDES['घ'] },
-      { id: 'alphabet:ṅa', letter: 'ङ', transliteration: 'ṅa', vector: ALPHABET_GUIDES['ङ'] },
+      { id: 'alphabet:ka', letter: 'क', transliteration: 'ka', artwork: vectorArtwork(ALPHABET_GUIDES['क']) },
+      { id: 'alphabet:kha', letter: 'ख', transliteration: 'kha', artwork: vectorArtwork(ALPHABET_GUIDES['ख']) },
+      { id: 'alphabet:ga', letter: 'ग', transliteration: 'ga', artwork: vectorArtwork(ALPHABET_GUIDES['ग']) },
+      { id: 'alphabet:gha', letter: 'घ', transliteration: 'gha', artwork: vectorArtwork(ALPHABET_GUIDES['घ']) },
+      { id: 'alphabet:ṅa', letter: 'ङ', transliteration: 'ṅa', artwork: vectorArtwork(ALPHABET_GUIDES['ङ']) },
     ],
   },
   {
     title: 'Palatal',
     characters: [
-      { id: 'alphabet:ca', letter: 'च', transliteration: 'ca', vector: ALPHABET_GUIDES['च'] },
-      { id: 'alphabet:cha', letter: 'छ', transliteration: 'cha', vector: ALPHABET_GUIDES['छ'] },
-      { id: 'alphabet:ja', letter: 'ज', transliteration: 'ja', vector: ALPHABET_GUIDES['ज'] },
-      { id: 'alphabet:jha', letter: 'झ', transliteration: 'jha', vector: ALPHABET_GUIDES['झ'] },
-      { id: 'alphabet:ña', letter: 'ञ', transliteration: 'ña', vector: ALPHABET_GUIDES['ञ'] },
+      { id: 'alphabet:ca', letter: 'च', transliteration: 'ca', artwork: vectorArtwork(ALPHABET_GUIDES['च']) },
+      { id: 'alphabet:cha', letter: 'छ', transliteration: 'cha', artwork: vectorArtwork(ALPHABET_GUIDES['छ']) },
+      { id: 'alphabet:ja', letter: 'ज', transliteration: 'ja', artwork: vectorArtwork(ALPHABET_GUIDES['ज']) },
+      { id: 'alphabet:jha', letter: 'झ', transliteration: 'jha', artwork: vectorArtwork(ALPHABET_GUIDES['झ']) },
+      { id: 'alphabet:ña', letter: 'ञ', transliteration: 'ña', artwork: vectorArtwork(ALPHABET_GUIDES['ञ']) },
     ],
   },
   {
@@ -69,7 +64,7 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { vector: VectorGuide
         id: 'alphabet:ṭa',
         letter: 'ट',
         transliteration: 'ṭa',
-        vector: ALPHABET_GUIDES['ट'],
+        artwork: vectorArtwork(ALPHABET_GUIDES['ट']),
         strokeOrder: [
           {
             path: 'M58 12 V37 H50 C26 37 14 48 14 65 C14 84 28 94 45 94 Q62 94 75 84',
@@ -83,49 +78,49 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { vector: VectorGuide
           },
         ],
       },
-      { id: 'alphabet:ṭha', letter: 'ठ', transliteration: 'ṭha', vector: ALPHABET_GUIDES['ठ'] },
-      { id: 'alphabet:ḍa', letter: 'ड', transliteration: 'ḍa', vector: ALPHABET_GUIDES['ड'] },
-      { id: 'alphabet:ḍha', letter: 'ढ', transliteration: 'ḍha', vector: ALPHABET_GUIDES['ढ'] },
-      { id: 'alphabet:ṇa', letter: 'ण', transliteration: 'ṇa', vector: ALPHABET_GUIDES['ण'] },
+      { id: 'alphabet:ṭha', letter: 'ठ', transliteration: 'ṭha', artwork: vectorArtwork(ALPHABET_GUIDES['ठ']) },
+      { id: 'alphabet:ḍa', letter: 'ड', transliteration: 'ḍa', artwork: vectorArtwork(ALPHABET_GUIDES['ड']) },
+      { id: 'alphabet:ḍha', letter: 'ढ', transliteration: 'ḍha', artwork: vectorArtwork(ALPHABET_GUIDES['ढ']) },
+      { id: 'alphabet:ṇa', letter: 'ण', transliteration: 'ṇa', artwork: vectorArtwork(ALPHABET_GUIDES['ण']) },
     ],
   },
   {
     title: 'Dental',
     characters: [
-      { id: 'alphabet:ta', letter: 'त', transliteration: 'ta', vector: ALPHABET_GUIDES['त'] },
-      { id: 'alphabet:tha', letter: 'थ', transliteration: 'tha', vector: ALPHABET_GUIDES['थ'] },
-      { id: 'alphabet:da', letter: 'द', transliteration: 'da', vector: ALPHABET_GUIDES['द'] },
-      { id: 'alphabet:dha', letter: 'ध', transliteration: 'dha', vector: ALPHABET_GUIDES['ध'] },
-      { id: 'alphabet:na', letter: 'न', transliteration: 'na', vector: ALPHABET_GUIDES['न'] },
+      { id: 'alphabet:ta', letter: 'त', transliteration: 'ta', artwork: vectorArtwork(ALPHABET_GUIDES['त']) },
+      { id: 'alphabet:tha', letter: 'थ', transliteration: 'tha', artwork: vectorArtwork(ALPHABET_GUIDES['थ']) },
+      { id: 'alphabet:da', letter: 'द', transliteration: 'da', artwork: vectorArtwork(ALPHABET_GUIDES['द']) },
+      { id: 'alphabet:dha', letter: 'ध', transliteration: 'dha', artwork: vectorArtwork(ALPHABET_GUIDES['ध']) },
+      { id: 'alphabet:na', letter: 'न', transliteration: 'na', artwork: vectorArtwork(ALPHABET_GUIDES['न']) },
     ],
   },
   {
     title: 'Labial',
     characters: [
-      { id: 'alphabet:pa', letter: 'प', transliteration: 'pa', vector: ALPHABET_GUIDES['प'] },
-      { id: 'alphabet:pha', letter: 'फ', transliteration: 'pha', vector: ALPHABET_GUIDES['फ'] },
-      { id: 'alphabet:ba', letter: 'ब', transliteration: 'ba', vector: ALPHABET_GUIDES['ब'] },
-      { id: 'alphabet:bha', letter: 'भ', transliteration: 'bha', vector: ALPHABET_GUIDES['भ'] },
-      { id: 'alphabet:ma', letter: 'म', transliteration: 'ma', vector: ALPHABET_GUIDES['म'] },
+      { id: 'alphabet:pa', letter: 'प', transliteration: 'pa', artwork: vectorArtwork(ALPHABET_GUIDES['प']) },
+      { id: 'alphabet:pha', letter: 'फ', transliteration: 'pha', artwork: vectorArtwork(ALPHABET_GUIDES['फ']) },
+      { id: 'alphabet:ba', letter: 'ब', transliteration: 'ba', artwork: vectorArtwork(ALPHABET_GUIDES['ब']) },
+      { id: 'alphabet:bha', letter: 'भ', transliteration: 'bha', artwork: vectorArtwork(ALPHABET_GUIDES['भ']) },
+      { id: 'alphabet:ma', letter: 'म', transliteration: 'ma', artwork: vectorArtwork(ALPHABET_GUIDES['म']) },
     ],
   },
   {
     title: 'Approximants',
     characters: [
-      { id: 'alphabet:ya', letter: 'य', transliteration: 'ya', vector: ALPHABET_GUIDES['य'] },
-      { id: 'alphabet:ra', letter: 'र', transliteration: 'ra', vector: ALPHABET_GUIDES['र'] },
-      { id: 'alphabet:la', letter: 'ल', transliteration: 'la', vector: ALPHABET_GUIDES['ल'] },
-      { id: 'alphabet:va', letter: 'व', transliteration: 'va', vector: ALPHABET_GUIDES['व'] },
+      { id: 'alphabet:ya', letter: 'य', transliteration: 'ya', artwork: vectorArtwork(ALPHABET_GUIDES['य']) },
+      { id: 'alphabet:ra', letter: 'र', transliteration: 'ra', artwork: vectorArtwork(ALPHABET_GUIDES['र']) },
+      { id: 'alphabet:la', letter: 'ल', transliteration: 'la', artwork: vectorArtwork(ALPHABET_GUIDES['ल']) },
+      { id: 'alphabet:va', letter: 'व', transliteration: 'va', artwork: vectorArtwork(ALPHABET_GUIDES['व']) },
     ],
   },
   {
     title: 'Sibilants and other',
     characters: [
-      { id: 'alphabet:śa', letter: 'श', transliteration: 'śa', vector: ALPHABET_GUIDES['श'] },
-      { id: 'alphabet:ṣa', letter: 'ष', transliteration: 'ṣa', vector: ALPHABET_GUIDES['ष'] },
-      { id: 'alphabet:sa', letter: 'स', transliteration: 'sa', vector: ALPHABET_GUIDES['स'] },
-      { id: 'alphabet:ha', letter: 'ह', transliteration: 'ha', vector: ALPHABET_GUIDES['ह'] },
-      { id: 'alphabet:ḷa', letter: 'ळ', transliteration: 'ḷa', vector: ALPHABET_GUIDES['ळ'] },
+      { id: 'alphabet:śa', letter: 'श', transliteration: 'śa', artwork: vectorArtwork(ALPHABET_GUIDES['श']) },
+      { id: 'alphabet:ṣa', letter: 'ष', transliteration: 'ṣa', artwork: vectorArtwork(ALPHABET_GUIDES['ष']) },
+      { id: 'alphabet:sa', letter: 'स', transliteration: 'sa', artwork: vectorArtwork(ALPHABET_GUIDES['स']) },
+      { id: 'alphabet:ha', letter: 'ह', transliteration: 'ha', artwork: vectorArtwork(ALPHABET_GUIDES['ह']) },
+      { id: 'alphabet:ḷa', letter: 'ळ', transliteration: 'ḷa', artwork: vectorArtwork(ALPHABET_GUIDES['ळ']) },
     ],
   },
 ];
@@ -133,7 +128,67 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { vector: VectorGuide
 export const ALPHABET_CHARACTERS = CHARACTER_GROUPS.flatMap(({ characters }) => characters);
 export const FLASHCARD_CHARACTERS = ALPHABET_CHARACTERS;
 
-const MATRA_GROUPS: CharacterGroup[] = [
+const countDevanagariClusters = (text: string) => {
+  let count = 0;
+  let followsVirama = false;
+
+  for (const character of text) {
+    const codePoint = character.codePointAt(0) ?? 0;
+    const isMark =
+      (codePoint >= 0x0900 && codePoint <= 0x0903) ||
+      (codePoint >= 0x093a && codePoint <= 0x094d) ||
+      (codePoint >= 0x0951 && codePoint <= 0x0957) ||
+      (codePoint >= 0x0962 && codePoint <= 0x0963);
+    if (isMark) {
+      followsVirama = codePoint === 0x094d;
+      continue;
+    }
+
+    const isConsonant =
+      (codePoint >= 0x0915 && codePoint <= 0x0939) ||
+      (codePoint >= 0x0958 && codePoint <= 0x095f);
+    if (isConsonant && followsVirama) {
+      followsVirama = false;
+      continue;
+    }
+
+    followsVirama = false;
+    count += 1;
+  }
+
+  return Math.max(count, 1);
+};
+
+const compactTextArtwork = (text: string): TextArtwork => ({
+  kind: 'text',
+  text,
+  widthScale: 0.56,
+  heightScale: 0.55,
+});
+
+const wordArtwork = (text: string): TextArtwork => ({
+  kind: 'text',
+  text,
+  widthScale: 0.9 / (countDevanagariClusters(text) * 0.92),
+  heightScale: 0.52,
+});
+
+function withTextArtwork(
+  groups: CharacterGroupData[],
+  createArtwork: (text: string) => TextArtwork,
+): CharacterGroup[] {
+  return groups.map(({ title, characters }) => ({
+    title,
+    characters: characters.map((template) => ({
+      ...template,
+      artwork: createArtwork(template.letter),
+    })),
+  }));
+}
+
+type CharacterGroupData = { title: string; characters: Omit<CharacterTemplate, 'artwork'>[] };
+
+const MATRA_GROUPS = withTextArtwork([
   {
     title: 'Mātrā (क + vowel sign)',
     characters: [
@@ -152,49 +207,49 @@ const MATRA_GROUPS: CharacterGroup[] = [
       { id: 'matras:kau', letter: 'कौ', transliteration: 'kau' },
     ],
   },
-];
-const VIRAMA_GROUPS: CharacterGroup<CharacterTemplate & { vector: VectorGuide }>[] = [
+], compactTextArtwork);
+const VIRAMA_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork }>[] = [
   {
     title: 'Consonants with Virāma (no vowel)',
     characters: [
-      { id: 'virama:ka', letter: 'क्', transliteration: 'k', vector: VIRAMA_GUIDES['क्'] },
-      { id: 'virama:kha', letter: 'ख्', transliteration: 'kh', vector: VIRAMA_GUIDES['ख्'] },
-      { id: 'virama:ga', letter: 'ग्', transliteration: 'g', vector: VIRAMA_GUIDES['ग्'] },
-      { id: 'virama:gha', letter: 'घ्', transliteration: 'gh', vector: VIRAMA_GUIDES['घ्'] },
-      { id: 'virama:ṅa', letter: 'ङ्', transliteration: 'ṅ', vector: VIRAMA_GUIDES['ङ्'] },
-      { id: 'virama:ca', letter: 'च्', transliteration: 'c', vector: VIRAMA_GUIDES['च्'] },
-      { id: 'virama:cha', letter: 'छ्', transliteration: 'ch', vector: VIRAMA_GUIDES['छ्'] },
-      { id: 'virama:ja', letter: 'ज्', transliteration: 'j', vector: VIRAMA_GUIDES['ज्'] },
-      { id: 'virama:jha', letter: 'झ्', transliteration: 'jh', vector: VIRAMA_GUIDES['झ्'] },
-      { id: 'virama:ña', letter: 'ञ्', transliteration: 'ñ', vector: VIRAMA_GUIDES['ञ्'] },
-      { id: 'virama:ṭa', letter: 'ट्', transliteration: 'ṭ', vector: VIRAMA_GUIDES['ट्'] },
-      { id: 'virama:ṭha', letter: 'ठ्', transliteration: 'ṭh', vector: VIRAMA_GUIDES['ठ्'] },
-      { id: 'virama:ḍa', letter: 'ड्', transliteration: 'ḍ', vector: VIRAMA_GUIDES['ड्'] },
-      { id: 'virama:ḍha', letter: 'ढ्', transliteration: 'ḍh', vector: VIRAMA_GUIDES['ढ्'] },
-      { id: 'virama:ṇa', letter: 'ण्', transliteration: 'ṇ', vector: VIRAMA_GUIDES['ण्'] },
-      { id: 'virama:ta', letter: 'त्', transliteration: 't', vector: VIRAMA_GUIDES['त्'] },
-      { id: 'virama:tha', letter: 'थ्', transliteration: 'th', vector: VIRAMA_GUIDES['थ्'] },
-      { id: 'virama:da', letter: 'द्', transliteration: 'd', vector: VIRAMA_GUIDES['द्'] },
-      { id: 'virama:dha', letter: 'ध्', transliteration: 'dh', vector: VIRAMA_GUIDES['ध्'] },
-      { id: 'virama:na', letter: 'न्', transliteration: 'n', vector: VIRAMA_GUIDES['न्'] },
-      { id: 'virama:pa', letter: 'प्', transliteration: 'p', vector: VIRAMA_GUIDES['प्'] },
-      { id: 'virama:pha', letter: 'फ्', transliteration: 'ph', vector: VIRAMA_GUIDES['फ्'] },
-      { id: 'virama:ba', letter: 'ब्', transliteration: 'b', vector: VIRAMA_GUIDES['ब्'] },
-      { id: 'virama:bha', letter: 'भ्', transliteration: 'bh', vector: VIRAMA_GUIDES['भ्'] },
-      { id: 'virama:ma', letter: 'म्', transliteration: 'm', vector: VIRAMA_GUIDES['म्'] },
-      { id: 'virama:ya', letter: 'य्', transliteration: 'y', vector: VIRAMA_GUIDES['य्'] },
-      { id: 'virama:ra', letter: 'र्', transliteration: 'r', vector: VIRAMA_GUIDES['र्'] },
-      { id: 'virama:la', letter: 'ल्', transliteration: 'l', vector: VIRAMA_GUIDES['ल्'] },
-      { id: 'virama:va', letter: 'व्', transliteration: 'v', vector: VIRAMA_GUIDES['व्'] },
-      { id: 'virama:śa', letter: 'श्', transliteration: 'ś', vector: VIRAMA_GUIDES['श्'] },
-      { id: 'virama:ṣa', letter: 'ष्', transliteration: 'ṣ', vector: VIRAMA_GUIDES['ष्'] },
-      { id: 'virama:sa', letter: 'स्', transliteration: 's', vector: VIRAMA_GUIDES['स्'] },
-      { id: 'virama:ha', letter: 'ह्', transliteration: 'h', vector: VIRAMA_GUIDES['ह्'] },
-      { id: 'virama:ḷa', letter: 'ळ्', transliteration: 'ḷ', vector: VIRAMA_GUIDES['ळ्'] },
+      { id: 'virama:ka', letter: 'क्', transliteration: 'k', artwork: vectorArtwork(VIRAMA_GUIDES['क्']) },
+      { id: 'virama:kha', letter: 'ख्', transliteration: 'kh', artwork: vectorArtwork(VIRAMA_GUIDES['ख्']) },
+      { id: 'virama:ga', letter: 'ग्', transliteration: 'g', artwork: vectorArtwork(VIRAMA_GUIDES['ग्']) },
+      { id: 'virama:gha', letter: 'घ्', transliteration: 'gh', artwork: vectorArtwork(VIRAMA_GUIDES['घ्']) },
+      { id: 'virama:ṅa', letter: 'ङ्', transliteration: 'ṅ', artwork: vectorArtwork(VIRAMA_GUIDES['ङ्']) },
+      { id: 'virama:ca', letter: 'च्', transliteration: 'c', artwork: vectorArtwork(VIRAMA_GUIDES['च्']) },
+      { id: 'virama:cha', letter: 'छ्', transliteration: 'ch', artwork: vectorArtwork(VIRAMA_GUIDES['छ्']) },
+      { id: 'virama:ja', letter: 'ज्', transliteration: 'j', artwork: vectorArtwork(VIRAMA_GUIDES['ज्']) },
+      { id: 'virama:jha', letter: 'झ्', transliteration: 'jh', artwork: vectorArtwork(VIRAMA_GUIDES['झ्']) },
+      { id: 'virama:ña', letter: 'ञ्', transliteration: 'ñ', artwork: vectorArtwork(VIRAMA_GUIDES['ञ्']) },
+      { id: 'virama:ṭa', letter: 'ट्', transliteration: 'ṭ', artwork: vectorArtwork(VIRAMA_GUIDES['ट्']) },
+      { id: 'virama:ṭha', letter: 'ठ्', transliteration: 'ṭh', artwork: vectorArtwork(VIRAMA_GUIDES['ठ्']) },
+      { id: 'virama:ḍa', letter: 'ड्', transliteration: 'ḍ', artwork: vectorArtwork(VIRAMA_GUIDES['ड्']) },
+      { id: 'virama:ḍha', letter: 'ढ्', transliteration: 'ḍh', artwork: vectorArtwork(VIRAMA_GUIDES['ढ्']) },
+      { id: 'virama:ṇa', letter: 'ण्', transliteration: 'ṇ', artwork: vectorArtwork(VIRAMA_GUIDES['ण्']) },
+      { id: 'virama:ta', letter: 'त्', transliteration: 't', artwork: vectorArtwork(VIRAMA_GUIDES['त्']) },
+      { id: 'virama:tha', letter: 'थ्', transliteration: 'th', artwork: vectorArtwork(VIRAMA_GUIDES['थ्']) },
+      { id: 'virama:da', letter: 'द्', transliteration: 'd', artwork: vectorArtwork(VIRAMA_GUIDES['द्']) },
+      { id: 'virama:dha', letter: 'ध्', transliteration: 'dh', artwork: vectorArtwork(VIRAMA_GUIDES['ध्']) },
+      { id: 'virama:na', letter: 'न्', transliteration: 'n', artwork: vectorArtwork(VIRAMA_GUIDES['न्']) },
+      { id: 'virama:pa', letter: 'प्', transliteration: 'p', artwork: vectorArtwork(VIRAMA_GUIDES['प्']) },
+      { id: 'virama:pha', letter: 'फ्', transliteration: 'ph', artwork: vectorArtwork(VIRAMA_GUIDES['फ्']) },
+      { id: 'virama:ba', letter: 'ब्', transliteration: 'b', artwork: vectorArtwork(VIRAMA_GUIDES['ब्']) },
+      { id: 'virama:bha', letter: 'भ्', transliteration: 'bh', artwork: vectorArtwork(VIRAMA_GUIDES['भ्']) },
+      { id: 'virama:ma', letter: 'म्', transliteration: 'm', artwork: vectorArtwork(VIRAMA_GUIDES['म्']) },
+      { id: 'virama:ya', letter: 'य्', transliteration: 'y', artwork: vectorArtwork(VIRAMA_GUIDES['य्']) },
+      { id: 'virama:ra', letter: 'र्', transliteration: 'r', artwork: vectorArtwork(VIRAMA_GUIDES['र्']) },
+      { id: 'virama:la', letter: 'ल्', transliteration: 'l', artwork: vectorArtwork(VIRAMA_GUIDES['ल्']) },
+      { id: 'virama:va', letter: 'व्', transliteration: 'v', artwork: vectorArtwork(VIRAMA_GUIDES['व्']) },
+      { id: 'virama:śa', letter: 'श्', transliteration: 'ś', artwork: vectorArtwork(VIRAMA_GUIDES['श्']) },
+      { id: 'virama:ṣa', letter: 'ष्', transliteration: 'ṣ', artwork: vectorArtwork(VIRAMA_GUIDES['ष्']) },
+      { id: 'virama:sa', letter: 'स्', transliteration: 's', artwork: vectorArtwork(VIRAMA_GUIDES['स्']) },
+      { id: 'virama:ha', letter: 'ह्', transliteration: 'h', artwork: vectorArtwork(VIRAMA_GUIDES['ह्']) },
+      { id: 'virama:ḷa', letter: 'ळ्', transliteration: 'ḷ', artwork: vectorArtwork(VIRAMA_GUIDES['ळ्']) },
     ],
   },
 ];
-const SAMYUKTAKSHARA_GROUPS: CharacterGroup[] = [
+const SAMYUKTAKSHARA_GROUPS = withTextArtwork([
   {
     title: 'Important and common conjuncts',
     characters: [
@@ -270,8 +325,8 @@ const SAMYUKTAKSHARA_GROUPS: CharacterGroup[] = [
       { id: 'samyuktakshara:stra', letter: 'स्त्र', transliteration: 'stra', components: 'स् + त् + र' },
     ],
   },
-];
-const WORD_GROUPS: CharacterGroup[] = [
+], compactTextArtwork);
+const WORD_GROUPS = withTextArtwork([
   {
     title: 'Words 1–5',
     characters: [
@@ -312,7 +367,7 @@ const WORD_GROUPS: CharacterGroup[] = [
       { id: 'words:yogī', letter: 'योगी', transliteration: 'yogī' },
     ],
   },
-];
+], wordArtwork);
 export const CHARACTER_SOURCES: Record<
   CharacterSource,
   { title: string; groups: CharacterGroup[] }

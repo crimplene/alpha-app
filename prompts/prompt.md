@@ -350,3 +350,5 @@ think about a mark sequence guide - the order that the character should be trace
 2026-12-15
 Can you add an optional animation to the stroke guide? Think about how this would be implemented
 
+----
+A future implementation will target other alphabets, for example greek, russian, old norse or arabic. Consider how 

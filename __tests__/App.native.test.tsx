@@ -86,14 +86,15 @@ describe('drawing canvas', () => {
       { width: 1100, height: 480 },
     ];
     const guides = [
-      { source: 'matras', character: 'कॣ' },
-      { source: 'samyuktakshara', character: 'स्त्र' },
-      { source: 'words', character: 'प्रत्याहार' },
-    ] as const;
+      getCharacterTemplate('matras:kḹ')!,
+      getCharacterTemplate('samyuktakshara:stra')!,
+      getCharacterTemplate('words:pratyāhāra')!,
+    ];
 
     for (const canvasSize of canvasSizes) {
-      for (const { source, character } of guides) {
-        const { fontSize } = getCanvasFrame(canvasSize, { source, letter: character });
+      for (const { artwork } of guides) {
+        const { fontSize } = getCanvasFrame(canvasSize, artwork);
+        expect(fontSize).toBeGreaterThan(0);
         expect(fontSize * 1.2).toBeLessThanOrEqual(canvasSize.height * 0.75);
       }
     }
@@ -103,9 +104,12 @@ describe('drawing canvas', () => {
     const templates = getActiveCharacterGroups(source, 0)
       .flatMap(({ characters }) => characters);
     expect(templates.length).toBeGreaterThan(0);
-    for (const { vector } of templates) {
-      expect(vector?.path).toBeTruthy();
-      expect(vector?.aspectRatio).toBeGreaterThan(0);
+    for (const { artwork } of templates) {
+      expect(artwork).toMatchObject({
+        kind: 'vector',
+        outline: { path: expect.stringMatching(/^M/) },
+      });
+      expect(artwork.kind === 'vector' && artwork.outline.aspectRatio).toBeGreaterThan(0);
     }
   });
 
@@ -134,7 +138,7 @@ describe('drawing canvas', () => {
       const alphabetPath = guidePath();
       await openPicker();
       await fireEvent.press(getByLabelText('Virāma'));
-      expect(guidePath()).toBe(virama.vector?.path);
+      expect(guidePath()).toBe(virama.artwork.kind === 'vector' ? virama.artwork.outline.path : undefined);
       expect(guidePath()).not.toBe(alphabetPath);
     } finally {
       displayText.restore();
@@ -147,14 +151,14 @@ describe('drawing canvas', () => {
     const revised = {
       ...original,
       letter: 'क्ष्',
-      vector: { aspectRatio: 1, path: 'M0 0 L10 10' },
+      artwork: { kind: 'vector' as const, outline: { aspectRatio: 1, path: 'M0 0 L10 10' } },
     };
     const first = jest.replaceProperty(firstLesson, 'characters', remaining);
     const second = jest.replaceProperty(secondLesson, 'characters', [...secondLesson.characters, revised]);
     try {
       expect(getCharacterTemplate(original.id)).toMatchObject({
         letter: 'क्ष्',
-        vector: { aspectRatio: 1, path: 'M0 0 L10 10' },
+        artwork: { kind: 'vector' as const, outline: { aspectRatio: 1, path: 'M0 0 L10 10' } },
       });
     } finally {
       second.restore();
@@ -220,7 +224,7 @@ describe('drawing canvas', () => {
 
   it.each(ALPHABET_CHARACTERS)(
     'shows the $letter Alphabet guide and accepts ink in Guided Tracing',
-    async ({ letter, transliteration, vector }) => {
+    async ({ letter, transliteration, artwork }) => {
       const { getByLabelText } = await render(<App />);
       await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
       await fireEvent.press(getByLabelText(`${transliteration}, ${letter}`));
@@ -229,7 +233,7 @@ describe('drawing canvas', () => {
       await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 300, height: 500 } } });
       const outline = within(canvas).getByTestId('vector-template-guide');
       expect(within(outline).getAllByTestId('svg-root').map((node) => node.props.d))
-        .toContain(vector.path);
+        .toContain(artwork.outline.path);
 
       const tap = { locationX: 150, locationY: 250 };
       const countMarksAtTap = () => within(canvas).queryAllByTestId('svg-shape')
@@ -247,7 +251,7 @@ describe('drawing canvas', () => {
 
   it.each(CHARACTER_SOURCES.virama.groups.flatMap(({ characters }) => characters))(
     'fits the complete $letter guide on phone and tablet canvases',
-    async ({ letter, transliteration, vector }) => {
+    async ({ letter, transliteration, artwork }) => {
       const { getByLabelText } = await render(<App />);
       await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
       await fireEvent.press(getByLabelText('Virāma'));
@@ -263,7 +267,7 @@ describe('drawing canvas', () => {
       const outline = guide();
       const [, , viewBoxWidth, viewBoxHeight] = outline.props.viewBox.split(' ').map(Number);
       const path = within(outline).getByTestId('svg-root').props.d;
-      expect(path).toBe(vector?.path);
+      expect(artwork).toMatchObject({ kind: 'vector', outline: { path } });
       // The generated outlines use absolute M, L, Q, and Z commands and end with the mark.
       const contours: string[] = path.match(/M[^M]+/g) ?? [];
       expect(contours.length).toBeGreaterThan(1);
@@ -1100,7 +1104,7 @@ describe('template picker', () => {
           undefined,
           () => (index + 0.1) / templateCount,
         );
-        const template = character.vector;
+        const template = character.artwork.outline;
 
         expect(template.path.startsWith('M')).toBe(true);
         expect(template.aspectRatio).toBeGreaterThan(0);

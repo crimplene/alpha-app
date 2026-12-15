@@ -55,21 +55,13 @@ export function useWritingAttempt(mode: WritingMode, showStrokeOrder: boolean) {
     if (next) selectTemplate(selection.source, selection.lesson, next.id);
   };
 
-  const guide: TracerGuide | null = mode === 'quiz'
-    ? quiz.character && {
-        source: 'alphabet',
-        letter: quiz.character.letter,
-        vector: quiz.character.vector,
-        visible: quiz.answerVisible,
-      }
-    : selectedTemplate ? {
-        source: selection.source,
-        letter: selectedTemplate.letter,
-        transliteration: selectedTemplate.transliteration,
-        vector: selectedTemplate.vector,
-        strokeOrder: showStrokeOrder ? strokeOrder : undefined,
-        visible: true,
-      } : null;
+  const guideTemplate = isQuizMode ? quiz.character : selectedTemplate;
+  const guide: TracerGuide | null = guideTemplate ? {
+    artwork: guideTemplate.artwork,
+    transliteration: isQuizMode ? undefined : guideTemplate.transliteration,
+    strokeOrder: showStrokeOrder ? strokeOrder : undefined,
+    visible: !isQuizMode || quiz.answerVisible,
+  } : null;
 
   return {
     attemptId,

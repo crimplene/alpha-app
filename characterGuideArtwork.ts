@@ -6,6 +6,24 @@ export type VectorGuide = {
   path: string;
 };
 
+export type VectorArtwork = { kind: 'vector'; outline: VectorGuide };
+export type TextArtwork = {
+  kind: 'text';
+  text: string;
+  widthScale: number;
+  heightScale: number;
+};
+export type GuideArtwork = VectorArtwork | TextArtwork;
+
+// Stroke paths, arrows, and label positions use the vector outline's viewBox.
+export type StrokeOrder = readonly {
+  path: string;
+  arrow: string;
+  label: { x: number; y: number };
+}[];
+
+export const vectorArtwork = (outline: VectorGuide): VectorArtwork => ({ kind: 'vector', outline });
+
 export const ALPHABET_GUIDES = {
   "अ": {
     aspectRatio: 1.186709,

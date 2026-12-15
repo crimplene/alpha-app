@@ -1,8 +1,7 @@
 import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
-import { type CharacterSource, type CharacterTemplate } from './characterCatalog';
-import { type VectorGuide } from './characterGuideArtwork';
+import { type GuideArtwork, type StrokeOrder } from './characterGuideArtwork';
 import { getThemeInkColor, getThemeStyles } from './themeStyles';
 
 import { eraseTouchedStrokes, getCanvasFrame, getInkWidth, reprojectStrokes, type CanvasSize } from './tracerGeometry';
@@ -31,11 +30,9 @@ const interpolatePoints = (start: Point, end: Point, spacing: number): Point[] =
 };
 
 export type TracerGuide = {
-  source: CharacterSource;
-  letter: string;
+  artwork: GuideArtwork;
   transliteration?: string;
-  vector?: VectorGuide;
-  strokeOrder?: CharacterTemplate['strokeOrder'];
+  strokeOrder?: StrokeOrder;
   visible: boolean;
 };
 
@@ -68,8 +65,9 @@ export function TracerCanvas({
   const canvasSizeRef = useRef(canvasSize);
   const [gestures] = useState(createTracerGestures);
 
-  const vectorGuideTemplate = guide?.vector;
-  const { vectorBounds: vectorGuideBounds, fontSize: guideFontSize } = getCanvasFrame(canvasSize, guide);
+  const artwork = guide?.artwork ?? null;
+  const vectorGuideTemplate = artwork?.kind === 'vector' ? artwork.outline : null;
+  const { vectorBounds: vectorGuideBounds, fontSize: guideFontSize } = getCanvasFrame(canvasSize, artwork);
   const guideTransliteration = guide?.transliteration;
   const strokeCueColor = isDarkMode ? '#A1BFA7' : '#315746';
 
@@ -83,8 +81,8 @@ export function TracerCanvas({
       const currentStrokes = strokesRef.current;
       const nextStrokes = reprojectStrokes(
         currentStrokes,
-        getCanvasFrame(previousSize, guide),
-        getCanvasFrame(nextSize, guide),
+        getCanvasFrame(previousSize, artwork),
+        getCanvasFrame(nextSize, artwork),
       );
       if (nextStrokes !== currentStrokes) {
         strokesRef.current = nextStrokes;
@@ -244,8 +242,7 @@ export function TracerCanvas({
           </Text>
         )}
         {guide?.visible &&
-          !vectorGuideTemplate &&
-          guide.source !== 'alphabet' &&
+          artwork?.kind === 'text' &&
           guideFontSize > 0 && (
             <View
               pointerEvents="none"
@@ -260,7 +257,7 @@ export function TracerCanvas({
                     },
                 ]}
               >
-                {guide.letter}
+                {artwork.text}
               </Text>
               {guideTransliteration && (
                 <Text style={styles.guideTransliteration}>
