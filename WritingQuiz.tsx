@@ -64,6 +64,9 @@ export function WritingQuizPrompt({
   isDarkMode,
 }: WritingQuizPromptProps) {
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
+  const promptAction = answerVisible
+    ? { label: 'Retry', accessibilityLabel: 'Retry quiz question', onPress: onRetry }
+    : { label: 'Reveal', accessibilityLabel: 'Reveal answer', onPress: onReveal };
 
   return (
     <View
@@ -109,14 +112,14 @@ export function WritingQuizPrompt({
       <View style={styles.quizActions}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={answerVisible ? 'Retry quiz question' : 'Reveal answer'}
-          onPress={answerVisible ? onRetry : onReveal}
+          accessibilityLabel={promptAction.accessibilityLabel}
+          onPress={promptAction.onPress}
           style={({ pressed }) => [
             styles.quizActionButton,
             pressed && styles.vowelButtonPressed,
           ]}
         >
-          <Text style={styles.quizActionText}>{answerVisible ? 'Retry' : 'Reveal'}</Text>
+          <Text style={styles.quizActionText}>{promptAction.label}</Text>
         </Pressable>
         <Pressable
           accessibilityRole="button"
