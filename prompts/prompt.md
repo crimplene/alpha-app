@@ -351,4 +351,6 @@ think about a mark sequence guide - the order that the character should be trace
 Can you add an optional animation to the stroke guide? Think about how this would be implemented
 
 ----
-A future implementation will target other alphabets, for example greek, russian, old norse or arabic. Consider how 
+A future implementation will target other alphabets, for example Latin, greek, cyrillic, old norse, hiranga, katana, hangul  arabic, hebrew, thai, bengali, tamil, tibetan Consider how this will impact the architecture & design of the app. Do the quiz and practices still make sense? Note that some alphabets have upper & lower case
+
+Target Devanagari, Japanese Kana, Korean Hangul, Greek, cyrillic and Arabic initially
