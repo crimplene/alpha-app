@@ -65,14 +65,18 @@
     "collectCoverageFrom": [
       "App.tsx",
       "CharacterPicker.tsx",
+      "DrawingSettings.tsx",
       "FlashcardsScreen.tsx",
       "TracerCanvas.tsx",
       "tracerGeometry.ts",
+      "tracerGestures.ts",
       "WritingQuiz.tsx",
       "characterCatalog.ts",
       "characterQuestions.ts",
       "themeStyles.ts",
-      "drawingPreferences.ts"
+      "drawingPreferences.ts",
+      "usePreferences.ts",
+      "useWritingAttempt.ts"
     ],
     "coverageReporters": [
       "text",
