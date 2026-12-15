@@ -856,6 +856,20 @@ describe('drawing canvas', () => {
     expect(getByRole('button', { name: tool }).props.accessibilityState.selected).toBe(true);
   });
 
+  it('mentions the two-finger swipe only when a template is selected', async () => {
+    const { getByLabelText, getByText, queryByText } = await render(<App />);
+    const canvas = () => getByLabelText('Drawing canvas');
+
+    expect(getByText('One finger to draw')).toBeTruthy();
+    expect(queryByText(/two fingers/i)).toBeNull();
+    expect(canvas().props.accessibilityHint).toBe('Use one finger to draw or erase.');
+
+    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText('Alphabet'));
+
+    expect(canvas().props.accessibilityHint).toContain('Swipe with two fingers');
+  });
+
   it('starts empty and draws and clears a mark', async () => {
     const { getByLabelText, getAllByTestId, queryAllByTestId } = await render(<App />);
     const canvas = getByLabelText('Drawing canvas');

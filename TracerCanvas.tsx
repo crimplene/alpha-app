@@ -245,7 +245,7 @@ export function TracerCanvas({
               <View style={styles.hintLine} />
             </View>
             <Text style={styles.hintText}>
-              One finger to draw · two fingers to change template
+              {onSwipe ? 'One finger to draw · two fingers to change template' : 'One finger to draw'}
             </Text>
           </View>
         )}
