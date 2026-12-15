@@ -1,4 +1,4 @@
-import { ALPHABET_GUIDES, VIRAMA_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type TextArtwork, type VectorArtwork } from './characterGuideArtwork';
+import { ALPHABET_GUIDES, VIRAMA_GUIDES, WORD_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type TextArtwork, type VectorArtwork } from './characterGuideArtwork';
 
 export type CharacterSource = 'alphabet' | 'matras' | 'virama' | 'samyuktakshara' | 'words';
 
@@ -128,49 +128,11 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtw
 export const ALPHABET_CHARACTERS = CHARACTER_GROUPS.flatMap(({ characters }) => characters);
 export const FLASHCARD_CHARACTERS = ALPHABET_CHARACTERS;
 
-const countDevanagariClusters = (text: string) => {
-  let count = 0;
-  let followsVirama = false;
-
-  for (const character of text) {
-    const codePoint = character.codePointAt(0) ?? 0;
-    const isMark =
-      (codePoint >= 0x0900 && codePoint <= 0x0903) ||
-      (codePoint >= 0x093a && codePoint <= 0x094d) ||
-      (codePoint >= 0x0951 && codePoint <= 0x0957) ||
-      (codePoint >= 0x0962 && codePoint <= 0x0963);
-    if (isMark) {
-      followsVirama = codePoint === 0x094d;
-      continue;
-    }
-
-    const isConsonant =
-      (codePoint >= 0x0915 && codePoint <= 0x0939) ||
-      (codePoint >= 0x0958 && codePoint <= 0x095f);
-    if (isConsonant && followsVirama) {
-      followsVirama = false;
-      continue;
-    }
-
-    followsVirama = false;
-    count += 1;
-  }
-
-  return Math.max(count, 1);
-};
-
 const compactTextArtwork = (text: string): TextArtwork => ({
   kind: 'text',
   text,
   widthScale: 0.56,
   heightScale: 0.55,
-});
-
-const wordArtwork = (text: string): TextArtwork => ({
-  kind: 'text',
-  text,
-  widthScale: 0.9 / (countDevanagariClusters(text) * 0.92),
-  heightScale: 0.52,
 });
 
 function withTextArtwork(
@@ -326,48 +288,48 @@ const SAMYUKTAKSHARA_GROUPS = withTextArtwork([
     ],
   },
 ], compactTextArtwork);
-const WORD_GROUPS = withTextArtwork([
+const WORD_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork }>[] = [
   {
     title: 'Words 1–5',
     characters: [
-      { id: 'words:ahiṃsā', letter: 'अहिंसा', transliteration: 'ahiṃsā' },
-      { id: 'words:aṣṭāṅga', letter: 'अष्टाङ्ग', transliteration: 'aṣṭāṅga' },
-      { id: 'words:avidyā', letter: 'अविद्या', transliteration: 'avidyā' },
-      { id: 'words:bhakti', letter: 'भक्ति', transliteration: 'bhakti' },
-      { id: 'words:devanāgarī', letter: 'देवनागरी', transliteration: 'devanāgarī' },
+      { id: 'words:ahiṃsā', letter: 'अहिंसा', transliteration: 'ahiṃsā', artwork: vectorArtwork(WORD_GUIDES['अहिंसा']) },
+      { id: 'words:aṣṭāṅga', letter: 'अष्टाङ्ग', transliteration: 'aṣṭāṅga', artwork: vectorArtwork(WORD_GUIDES['अष्टाङ्ग']) },
+      { id: 'words:avidyā', letter: 'अविद्या', transliteration: 'avidyā', artwork: vectorArtwork(WORD_GUIDES['अविद्या']) },
+      { id: 'words:bhakti', letter: 'भक्ति', transliteration: 'bhakti', artwork: vectorArtwork(WORD_GUIDES['भक्ति']) },
+      { id: 'words:devanāgarī', letter: 'देवनागरी', transliteration: 'devanāgarī', artwork: vectorArtwork(WORD_GUIDES['देवनागरी']) },
     ],
   },
   {
     title: 'Words 6–10',
     characters: [
-      { id: 'words:dhana', letter: 'धन', transliteration: 'dhana' },
-      { id: 'words:karma', letter: 'कर्म', transliteration: 'karma' },
-      { id: 'words:mantra', letter: 'मन्त्र', transliteration: 'mantra' },
-      { id: 'words:mudrā', letter: 'मुद्रा', transliteration: 'mudrā' },
-      { id: 'words:niyama', letter: 'नियम', transliteration: 'niyama' },
+      { id: 'words:dhana', letter: 'धन', transliteration: 'dhana', artwork: vectorArtwork(WORD_GUIDES['धन']) },
+      { id: 'words:karma', letter: 'कर्म', transliteration: 'karma', artwork: vectorArtwork(WORD_GUIDES['कर्म']) },
+      { id: 'words:mantra', letter: 'मन्त्र', transliteration: 'mantra', artwork: vectorArtwork(WORD_GUIDES['मन्त्र']) },
+      { id: 'words:mudrā', letter: 'मुद्रा', transliteration: 'mudrā', artwork: vectorArtwork(WORD_GUIDES['मुद्रा']) },
+      { id: 'words:niyama', letter: 'नियम', transliteration: 'niyama', artwork: vectorArtwork(WORD_GUIDES['नियम']) },
     ],
   },
   {
     title: 'Words 11–15',
     characters: [
-      { id: 'words:prakṛti', letter: 'प्रकृति', transliteration: 'prakṛti' },
-      { id: 'words:prāṇāyāma', letter: 'प्राणायाम', transliteration: 'prāṇāyāma' },
-      { id: 'words:pratyāhāra', letter: 'प्रत्याहार', transliteration: 'pratyāhāra' },
-      { id: 'words:puruṣa', letter: 'पुरुष', transliteration: 'puruṣa' },
-      { id: 'words:saṃskāra', letter: 'संस्कार', transliteration: 'saṃskāra' },
+      { id: 'words:prakṛti', letter: 'प्रकृति', transliteration: 'prakṛti', artwork: vectorArtwork(WORD_GUIDES['प्रकृति']) },
+      { id: 'words:prāṇāyāma', letter: 'प्राणायाम', transliteration: 'prāṇāyāma', artwork: vectorArtwork(WORD_GUIDES['प्राणायाम']) },
+      { id: 'words:pratyāhāra', letter: 'प्रत्याहार', transliteration: 'pratyāhāra', artwork: vectorArtwork(WORD_GUIDES['प्रत्याहार']) },
+      { id: 'words:puruṣa', letter: 'पुरुष', transliteration: 'puruṣa', artwork: vectorArtwork(WORD_GUIDES['पुरुष']) },
+      { id: 'words:saṃskāra', letter: 'संस्कार', transliteration: 'saṃskāra', artwork: vectorArtwork(WORD_GUIDES['संस्कार']) },
     ],
   },
   {
     title: 'Words 16–20',
     characters: [
-      { id: 'words:saṅgha', letter: 'सङ्घ', transliteration: 'saṅgha' },
-      { id: 'words:sūtra', letter: 'सूत्र', transliteration: 'sūtra' },
-      { id: 'words:yama', letter: 'यम', transliteration: 'yama' },
-      { id: 'words:yoga', letter: 'योग', transliteration: 'yoga' },
-      { id: 'words:yogī', letter: 'योगी', transliteration: 'yogī' },
+      { id: 'words:saṅgha', letter: 'सङ्घ', transliteration: 'saṅgha', artwork: vectorArtwork(WORD_GUIDES['सङ्घ']) },
+      { id: 'words:sūtra', letter: 'सूत्र', transliteration: 'sūtra', artwork: vectorArtwork(WORD_GUIDES['सूत्र']) },
+      { id: 'words:yama', letter: 'यम', transliteration: 'yama', artwork: vectorArtwork(WORD_GUIDES['यम']) },
+      { id: 'words:yoga', letter: 'योग', transliteration: 'yoga', artwork: vectorArtwork(WORD_GUIDES['योग']) },
+      { id: 'words:yogī', letter: 'योगी', transliteration: 'yogī', artwork: vectorArtwork(WORD_GUIDES['योगी']) },
     ],
   },
-], wordArtwork);
+];
 export const CHARACTER_SOURCES: Record<
   CharacterSource,
   { title: string; groups: CharacterGroup[] }

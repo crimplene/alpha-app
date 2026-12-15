@@ -88,7 +88,6 @@ describe('drawing canvas', () => {
     const guides = [
       getCharacterTemplate('matras:kḹ')!,
       getCharacterTemplate('samyuktakshara:stra')!,
-      getCharacterTemplate('words:pratyāhāra')!,
     ];
 
     for (const canvasSize of canvasSizes) {
@@ -97,6 +96,52 @@ describe('drawing canvas', () => {
         expect(fontSize).toBeGreaterThan(0);
         expect(fontSize * 1.2).toBeLessThanOrEqual(canvasSize.height * 0.75);
       }
+    }
+  });
+
+  const wordGuides = getLessonGroups('words').flatMap(({ title, characters }, lesson) =>
+    characters.map((template) => ({ ...template, title, lesson })),
+  );
+
+  it.each(wordGuides)('fits the full $letter guide in portrait and landscape', async ({
+    artwork, letter, transliteration, title, lesson,
+  }) => {
+    const { getByLabelText } = await render(<App />);
+    const openPicker = () => fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await openPicker();
+    await fireEvent.press(getByLabelText('Words'));
+    await openPicker();
+    if (lesson !== 0) {
+      await fireEvent.press(getByLabelText(`Lesson ${lesson + 1}, ${title}`));
+      await openPicker();
+    }
+    await fireEvent.press(getByLabelText(`${transliteration}, ${letter}`));
+    const canvas = getByLabelText('Drawing canvas');
+
+    for (const size of [{ width: 280, height: 440 }, { width: 480, height: 220 }]) {
+      await fireEvent(canvas, 'layout', { nativeEvent: { layout: size } });
+      const svg = within(canvas).getByTestId('vector-template-guide');
+      const [, , viewBoxWidth, viewBoxHeight] = svg.props.viewBox.split(' ').map(Number);
+      const path: string = within(svg).getByTestId('svg-root').props.d;
+      expect(artwork).toMatchObject({ kind: 'vector', outline: { path } });
+
+      // These outlines use absolute M, L, Q, C and Z. Check the entire path,
+      // including control points, against the viewBox used by the renderer.
+      expect(path).toMatch(/^(?:[MLQCZ\d. -]+)$/);
+      const coordinates = (path.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+      expect(coordinates.length).toBeGreaterThan(0);
+      const xs = coordinates.filter((_, index) => index % 2 === 0);
+      const ys = coordinates.filter((_, index) => index % 2 === 1);
+      expect(Math.min(...xs)).toBeGreaterThanOrEqual(0);
+      expect(Math.max(...xs)).toBeLessThanOrEqual(viewBoxWidth);
+      expect(Math.min(...ys)).toBeGreaterThanOrEqual(0);
+      expect(Math.max(...ys)).toBeLessThanOrEqual(viewBoxHeight);
+
+      const { left, top } = StyleSheet.flatten(svg.props.style);
+      expect(left).toBeGreaterThan(0);
+      expect(top).toBeGreaterThan(0);
+      expect(left + svg.props.width).toBeLessThan(size.width);
+      expect(top + svg.props.height).toBeLessThan(size.height);
     }
   });
 
@@ -322,12 +367,13 @@ describe('drawing canvas', () => {
 
   it.each([
     { guide: 'Mātrā' },
+    { guide: 'Words' },
     { guide: 'no guide' },
   ])('keeps ink aligned through repeated rotations with $guide', async ({ guide }) => {
     const { getByLabelText, getByRole, getByTestId, queryByTestId } = await render(<App />);
-    if (guide === 'Mātrā') {
+    if (guide !== 'no guide') {
       await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
-      await fireEvent.press(getByLabelText('Mātrā'));
+      await fireEvent.press(getByLabelText(guide));
     }
 
     const canvas = getByLabelText('Drawing canvas');
@@ -339,16 +385,18 @@ describe('drawing canvas', () => {
     };
 
     await resize(300, 500);
-    const scale = () => guide === 'Mātrā'
-      ? StyleSheet.flatten(within(canvas).getByText('का').props.style).fontSize
-      : null;
-    const portraitFontSize = scale();
+    const guideScale = (shortSide: number) => {
+      if (guide === 'Words') return getByTestId('vector-template-guide').props.height;
+      if (guide === 'Mātrā') return StyleSheet.flatten(within(canvas).getByText('का').props.style).fontSize;
+      return shortSide;
+    };
+    const portraitScale = guideScale(300);
     if (guide === 'no guide') {
       expect(canvas.props.accessibilityHint).toBe('Use one finger to draw or erase.');
     }
     await touch(190, 290);
     await resize(600, 360);
-    const landscapeScale = portraitFontSize ? scale() / portraitFontSize : 360 / 300;
+    const landscapeScale = guideScale(360) / portraitScale;
     const landscapeX = 300 + 40 * landscapeScale;
     const landscapeY = 180 + 40 * landscapeScale;
 

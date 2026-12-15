@@ -371,3 +371,7 @@ consider left - right
 consider right - left
 consider top to bottom
 consider other modes of writing if any in the alphabet
+
+IMPORTANT what I am looking for is an abstract implementation that can be used and extended to other sets of characters. 
+
+If I have missed any options for either learning or implementation then quiz me
