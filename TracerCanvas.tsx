@@ -1,5 +1,5 @@
-import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Animated, Platform, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { type GuideArtwork, type StrokeOrder } from './characterGuideArtwork';
 import { getThemeInkColor, getThemeStyles } from './themeStyles';
@@ -57,10 +57,13 @@ export function TracerCanvas({
   const isLandscape = windowWidth > windowHeight;
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const [strokes, setStrokes] = useState<Stroke[]>([]);
+  const [showPenCue, setShowPenCue] = useState(false);
+  const [penHighlight] = useState(() => new Animated.Value(1));
   const [drawingAttemptId, setDrawingAttemptId] = useState(attemptId);
   if (drawingAttemptId !== attemptId) {
     setDrawingAttemptId(attemptId);
     setStrokes([]);
+    setShowPenCue(false);
   }
   const strokesRef = useRef<Stroke[]>([]);
   const nextStrokeId = useRef(0);
@@ -113,10 +116,15 @@ export function TracerCanvas({
 
   const eraseStrokes = (start: Point, end: Point) => {
     const currentStrokes = strokesRef.current;
+    if (currentStrokes.length === 0) {
+      setShowPenCue(true);
+      return;
+    }
     const remaining = eraseTouchedStrokes(currentStrokes, start, end, viewport);
     if (remaining !== currentStrokes) {
       strokesRef.current = remaining;
       setStrokes(remaining);
+      if (remaining.length === 0) setShowPenCue(true);
     }
   };
 
@@ -155,6 +163,7 @@ export function TracerCanvas({
   };
 
   const clearCanvas = () => {
+    if (tool === 'eraser' && strokesRef.current.length > 0) setShowPenCue(true);
     strokesRef.current = [];
     setStrokes([]);
     gestures.cancel();
@@ -164,6 +173,18 @@ export function TracerCanvas({
     strokesRef.current = [];
     gestures.cancel();
   }, [attemptId, gestures]);
+
+  useEffect(() => {
+    if (!showPenCue) return;
+    penHighlight.setValue(1);
+    const fade = Animated.timing(penHighlight, {
+      toValue: 0,
+      duration: 1400,
+      useNativeDriver: Platform.OS !== 'web',
+    });
+    fade.start();
+    return () => fade.stop();
+  }, [penHighlight, showPenCue]);
 
   return (
     <>
@@ -314,17 +335,33 @@ export function TracerCanvas({
       </View>
 
       <View style={[styles.footer, isLandscape && styles.landscapeFooter]}>
-        {(['pen', 'eraser'] as const).map((option) => (
-          <Pressable
-            key={option}
-            accessibilityRole="button"
-            accessibilityState={{ selected: tool === option }}
-            onPress={() => onToolChange(option)}
-            style={[styles.clearButton, tool === option && styles.selectedTool]}
-          >
-            <Text style={styles.clearText}>{option === 'pen' ? 'Pen' : 'Eraser'}</Text>
-          </Pressable>
-        ))}
+        {(['pen', 'eraser'] as const).map((option) => {
+          const isPen = option === 'pen';
+          return (
+            <View key={option}>
+              {isPen && showPenCue && (
+                <Text accessibilityLiveRegion="polite" style={styles.penCueText}>Tap Pen to draw</Text>
+              )}
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{ selected: tool === option }}
+                onPress={() => {
+                  if (isPen) setShowPenCue(false);
+                  onToolChange(option);
+                }}
+                style={[styles.clearButton, tool === option && styles.selectedTool]}
+              >
+                <Text style={styles.clearText}>{isPen ? 'Pen' : 'Eraser'}</Text>
+                {isPen && showPenCue && (
+                  <Animated.View
+                    pointerEvents="none"
+                    style={[styles.penCueHighlight, { opacity: penHighlight }]}
+                  />
+                )}
+              </Pressable>
+            </View>
+          );
+        })}
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Clear drawing"
@@ -415,8 +452,24 @@ const baseStyles = StyleSheet.create({
     gap: 8,
   },
   landscapeFooter: {
-    minHeight: 54,
-    paddingTop: 6,
+    minHeight: 69,
+    paddingTop: 8,
+  },
+  penCueText: {
+    position: 'absolute',
+    bottom: '100%',
+    left: 0,
+    width: 160,
+    marginBottom: 1,
+    color: '#394A3F',
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  penCueHighlight: {
+    ...StyleSheet.absoluteFill,
+    borderRadius: 15,
+    borderWidth: 2,
+    borderColor: '#718F72',
   },
   clearButton: {
     height: 42,

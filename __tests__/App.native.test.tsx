@@ -747,6 +747,65 @@ describe('drawing canvas', () => {
     expect(getAllByTestId('svg-shape').map((shape) => shape.props.cx)).toEqual([100, 60]);
   });
 
+  it('prompts for Pen when Eraser is used on an empty canvas or removes the last stroke', async () => {
+    const { getByLabelText, getByRole, getByText, queryByText } = await render(<App />);
+    const touch = async (locationX: number) => {
+      const canvas = getByLabelText('Drawing canvas');
+      await fireEvent(canvas, 'responderGrant', {
+        nativeEvent: { locationX, locationY: 50, touches: [] },
+      });
+      await fireEvent(canvas, 'responderRelease');
+    };
+    const cue = 'Tap Pen to draw';
+    const pen = () => getByRole('button', { name: 'Pen' });
+    const eraser = () => getByRole('button', { name: 'Eraser' });
+
+    await fireEvent.press(eraser());
+    expect(queryByText(cue)).toBeNull();
+    await touch(50);
+    const emptyCanvasCue = getByText(cue);
+    await touch(50);
+    expect(getByText(cue)).toBe(emptyCanvasCue);
+    await fireEvent.press(pen());
+    expect(queryByText(cue)).toBeNull();
+    await touch(50);
+    await touch(130);
+    await fireEvent.press(eraser());
+    await touch(50);
+    expect(queryByText(cue)).toBeNull();
+    await touch(130);
+    expect(getByText(cue)).toBeTruthy();
+    expect(eraser().props.accessibilityState.selected).toBe(true);
+    await touch(130);
+    expect(getByText(cue)).toBeTruthy();
+
+    await fireEvent.press(pen());
+    expect(queryByText(cue)).toBeNull();
+    await touch(50);
+    await fireEvent.press(eraser());
+    await touch(50);
+    expect(getByText(cue)).toBeTruthy();
+    await fireEvent.press(getByLabelText('Quiz mode'));
+    expect(queryByText(cue)).toBeNull();
+  });
+
+  it.each(['Pen', 'Eraser'] as const)('handles the Pen cue after Clear with %s selected', async (tool) => {
+    const { getByLabelText, getByRole, queryByText } = await render(<App />);
+    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText('Alphabet'));
+
+    const canvas = getByLabelText('Drawing canvas');
+    await fireEvent(canvas, 'responderGrant', {
+      nativeEvent: { locationX: 50, locationY: 50, touches: [] },
+    });
+    await fireEvent(canvas, 'responderRelease');
+    await fireEvent.press(getByRole('button', { name: tool }));
+    await fireEvent.press(getByLabelText('Clear drawing'));
+
+    expect(Boolean(queryByText('Tap Pen to draw'))).toBe(tool === 'Eraser');
+    expect(getByRole('button', { name: tool }).props.accessibilityState.selected).toBe(true);
+  });
+
   it('starts empty and draws and clears a mark', async () => {
     const { getByLabelText, getAllByTestId, queryAllByTestId } = await render(<App />);
     const canvas = getByLabelText('Drawing canvas');
