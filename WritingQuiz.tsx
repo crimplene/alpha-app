@@ -1,0 +1,220 @@
+import { useMemo, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { ALPHABET_CHARACTERS, type CharacterTemplate } from './characterCatalog';
+import { chooseDifferentCharacter } from './characterQuestions';
+import { getThemeStyles } from './themeStyles';
+
+export const getNextQuizCharacter = (currentId?: string, random = Math.random) =>
+  chooseDifferentCharacter(ALPHABET_CHARACTERS, currentId, random);
+
+type QuizSession = {
+  prompts: ReturnType<typeof getNextQuizCharacter>[];
+  index: number;
+  answerVisible: boolean;
+};
+
+export function useWritingQuiz() {
+  const [session, setSession] = useState<QuizSession | null>(null);
+
+  const setAnswerVisible = (answerVisible: boolean) =>
+    setSession((current) => current && { ...current, answerVisible });
+
+  return {
+    character: session?.prompts[session.index] ?? null,
+    answerVisible: session?.answerVisible ?? false,
+    canGoBack: (session?.index ?? 0) > 0,
+    start: () => {
+      setSession({ prompts: [getNextQuizCharacter()], index: 0, answerVisible: false });
+    },
+    move: (direction: 1 | -1) => {
+      const roll = direction === 1 ? Math.random() : 0;
+      setSession((current) => {
+        if (!current) return current;
+        const index = current.index + direction;
+        if (index < 0) return current;
+
+        const prompts = index === current.prompts.length
+          ? [...current.prompts, getNextQuizCharacter(current.prompts[current.index].id, () => roll)]
+          : current.prompts;
+        return { prompts, index, answerVisible: false };
+      });
+    },
+    reveal: () => setAnswerVisible(true),
+    retry: () => setAnswerVisible(false),
+  };
+}
+
+type WritingQuizPromptProps = {
+  character: CharacterTemplate;
+  answerVisible: boolean;
+  onReveal: () => void;
+  onRetry: () => void;
+  onNext: () => void;
+  isLandscape: boolean;
+  isDarkMode: boolean;
+};
+
+export function WritingQuizPrompt({
+  character,
+  answerVisible,
+  onReveal,
+  onRetry,
+  onNext,
+  isLandscape,
+  isDarkMode,
+}: WritingQuizPromptProps) {
+  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
+  const promptAction = answerVisible
+    ? { label: 'Retry', accessibilityLabel: 'Retry quiz question', onPress: onRetry }
+    : { label: 'Reveal', accessibilityLabel: 'Reveal answer', onPress: onReveal };
+
+  return (
+    <View
+      testID="quiz-prompt-layer"
+      style={[
+        styles.quizPromptStrip,
+        isLandscape && styles.landscapeQuizPromptStrip,
+      ]}
+    >
+      <View style={styles.quizPromptCopy}>
+        <Text
+          accessibilityLabel={`Quiz prompt: ${character.transliteration}`}
+          testID="quiz-prompt"
+          style={[
+            styles.quizPrompt,
+            isLandscape && styles.landscapeQuizPrompt,
+          ]}
+        >
+          {character.transliteration}
+        </Text>
+        {answerVisible && (
+          <Text
+            accessibilityLabel="Devanāgarī answer"
+            style={[
+              styles.quizAnswer,
+              isLandscape && styles.landscapeQuizAnswer,
+            ]}
+          >
+            {character.letter}
+          </Text>
+        )}
+        {!answerVisible && (
+          <Text
+            style={[
+              styles.quizPromptHint,
+              isLandscape && styles.landscapeQuizPromptHint,
+            ]}
+          >
+            Write in Devanāgarī
+          </Text>
+        )}
+      </View>
+      <View style={styles.quizActions}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={promptAction.accessibilityLabel}
+          onPress={promptAction.onPress}
+          style={({ pressed }) => [
+            styles.quizActionButton,
+            pressed && styles.vowelButtonPressed,
+          ]}
+        >
+          <Text style={styles.quizActionText}>{promptAction.label}</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Next quiz question"
+          onPress={onNext}
+          style={({ pressed }) => [
+            styles.quizActionButton,
+            pressed && styles.vowelButtonPressed,
+          ]}
+        >
+          <Text style={styles.quizActionText}>Next</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+const baseStyles = StyleSheet.create({
+  quizActionButton: {
+    minWidth: 48,
+    minHeight: 38,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+    backgroundColor: '#DDE8DD',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  quizActionText: {
+    color: '#394A3F',
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  quizPromptStrip: {
+    minHeight: 76,
+    marginBottom: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 18,
+    backgroundColor: '#F4EFE4',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  landscapeQuizPromptStrip: {
+    minHeight: 58,
+    marginBottom: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 14,
+  },
+  quizPromptCopy: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    columnGap: 10,
+  },
+  quizActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  quizPrompt: {
+    color: '#26312B',
+    fontSize: 34,
+    lineHeight: 40,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
+  landscapeQuizPrompt: {
+    fontSize: 32,
+    lineHeight: 38,
+  },
+  quizPromptHint: {
+    color: '#53655A',
+    fontSize: 13,
+    fontWeight: '600',
+    marginTop: 2,
+  },
+  landscapeQuizPromptHint: {
+    fontSize: 11,
+    marginTop: 0,
+  },
+  quizAnswer: {
+    color: '#26312B',
+    fontSize: 30,
+    lineHeight: 36,
+    fontWeight: '700',
+  },
+  landscapeQuizAnswer: {
+    fontSize: 26,
+    lineHeight: 32,
+  },
+  vowelButtonPressed: {
+    opacity: 0.7,
+  },
+});

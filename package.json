@@ -1,19 +1,31 @@
 {
   "name": "alpha-app",
   "version": "1.0.0",
-  "main": "index.ts",
+  "main": "expo-router/entry",
   "dependencies": {
-    "expo": "~58.0.24",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-community/slider": "5.2.1",
+    "expo": "~58.1.0",
+    "expo-constants": "~58.0.16",
+    "expo-linking": "~58.0.17",
+    "expo-router": "~58.1.0",
     "expo-status-bar": "~58.0.5",
+    "jest-expo": "~58.0.16",
     "react": "19.3.0",
+    "react-dom": "19.3.0",
     "react-native": "0.88.1",
     "react-native-safe-area-context": "~5.11.1",
-    "react-native-svg": "15.16.0"
+    "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "^0.21.4"
   },
   "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/react-native": "^14.1.0",
     "@types/react": "~19.3.0",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~58.0.4",
+    "jest": "~30.5.2",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -21,7 +33,64 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "generate:word-guides": "node scripts/generate-word-guides.mjs",
+    "test": "jest --coverage --runInBand",
+    "eas-build-on-success": "npm test"
+  },
+  "jest": {
+    "projects": [
+      {
+        "displayName": "iOS",
+        "preset": "jest-expo/ios",
+        "testPathIgnorePatterns": [
+          "<rootDir>/__tests__/App.web.test.tsx"
+        ]
+      },
+      {
+        "displayName": "Android",
+        "preset": "jest-expo/android",
+        "testPathIgnorePatterns": [
+          "<rootDir>/__tests__/App.web.test.tsx"
+        ]
+      },
+      {
+        "displayName": "Web",
+        "preset": "jest-expo/web",
+        "testPathIgnorePatterns": [
+          "<rootDir>/__tests__/.*\\.native\\.test\\.tsx"
+        ]
+      }
+    ],
+    "collectCoverageFrom": [
+      "App.tsx",
+      "CharacterPicker.tsx",
+      "DrawingSettings.tsx",
+      "FlashcardsScreen.tsx",
+      "TracerCanvas.tsx",
+      "tracerGeometry.ts",
+      "tracerGestures.ts",
+      "WritingQuiz.tsx",
+      "characterCatalog.ts",
+      "characterQuestions.ts",
+      "themeStyles.ts",
+      "drawingPreferences.ts",
+      "useFlashcardSession.ts",
+      "usePreferences.ts",
+      "useTracerInk.ts",
+      "useWritingAttempt.ts"
+    ],
+    "coverageReporters": [
+      "text",
+      "lcov",
+      "json-summary"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 60,
+        "statements": 60
+      }
+    }
   },
   "private": true
 }

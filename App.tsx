@@ -1,128 +1,183 @@
 import { StatusBar } from 'expo-status-bar';
-import { useRef, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import {
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
-  type GestureResponderEvent,
+  Image,
+  useWindowDimensions,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import Svg, { Path } from 'react-native-svg';
+import { usePreferences } from './usePreferences';
+import { CharacterPicker } from './CharacterPicker';
+import { type TracerTool } from './TracerCanvas';
+import { useWritingAttempt, type WritingMode } from './useWritingAttempt';
+import { getThemeStyles } from './themeStyles';
+import { DrawingSettings } from './DrawingSettings';
+import { useFlashcardSession } from './useFlashcardSession';
+import { WorkspaceContext } from './src/WorkspaceContext';
 
-type Stroke = {
-  id: number;
-  path: string;
+const WRITING_MODES = [
+  { id: 'practice', label: 'Practice', accessibilityLabel: 'Practice mode' },
+  { id: 'quiz', label: 'Quiz', accessibilityLabel: 'Quiz mode' },
+  { id: 'flashcards', label: 'Flashcards', accessibilityLabel: 'Flashcards mode' },
+] as const;
+
+type AppProps = {
+  mode: WritingMode;
+  onModeChange: (mode: WritingMode) => void;
+  children: ReactNode;
 };
 
-export default function App() {
-  const [strokes, setStrokes] = useState<Stroke[]>([]);
-  const strokesRef = useRef<Stroke[]>([]);
-  const nextStrokeId = useRef(0);
+export default function App({ mode, onModeChange, children }: AppProps) {
+  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
+  const isLandscape = windowWidth > windowHeight;
+  const {
+    inkColor, penWidth, showStrokeOrder, appTheme, preferencesError, appThemeError,
+    updateInkColor, updatePenWidth, updateStrokeOrder, updateAppTheme,
+  } = usePreferences();
+  const isDarkMode = appTheme === 'dark';
+  const writing = useWritingAttempt(mode, showStrokeOrder);
+  const { selection, selectedTemplate, strokeOrder } = writing;
+  const isQuizMode = mode === 'quiz';
+  const isFlashcardMode = mode === 'flashcards';
+  const flashcards = useFlashcardSession(isFlashcardMode);
+  const [tool, setTool] = useState<TracerTool>('pen');
+  if (isFlashcardMode && tool !== 'pen') setTool('pen');
+  const viewport = { width: windowWidth, height: windowHeight };
+  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
+  const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
 
-  const startDrawing = (event: GestureResponderEvent) => {
-    const { locationX, locationY } = event.nativeEvent;
-    const nextStrokes = [
-      ...strokesRef.current,
-      { id: nextStrokeId.current++, path: `M ${locationX} ${locationY}` },
-    ];
-    strokesRef.current = nextStrokes;
-    setStrokes(nextStrokes);
-  };
-
-  const continueDrawing = (event: GestureResponderEvent) => {
-    const { locationX, locationY } = event.nativeEvent;
-    const currentStrokes = strokesRef.current;
-    const currentStroke = currentStrokes[currentStrokes.length - 1];
-
-    if (!currentStroke) return;
-
-    const nextStrokes = [
-      ...currentStrokes.slice(0, -1),
-      { ...currentStroke, path: `${currentStroke.path} L ${locationX} ${locationY}` },
-    ];
-    strokesRef.current = nextStrokes;
-    setStrokes(nextStrokes);
-  };
-
-  const clearCanvas = () => {
-    strokesRef.current = [];
-    setStrokes([]);
+  const chooseGuideCharacter = (id: string) => {
+    writing.selectTemplate(id);
+    setCharacterPickerVisible(false);
   };
 
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.screen}>
-        <StatusBar style="dark" />
-        <View style={styles.content}>
-          <View style={styles.header}>
-            <View style={styles.brandMark}>
-              <View style={styles.brandLine} />
-            </View>
-            <Text style={styles.brand}>PAPER</Text>
+        <StatusBar style={isDarkMode ? 'light' : 'dark'} />
+        <View style={[styles.content, isLandscape && styles.landscapeContent]}>
+          <View style={[styles.mainLayout, isLandscape && styles.landscapeMainLayout]}>
+            <ScrollView
+              style={[styles.sidebar, isLandscape && styles.landscapeSidebar]}
+              contentContainerStyle={styles.sidebarContent}
+              scrollEnabled={isLandscape}
+              showsVerticalScrollIndicator={isLandscape}
+            >
+          <View style={[styles.header, isLandscape && styles.landscapeHeader]}>
+            <Image
+              source={require('./assets/icon.png')}
+              style={[styles.brandIcon, isLandscape && styles.landscapeBrandIcon]}
+              resizeMode="cover"
+              accessible
+              accessibilityLabel="Akshara app icon"
+            />
+            <Text style={styles.brand}>Alphappa</Text>
           </View>
 
-          <View style={styles.heading}>
-            <Text style={styles.title}>A little line drawing</Text>
-            <Text style={styles.subtitle}>Just you, a line, and a blank page.</Text>
+          <View style={[styles.heading, isLandscape && styles.landscapeHeading]}>
+            <Text style={[styles.title, isLandscape && styles.landscapeTitle]}>
+              Devanāgarī practice
+            </Text>
           </View>
 
           <View
-            style={styles.canvas}
-            onStartShouldSetResponder={() => true}
-            onResponderGrant={startDrawing}
-            onResponderMove={continueDrawing}
-            onResponderRelease={() => undefined}
-            onResponderTerminate={() => undefined}
-            accessibilityLabel="Drawing canvas"
+            style={[
+              styles.practiceControlRow,
+              isLandscape && styles.landscapePracticeControlRow,
+            ]}
           >
-            <Svg style={StyleSheet.absoluteFill}>
-              {strokes.map((stroke) => (
-                <Path
-                  key={stroke.id}
-                  d={stroke.path}
-                  stroke="#27312D"
-                  strokeWidth={4}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                />
+            <View style={styles.modeSelector} accessibilityRole="tablist">
+              {WRITING_MODES.map(({ id, label, accessibilityLabel }) => (
+                <Pressable
+                  key={id}
+                  accessibilityRole="tab"
+                  accessibilityLabel={accessibilityLabel}
+                  accessibilityState={{ selected: mode === id }}
+                  onPress={() => onModeChange(id)}
+                  style={({ pressed }) => [
+                    styles.modeButton,
+                    mode === id && styles.activeModeButton,
+                    pressed && styles.vowelButtonPressed,
+                  ]}
+                >
+                  <Text style={[styles.modeText, mode === id && styles.activeModeText]}>
+                    {label}
+                  </Text>
+                </Pressable>
               ))}
-            </Svg>
-            {strokes.length === 0 && (
-              <View pointerEvents="none" style={styles.canvasHint}>
-                <View style={styles.hintIcon}>
-                  <View style={styles.hintLine} />
-                </View>
-                <Text style={styles.hintText}>Drag your finger to draw</Text>
-              </View>
+            </View>
+
+            {!isQuizMode && !isFlashcardMode && (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Choose Sanskrit character template"
+                accessibilityHint="Opens the character picker grouped by character type."
+                onPress={() => setCharacterPickerVisible(true)}
+                style={({ pressed }) => [
+                  styles.compactTemplateButton,
+                  isLandscape && styles.landscapeCompactTemplateButton,
+                  pressed && styles.vowelButtonPressed,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.compactTemplateLabel,
+                    isLandscape && styles.landscapeCompactTemplateLabel,
+                  ]}
+                >
+                  Template
+                </Text>
+                <Text
+                  style={[
+                    styles.compactTemplateCharacter,
+                    isLandscape && styles.landscapeCompactTemplateCharacter,
+                  ]}
+                >
+                  {selectedTemplate?.letter ?? 'Choose'}
+                </Text>
+              </Pressable>
             )}
           </View>
 
-          <View style={styles.footer}>
-            <View style={styles.footerCopy}>
-              <Text style={styles.footerTitle}>Your canvas</Text>
-              <Text style={styles.footerSubtitle}>
-                {strokes.length === 0
-                  ? 'Ready when you are'
-                  : `${strokes.length} ${strokes.length === 1 ? 'line' : 'lines'}`}
-              </Text>
-            </View>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Clear drawing"
-              accessibilityState={{ disabled: strokes.length === 0 }}
-              disabled={strokes.length === 0}
-              onPress={clearCanvas}
-              style={({ pressed }) => [
-                styles.clearButton,
-                strokes.length === 0 && styles.clearButtonDisabled,
-                pressed && strokes.length > 0 && styles.clearButtonPressed,
-              ]}
-            >
-              <Text style={[styles.clearIcon, strokes.length === 0 && styles.disabledText]}>×</Text>
-              <Text style={[styles.clearText, strokes.length === 0 && styles.disabledText]}>Clear</Text>
-            </Pressable>
+          {mode !== 'flashcards' && (
+            <DrawingSettings
+              viewport={viewport}
+              inkColor={inkColor}
+              penWidth={penWidth}
+              appTheme={appTheme}
+              showStrokeOrder={showStrokeOrder}
+              preferencesError={preferencesError}
+              appThemeError={appThemeError}
+              onInkColorChange={updateInkColor}
+              onPenWidthChange={updatePenWidth}
+              onAppThemeChange={updateAppTheme}
+              onStrokeOrderChange={strokeOrder ? updateStrokeOrder : undefined}
+            />
+          )}
+
+            </ScrollView>
+
+          <CharacterPicker
+            visible={isCharacterPickerVisible}
+            characterSource={selection?.source ?? 'alphabet'}
+            selectedLesson={selection?.lesson ?? 0}
+            selectedTemplateId={selectedTemplate?.id ?? null}
+            onClose={() => setCharacterPickerVisible(false)}
+            onSelect={chooseGuideCharacter}
+            isDarkMode={isDarkMode}
+          />
+
+          <View style={styles.workspace}>
+            <WorkspaceContext.Provider value={{
+              viewport, isLandscape, isDarkMode, writing, flashcards, inkColor, penWidth, tool, setTool,
+            }}>
+              {children}
+            </WorkspaceContext.Provider>
+          </View>
           </View>
         </View>
       </SafeAreaView>
@@ -130,10 +185,10 @@ export default function App() {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#F4F4F0',
+    backgroundColor: '#F4EFE4',
   },
   content: {
     flex: 1,
@@ -141,26 +196,52 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     paddingBottom: 12,
   },
+  landscapeContent: {
+    paddingHorizontal: 12,
+    paddingTop: 8,
+    paddingBottom: 8,
+  },
+  mainLayout: {
+    flex: 1,
+  },
+  landscapeMainLayout: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  sidebar: {
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+  sidebarContent: {
+    flexGrow: 0,
+  },
+  landscapeSidebar: {
+    width: '34%',
+    maxWidth: 320,
+  },
+  workspace: {
+    flex: 1,
+    minHeight: 0,
+    minWidth: 0,
+  },
   header: {
-    height: 36,
+    height: 40,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
   },
-  brandMark: {
+  landscapeHeader: {
+    height: 30,
+  },
+  brandIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+  },
+  landscapeBrandIcon: {
     width: 30,
     height: 30,
-    borderRadius: 10,
-    backgroundColor: '#DDE8DD',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  brandLine: {
-    width: 15,
-    height: 2,
-    borderRadius: 2,
-    backgroundColor: '#526D5D',
-    transform: [{ rotate: '-35deg' }],
+    borderRadius: 8,
   },
   brand: {
     color: '#526D5D',
@@ -170,7 +251,84 @@ const styles = StyleSheet.create({
   },
   heading: {
     marginTop: 30,
-    marginBottom: 22,
+    marginBottom: 12,
+  },
+  landscapeHeading: {
+    marginTop: 10,
+    marginBottom: 8,
+  },
+  modeSelector: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    marginBottom: 0,
+    padding: 3,
+    borderRadius: 12,
+    backgroundColor: '#E9ECE6',
+    gap: 3,
+  },
+  modeButton: {
+    minWidth: 68,
+    minHeight: 34,
+    paddingHorizontal: 6,
+    borderRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  activeModeButton: {
+    backgroundColor: '#FFFEFC',
+  },
+  modeText: {
+    color: '#7E877F',
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  activeModeText: {
+    color: '#394A3F',
+  },
+  practiceControlRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginBottom: 12,
+  },
+  landscapePracticeControlRow: {
+    gap: 6,
+    marginBottom: 8,
+  },
+  compactTemplateButton: {
+    height: 40,
+    minWidth: 82,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+    backgroundColor: '#DDE8DD',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  landscapeCompactTemplateButton: {
+    height: 36,
+    minWidth: 72,
+    paddingHorizontal: 8,
+    borderRadius: 10,
+  },
+  compactTemplateLabel: {
+    color: '#7E877F',
+    fontSize: 9,
+    lineHeight: 11,
+    fontWeight: '600',
+  },
+  landscapeCompactTemplateLabel: {
+    fontSize: 8,
+  },
+  compactTemplateCharacter: {
+    color: '#394A3F',
+    fontSize: 16,
+    lineHeight: 18,
+    fontWeight: '700',
+  },
+  landscapeCompactTemplateCharacter: {
+    fontSize: 14,
+    lineHeight: 16,
   },
   title: {
     color: '#26312B',
@@ -179,90 +337,11 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     letterSpacing: -0.8,
   },
-  subtitle: {
-    color: '#858B84',
-    fontSize: 14,
-    marginTop: 6,
+  landscapeTitle: {
+    fontSize: 20,
+    lineHeight: 24,
   },
-  canvas: {
-    flex: 1,
-    minHeight: 220,
-    backgroundColor: '#FFFEFC',
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: '#E8E8E2',
-    overflow: 'hidden',
-  },
-  canvasHint: {
-    ...StyleSheet.absoluteFill,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 12,
-  },
-  hintIcon: {
-    width: 42,
-    height: 42,
-    borderRadius: 15,
-    backgroundColor: '#F3F4EF',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  hintLine: {
-    width: 18,
-    height: 2,
-    borderRadius: 2,
-    backgroundColor: '#A6ADA4',
-    transform: [{ rotate: '-35deg' }],
-  },
-  hintText: {
-    color: '#A0A49D',
-    fontSize: 13,
-  },
-  footer: {
-    minHeight: 72,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  footerCopy: {
-    gap: 4,
-  },
-  footerTitle: {
-    color: '#39443E',
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  footerSubtitle: {
-    color: '#929790',
-    fontSize: 12,
-  },
-  clearButton: {
-    height: 42,
-    paddingHorizontal: 15,
-    borderRadius: 15,
-    backgroundColor: '#E9ECE6',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  clearButtonDisabled: {
-    backgroundColor: '#ECEDE9',
-  },
-  clearButtonPressed: {
+  vowelButtonPressed: {
     opacity: 0.7,
-  },
-  clearIcon: {
-    color: '#53655A',
-    fontSize: 19,
-    lineHeight: 21,
-    fontWeight: '400',
-  },
-  clearText: {
-    color: '#53655A',
-    fontSize: 13,
-    fontWeight: '600',
-  },
-  disabledText: {
-    color: '#B8BCB5',
   },
 });
