@@ -1459,7 +1459,7 @@ describe('template picker', () => {
       ];
       const swipe = async (direction: 'left' | 'right') => {
         await fireEvent(canvas, 'responderGrant', {
-          nativeEvent: { locationX: 150, locationY: 50, touches: touches(150) },
+          nativeEvent: { identifier: 0, locationX: 150, locationY: 50, touches: touches(150) },
         });
         await fireEvent(canvas, 'responderStart', { nativeEvent: { touches: touches(150) } });
         const endX = direction === 'left' ? 50 : 250;
@@ -1727,6 +1727,73 @@ describe('template picker', () => {
     expect(paths[1]).toMatch(/^M 100 100.*L 80 100$/);
   });
 
+  it.each(['first finger lifts', 'second finger lifts', 'third finger joins', 'responder is cancelled'])(
+    'cancels a Guided Tracing swipe when the %s and accepts a fresh touch',
+    async (interruption) => {
+      const { getByLabelText, getByText } = await render(<App />);
+      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText('Alphabet'));
+
+      const canvas = getByLabelText('Drawing canvas');
+      const touch = (identifier: number, pageX: number) => ({ identifier, pageX, pageY: 50 });
+      const contacts = [touch(0, 150), touch(1, 160)];
+      const grant = () => fireEvent(canvas, 'responderGrant', {
+        nativeEvent: { ...contacts[0], locationX: 150, locationY: 50, touches: contacts.slice(0, 1) },
+      });
+      const fingers = (event: string, touches: typeof contacts) =>
+        fireEvent(canvas, event, { nativeEvent: { touches } });
+      const clearDisabled = () => getByLabelText('Clear drawing').props.accessibilityState.disabled;
+
+      await grant();
+      await fingers('responderStart', contacts);
+      switch (interruption) {
+        case 'first finger lifts':
+          await fingers('responderEnd', contacts.slice(1));
+          break;
+        case 'second finger lifts':
+          await fingers('responderEnd', contacts.slice(0, 1));
+          break;
+        case 'third finger joins':
+          await fingers('responderStart', [...contacts, touch(2, 170)]);
+          await fingers('responderEnd', contacts);
+          break;
+        case 'responder is cancelled':
+          await fingers('responderEnd', []);
+          await fireEvent(canvas, 'responderTerminate');
+          break;
+      }
+      // Even if two contacts are present again, the interrupted swipe cannot resume.
+      await fingers('responderStart', contacts);
+      await fingers('responderMove', [touch(0, 50), touch(1, 60)]);
+      await fingers('responderEnd', []);
+      await fireEvent(canvas, 'responderRelease');
+      expect(getByText('a')).toBeTruthy();
+      expect(clearDisabled()).toBe(true);
+
+      await grant();
+      await fingers('responderEnd', []);
+      await fireEvent(canvas, 'responderRelease');
+      expect(clearDisabled()).toBe(false);
+    },
+  );
+
+  it.each([0, 1])('keeps the original drawing contact as the owner when finger %s lifts', async (lifted) => {
+    const { getByLabelText } = await render(<App />);
+    const canvas = getByLabelText('Drawing canvas');
+    const contacts = [
+      { identifier: 0, pageX: 30, pageY: 50 },
+      { identifier: 1, pageX: 50, pageY: 50 },
+    ];
+    await fireEvent(canvas, 'responderGrant', {
+      nativeEvent: { ...contacts[0], locationX: 30, locationY: 50, touches: contacts.slice(0, 1) },
+    });
+    await fireEvent(canvas, 'responderStart', { nativeEvent: { touches: contacts } });
+    await fireEvent(canvas, 'responderEnd', { nativeEvent: { touches: [contacts[1 - lifted]] } });
+    await fireEvent(canvas, 'responderEnd', { nativeEvent: { touches: [] } });
+    await fireEvent(canvas, 'responderRelease');
+    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(lifted === 0);
+  });
+
   it('swipes through a lesson and clears ink without prompting', async () => {
     const { getByLabelText, getByText, queryByText } = await render(<App />);
     await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
@@ -1747,7 +1814,7 @@ describe('template picker', () => {
         { identifier: 1, pageX: x + 10, pageY: 60 },
       ];
       await fireEvent(canvas, 'responderGrant', {
-        nativeEvent: { locationX: 150, locationY: 50, touches: touches(150) },
+        nativeEvent: { identifier: 0, locationX: 150, locationY: 50, touches: touches(150) },
       });
       await fireEvent(canvas, 'responderStart', { nativeEvent: { touches: touches(150) } });
       await fireEvent(canvas, 'responderMove', { nativeEvent: { touches: touches(pageX) } });

@@ -27,6 +27,10 @@ function touchCenter(touches: readonly TouchSample[]): Point | null {
   return isPoint(center) ? center : null;
 }
 
+function hasTouch(touches: readonly TouchSample[], identifier: TouchIdentifier) {
+  return touches.some((touch) => touch.identifier === identifier);
+}
+
 function contains(point: Point, { width, height }: Bounds) {
   return point.x >= 0 && point.y >= 0 &&
     (width === 0 || point.x <= width) && (height === 0 || point.y <= height);
@@ -66,18 +70,33 @@ export function createTracerGestures() {
     },
 
     start(touches: readonly TouchSample[], canSwipe: boolean) {
-      const start = touchCenter(touches);
-      if (gesture?.phase === 'pending' && canSwipe && start) {
-        gesture = { phase: 'swiping', start, identifiers: touches.map((touch) => touch.identifier) };
+      if (gesture?.phase === 'swiping') {
+        // A third contact cannot join an in-progress swipe.
+        if (touches.length > gesture.identifiers.length) gesture = null;
+        return;
       }
+      if (gesture?.phase !== 'pending' || !canSwipe || touches.length < 2) return;
+
+      const start = touchCenter(touches);
+      gesture = start && hasTouch(touches, gesture.identifier)
+        ? { phase: 'swiping', start, identifiers: touches.map((touch) => touch.identifier) }
+        : null;
+    },
+
+    end(touches: readonly TouchSample[]) {
+      // The last contact is handled by release or terminate. Only handle partial lifts here.
+      if (!gesture || touches.length === 0) return;
+      const ownsContacts = gesture.phase === 'swiping'
+        ? gesture.identifiers.every((identifier) => hasTouch(touches, identifier))
+        : hasTouch(touches, gesture.identifier);
+      if (!ownsContacts) gesture = null;
     },
 
     move(sample: Sample, bounds: Bounds): TracerGestureAction | undefined {
       if (!gesture) return;
       if (gesture.phase === 'swiping') {
         const center = touchCenter(sample.touches);
-        if (!center || !gesture.identifiers.every((identifier) =>
-          sample.touches.some((touch) => touch.identifier === identifier))) {
+        if (!center || !gesture.identifiers.every((identifier) => hasTouch(sample.touches, identifier))) {
           gesture = null;
           return;
         }
@@ -97,7 +116,12 @@ export function createTracerGestures() {
         ? { x: activeTouch.pageX - origin.x, y: activeTouch.pageY - origin.y }
         : { x: sample.locationX, y: sample.locationY };
 
-      if (!activeTouch || !isPoint(point)) {
+      if (!activeTouch) {
+        gesture = null;
+        return;
+      }
+
+      if (!isPoint(point)) {
         gesture.phase = 'drawing';
         gesture.last = null;
         return;

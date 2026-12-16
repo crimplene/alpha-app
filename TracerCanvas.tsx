@@ -115,6 +115,7 @@ export function TracerCanvas({
       onResponderGrant={({ nativeEvent }) => gestures.grant(nativeEvent, canvasSizeRef.current)}
       onResponderStart={({ nativeEvent }) => gestures.start(nativeEvent.touches, Boolean(onSwipe))}
       onResponderMove={({ nativeEvent }) => applyGesture(gestures.move(nativeEvent, canvasSizeRef.current))}
+      onResponderEnd={({ nativeEvent }) => gestures.end(nativeEvent.touches)}
       onResponderRelease={() => applyGesture(gestures.release())}
       onResponderTerminate={gestures.cancel}
       accessibilityLabel="Drawing canvas"
