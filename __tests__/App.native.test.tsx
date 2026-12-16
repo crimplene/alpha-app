@@ -6,6 +6,7 @@ import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import App from '../test-support/TestApp';
+import { DrawingSettings } from '../DrawingSettings';
 import { getCanvasFrame, getInkWidth } from '../tracerGeometry';
 import { getFlashcardOptions, getNextFlashcardCharacter } from '../characterQuestions';
 import { getFlashcardReview } from '../flashcardReview';
@@ -1317,6 +1318,29 @@ describe('flashcards', () => {
 });
 
 describe('appearance settings', () => {
+  it('uses landscape animation when Drawing Settings is presented as a sheet', async () => {
+    const app = await render(
+      <DrawingSettings
+        isLandscape
+        placement="sheet"
+        inkColor="#27312D"
+        penWidth={4}
+        appTheme="light"
+        showStrokeOrder={false}
+        preferencesError={null}
+        appThemeError={null}
+        onInkColorChange={jest.fn()}
+        onPenWidthChange={jest.fn()}
+        onAppThemeChange={jest.fn()}
+      />,
+    );
+    await fireEvent.press(app.getByLabelText('Ink and pen settings'));
+
+    const modal = app.getByTestId('ink-settings-modal');
+    expect(modal.props.animationType).toBe('fade');
+    expect(within(modal).getByLabelText('Pen thickness')).toBeTruthy();
+  });
+
   beforeEach(async () => {
     await AsyncStorage.clear();
   });

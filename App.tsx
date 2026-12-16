@@ -143,6 +143,7 @@ export default function App({ mode, onModeChange, children }: AppProps) {
 
               {mode !== 'flashcards' && (
                 <DrawingSettings
+                  isLandscape={isLandscape}
                   placement={layout.inkSettingsPlacement}
                   inkColor={inkColor}
                   penWidth={penWidth}

@@ -12,6 +12,7 @@ const APP_THEMES: { value: AppTheme; label: string }[] = [
 ];
 
 type DrawingSettingsProps = {
+  isLandscape: boolean;
   placement: InkSettingsPlacement;
   inkColor: string;
   penWidth: number;
@@ -26,11 +27,10 @@ type DrawingSettingsProps = {
 };
 
 export function DrawingSettings({
-  placement, inkColor, penWidth, appTheme, showStrokeOrder, preferencesError,
+  isLandscape, placement, inkColor, penWidth, appTheme, showStrokeOrder, preferencesError,
   appThemeError, onInkColorChange, onPenWidthChange, onAppThemeChange, onStrokeOrderChange,
 }: DrawingSettingsProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const isLandscape = placement !== 'sheet';
   const isDarkMode = appTheme === 'dark';
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const selectedThicknessIndex = PEN_THICKNESSES.findIndex(({ width }) => width === penWidth);
