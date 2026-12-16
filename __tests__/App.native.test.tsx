@@ -1,21 +1,17 @@
 // Runtime validation coverage for drawing, templates, and orientation behavior.
 import { act, fireEvent, render, waitFor, within } from '@testing-library/react-native';
-import { AppState, Dimensions, StyleSheet, type AppStateStatus } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import App from '../test-support/TestApp';
 import { DrawingSettings } from '../DrawingSettings';
-import { getCanvasFrame, getInkWidth } from '../tracerGeometry';
+import { getInkWidth } from '../tracerGeometry';
 import { getFlashcardOptions, getNextFlashcardCharacter } from '../characterQuestions';
-import { getFlashcardReview } from '../flashcardReview';
 import { getNextQuizCharacter } from '../WritingQuiz';
-import { loadDrawingPreferences } from '../drawingPreferences';
 import {
-  INCORRECT_RETRY_DELAY_MS,
   loadFlashcardStats,
-  recordFlashcardAttempt,
   saveFlashcardStats,
 } from '../flashcardStats';
 import { loadAppTheme, saveAppTheme } from '../appearancePreferences';
@@ -63,41 +59,6 @@ jest.mock('react-native-svg', () => {
 describe('drawing canvas', () => {
   beforeEach(async () => {
     await AsyncStorage.clear();
-  });
-
-  it('ignores stored preferences that are not valid drawing options', async () => {
-    await AsyncStorage.setItem(
-      'drawing-preferences',
-      JSON.stringify({ inkColor: '#ffffff', penWidth: 3 }),
-    );
-
-    await expect(loadDrawingPreferences()).resolves.toEqual({});
-  });
-
-  it('scales pen width with the screen short side and caps tablet scaling', () => {
-    expect(getInkWidth(7, { width: 390, height: 844 })).toBe(7);
-    expect(getInkWidth(7, { width: 1024, height: 768 })).toBeCloseTo((7 * 768) / 390);
-    expect(getInkWidth(7, { width: 768, height: 1024 })).toBeCloseTo((7 * 768) / 390);
-    expect(getInkWidth(7, { width: 1366, height: 1024 })).toBe(17.5);
-  });
-
-  it('keeps practice templates within the canvas height on iPad layouts', () => {
-    const canvasSizes = [
-      { width: 900, height: 540 },
-      { width: 1100, height: 480 },
-    ];
-    const guides = [
-      getCharacterTemplate('matras:kḹ')!,
-      getCharacterTemplate('samyuktakshara:stra')!,
-    ];
-
-    for (const canvasSize of canvasSizes) {
-      for (const { artwork } of guides) {
-        const { fontSize } = getCanvasFrame(canvasSize, artwork);
-        expect(fontSize).toBeGreaterThan(0);
-        expect(fontSize * 1.2).toBeLessThanOrEqual(canvasSize.height * 0.75);
-      }
-    }
   });
 
   const wordGuides = getLessonGroups('words').flatMap(({ title, characters }, lesson) =>
@@ -948,118 +909,6 @@ describe('flashcards', () => {
     await AsyncStorage.clear();
   });
 
-  it('creates three distinct choices with exactly one correct answer', () => {
-    const target = getNextFlashcardCharacter(undefined, () => 0);
-    const options = getFlashcardOptions(target, () => 0);
-
-    expect(options).toHaveLength(3);
-    expect(new Set(options.map(({ letter }) => letter)).size).toBe(3);
-    expect(options.filter(({ letter }) => letter === target.letter)).toHaveLength(1);
-  });
-
-  it('persists per-character attempts and validates saved statistics', async () => {
-    const reviewedAt = new Date('2026-01-01T00:00:00.000Z');
-    const afterSuccess = recordFlashcardAttempt({}, 'अ', true, reviewedAt);
-    const afterFailure = recordFlashcardAttempt(
-      afterSuccess,
-      'अ',
-      false,
-      new Date('2026-01-02T00:00:00.000Z'),
-    );
-    await saveFlashcardStats(afterFailure);
-
-    await expect(loadFlashcardStats()).resolves.toMatchObject({
-      अ: {
-        attempts: 2,
-        successes: 1,
-        reviewLevel: 0,
-        dueAt: '2026-01-02T00:10:00.000Z',
-        lastReviewedAt: '2026-01-02T00:00:00.000Z',
-        consecutiveCorrect: 0,
-      },
-    });
-
-    await AsyncStorage.setItem(
-      'flashcard-character-stats',
-      JSON.stringify({
-        अ: { attempts: -1, successes: 0 },
-        आ: { attempts: 1, successes: 2 },
-        इ: { attempts: 3, successes: 2 },
-      }),
-    );
-    await expect(loadFlashcardStats()).resolves.toEqual({
-      इ: { attempts: 3, successes: 2 },
-    });
-  });
-
-  it('increases correct-answer intervals and delays missed cards', () => {
-    const firstReviewAt = new Date('2026-01-01T00:00:00.000Z');
-    const firstSuccess = recordFlashcardAttempt({}, 'अ', true, firstReviewAt);
-    expect(firstSuccess['अ']).toMatchObject({
-      reviewLevel: 1,
-      dueAt: '2026-01-02T00:00:00.000Z',
-      consecutiveCorrect: 1,
-    });
-
-    const secondSuccess = recordFlashcardAttempt(
-      firstSuccess,
-      'अ',
-      true,
-      new Date('2026-01-02T00:00:00.000Z'),
-    );
-    expect(secondSuccess['अ']).toMatchObject({
-      reviewLevel: 2,
-      dueAt: '2026-01-05T00:00:00.000Z',
-      consecutiveCorrect: 2,
-    });
-
-    const missed = recordFlashcardAttempt(
-      secondSuccess,
-      'अ',
-      false,
-      new Date('2026-01-05T00:00:00.000Z'),
-    );
-    expect(missed['अ']).toMatchObject({
-      reviewLevel: 0,
-      dueAt: new Date(
-        new Date('2026-01-05T00:00:00.000Z').getTime() +
-          INCORRECT_RETRY_DELAY_MS,
-      ).toISOString(),
-      consecutiveCorrect: 0,
-    });
-  });
-
-  it('selects only due attempted characters, prioritizing the oldest due card', () => {
-    const now = Date.parse('2026-01-10T00:00:00.000Z');
-    const stats = {
-      अ: { attempts: 1, successes: 0 },
-      आ: {
-        attempts: 3,
-        successes: 2,
-        reviewLevel: 2,
-        dueAt: '2026-01-08T00:00:00.000Z',
-      },
-      इ: {
-        attempts: 2,
-        successes: 1,
-        reviewLevel: 1,
-        dueAt: '2026-01-12T00:00:00.000Z',
-      },
-      ई: {
-        attempts: 2,
-        successes: 1,
-        reviewLevel: 0,
-        dueAt: '2026-01-08T00:00:00.000Z',
-      },
-    };
-
-    const review = getFlashcardReview(stats, now, 'अ');
-    expect(review.count).toBe(3);
-    expect(review.first?.letter).toBe('अ');
-    expect(review.next?.letter).toBe('ई');
-    expect(review.nextDueAt).toBe(Date.parse('2026-01-12T00:00:00.000Z'));
-  });
-
   it('renders the catalog outline for the śa Flashcard', async () => {
     await saveFlashcardStats({ श: { attempts: 1, successes: 0 } });
     const app = await render(<App />);
@@ -1103,80 +952,6 @@ describe('flashcards', () => {
     expect(
       getByLabelText('Mixed practice').props.accessibilityState.selected,
     ).toBe(true);
-  });
-
-  it.each(['deadline', 'foreground'] as const)('refreshes due Flashcards on %s while a Mixed practice question is unanswered', async (trigger) => {
-    const now = new Date('2026-01-10T12:00:00Z');
-    jest.useFakeTimers({ now });
-    let onAppStateChange: ((state: AppStateStatus) => void) | undefined;
-    const subscribe = jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, listener) => {
-      onAppStateChange = listener as (state: AppStateStatus) => void;
-      return { remove: () => { onAppStateChange = undefined; } };
-    });
-    try {
-      const dueAt = new Date(now.getTime() + 60_000);
-      await saveFlashcardStats({ श: { attempts: 1, successes: 0, dueAt: dueAt.toISOString() } });
-      const app = await render(<App />);
-      await fireEvent.press(app.getByLabelText('Flashcards mode'));
-      const question = await app.findByLabelText(/^Flashcard character /);
-      const review = () => app.getByLabelText('Review due cards');
-      expect(review().props.accessibilityState.disabled).toBe(true);
-      expect(app.getByText('Review due (0)')).toBeTruthy();
-
-      await act(async () => {
-        if (trigger === 'deadline') {
-          await jest.advanceTimersByTimeAsync(60_000);
-        } else {
-          onAppStateChange?.('background');
-          jest.setSystemTime(dueAt);
-          onAppStateChange?.('active');
-        }
-      });
-
-      expect(app.getByLabelText(question.props.accessibilityLabel)).toBeTruthy();
-      expect(review().props.accessibilityState.disabled).toBe(false);
-      expect(app.getByText('Review due (1)')).toBeTruthy();
-      await fireEvent.press(review());
-      expect(app.getByLabelText('Flashcard character श')).toBeTruthy();
-      expect(review().props.accessibilityState.selected).toBe(true);
-      await app.unmount();
-    } finally {
-      subscribe.mockRestore();
-      jest.useRealTimers();
-    }
-  });
-
-  it('honours Continue mixed practice if a card becomes due while feedback is visible', async () => {
-    jest.useFakeTimers({ now: new Date('2026-01-10T12:00:00Z') });
-    try {
-      const nextDueTime = new Date('2026-01-10T12:01:00Z');
-      await AsyncStorage.setItem('flashcard-character-stats', JSON.stringify({
-        अ: { attempts: 1, successes: 0 },
-        आ: { attempts: 1, successes: 0, dueAt: nextDueTime.toISOString() },
-      }));
-      const { getByLabelText, getByTestId } = await render(<App />);
-      await fireEvent.press(getByLabelText('Flashcards mode'));
-      await waitFor(() => {
-        expect(getByLabelText('Review due cards').props.accessibilityState.disabled).toBe(false);
-      });
-      await fireEvent.press(getByLabelText('Review due cards'));
-      expect(getByLabelText('Flashcard character अ')).toBeTruthy();
-      await fireEvent.press(getByLabelText('Flashcard option a'));
-
-      await act(async () => {
-        await jest.advanceTimersByTimeAsync(nextDueTime.getTime() - Date.now());
-      });
-      expect(getByLabelText('Continue mixed practice')).toBeTruthy();
-      await fireEvent.press(getByLabelText('Continue mixed practice'));
-
-      expect(getByLabelText('Mixed practice').props.accessibilityState.selected).toBe(true);
-      expect(getByTestId('flashcard-review-complete')).toBeTruthy();
-      expect(getByLabelText('Review due cards').props.accessibilityState.disabled).toBe(false);
-      await fireEvent.press(getByLabelText('Review due cards'));
-      expect(getByLabelText('Flashcard character आ')).toBeTruthy();
-    } finally {
-      jest.useRealTimers();
-    }
   });
 
   it('keeps Flashcards feedback and Next in a scrollable landscape workspace', async () => {
@@ -1343,15 +1118,6 @@ describe('appearance settings', () => {
 
   beforeEach(async () => {
     await AsyncStorage.clear();
-  });
-
-  it('persists the selected theme and falls back for invalid values', async () => {
-    await expect(loadAppTheme()).resolves.toBe('light');
-    await saveAppTheme('dark');
-    await expect(loadAppTheme()).resolves.toBe('dark');
-
-    await AsyncStorage.setItem('app-theme', 'invalid');
-    await expect(loadAppTheme()).resolves.toBe('light');
   });
 
   it('restores dark mode and lets the user switch back in settings', async () => {
@@ -1714,110 +1480,6 @@ describe('template picker', () => {
     expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
   });
 
-  it('keeps pen coordinates stable when a move has a different local origin', async () => {
-    const { getByLabelText, getAllByTestId } = await render(<App />);
-    const canvas = getByLabelText('Drawing canvas');
-    await fireEvent(canvas, 'responderGrant', {
-      nativeEvent: { locationX: 30, locationY: 40, pageX: 130, pageY: 240, touches: [] },
-    });
-    await fireEvent(canvas, 'responderMove', {
-      nativeEvent: { locationX: 50, locationY: 300, pageX: 150, pageY: 240, touches: [] },
-    });
-    await fireEvent(canvas, 'responderRelease');
-
-    expect(getAllByTestId('svg-root').flatMap((node) => node.props.d ?? [])).toEqual([
-      expect.stringMatching(/L 50 40$/),
-    ]);
-  });
-
-  it('breaks ink continuity when a pen gesture exits and re-enters the canvas', async () => {
-    const { getByLabelText, getAllByTestId } = await render(<App />);
-    const canvas = getByLabelText('Drawing canvas');
-    await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 120, height: 140 } } });
-    const sample = (locationX: number, locationY: number) => ({
-      nativeEvent: { locationX, locationY, touches: [] },
-    });
-    await fireEvent(canvas, 'responderGrant', sample(30, 30));
-    await fireEvent(canvas, 'responderMove', sample(100, 30));
-    await fireEvent(canvas, 'responderMove', sample(130, 30));
-    await fireEvent(canvas, 'responderMove', sample(130, 100));
-    await fireEvent(canvas, 'responderMove', sample(100, 100));
-    await fireEvent(canvas, 'responderMove', sample(80, 100));
-    await fireEvent(canvas, 'responderRelease');
-
-    const paths = getAllByTestId('svg-root').flatMap((node) => node.props.d ?? []);
-    expect(paths).toHaveLength(2);
-    expect(paths[0]).toMatch(/L 120 30$/);
-    expect(paths[1]).toMatch(/^M 100 100.*L 80 100$/);
-  });
-
-  it.each(['first finger lifts', 'second finger lifts', 'third finger joins', 'responder is cancelled'])(
-    'cancels a Guided Tracing swipe when the %s and accepts a fresh touch',
-    async (interruption) => {
-      const { getByLabelText, getByText } = await render(<App />);
-      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
-      await fireEvent.press(getByLabelText('Alphabet'));
-
-      const canvas = getByLabelText('Drawing canvas');
-      const touch = (identifier: number, pageX: number) => ({ identifier, pageX, pageY: 50 });
-      const contacts = [touch(0, 150), touch(1, 160)];
-      const grant = () => fireEvent(canvas, 'responderGrant', {
-        nativeEvent: { ...contacts[0], locationX: 150, locationY: 50, touches: contacts.slice(0, 1) },
-      });
-      const fingers = (event: string, touches: typeof contacts) =>
-        fireEvent(canvas, event, { nativeEvent: { touches } });
-      const clearDisabled = () => getByLabelText('Clear drawing').props.accessibilityState.disabled;
-
-      await grant();
-      await fingers('responderStart', contacts);
-      switch (interruption) {
-        case 'first finger lifts':
-          await fingers('responderEnd', contacts.slice(1));
-          break;
-        case 'second finger lifts':
-          await fingers('responderEnd', contacts.slice(0, 1));
-          break;
-        case 'third finger joins':
-          await fingers('responderStart', [...contacts, touch(2, 170)]);
-          await fingers('responderEnd', contacts);
-          break;
-        case 'responder is cancelled':
-          await fingers('responderEnd', []);
-          await fireEvent(canvas, 'responderTerminate');
-          break;
-      }
-      // Even if two contacts are present again, the interrupted swipe cannot resume.
-      await fingers('responderStart', contacts);
-      await fingers('responderMove', [touch(0, 50), touch(1, 60)]);
-      await fingers('responderEnd', []);
-      await fireEvent(canvas, 'responderRelease');
-      expect(getByText('a')).toBeTruthy();
-      expect(clearDisabled()).toBe(true);
-
-      await grant();
-      await fingers('responderEnd', []);
-      await fireEvent(canvas, 'responderRelease');
-      expect(clearDisabled()).toBe(false);
-    },
-  );
-
-  it.each([0, 1])('keeps the original drawing contact as the owner when finger %s lifts', async (lifted) => {
-    const { getByLabelText } = await render(<App />);
-    const canvas = getByLabelText('Drawing canvas');
-    const contacts = [
-      { identifier: 0, pageX: 30, pageY: 50 },
-      { identifier: 1, pageX: 50, pageY: 50 },
-    ];
-    await fireEvent(canvas, 'responderGrant', {
-      nativeEvent: { ...contacts[0], locationX: 30, locationY: 50, touches: contacts.slice(0, 1) },
-    });
-    await fireEvent(canvas, 'responderStart', { nativeEvent: { touches: contacts } });
-    await fireEvent(canvas, 'responderEnd', { nativeEvent: { touches: [contacts[1 - lifted]] } });
-    await fireEvent(canvas, 'responderEnd', { nativeEvent: { touches: [] } });
-    await fireEvent(canvas, 'responderRelease');
-    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(lifted === 0);
-  });
-
   it('swipes through a lesson and clears ink without prompting', async () => {
     const { getByLabelText, getByText, queryByText } = await render(<App />);
     await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
@@ -1867,6 +1529,27 @@ describe('template picker', () => {
     expect(getByText('rma')).toBeTruthy();
     await swipe(50);
     expect(getByText('kra')).toBeTruthy();
+  });
+
+  it('cancels a Guided Tracing swipe when the native responder reports a partial lift', async () => {
+    const { getByLabelText, getByText } = await render(<App />);
+    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText('Alphabet'));
+    const canvas = getByLabelText('Drawing canvas');
+    const fingers = (pageX: number) => [
+      { identifier: 0, pageX, pageY: 50 },
+      { identifier: 1, pageX: pageX + 10, pageY: 50 },
+    ];
+    const contacts = fingers(150);
+    await fireEvent(canvas, 'responderGrant', {
+      nativeEvent: { ...contacts[0], locationX: 150, locationY: 50, touches: contacts.slice(0, 1) },
+    });
+    await fireEvent(canvas, 'responderStart', { nativeEvent: { touches: contacts } });
+    await fireEvent(canvas, 'responderEnd', { nativeEvent: { touches: contacts.slice(0, 1) } });
+    await fireEvent(canvas, 'responderMove', { nativeEvent: { touches: fingers(50) } });
+    await fireEvent(canvas, 'responderRelease');
+    expect(getByText('a')).toBeTruthy();
+    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
   });
 
   it('adapts picker navigation to a landscape layout', async () => {

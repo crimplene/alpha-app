@@ -23,6 +23,10 @@ npx expo install --fix      # fix incompatible package versions
 
 Run lint and typecheck before declaring any task done. Fix every lint warning and error, including pre-existing ones.
 
+## Regression tests
+
+Every bug fix must have a regression test that reproduces the reported failure through the relevant interface and verifies the expected behavior. Run the test against the unfixed code to confirm it fails for the reported reason, then run it again with the fix to confirm it passes.
+
 ## Navigation & Routing
 
 - Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
