@@ -1,4 +1,4 @@
-import { ALPHABET_GUIDES, CONJUNCT_GUIDES, MATRA_GUIDES, VIRAMA_GUIDES, WORD_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type VectorArtwork } from './characterGuideArtwork';
+import { ALPHABET_GUIDES, CONJUNCT_GUIDES, MATRA_GUIDES, STARTER_VOWEL_STROKE_ORDERS, VIRAMA_GUIDES, WORD_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type VectorArtwork } from './characterGuideArtwork';
 
 export type CharacterTemplate = {
   id: string;
@@ -19,10 +19,10 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtw
   {
     title: 'Vowels',
     characters: [
-      { id: 'alphabet:a', letter: 'अ', transliteration: 'a', artwork: vectorArtwork(ALPHABET_GUIDES['अ']) },
-      { id: 'alphabet:ā', letter: 'आ', transliteration: 'ā', artwork: vectorArtwork(ALPHABET_GUIDES['आ']) },
-      { id: 'alphabet:i', letter: 'इ', transliteration: 'i', artwork: vectorArtwork(ALPHABET_GUIDES['इ']) },
-      { id: 'alphabet:ī', letter: 'ई', transliteration: 'ī', artwork: vectorArtwork(ALPHABET_GUIDES['ई']) },
+      { id: 'alphabet:a', letter: 'अ', transliteration: 'a', artwork: vectorArtwork(ALPHABET_GUIDES['अ']), strokeOrder: STARTER_VOWEL_STROKE_ORDERS['अ'] },
+      { id: 'alphabet:ā', letter: 'आ', transliteration: 'ā', artwork: vectorArtwork(ALPHABET_GUIDES['आ']), strokeOrder: STARTER_VOWEL_STROKE_ORDERS['आ'] },
+      { id: 'alphabet:i', letter: 'इ', transliteration: 'i', artwork: vectorArtwork(ALPHABET_GUIDES['इ']), strokeOrder: STARTER_VOWEL_STROKE_ORDERS['इ'] },
+      { id: 'alphabet:ī', letter: 'ई', transliteration: 'ī', artwork: vectorArtwork(ALPHABET_GUIDES['ई']), strokeOrder: STARTER_VOWEL_STROKE_ORDERS['ई'] },
       { id: 'alphabet:u', letter: 'उ', transliteration: 'u', artwork: vectorArtwork(ALPHABET_GUIDES['उ']) },
       { id: 'alphabet:ū', letter: 'ऊ', transliteration: 'ū', artwork: vectorArtwork(ALPHABET_GUIDES['ऊ']) },
       { id: 'alphabet:ṛ', letter: 'ऋ', transliteration: 'ṛ', artwork: vectorArtwork(ALPHABET_GUIDES['ऋ']) },

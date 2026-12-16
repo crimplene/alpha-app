@@ -24,6 +24,63 @@ export type StrokeOrder = readonly {
 
 export const vectorArtwork = (outline: VectorGuide): VectorArtwork => ({ kind: 'vector', outline });
 
+// Authored centre lines fitted to the Alphabet outlines. The headline comes last.
+const A_BODY = [
+  {
+    path: 'M21 12 Q32 5.6 42 5.6 Q61.7 5.6 61.7 22.7 Q61.7 38 33 43.4',
+    arrow: 'M39 39 L33 43.4 L41 46',
+    label: { x: 9, y: 15 },
+  },
+  {
+    path: 'M49 43 Q64.2 54 64.2 65.5 Q64.2 84.4 43 84.4 Q22 84.4 6 44',
+    arrow: 'M5.7 51 L6 44 L11 48',
+    label: { x: 49, y: 56 },
+  },
+  {
+    path: 'M62 48 Q77 54 95 45',
+    arrow: 'M88 44 L95 45 L90 51',
+    label: { x: 75, y: 60 },
+  },
+  {
+    path: 'M95.8 8 V96',
+    arrow: 'M92.5 90 L95.8 96 L99.1 90',
+    label: { x: 108, y: 21 },
+  },
+] satisfies StrokeOrder;
+
+export const STARTER_VOWEL_STROKE_ORDERS = {
+  'अ': [
+    ...A_BODY,
+    { path: 'M80 7.2 H115', arrow: 'M110 3 L115 7.2 L110 11.4', label: { x: 80, y: 18 } },
+  ],
+  'आ': [
+    ...A_BODY,
+    { path: 'M136.8 8 V96', arrow: 'M133.5 90 L136.8 96 L140.1 90', label: { x: 149, y: 21 } },
+    { path: 'M80 7.2 H155', arrow: 'M150 3 L155 7.2 L150 11.4', label: { x: 80, y: 18 } },
+  ],
+  'इ': [
+    {
+      path: 'M46.4 6 V24.6 H26 Q11.5 24.6 11.5 35 Q11.5 42 21 49 Q49.5 39 52 59.5 Q52 75 28 75 Q10.5 75 10.5 69 Q10.5 63 17 70 Q24 82 39 95.5',
+      arrow: 'M33 93 L39 95.5 L38 89',
+      label: { x: 55, y: 19 },
+    },
+    { path: 'M3 4.5 H61', arrow: 'M55 1.2 L61 4.5 L55 7.8', label: { x: 7, y: 15 } },
+  ],
+  'ई': [
+    {
+      path: 'M34.4 30 V44.1 H19 Q8.5 44.1 8.5 52 Q8.5 57 16 62 Q37 54 38.5 70.2 Q38.5 81.5 21.3 81.5 Q7.8 81.5 7.8 77 Q7.8 73 12.5 78 Q18 87 29 96',
+      arrow: 'M23 93.5 L29 96 L28 89.5',
+      label: { x: 42, y: 40 },
+    },
+    {
+      path: 'M44 4.4 Q27 0.5 27.5 14 Q28 23 34 29',
+      arrow: 'M29 26 L34 29 L34 22',
+      label: { x: 16, y: 10 },
+    },
+    { path: 'M3 29.3 H44', arrow: 'M39 26 L44 29.3 L39 32.6', label: { x: 7, y: 20 } },
+  ],
+} satisfies Record<string, StrokeOrder>;
+
 export const ALPHABET_GUIDES = {
   "अ": {
     aspectRatio: 1.186709,

@@ -318,6 +318,7 @@ describe('drawing canvas', () => {
     const { getByLabelText, getByTestId, getAllByTestId } = await render(<App />);
     await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
     await fireEvent.press(getByLabelText('Alphabet'));
+    await fireEvent(getByLabelText('Stroke order'), 'valueChange', false);
 
     const canvas = getByLabelText('Drawing canvas');
     const resize = (width: number, height: number) =>
@@ -477,6 +478,37 @@ describe('drawing canvas', () => {
     await fireEvent.press(getByLabelText('Practice mode'));
     expect(queryByText('क्')).toBeTruthy();
   });
+
+  it.each([['a', 'अ', 5], ['ā', 'आ', 6], ['i', 'इ', 2], ['ī', 'ई', 3]] as const)(
+    'renders and toggles each stroke-order cue for Guided Tracing %s (%s)',
+    async (transliteration, letter, count) => {
+      const app = await render(<App />);
+      await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(app.getByLabelText(`${transliteration}, ${letter}`));
+      const canvas = app.getByLabelText('Drawing canvas');
+      for (const layout of [{ width: 280, height: 440 }, { width: 480, height: 220 }]) {
+        await fireEvent(canvas, 'layout', { nativeEvent: { layout } });
+        const guide = within(canvas).getByTestId('vector-template-guide');
+        const content = within(guide);
+        const [, , width, height] = guide.props.viewBox.split(' ').map(Number);
+        const numbers = content.getAllByTestId('stroke-order-number');
+        expect(numbers.map(({ children }) => children[0])).toEqual(
+          Array.from({ length: count }, (_, index) => String(index + 1)),
+        );
+        for (const { props } of numbers) {
+          expect(props.x).toBeGreaterThanOrEqual(5.5);
+          expect(props.x).toBeLessThanOrEqual(width - 5.5);
+          expect(props.y).toBeGreaterThanOrEqual(5.5);
+          expect(props.y).toBeLessThanOrEqual(height - 5.5);
+        }
+        expect(content.getAllByTestId('stroke-order-path')).toHaveLength(count);
+        expect(content.getAllByTestId('stroke-order-arrow')).toHaveLength(count);
+      }
+      await fireEvent(app.getByLabelText('Stroke order'), 'valueChange', false);
+      expect(app.queryByTestId('stroke-order-path')).toBeNull();
+      expect(within(canvas).getByTestId('vector-template-guide')).toBeTruthy();
+    },
+  );
 
   it('toggles authored stroke order without clearing ink and restores the choice on relaunch', async () => {
     const selectAuthoredTemplate = async (app: Awaited<ReturnType<typeof render>>) => {
@@ -750,6 +782,7 @@ describe('drawing canvas', () => {
       const { getByLabelText, getByRole, getByTestId, queryByTestId } = await render(<App />);
       await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
       await fireEvent.press(getByLabelText('a, अ'));
+      await fireEvent(getByLabelText('Stroke order'), 'valueChange', false);
       const canvas = getByLabelText('Drawing canvas');
       await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 500, height: 260 } } });
       await fireEvent(canvas, 'responderGrant', {

@@ -344,7 +344,7 @@ Review the architecture - look for a tracer model of architecture & modular
 
 ---
 
-think about a mark sequence guide - the order that the character should be traced in
+think about a mark sequence guide - the order that the character should be traced in. is animation accessible?
 
 ---
 2026-12-15
