@@ -348,8 +348,9 @@ think about a mark sequence guide - the order that the character should be trace
 
 ---
 2026-12-15
-Can you add an optional animation to the stroke guide? Think about how this would be implemented
-
+Can you add an test optional animation to the stroke guide? Think about how this would be implemented
+---
+str
 ---
 [Devanagari strokd order guide](https://sanskritguru.srihayavadhana.com/blog/writing-devanagari-by-hand/)
 ----

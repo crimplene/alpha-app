@@ -75,7 +75,7 @@ export const STARTER_VOWEL_STROKE_ORDERS = {
     {
       path: 'M44 4.4 Q27 0.5 27.5 14 Q28 23 34 29',
       arrow: 'M29 26 L34 29 L34 22',
-      label: { x: 16, y: 10 },
+      label: { x: 38, y: 15 },
     },
     { path: 'M3 29.3 H44', arrow: 'M39 26 L44 29.3 L39 32.6', label: { x: 7, y: 20 } },
   ],
@@ -91,7 +91,7 @@ const KA_BODY_AND_HEADLINE = [
   {
     path: 'M46.6 37 Q54 29 64 29 Q76.5 29 76.5 43 Q76.5 53 68 62',
     arrow: 'M69 56 L68 62 L74 60',
-    label: { x: 68, y: 18 },
+    label: { x: 76, y: 22 },
   },
   { path: 'M46.6 4 V68', arrow: 'M43 62 L46.6 68 L50 62', label: { x: 57, y: 14 } },
   { path: 'M3 4 H84', arrow: 'M79 1.7 L84 4 L79 6.3', label: { x: 7, y: 13 } },
@@ -119,7 +119,7 @@ const SUPERSCRIPT_MATRA_KA_BODY = [
   {
     path: 'M46.6 67.6 Q54 59.6 64 59.6 Q76.5 59.6 76.5 73.6 Q76.5 83.6 68 92.6',
     arrow: 'M69 86.6 L68 92.6 L74 90.6',
-    label: { x: 68, y: 48.5 },
+    label: { x: 74, y: 49 },
   },
   {
     path: 'M46.6 34.6 V98.6',
@@ -172,7 +172,7 @@ export const MATRA_STROKE_ORDERS = {
     {
       path: 'M75.4 67 Q83 59.5 93 59.5 Q105.3 59.5 105.3 73 Q105.3 83 96.5 92',
       arrow: 'M98 86 L96.5 92 L103 90',
-      label: { x: 91, y: 49 },
+      label: { x: 98, y: 50 },
     },
     { path: 'M75.4 35 V97', arrow: 'M72 91 L75.4 97 L79 91', label: { x: 83, y: 43 } },
     {
@@ -192,7 +192,7 @@ export const MATRA_STROKE_ORDERS = {
     {
       path: 'M46.6 67 Q54 59.5 64 59.5 Q76.5 59.5 76.5 73 Q76.5 83 68 92',
       arrow: 'M69 86 L68 92 L74 90',
-      label: { x: 62, y: 49 },
+      label: { x: 69, y: 50 },
     },
     { path: 'M46.6 35 V97', arrow: 'M43 91 L46.6 97 L50 91', label: { x: 54, y: 43 } },
     {
@@ -262,7 +262,7 @@ export const MATRA_STROKE_ORDERS = {
     {
       path: 'M53 87.2 Q48.2 88 48.2 91.6 Q48.2 97 56.4 97 Q61 97 65.5 94.8',
       arrow: 'M60 94.7 L65.5 94.8 L63 98.4',
-      label: { x: 38, y: 94 },
+      label: { x: 26, y: 94 },
     },
   ]),
   'के': [
@@ -284,7 +284,7 @@ export const MATRA_STROKE_ORDERS = {
     {
       path: 'M15 20 Q27 15 34 20.5 Q38 23.5 41 27',
       arrow: 'M35.6 26 L41 27 L39.5 21.6',
-      label: { x: 7, y: 21 },
+      label: { x: 7, y: 23 },
     },
     SHORT_MATRA_HEADLINE,
   ],
@@ -308,7 +308,7 @@ export const MATRA_STROKE_ORDERS = {
     {
       path: 'M68.5 20 Q80.5 15 87.5 20.5 Q91.5 23.5 94.5 27',
       arrow: 'M89.1 26 L94.5 27 L93 21.6',
-      label: { x: 60.5, y: 21 },
+      label: { x: 60.5, y: 23 },
     },
     SUPERSCRIPT_MATRA_RIGHT_STEM,
     LONG_MATRA_HEADLINE,
@@ -546,7 +546,7 @@ export const VIRAMA_STROKE_ORDERS = {
     {
       path: 'M47.9 38 Q55 30.2 65 30.2 Q77.3 30.2 77.3 44 Q77.3 53 69 62',
       arrow: 'M70 56 L69 62 L75 60',
-      label: { x: 67, y: 19 },
+      label: { x: 74, y: 21 },
     },
     viramaStemStroke(47.9),
     viramaHeadlineStroke(85),
@@ -596,7 +596,7 @@ export const VIRAMA_STROKE_ORDERS = {
     {
       path: 'M47.1 7 V23 H30 Q17.4 23 17.4 32 Q17.4 38 25.7 43.7 Q30.8 41.5 37.8 41.5 Q51.8 41.5 51.8 53 Q51.8 65.5 35 65.5 Q21.6 65.5 8.9 53.7',
       arrow: 'M11.5 59.7 L8.9 53.7 L15.3 55.2',
-      label: { x: 56, y: 16 },
+      label: { x: 36, y: 13 },
     },
     {
       path: 'M63 33.4 L66.2 36.5',
@@ -639,7 +639,7 @@ export const VIRAMA_STROKE_ORDERS = {
     {
       path: 'M9.4 26 Q22 57.5 36 57.5 Q48 57.5 48 45.5 Q48 34 34.7 26 H69',
       arrow: 'M63.5 22.8 L69 26 L63.5 29.2',
-      label: { x: 20, y: 22 },
+      label: { x: 21, y: 25 },
     },
     viramaStemStroke(69.3),
     viramaHeadlineStroke(82),

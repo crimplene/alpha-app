@@ -482,7 +482,7 @@ describe('drawing canvas', () => {
   });
 
   it.each([
-    ['a', 'अ', 5], ['ā', 'आ', 6], ['i', 'इ', 2], ['ī', 'ई', 3],
+    ['a', 'अ', 5], ['ā', 'आ', 6], ['i', 'इ', 2], ['ī', 'ई', 3], ['ṭa', 'ट', 2],
     ['kā', 'का', 5], ['ki', 'कि', 6], ['kī', 'की', 6],
     ['ku', 'कु', 5], ['kū', 'कू', 5], ['kṛ', 'कृ', 5],
     ['kṝ', 'कॄ', 6], ['kḷ', 'कॢ', 6], ['kḹ', 'कॣ', 7],
@@ -510,11 +510,17 @@ describe('drawing canvas', () => {
         expect(numbers.map(({ children }) => children[0])).toEqual(
           Array.from({ length: count }, (_, index) => String(index + 1)),
         );
-        for (const { props } of numbers) {
-          expect(props.x).toBeGreaterThanOrEqual(5.5);
-          expect(props.x).toBeLessThanOrEqual(width - 5.5);
-          expect(props.y).toBeGreaterThanOrEqual(5.5);
-          expect(props.y).toBeLessThanOrEqual(height - 5.5);
+        const markers = content.getAllByTestId('svg-shape');
+        expect(markers).toHaveLength(count);
+        for (const [index, { props: { cx, cy, r } }] of markers.entries()) {
+          expect(cx - r).toBeGreaterThanOrEqual(0);
+          expect(cx + r).toBeLessThanOrEqual(width);
+          expect(cy - r).toBeGreaterThanOrEqual(0);
+          expect(cy + r).toBeLessThanOrEqual(height);
+          for (const { props: other } of markers.slice(index + 1)) {
+            const gap = Math.hypot(cx - other.cx, cy - other.cy) - r - other.r;
+            expect(gap).toBeGreaterThanOrEqual(4);
+          }
         }
         const paths = content.getAllByTestId('stroke-order-path');
         expect(paths).toHaveLength(count);
