@@ -535,6 +535,13 @@ function viramaStemStroke(x: number): StrokeOrder[number] {
   };
 }
 
+// ड and ङ share the same body in these outlines.
+const RETROFLEX_DA_BODY = {
+  path: 'M47.1 7 V23 H30 Q17.4 23 17.4 32 Q17.4 38 25.7 43.7 Q30.8 41.5 37.8 41.5 Q51.8 41.5 51.8 53 Q51.8 65.5 35 65.5 Q21.6 65.5 8.9 53.7',
+  arrow: 'M11.5 59.7 L8.9 53.7 L15.3 55.2',
+  label: { x: 36, y: 13 },
+};
+
 // Centre lines fitted to the full Virāma outlines, including the final mark.
 export const VIRAMA_STROKE_ORDERS = {
   'क्': [
@@ -593,11 +600,7 @@ export const VIRAMA_STROKE_ORDERS = {
     viramaMarkStroke(49),
   ],
   'ङ्': [
-    {
-      path: 'M47.1 7 V23 H30 Q17.4 23 17.4 32 Q17.4 38 25.7 43.7 Q30.8 41.5 37.8 41.5 Q51.8 41.5 51.8 53 Q51.8 65.5 35 65.5 Q21.6 65.5 8.9 53.7',
-      arrow: 'M11.5 59.7 L8.9 53.7 L15.3 55.2',
-      label: { x: 36, y: 13 },
-    },
+    RETROFLEX_DA_BODY,
     {
       path: 'M63 33.4 L66.2 36.5',
       arrow: 'M62.9 36.2 L66.2 36.5 L65.9 33.2',
@@ -674,6 +677,102 @@ export const VIRAMA_STROKE_ORDERS = {
     viramaStemStroke(69.3),
     viramaHeadlineStroke(82),
     viramaMarkStroke(66),
+  ],
+  'ट्': [
+    {
+      path: 'M41 7 V27 H36 Q11.4 27 11.4 46 Q11.4 65.5 32.7 65.5 Q43 65.5 51.5 59',
+      arrow: 'M45 59.8 L51.5 59 L49 65',
+      label: { x: 51, y: 18 },
+    },
+    viramaHeadlineStroke(55),
+    viramaMarkStroke(31),
+  ],
+  'ठ्': [
+    {
+      path: 'M39 7 V27.8 Q11.4 27.8 11.4 46.5 Q11.4 65.6 34 65.6 Q56 65.6 56 48 Q56 35.5 39 27.8',
+      arrow: 'M45.5 27.5 L39 27.8 L42.5 33.3',
+      label: { x: 49, y: 17 },
+    },
+    viramaHeadlineStroke(64),
+    viramaMarkStroke(33),
+  ],
+  'ड्': [
+    RETROFLEX_DA_BODY,
+    viramaHeadlineStroke(59),
+    viramaMarkStroke(30),
+  ],
+  'ढ्': [
+    {
+      path: 'M45.4 7 V24.4 H38 Q11.3 24.4 11.3 44.5 Q11.3 65.8 35.8 65.8 Q54.7 65.8 54.7 52.6 Q54.7 42.1 43.6 42.1 Q31.9 42.1 31.9 53 Q31.9 59.6 36.5 65.3',
+      arrow: 'M30.7 63 L36.5 65.3 L36 59',
+      label: { x: 55, y: 17 },
+    },
+    viramaHeadlineStroke(61.5),
+    viramaMarkStroke(32),
+  ],
+  'ण्': [
+    {
+      path: 'M15.1 7 V31.7 Q15.1 50.4 29.5 50.4 Q43.7 50.4 43.7 31.7 V7',
+      arrow: 'M40.4 13 L43.7 7 L47 13',
+      label: { x: 25, y: 17 },
+    },
+    viramaStemStroke(67.2),
+    viramaHeadlineStroke(80),
+    viramaMarkStroke(64),
+  ],
+  'त्': [
+    {
+      path: 'M50.4 30.4 H30 Q11.4 30.4 11.4 44.5 Q11.4 55.5 25.8 68.8',
+      arrow: 'M19.4 66.8 L25.8 68.8 L24.4 62.3',
+      label: { x: 39, y: 21 },
+    },
+    viramaStemStroke(50.4),
+    viramaHeadlineStroke(63),
+    viramaMarkStroke(47),
+  ],
+  'थ्': [
+    {
+      path: 'M15.8 24.7 Q6.4 21.2 6.4 14.8 Q6.4 5.5 17.1 5.5 Q29.6 5.5 29.6 18.8 Q29.6 32.5 7.2 38 Q12.8 53.7 29.5 53.7 Q42 53.7 51 44',
+      arrow: 'M44.8 46 L51 44 L49.2 50.2',
+      label: { x: 36, y: 24 },
+    },
+    { ...viramaStemStroke(51), label: { x: 61, y: 30 } },
+    { ...viramaHeadlineStroke(63.5, 40.5), label: { x: 73, y: 11 } },
+    viramaMarkStroke(47.5),
+  ],
+  'द्': [
+    {
+      path: 'M43.2 7 V23.1 H34 Q11.8 23.1 11.8 38.4 Q11.8 55.3 32.6 55.3 Q47.8 55.3 47.8 48.3 Q47.8 43.7 43 43.7 Q37.6 43.7 40.5 51.3 Q43 61.5 49.2 71.1',
+      arrow: 'M43.6 67.7 L49.2 71.1 L49 64.6',
+      label: { x: 53, y: 16 },
+    },
+    viramaHeadlineStroke(55.5),
+    viramaMarkStroke(32),
+  ],
+  'ध्': [
+    {
+      path: 'M24.5 21.8 Q28.1 18 28.1 14.1 Q28.1 5.5 18.2 5.5 Q6.2 5.5 6.2 17.1 Q6.2 26 17.4 31.5',
+      arrow: 'M11 31.6 L17.4 31.5 L14.1 25.9',
+      label: { x: 34, y: 16 },
+    },
+    {
+      path: 'M30.5 32 Q11.6 30 11.6 43.4 Q11.6 55.7 28.6 55.7 Q42 55.7 49.3 46.8',
+      arrow: 'M43.1 48.6 L49.3 46.8 L47.4 53',
+      label: { x: 31, y: 43 },
+    },
+    { ...viramaStemStroke(49.3), label: { x: 59, y: 28 } },
+    { ...viramaHeadlineStroke(62, 40), label: { x: 70, y: 12 } },
+    viramaMarkStroke(46),
+  ],
+  'न्': [
+    {
+      path: 'M48.7 33.7 H13 Q6.5 33.7 13.6 42 Q20 49.9 20 42 V34',
+      arrow: 'M16.7 39.5 L20 34 L23.3 39.5',
+      label: { x: 39, y: 21 },
+    },
+    viramaStemStroke(48.7),
+    viramaHeadlineStroke(61.5),
+    viramaMarkStroke(45.5),
   ],
 } satisfies Record<string, StrokeOrder>;
 
