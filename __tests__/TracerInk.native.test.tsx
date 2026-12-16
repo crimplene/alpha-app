@@ -1,7 +1,52 @@
 import { act, renderHook } from '@testing-library/react-native';
 import { expect, it } from '@jest/globals';
-import { getCanvasFrame } from '../tracerGeometry';
+import { getCharacterTemplate } from '../characterCatalog';
+import { getCanvasFrame, reprojectStroke } from '../tracerGeometry';
 import { useTracerInk } from '../useTracerInk';
+
+it('preserves the proportions of a Quiz stroke near the canvas edge through rotation', async () => {
+  const { result } = await renderHook(() => useTracerInk(0));
+  const artwork = getCharacterTemplate('alphabet:ā')?.artwork ?? null;
+  const portrait = getCanvasFrame({ width: 342, height: 356 }, artwork);
+  const landscape = getCanvasFrame({ width: 466, height: 220 }, artwork);
+  await act(() => result.current.draw({
+    type: 'mark',
+    from: { x: 286, y: 55 },
+    to: { x: 342, y: 52 },
+    startsStroke: true,
+  }, '#123456', 7));
+
+  function renderedStroke() {
+    const [stroke] = result.current.marks;
+    if (stroke.type !== 'path') throw new Error('Expected a stroke path');
+    const coordinates = stroke.path.split(' ');
+    const [startX, startY] = coordinates.slice(1, 3).map(Number);
+    const [endX, endY] = coordinates.slice(-2).map(Number);
+    return { path: stroke.path, dx: endX - startX, dy: endY - startY, endX };
+  }
+
+  const before = renderedStroke();
+  await act(() => result.current.resize(portrait, landscape));
+  const after = renderedStroke();
+  const scale = landscape.scale / portrait.scale;
+  expect(after.dx).toBeCloseTo(before.dx * scale);
+  expect(after.dy).toBeCloseTo(before.dy * scale);
+  expect(after.endX).toBeLessThanOrEqual(466);
+  await act(() => result.current.resize(landscape, portrait));
+  expect(renderedStroke().path).toBe(before.path);
+});
+
+it('fits a stroke that spans the Quiz canvas with the same scale on both axes', () => {
+  const artwork = getCharacterTemplate('alphabet:ā')?.artwork ?? null;
+  const landscape = getCanvasFrame({ width: 466, height: 220 }, artwork);
+  const portrait = getCanvasFrame({ width: 342, height: 356 }, artwork);
+  const points = [{ x: 0, y: 30 }, { x: 466, y: 190 }];
+  const [start, end] = reprojectStroke(points, landscape, portrait);
+
+  expect(start.x).toBeGreaterThan(0);
+  expect(end.x).toBeLessThan(342);
+  expect((end.x - start.x) / 466).toBeCloseTo((end.y - start.y) / 160);
+});
 
 it('reuses completed path data during drawing and refreshes it when the canvas resizes', async () => {
   const { result } = await renderHook(() => useTracerInk(0));

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { eraseTouchedStrokes, getCanvasFrame, reprojectStrokes, type CanvasSize } from './tracerGeometry';
+import { eraseTouchedStrokes, reprojectStroke, type CanvasFrame, type CanvasSize } from './tracerGeometry';
 import { type Point, type TracerGestureAction } from './tracerGestures';
 
 type StrokeStyle = {
@@ -13,10 +13,12 @@ type RenderMark = StrokeStyle & (
   | { type: 'path'; path: string }
 );
 
-type Stroke = RenderMark & { points: Point[] };
+type Stroke = RenderMark & {
+  points: Point[];
+  source?: { frame: CanvasFrame; points: Point[] };
+};
 
 type Mark = Extract<TracerGestureAction, { type: 'mark' }>;
-type CanvasFrame = ReturnType<typeof getCanvasFrame>;
 
 const EMPTY_STROKES: Stroke[] = [];
 const DRAW_POINT_SPACING = 3;
@@ -89,10 +91,15 @@ export function useTracerInk(attemptId: number) {
   }
 
   function resize(from: CanvasFrame, to: CanvasFrame) {
-    if (latestStrokes.current.length === 0) return;
     const current = latestStrokes.current;
-    const projected = reprojectStrokes(current, from, to);
-    if (projected !== current) publish(projected.map((stroke) => buildStroke(stroke, stroke.points)));
+    if (current.length === 0 || from.scale <= 0 || to.scale <= 0) return;
+
+    publish(current.map((stroke) => {
+      // Project from the drawn geometry so a fitted stroke returns to its original position.
+      const source = stroke.source ?? { frame: from, points: stroke.points };
+      const points = reprojectStroke(source.points, source.frame, to);
+      return { ...buildStroke(stroke, points), source };
+    }));
   }
 
   const marks: readonly RenderMark[] = strokes;

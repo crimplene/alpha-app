@@ -41,46 +41,47 @@ export function getCanvasFrame(size: CanvasSize, artwork: GuideArtwork | null) {
   };
 }
 
-type CanvasFrame = ReturnType<typeof getCanvasFrame>;
+export type CanvasFrame = ReturnType<typeof getCanvasFrame>;
 
-function projectAxis(fromCenter: number, toCenter: number, fromGuide: number, toGuide: number) {
-  return (coordinate: number) => {
-    const offset = coordinate - fromCenter;
-    const distance = Math.abs(offset);
-    // Preserve alignment over the guide and interpolate the margin to the canvas edge.
-    const projected = distance <= fromGuide
-      ? distance * toGuide / fromGuide
-      : toGuide + (distance - fromGuide) * (toCenter - toGuide) / (fromCenter - fromGuide);
-    return toCenter + Math.sign(offset) * projected;
-  };
-}
-
-export function reprojectStrokes<Stroke extends { points: Point[] }>(
-  strokes: Stroke[],
+export function reprojectStroke(
+  points: Point[],
   from: CanvasFrame,
   to: CanvasFrame,
 ) {
-  if (from.scale <= 0 || to.scale <= 0) return strokes;
+  if (from.scale <= 0 || to.scale <= 0) return points;
+  if (from.center.x === to.center.x && from.center.y === to.center.y && from.scale === to.scale) {
+    return points;
+  }
 
-  // Text and blank canvases have no outline bounds, so use a centered region
-  // based on the existing ink scale with room to interpolate at each edge.
-  const projectX = projectAxis(
-    from.center.x, to.center.x,
-    from.vectorBounds ? from.vectorBounds.width / 2 : from.scale * 0.45,
-    to.vectorBounds ? to.vectorBounds.width / 2 : to.scale * 0.45,
+  let { x: minX, y: minY } = points[0];
+  let maxX = minX;
+  let maxY = minY;
+  for (const { x, y } of points) {
+    minX = Math.min(minX, x);
+    minY = Math.min(minY, y);
+    maxX = Math.max(maxX, x);
+    maxY = Math.max(maxY, y);
+  }
+
+  const width = to.center.x * 2;
+  const height = to.center.y * 2;
+  const inset = Math.min(1, width / 4, height / 4);
+  // Use the guide scale unless the whole stroke needs to shrink to fit.
+  const scale = Math.min(
+    to.scale / from.scale,
+    (width - inset * 2) / (maxX - minX),
+    (height - inset * 2) / (maxY - minY),
   );
-  const projectY = projectAxis(
-    from.center.y, to.center.y,
-    from.vectorBounds ? from.vectorBounds.height / 2 : from.scale * 0.45,
-    to.vectorBounds ? to.vectorBounds.height / 2 : to.scale * 0.45,
+  // Keep guide alignment where possible and shift the whole stroke at an edge.
+  const offsetX = Math.max(
+    inset - minX * scale,
+    Math.min(to.center.x - from.center.x * scale, width - inset - maxX * scale),
   );
-  return strokes.map((stroke) => ({
-    ...stroke,
-    points: stroke.points.map(({ x, y }) => ({
-      x: projectX(x),
-      y: projectY(y),
-    })),
-  }));
+  const offsetY = Math.max(
+    inset - minY * scale,
+    Math.min(to.center.y - from.center.y * scale, height - inset - maxY * scale),
+  );
+  return points.map(({ x, y }) => ({ x: x * scale + offsetX, y: y * scale + offsetY }));
 }
 
 const PEN_REFERENCE_SHORT_SIDE = 390;
