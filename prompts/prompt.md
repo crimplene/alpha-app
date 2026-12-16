@@ -378,3 +378,4 @@ If I have missed any options for either learning or implementation then quiz me
 
 --- 
 
+Think about a long term goal of collecting usage statistics 

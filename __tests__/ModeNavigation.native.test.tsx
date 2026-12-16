@@ -1,4 +1,4 @@
-import { fireEvent, renderRouter, testRouter } from 'expo-router/testing-library';
+import { fireEvent, renderRouter, testRouter, waitFor } from 'expo-router/testing-library';
 import { describe, expect, it, jest } from '@jest/globals';
 import RootLayout from '../src/app/_layout';
 import PracticeRoute from '../src/app/index';
@@ -37,21 +37,45 @@ describe('mode navigation', () => {
     expect(app.getByLabelText('Mixed practice').props.accessibilityState.selected).toBe(true);
   });
 
-  it('starts due review after retrying a failed progress load', async () => {
+  it('starts mixed practice with malformed Flashcards progress and saves the next answer', async () => {
     await AsyncStorage.clear();
     await AsyncStorage.setItem('flashcard-character-stats', '{');
+    const app = await renderRouter(routes, { initialUrl: '/flashcards' });
+
+    const card = await app.findByLabelText(/^Flashcard character /);
+    const letter = card.props.accessibilityLabel.replace('Flashcard character ', '');
+    expect(app.getByLabelText('Mixed practice').props.accessibilityState.selected).toBe(true);
+    expect(await AsyncStorage.getItem('flashcard-character-stats')).toBe('{');
+
+    await fireEvent.press(app.getAllByLabelText(/^Flashcard option /)[0]);
+    await waitFor(async () => {
+      expect((await loadFlashcardStats())[letter]?.attempts).toBe(1);
+    });
+  });
+
+  it('starts due review after retrying a transient Flashcards storage error', async () => {
+    await AsyncStorage.clear();
+    await saveFlashcardStats({ श: { attempts: 1, successes: 0 } });
+    const getItem = jest.mocked(AsyncStorage.getItem);
+    const read = getItem.getMockImplementation();
+    if (!read) throw new Error('Expected the AsyncStorage mock to have a read implementation');
+    getItem.mockImplementation(async (key) => {
+      if (key === 'flashcard-character-stats') throw new Error('Storage unavailable');
+      return read(key);
+    });
     const log = jest.spyOn(console, 'error').mockImplementation(() => {});
     try {
       const app = await renderRouter(routes, { initialUrl: '/flashcards' });
       const retry = await app.findByLabelText('Retry loading flashcard progress');
       expect(app.queryByLabelText(/^Flashcard character /)).toBeNull();
 
-      await saveFlashcardStats({ श: { attempts: 1, successes: 0 } });
+      getItem.mockImplementation(read);
       await fireEvent.press(retry);
 
       expect(await app.findByLabelText('Flashcard character श')).toBeTruthy();
       expect(app.getByLabelText('Review due cards').props.accessibilityState.selected).toBe(true);
     } finally {
+      getItem.mockImplementation(read);
       log.mockRestore();
     }
   });
