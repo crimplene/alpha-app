@@ -81,6 +81,65 @@ export const STARTER_VOWEL_STROKE_ORDERS = {
   ],
 } satisfies Record<string, StrokeOrder>;
 
+// Consonant body, vowel sign, then the shared headline, fitted to each outline.
+export const MATRA_STROKE_ORDERS = {
+  'का': [
+    {
+      path: 'M52 33 Q14 26 14 53 Q14 75 38 75 Q56 75 67 60',
+      arrow: 'M61 62 L67 60 L65 66',
+      label: { x: 50, y: 20 },
+    },
+    {
+      path: 'M67 54 Q79 41 92 41 Q110 41 110 61 Q110 75 98 89',
+      arrow: 'M100 82 L98 89 L105 86',
+      label: { x: 97, y: 26 },
+    },
+    { path: 'M67 8 V96', arrow: 'M63 90 L67 96 L71 90', label: { x: 77, y: 20 } },
+    { path: 'M144 8 V96', arrow: 'M140 90 L144 96 L148 90', label: { x: 155, y: 20 } },
+    { path: 'M3 5.8 H163', arrow: 'M157 2.5 L163 5.8 L157 9.1', label: { x: 8, y: 17 } },
+  ],
+  'कि': [
+    {
+      path: 'M64 53 Q38.6 48 38.6 67.5 Q38.6 83 55 83 Q68 83 75.4 72',
+      arrow: 'M69 74 L75.4 72 L73 78',
+      label: { x: 60, y: 43 },
+    },
+    {
+      path: 'M75.4 67 Q83 59.5 93 59.5 Q105.3 59.5 105.3 73 Q105.3 83 96.5 92',
+      arrow: 'M98 86 L96.5 92 L103 90',
+      label: { x: 91, y: 49 },
+    },
+    { path: 'M75.4 35 V97', arrow: 'M72 91 L75.4 97 L79 91', label: { x: 83, y: 43 } },
+    {
+      path: 'M75.4 32 C63 13 47 4.1 32 4.1 C13 4.1 6 16 14.5 32',
+      arrow: 'M9.5 28 L14.5 32 L15 25',
+      label: { x: 64, y: 18 },
+    },
+    { path: 'M14.5 33 V97', arrow: 'M11 91 L14.5 97 L18 91', label: { x: 23, y: 45 } },
+    { path: 'M3 34.6 H112', arrow: 'M106 31 L112 34.6 L106 38', label: { x: 6, y: 44 } },
+  ],
+  'की': [
+    {
+      path: 'M35 53 Q9.7 48 9.7 67.5 Q9.7 83 26 83 Q39 83 46.6 72',
+      arrow: 'M40 74 L46.6 72 L44 78',
+      label: { x: 31, y: 43 },
+    },
+    {
+      path: 'M46.6 67 Q54 59.5 64 59.5 Q76.5 59.5 76.5 73 Q76.5 83 68 92',
+      arrow: 'M69 86 L68 92 L74 90',
+      label: { x: 62, y: 49 },
+    },
+    { path: 'M46.6 35 V97', arrow: 'M43 91 L46.6 97 L50 91', label: { x: 54, y: 43 } },
+    {
+      path: 'M46.6 32 C34 10 51 0.5 65 4.5 C83 7 92 20 100 33',
+      arrow: 'M94 30 L100 33 L99 26',
+      label: { x: 34, y: 22 },
+    },
+    { path: 'M100 33 V97', arrow: 'M96.5 91 L100 97 L103.5 91', label: { x: 109, y: 45 } },
+    { path: 'M3 34.6 H112', arrow: 'M106 31 L112 34.6 L106 38', label: { x: 6, y: 44 } },
+  ],
+} satisfies Record<string, StrokeOrder>;
+
 export const ALPHABET_GUIDES = {
   "अ": {
     aspectRatio: 1.186709,

@@ -1,4 +1,4 @@
-import { ALPHABET_GUIDES, CONJUNCT_GUIDES, MATRA_GUIDES, STARTER_VOWEL_STROKE_ORDERS, VIRAMA_GUIDES, WORD_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type VectorArtwork } from './characterGuideArtwork';
+import { ALPHABET_GUIDES, CONJUNCT_GUIDES, MATRA_GUIDES, MATRA_STROKE_ORDERS, STARTER_VOWEL_STROKE_ORDERS, VIRAMA_GUIDES, WORD_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type VectorArtwork } from './characterGuideArtwork';
 
 export type CharacterTemplate = {
   id: string;
@@ -130,9 +130,9 @@ const MATRA_GROUPS: CharacterGroup[] = [
   {
     title: 'Mātrā (क + vowel sign)',
     characters: [
-      { id: 'matras:kā', letter: 'का', transliteration: 'kā', artwork: vectorArtwork(MATRA_GUIDES['का']) },
-      { id: 'matras:ki', letter: 'कि', transliteration: 'ki', artwork: vectorArtwork(MATRA_GUIDES['कि']) },
-      { id: 'matras:kī', letter: 'की', transliteration: 'kī', artwork: vectorArtwork(MATRA_GUIDES['की']) },
+      { id: 'matras:kā', letter: 'का', transliteration: 'kā', artwork: vectorArtwork(MATRA_GUIDES['का']), strokeOrder: MATRA_STROKE_ORDERS['का'] },
+      { id: 'matras:ki', letter: 'कि', transliteration: 'ki', artwork: vectorArtwork(MATRA_GUIDES['कि']), strokeOrder: MATRA_STROKE_ORDERS['कि'] },
+      { id: 'matras:kī', letter: 'की', transliteration: 'kī', artwork: vectorArtwork(MATRA_GUIDES['की']), strokeOrder: MATRA_STROKE_ORDERS['की'] },
       { id: 'matras:ku', letter: 'कु', transliteration: 'ku', artwork: vectorArtwork(MATRA_GUIDES['कु']) },
       { id: 'matras:kū', letter: 'कू', transliteration: 'kū', artwork: vectorArtwork(MATRA_GUIDES['कू']) },
       { id: 'matras:kṛ', letter: 'कृ', transliteration: 'kṛ', artwork: vectorArtwork(MATRA_GUIDES['कृ']) },

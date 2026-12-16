@@ -398,6 +398,7 @@ describe('drawing canvas', () => {
     if (guide !== 'no guide') {
       await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
       await fireEvent.press(getByLabelText(guide));
+      if (guide === 'Mātrā') await fireEvent(getByLabelText('Stroke order'), 'valueChange', false);
     }
 
     const canvas = getByLabelText('Drawing canvas');
@@ -479,11 +480,18 @@ describe('drawing canvas', () => {
     expect(queryByText('क्')).toBeTruthy();
   });
 
-  it.each([['a', 'अ', 5], ['ā', 'आ', 6], ['i', 'इ', 2], ['ī', 'ई', 3]] as const)(
+  it.each([
+    ['a', 'अ', 5], ['ā', 'आ', 6], ['i', 'इ', 2], ['ī', 'ई', 3],
+    ['kā', 'का', 5], ['ki', 'कि', 6], ['kī', 'की', 6],
+  ] as const)(
     'renders and toggles each stroke-order cue for Guided Tracing %s (%s)',
     async (transliteration, letter, count) => {
       const app = await render(<App />);
       await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+      if (transliteration.startsWith('k')) {
+        await fireEvent.press(app.getByLabelText('Mātrā'));
+        await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+      }
       await fireEvent.press(app.getByLabelText(`${transliteration}, ${letter}`));
       const canvas = app.getByLabelText('Drawing canvas');
       for (const layout of [{ width: 280, height: 440 }, { width: 480, height: 220 }]) {
@@ -504,9 +512,14 @@ describe('drawing canvas', () => {
         expect(content.getAllByTestId('stroke-order-path')).toHaveLength(count);
         expect(content.getAllByTestId('stroke-order-arrow')).toHaveLength(count);
       }
+      await fireEvent(canvas, 'responderGrant', {
+        nativeEvent: { locationX: 30, locationY: 40, touches: [] },
+      });
+      await fireEvent(canvas, 'responderRelease');
       await fireEvent(app.getByLabelText('Stroke order'), 'valueChange', false);
       expect(app.queryByTestId('stroke-order-path')).toBeNull();
       expect(within(canvas).getByTestId('vector-template-guide')).toBeTruthy();
+      expect(app.getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(false);
     },
   );
 
