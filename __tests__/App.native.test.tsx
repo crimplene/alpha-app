@@ -493,6 +493,7 @@ describe('drawing canvas', () => {
     ['t', 'त्', 4], ['th', 'थ्', 4], ['d', 'द्', 3], ['dh', 'ध्', 5], ['n', 'न्', 4],
     ['p', 'प्', 4], ['ph', 'फ्', 5], ['b', 'ब्', 5], ['bh', 'भ्', 5], ['m', 'म्', 5],
     ['y', 'य्', 4], ['r', 'र्', 3], ['l', 'ल्', 5], ['v', 'व्', 4],
+    ['ś', 'श्', 4], ['ṣ', 'ष्', 5], ['s', 'स्', 5], ['h', 'ह्', 4], ['ḷ', 'ळ्', 4],
   ] as const)(
     'renders and toggles each stroke-order cue for Guided Tracing %s (%s)',
     async (transliteration, letter, count) => {
