@@ -109,6 +109,43 @@ function subscriptMatraStrokeOrder(headlineWidth: number, sign: StrokeOrder): St
   return [left, right, stem, ...sign, headline];
 }
 
+// These four outlines share the same क body below the vowel sign.
+const SUPERSCRIPT_MATRA_KA_BODY = [
+  {
+    path: 'M35 52.6 Q9.7 47.6 9.7 67.6 Q9.7 82.6 26 82.6 Q39 82.6 46.6 71.6',
+    arrow: 'M40 73.6 L46.6 71.6 L44 77.6',
+    label: { x: 25, y: 43 },
+  },
+  {
+    path: 'M46.6 67.6 Q54 59.6 64 59.6 Q76.5 59.6 76.5 73.6 Q76.5 83.6 68 92.6',
+    arrow: 'M69 86.6 L68 92.6 L74 90.6',
+    label: { x: 68, y: 48.5 },
+  },
+  {
+    path: 'M46.6 34.6 V98.6',
+    arrow: 'M43 92.6 L46.6 98.6 L50 92.6',
+    label: { x: 57, y: 43 },
+  },
+] satisfies StrokeOrder;
+
+const SUPERSCRIPT_MATRA_RIGHT_STEM = {
+  path: 'M100.1 34.6 V98.6',
+  arrow: 'M96.5 92.6 L100.1 98.6 L103.7 92.6',
+  label: { x: 109, y: 45 },
+};
+
+const SHORT_MATRA_HEADLINE = {
+  path: 'M3 34.6 H84',
+  arrow: 'M79 32.3 L84 34.6 L79 36.9',
+  label: { x: 7, y: 43.5 },
+};
+
+const LONG_MATRA_HEADLINE = {
+  path: 'M3 34.6 H113',
+  arrow: 'M108 32.3 L113 34.6 L108 36.9',
+  label: { x: 7, y: 43.5 },
+};
+
 // Consonant body, vowel sign, then the shared headline, fitted to each outline.
 export const MATRA_STROKE_ORDERS = {
   'का': [
@@ -228,6 +265,54 @@ export const MATRA_STROKE_ORDERS = {
       label: { x: 38, y: 94 },
     },
   ]),
+  'के': [
+    ...SUPERSCRIPT_MATRA_KA_BODY,
+    {
+      path: 'M16 6 Q32 0.5 37.4 10.3 Q41.2 16.1 46.5 31.5',
+      arrow: 'M41.4 27.3 L46.5 31.5 L47.8 25',
+      label: { x: 8, y: 8 },
+    },
+    SHORT_MATRA_HEADLINE,
+  ],
+  'कै': [
+    ...SUPERSCRIPT_MATRA_KA_BODY,
+    {
+      path: 'M17 5.6 Q32 0.4 38 11 Q43.5 20 46.5 31.5',
+      arrow: 'M41.4 27.3 L46.5 31.5 L47.8 25',
+      label: { x: 9, y: 7 },
+    },
+    {
+      path: 'M15 20 Q27 15 34 20.5 Q38 23.5 41 27',
+      arrow: 'M35.6 26 L41 27 L39.5 21.6',
+      label: { x: 7, y: 21 },
+    },
+    SHORT_MATRA_HEADLINE,
+  ],
+  'को': [
+    ...SUPERSCRIPT_MATRA_KA_BODY,
+    {
+      path: 'M69.5 6 Q85.5 0.5 90.9 10.3 Q94.7 16.1 100 31.5',
+      arrow: 'M94.9 27.3 L100 31.5 L101.3 25',
+      label: { x: 61.5, y: 8 },
+    },
+    SUPERSCRIPT_MATRA_RIGHT_STEM,
+    LONG_MATRA_HEADLINE,
+  ],
+  'कौ': [
+    ...SUPERSCRIPT_MATRA_KA_BODY,
+    {
+      path: 'M70.5 5.6 Q85.5 0.4 91.5 11 Q97 20 100 31.5',
+      arrow: 'M94.9 27.3 L100 31.5 L101.3 25',
+      label: { x: 62.5, y: 7 },
+    },
+    {
+      path: 'M68.5 20 Q80.5 15 87.5 20.5 Q91.5 23.5 94.5 27',
+      arrow: 'M89.1 26 L94.5 27 L93 21.6',
+      label: { x: 60.5, y: 21 },
+    },
+    SUPERSCRIPT_MATRA_RIGHT_STEM,
+    LONG_MATRA_HEADLINE,
+  ],
 } satisfies Record<string, StrokeOrder>;
 
 export const ALPHABET_GUIDES = {
