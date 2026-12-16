@@ -1,4 +1,4 @@
-import { ALPHABET_GUIDES, CONJUNCT_GUIDES, MATRA_GUIDES, MATRA_STROKE_ORDERS, STARTER_VOWEL_STROKE_ORDERS, VIRAMA_GUIDES, WORD_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type VectorArtwork } from './characterGuideArtwork';
+import { ALPHABET_GUIDES, CONJUNCT_GUIDES, MATRA_GUIDES, MATRA_STROKE_ORDERS, STARTER_VOWEL_STROKE_ORDERS, VIRAMA_GUIDES, VIRAMA_STROKE_ORDERS, WORD_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type VectorArtwork } from './characterGuideArtwork';
 
 export type CharacterTemplate = {
   id: string;
@@ -150,16 +150,16 @@ const VIRAMA_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork
   {
     title: 'Consonants with Virāma (no vowel)',
     characters: [
-      { id: 'virama:ka', letter: 'क्', transliteration: 'k', artwork: vectorArtwork(VIRAMA_GUIDES['क्']) },
-      { id: 'virama:kha', letter: 'ख्', transliteration: 'kh', artwork: vectorArtwork(VIRAMA_GUIDES['ख्']) },
-      { id: 'virama:ga', letter: 'ग्', transliteration: 'g', artwork: vectorArtwork(VIRAMA_GUIDES['ग्']) },
-      { id: 'virama:gha', letter: 'घ्', transliteration: 'gh', artwork: vectorArtwork(VIRAMA_GUIDES['घ्']) },
-      { id: 'virama:ṅa', letter: 'ङ्', transliteration: 'ṅ', artwork: vectorArtwork(VIRAMA_GUIDES['ङ्']) },
-      { id: 'virama:ca', letter: 'च्', transliteration: 'c', artwork: vectorArtwork(VIRAMA_GUIDES['च्']) },
-      { id: 'virama:cha', letter: 'छ्', transliteration: 'ch', artwork: vectorArtwork(VIRAMA_GUIDES['छ्']) },
-      { id: 'virama:ja', letter: 'ज्', transliteration: 'j', artwork: vectorArtwork(VIRAMA_GUIDES['ज्']) },
-      { id: 'virama:jha', letter: 'झ्', transliteration: 'jh', artwork: vectorArtwork(VIRAMA_GUIDES['झ्']) },
-      { id: 'virama:ña', letter: 'ञ्', transliteration: 'ñ', artwork: vectorArtwork(VIRAMA_GUIDES['ञ्']) },
+      { id: 'virama:ka', letter: 'क्', transliteration: 'k', artwork: vectorArtwork(VIRAMA_GUIDES['क्']), strokeOrder: VIRAMA_STROKE_ORDERS['क्'] },
+      { id: 'virama:kha', letter: 'ख्', transliteration: 'kh', artwork: vectorArtwork(VIRAMA_GUIDES['ख्']), strokeOrder: VIRAMA_STROKE_ORDERS['ख्'] },
+      { id: 'virama:ga', letter: 'ग्', transliteration: 'g', artwork: vectorArtwork(VIRAMA_GUIDES['ग्']), strokeOrder: VIRAMA_STROKE_ORDERS['ग्'] },
+      { id: 'virama:gha', letter: 'घ्', transliteration: 'gh', artwork: vectorArtwork(VIRAMA_GUIDES['घ्']), strokeOrder: VIRAMA_STROKE_ORDERS['घ्'] },
+      { id: 'virama:ṅa', letter: 'ङ्', transliteration: 'ṅ', artwork: vectorArtwork(VIRAMA_GUIDES['ङ्']), strokeOrder: VIRAMA_STROKE_ORDERS['ङ्'] },
+      { id: 'virama:ca', letter: 'च्', transliteration: 'c', artwork: vectorArtwork(VIRAMA_GUIDES['च्']), strokeOrder: VIRAMA_STROKE_ORDERS['च्'] },
+      { id: 'virama:cha', letter: 'छ्', transliteration: 'ch', artwork: vectorArtwork(VIRAMA_GUIDES['छ्']), strokeOrder: VIRAMA_STROKE_ORDERS['छ्'] },
+      { id: 'virama:ja', letter: 'ज्', transliteration: 'j', artwork: vectorArtwork(VIRAMA_GUIDES['ज्']), strokeOrder: VIRAMA_STROKE_ORDERS['ज्'] },
+      { id: 'virama:jha', letter: 'झ्', transliteration: 'jh', artwork: vectorArtwork(VIRAMA_GUIDES['झ्']), strokeOrder: VIRAMA_STROKE_ORDERS['झ्'] },
+      { id: 'virama:ña', letter: 'ञ्', transliteration: 'ñ', artwork: vectorArtwork(VIRAMA_GUIDES['ञ्']), strokeOrder: VIRAMA_STROKE_ORDERS['ञ्'] },
       { id: 'virama:ṭa', letter: 'ट्', transliteration: 'ṭ', artwork: vectorArtwork(VIRAMA_GUIDES['ट्']) },
       { id: 'virama:ṭha', letter: 'ठ्', transliteration: 'ṭh', artwork: vectorArtwork(VIRAMA_GUIDES['ठ्']) },
       { id: 'virama:ḍa', letter: 'ड्', transliteration: 'ḍ', artwork: vectorArtwork(VIRAMA_GUIDES['ड्']) },

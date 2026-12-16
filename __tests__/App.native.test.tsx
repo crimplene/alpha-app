@@ -189,6 +189,7 @@ describe('drawing canvas', () => {
     await fireEvent.press(getByLabelText('Virāma'));
     await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
     await fireEvent.press(getByLabelText('kh, ख्'));
+    await fireEvent(getByLabelText('Stroke order'), 'valueChange', false);
 
     const canvas = getByLabelText('Drawing canvas');
     for (const [index, [width, height]] of [[280, 640], [640, 280], [768, 900], [1100, 480]].entries()) {
@@ -486,13 +487,16 @@ describe('drawing canvas', () => {
     ['ku', 'कु', 5], ['kū', 'कू', 5], ['kṛ', 'कृ', 5],
     ['kṝ', 'कॄ', 6], ['kḷ', 'कॢ', 6], ['kḹ', 'कॣ', 7],
     ['ke', 'के', 5], ['kai', 'कै', 6], ['ko', 'को', 6], ['kau', 'कौ', 7],
+    ['k', 'क्', 5], ['kh', 'ख्', 5], ['g', 'ग्', 4], ['gh', 'घ्', 5], ['ṅ', 'ङ्', 4],
+    ['c', 'च्', 4], ['ch', 'छ्', 5], ['j', 'ज्', 4], ['jh', 'झ्', 5], ['ñ', 'ञ्', 5],
   ] as const)(
     'renders and toggles each stroke-order cue for Guided Tracing %s (%s)',
     async (transliteration, letter, count) => {
       const app = await render(<App />);
       await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
-      if (transliteration.startsWith('k')) {
-        await fireEvent.press(app.getByLabelText('Mātrā'));
+      const characterSet = letter.endsWith('्') ? 'Virāma' : transliteration.startsWith('k') ? 'Mātrā' : undefined;
+      if (characterSet) {
+        await fireEvent.press(app.getByLabelText(characterSet));
         await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
       }
       await fireEvent.press(app.getByLabelText(`${transliteration}, ${letter}`));
@@ -512,8 +516,15 @@ describe('drawing canvas', () => {
           expect(props.y).toBeGreaterThanOrEqual(5.5);
           expect(props.y).toBeLessThanOrEqual(height - 5.5);
         }
-        expect(content.getAllByTestId('stroke-order-path')).toHaveLength(count);
+        const paths = content.getAllByTestId('stroke-order-path');
+        expect(paths).toHaveLength(count);
         expect(content.getAllByTestId('stroke-order-arrow')).toHaveLength(count);
+        if (characterSet === 'Virāma') {
+          const mark = paths[count - 1].props.d;
+          const [, startY] = mark.match(/^M[\d.]+ ([\d.]+)/) ?? [];
+          expect(Number(startY)).toBeGreaterThan(74);
+          expect(Number(startY)).toBeLessThan(84);
+        }
       }
       await fireEvent(canvas, 'responderGrant', {
         nativeEvent: { locationX: 30, locationY: 40, touches: [] },

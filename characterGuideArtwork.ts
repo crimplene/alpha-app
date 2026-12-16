@@ -511,6 +511,172 @@ export const ALPHABET_GUIDES = {
 } satisfies Readonly<Record<string, VectorGuide>>;
 
 // Shaped Noto Sans Devanagari outlines, including the positioned virāma mark.
+function viramaMarkStroke(x: number): StrokeOrder[number] {
+  return {
+    path: `M${x} 79 Q${x + 11} 77 ${x + 17} 81 Q${x + 23} 84 ${x + 30} 94.5`,
+    arrow: `M${x + 24} 91.8 L${x + 30} 94.5 L${x + 29} 88`,
+    label: { x: x - 8, y: 81 },
+  };
+}
+
+function viramaHeadlineStroke(end: number, start = 4): StrokeOrder[number] {
+  return {
+    path: `M${start} 5.9 H${end}`,
+    arrow: `M${end - 5} 3.4 L${end} 5.9 L${end - 5} 8.4`,
+    label: { x: start + 3, y: 15.5 },
+  };
+}
+
+function viramaStemStroke(x: number): StrokeOrder[number] {
+  return {
+    path: `M${x} 7 V68.5`,
+    arrow: `M${x - 3.3} 62.5 L${x} 68.5 L${x + 3.3} 62.5`,
+    label: { x: x + 9, y: 16 },
+  };
+}
+
+// Centre lines fitted to the full Virāma outlines, including the final mark.
+export const VIRAMA_STROKE_ORDERS = {
+  'क्': [
+    {
+      path: 'M37 24 Q11.5 19 11.5 38.5 Q11.5 53.4 27.6 53.4 Q40 53.4 47.9 42',
+      arrow: 'M41.5 44 L47.9 42 L45.5 48',
+      label: { x: 28, y: 14 },
+    },
+    {
+      path: 'M47.9 38 Q55 30.2 65 30.2 Q77.3 30.2 77.3 44 Q77.3 53 69 62',
+      arrow: 'M70 56 L69 62 L75 60',
+      label: { x: 67, y: 19 },
+    },
+    viramaStemStroke(47.9),
+    viramaHeadlineStroke(85),
+    viramaMarkStroke(44),
+  ],
+  'ख्': [
+    {
+      path: 'M28 7 Q35 27 24 36 Q13 45 11 33 Q12 26 20 36 Q27 54 42 63 Q57 69 75 59',
+      arrow: 'M68.5 59.3 L75 59 L71 64.2',
+      label: { x: 40, y: 16 },
+    },
+    {
+      path: 'M67 23 Q45.5 19 45.5 35 Q45.5 48 60.7 48 Q70 48 77.6 41',
+      arrow: 'M71.5 42.4 L77.6 41 L75.3 47',
+      label: { x: 61, y: 13 },
+    },
+    viramaStemStroke(77.6),
+    viramaHeadlineStroke(90),
+    viramaMarkStroke(74),
+  ],
+  'ग्': [
+    {
+      path: 'M20.4 7 V43 Q20.4 51 14.2 43.8 Q7.1 35 13 35 H19',
+      arrow: 'M15 32.4 L19 35 L15 37.6',
+      label: { x: 30, y: 16 },
+    },
+    viramaStemStroke(49.6),
+    viramaHeadlineStroke(62),
+    viramaMarkStroke(46),
+  ],
+  'घ्': [
+    {
+      path: 'M16 8 Q5 23 22 28',
+      arrow: 'M16 29 L22 28 L17.6 23.5',
+      label: { x: 25, y: 16 },
+    },
+    {
+      path: 'M34 28.2 Q14.2 27 14.2 41 Q14.2 54.1 31.7 54.1 Q46 54.1 52.5 45',
+      arrow: 'M46.4 47 L52.5 45 L50.1 51',
+      label: { x: 40, y: 19 },
+    },
+    viramaStemStroke(52.7),
+    viramaHeadlineStroke(65),
+    viramaMarkStroke(49),
+  ],
+  'ङ्': [
+    {
+      path: 'M47.1 7 V23 H30 Q17.4 23 17.4 32 Q17.4 38 25.7 43.7 Q30.8 41.5 37.8 41.5 Q51.8 41.5 51.8 53 Q51.8 65.5 35 65.5 Q21.6 65.5 8.9 53.7',
+      arrow: 'M11.5 59.7 L8.9 53.7 L15.3 55.2',
+      label: { x: 56, y: 16 },
+    },
+    {
+      path: 'M63 33.4 L66.2 36.5',
+      arrow: 'M62.9 36.2 L66.2 36.5 L65.9 33.2',
+      label: { x: 64.5, y: 24 },
+    },
+    viramaHeadlineStroke(71),
+    viramaMarkStroke(30),
+  ],
+  'च्': [
+    {
+      path: 'M9 25 H41 Q21.4 25 21.4 40.5 Q21.4 54.4 37.4 54.4 Q49 54.4 57.5 45',
+      arrow: 'M51.3 47 L57.5 45 L55.5 51',
+      label: { x: 9, y: 34 },
+    },
+    viramaStemStroke(57.5),
+    viramaHeadlineStroke(70),
+    viramaMarkStroke(54),
+  ],
+  'छ्': [
+    {
+      path: 'M31 21.2 Q11 17 11 31 Q11 38.5 22 42',
+      arrow: 'M16 43 L22 42 L18 37.5',
+      label: { x: 27, y: 11 },
+    },
+    {
+      path: 'M33 42 Q16.6 40 16.6 53 Q16.6 65.7 36.3 65.7 Q51 65.7 61 55 Q68.7 47 68.7 36.5 Q68.7 20.5 55.5 20.5 Q43.9 20.5 43.9 31 Q43.9 41 56.6 44.5',
+      arrow: 'M50.5 46 L56.6 44.5 L52.4 40',
+      label: { x: 33, y: 33 },
+    },
+    {
+      path: 'M55.8 7 V19',
+      arrow: 'M52.5 14 L55.8 19 L59 14',
+      label: { x: 65, y: 13.5 },
+    },
+    viramaHeadlineStroke(76.5),
+    viramaMarkStroke(37),
+  ],
+  'ज्': [
+    {
+      path: 'M9.4 26 Q22 57.5 36 57.5 Q48 57.5 48 45.5 Q48 34 34.7 26 H69',
+      arrow: 'M63.5 22.8 L69 26 L63.5 29.2',
+      label: { x: 20, y: 22 },
+    },
+    viramaStemStroke(69.3),
+    viramaHeadlineStroke(82),
+    viramaMarkStroke(66),
+  ],
+  'झ्': [
+    {
+      path: 'M41.9 7 V23.2 H24 Q11.9 23.2 11.9 32 Q11.9 39 20.3 44.2 Q27 41.9 33 41.9 Q46.7 41.9 46.7 53.4 Q46.7 66.6 26 66.6 Q10 66.6 10 61.5 Q10 55.5 17.3 63.5 Q24 74.5 36 84',
+      arrow: 'M29.8 82 L36 84 L34.5 77.8',
+      label: { x: 51, y: 16 },
+    },
+    {
+      path: 'M44 43 Q57 47.3 70.8 41.5',
+      arrow: 'M64.3 40.8 L70.8 41.5 L66.5 46.2',
+      label: { x: 55, y: 33 },
+    },
+    viramaStemStroke(70.8),
+    viramaHeadlineStroke(83.5),
+    viramaMarkStroke(67),
+  ],
+  'ञ्': [
+    {
+      path: 'M25 28.3 Q31 25.4 36.5 25.4 Q51.3 25.4 51.3 38.8 Q51.3 53.3 34.6 53.3 Q18.8 53.3 9.4 32.5',
+      arrow: 'M9.4 39 L9.4 32.5 L14.7 36.3',
+      label: { x: 24, y: 18 },
+    },
+    {
+      path: 'M52 39 Q62 41 69.3 34.7',
+      arrow: 'M63 36 L69.3 34.7 L66.7 40.1',
+      label: { x: 54, y: 28 },
+    },
+    viramaStemStroke(69.3),
+    viramaHeadlineStroke(82),
+    viramaMarkStroke(66),
+  ],
+} satisfies Record<string, StrokeOrder>;
+
 export const VIRAMA_GUIDES = {
   "क्": {
     aspectRatio: 0.900046,
