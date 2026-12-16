@@ -15,24 +15,24 @@ const artworkUrl = new URL('../characterGuideArtwork.ts', import.meta.url);
 
 function property(node, name) {
   const entry = node.properties.find((item) => ts.isPropertyAssignment(item) && item.name.getText() === name);
-  if (!entry) throw new Error(`Missing ${name} in the Words catalog.`);
+  if (!entry) throw new Error(`Missing ${name} in the catalog.`);
   return entry.initializer;
 }
 
-function catalogWords(source) {
+function catalogEntries(source, groupName) {
   const catalog = ts.createSourceFile('characterCatalog.ts', source, ts.ScriptTarget.Latest, true);
   const groups = catalog.statements.filter(ts.isVariableStatement)
     .flatMap(({ declarationList }) => [...declarationList.declarations])
-    .find(({ name }) => name.getText() === 'WORD_GROUPS')?.initializer;
-  if (!groups || !ts.isArrayLiteralExpression(groups)) throw new Error('Expected a WORD_GROUPS array.');
+    .find(({ name }) => name.getText() === groupName)?.initializer;
+  if (!groups || !ts.isArrayLiteralExpression(groups)) throw new Error(`Expected a ${groupName} array.`);
 
   const words = groups.elements.flatMap((group) => {
     const characters = property(group, 'characters');
-    if (!ts.isArrayLiteralExpression(characters)) throw new Error('Expected a Words lesson array.');
+    if (!ts.isArrayLiteralExpression(characters)) throw new Error('Expected a catalog characters array.');
     return characters.elements.map((template) => {
       const letter = property(template, 'letter');
       if (!ts.isStringLiteral(letter) || !/^[\u0900-\u097f]+$/u.test(letter.text)) {
-        throw new Error('Expected a Devanāgarī word literal.');
+        throw new Error('Expected a Devanāgarī character or word literal.');
       }
       return letter.text;
     });
@@ -63,38 +63,51 @@ function shapeWord(fontPath, text) {
   return { text, glyphs };
 }
 
-function replaceWordGuides(source, generated) {
-  const start = source.indexOf('export const WORD_GUIDES = {\n');
+function replaceGuides(source, guideName, generated) {
+  const start = source.indexOf(`export const ${guideName} = {\n`);
   const endMarker = '} satisfies Readonly<Record<string, VectorGuide>>;\n';
   const end = source.indexOf(endMarker, start);
-  if (start < 0 || end < 0) throw new Error('Could not find the WORD_GUIDES block.');
+  if (start < 0 || end < 0) throw new Error(`Could not find the ${guideName} block.`);
   return source.slice(0, start) + generated + source.slice(end + endMarker.length);
 }
 
 const { values: options } = parseArgs({
-  options: { check: { type: 'boolean' }, font: { type: 'string' } },
+  options: {
+    check: { type: 'boolean' },
+    font: { type: 'string' },
+    matras: { type: 'boolean' },
+    conjuncts: { type: 'boolean' },
+  },
 });
 const folder = await mkdtemp(join(tmpdir(), 'alpha-word-guides-'));
 try {
-  const words = catalogWords(await readFile(catalogUrl, 'utf8'));
+  if (options.matras && options.conjuncts) throw new Error('Select one guide set per run.');
+  const targets = {
+    words: { groupName: 'WORD_GROUPS', guideName: 'WORD_GUIDES', label: 'Word' },
+    matras: { groupName: 'MATRA_GROUPS', guideName: 'MATRA_GUIDES', label: 'Mātrā' },
+    conjuncts: { groupName: 'SAMYUKTAKSHARA_GROUPS', guideName: 'CONJUNCT_GUIDES', label: 'conjunct' },
+  };
+  const target = options.conjuncts ? 'conjuncts' : options.matras ? 'matras' : 'words';
+  const { groupName, guideName, label } = targets[target];
+  const entries = catalogEntries(await readFile(catalogUrl, 'utf8'), groupName);
   const fontPath = join(folder, 'NotoSansDevanagari.ttf');
   const shapedPath = join(folder, 'words.json');
   await writeFile(fontPath, await loadFont(options.font));
-  await writeFile(shapedPath, JSON.stringify(words.map((word) => shapeWord(fontPath, word))));
+  await writeFile(shapedPath, JSON.stringify(entries.map((entry) => shapeWord(fontPath, entry))));
 
   const generated = execFileSync('swift', [
     '-module-cache-path', join(folder, 'swift-cache'),
-    fileURLToPath(new URL('word-outlines.swift', import.meta.url)), fontPath, shapedPath,
+    fileURLToPath(new URL('word-outlines.swift', import.meta.url)), fontPath, shapedPath, guideName,
   ], { encoding: 'utf8' });
   const original = await readFile(artworkUrl, 'utf8');
-  const updated = replaceWordGuides(original, generated);
+  const updated = replaceGuides(original, guideName, generated);
   if (original === updated) {
-    console.log(`${words.length} committed word guides match the generated artwork.`);
+    console.log(`${entries.length} committed ${label} guides match the generated artwork.`);
   } else if (options.check) {
-    throw new Error('Word guides differ. Run npm run generate:word-guides and review the diff.');
+    throw new Error(`${label} guides differ. Regenerate them and review the diff.`);
   } else {
     await writeFile(artworkUrl, updated);
-    console.log(`Generated ${words.length} word guides.`);
+    console.log(`Generated ${entries.length} ${label} guides.`);
   }
 } finally {
   await rm(folder, { recursive: true, force: true });

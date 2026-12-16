@@ -363,6 +363,8 @@ Target Devanagari, Japanese Kana, Korean Hangul, Greek, cyrillic and Arabic init
 
 Consider that other systems of writing may need different things eg vowel marks, upper & lower cases,  conjuncts, final forms, positional forms, small character forms, syllable composition.
 
+The icon displayed in the app should also represent the alphabet
+
 Fundamentals are the same
 
 * single characters

@@ -1,4 +1,4 @@
-import { ALPHABET_GUIDES, VIRAMA_GUIDES, WORD_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type TextArtwork, type VectorArtwork } from './characterGuideArtwork';
+import { ALPHABET_GUIDES, CONJUNCT_GUIDES, MATRA_GUIDES, VIRAMA_GUIDES, WORD_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type VectorArtwork } from './characterGuideArtwork';
 
 export type CharacterTemplate = {
   id: string;
@@ -126,48 +126,26 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtw
 export const ALPHABET_CHARACTERS = CHARACTER_GROUPS.flatMap(({ characters }) => characters);
 export const FLASHCARD_CHARACTERS = ALPHABET_CHARACTERS;
 
-const compactTextArtwork = (text: string): TextArtwork => ({
-  kind: 'text',
-  text,
-  widthScale: 0.56,
-  heightScale: 0.55,
-});
-
-function withTextArtwork(
-  groups: CharacterGroupData[],
-  createArtwork: (text: string) => TextArtwork,
-): CharacterGroup[] {
-  return groups.map(({ title, characters }) => ({
-    title,
-    characters: characters.map((template) => ({
-      ...template,
-      artwork: createArtwork(template.letter),
-    })),
-  }));
-}
-
-type CharacterGroupData = { title: string; characters: Omit<CharacterTemplate, 'artwork'>[] };
-
-const MATRA_GROUPS = withTextArtwork([
+const MATRA_GROUPS: CharacterGroup[] = [
   {
     title: 'Mātrā (क + vowel sign)',
     characters: [
-      { id: 'matras:kā', letter: 'का', transliteration: 'kā' },
-      { id: 'matras:ki', letter: 'कि', transliteration: 'ki' },
-      { id: 'matras:kī', letter: 'की', transliteration: 'kī' },
-      { id: 'matras:ku', letter: 'कु', transliteration: 'ku' },
-      { id: 'matras:kū', letter: 'कू', transliteration: 'kū' },
-      { id: 'matras:kṛ', letter: 'कृ', transliteration: 'kṛ' },
-      { id: 'matras:kṝ', letter: 'कॄ', transliteration: 'kṝ' },
-      { id: 'matras:kḷ', letter: 'कॢ', transliteration: 'kḷ' },
-      { id: 'matras:kḹ', letter: 'कॣ', transliteration: 'kḹ' },
-      { id: 'matras:ke', letter: 'के', transliteration: 'ke' },
-      { id: 'matras:kai', letter: 'कै', transliteration: 'kai' },
-      { id: 'matras:ko', letter: 'को', transliteration: 'ko' },
-      { id: 'matras:kau', letter: 'कौ', transliteration: 'kau' },
+      { id: 'matras:kā', letter: 'का', transliteration: 'kā', artwork: vectorArtwork(MATRA_GUIDES['का']) },
+      { id: 'matras:ki', letter: 'कि', transliteration: 'ki', artwork: vectorArtwork(MATRA_GUIDES['कि']) },
+      { id: 'matras:kī', letter: 'की', transliteration: 'kī', artwork: vectorArtwork(MATRA_GUIDES['की']) },
+      { id: 'matras:ku', letter: 'कु', transliteration: 'ku', artwork: vectorArtwork(MATRA_GUIDES['कु']) },
+      { id: 'matras:kū', letter: 'कू', transliteration: 'kū', artwork: vectorArtwork(MATRA_GUIDES['कू']) },
+      { id: 'matras:kṛ', letter: 'कृ', transliteration: 'kṛ', artwork: vectorArtwork(MATRA_GUIDES['कृ']) },
+      { id: 'matras:kṝ', letter: 'कॄ', transliteration: 'kṝ', artwork: vectorArtwork(MATRA_GUIDES['कॄ']) },
+      { id: 'matras:kḷ', letter: 'कॢ', transliteration: 'kḷ', artwork: vectorArtwork(MATRA_GUIDES['कॢ']) },
+      { id: 'matras:kḹ', letter: 'कॣ', transliteration: 'kḹ', artwork: vectorArtwork(MATRA_GUIDES['कॣ']) },
+      { id: 'matras:ke', letter: 'के', transliteration: 'ke', artwork: vectorArtwork(MATRA_GUIDES['के']) },
+      { id: 'matras:kai', letter: 'कै', transliteration: 'kai', artwork: vectorArtwork(MATRA_GUIDES['कै']) },
+      { id: 'matras:ko', letter: 'को', transliteration: 'ko', artwork: vectorArtwork(MATRA_GUIDES['को']) },
+      { id: 'matras:kau', letter: 'कौ', transliteration: 'kau', artwork: vectorArtwork(MATRA_GUIDES['कौ']) },
     ],
   },
-], compactTextArtwork);
+];
 const VIRAMA_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork }>[] = [
   {
     title: 'Consonants with Virāma (no vowel)',
@@ -209,83 +187,83 @@ const VIRAMA_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork
     ],
   },
 ];
-const SAMYUKTAKSHARA_GROUPS = withTextArtwork([
+const SAMYUKTAKSHARA_GROUPS: CharacterGroup[] = [
   {
     title: 'Important and common conjuncts',
     characters: [
-      { id: 'samyuktakshara:kṣa', letter: 'क्ष', transliteration: 'kṣa', components: 'क् + ष' },
-      { id: 'samyuktakshara:tra', letter: 'त्र', transliteration: 'tra', components: 'त् + र' },
-      { id: 'samyuktakshara:jña', letter: 'ज्ञ', transliteration: 'jña', components: 'ज् + ञ' },
-      { id: 'samyuktakshara:śra', letter: 'श्र', transliteration: 'śra', components: 'श् + र' },
-      { id: 'samyuktakshara:kta', letter: 'क्त', transliteration: 'kta', components: 'क् + त' },
-      { id: 'samyuktakshara:tta', letter: 'त्त', transliteration: 'tta', components: 'त् + त' },
-      { id: 'samyuktakshara:ddha', letter: 'द्ध', transliteration: 'ddha', components: 'द् + ध' },
-      { id: 'samyuktakshara:dya', letter: 'द्य', transliteration: 'dya', components: 'द् + य' },
-      { id: 'samyuktakshara:dva', letter: 'द्व', transliteration: 'dva', components: 'द् + व' },
-      { id: 'samyuktakshara:tva', letter: 'त्व', transliteration: 'tva', components: 'त् + व' },
+      { id: 'samyuktakshara:kṣa', letter: 'क्ष', transliteration: 'kṣa', components: 'क् + ष', artwork: vectorArtwork(CONJUNCT_GUIDES['क्ष']) },
+      { id: 'samyuktakshara:tra', letter: 'त्र', transliteration: 'tra', components: 'त् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['त्र']) },
+      { id: 'samyuktakshara:jña', letter: 'ज्ञ', transliteration: 'jña', components: 'ज् + ञ', artwork: vectorArtwork(CONJUNCT_GUIDES['ज्ञ']) },
+      { id: 'samyuktakshara:śra', letter: 'श्र', transliteration: 'śra', components: 'श् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['श्र']) },
+      { id: 'samyuktakshara:kta', letter: 'क्त', transliteration: 'kta', components: 'क् + त', artwork: vectorArtwork(CONJUNCT_GUIDES['क्त']) },
+      { id: 'samyuktakshara:tta', letter: 'त्त', transliteration: 'tta', components: 'त् + त', artwork: vectorArtwork(CONJUNCT_GUIDES['त्त']) },
+      { id: 'samyuktakshara:ddha', letter: 'द्ध', transliteration: 'ddha', components: 'द् + ध', artwork: vectorArtwork(CONJUNCT_GUIDES['द्ध']) },
+      { id: 'samyuktakshara:dya', letter: 'द्य', transliteration: 'dya', components: 'द् + य', artwork: vectorArtwork(CONJUNCT_GUIDES['द्य']) },
+      { id: 'samyuktakshara:dva', letter: 'द्व', transliteration: 'dva', components: 'द् + व', artwork: vectorArtwork(CONJUNCT_GUIDES['द्व']) },
+      { id: 'samyuktakshara:tva', letter: 'त्व', transliteration: 'tva', components: 'त् + व', artwork: vectorArtwork(CONJUNCT_GUIDES['त्व']) },
     ],
   },
   {
     title: 'Conjuncts involving र (ra)',
     characters: [
-      { id: 'samyuktakshara:kra', letter: 'क्र', transliteration: 'kra', components: 'क् + र' },
-      { id: 'samyuktakshara:gra', letter: 'ग्र', transliteration: 'gra', components: 'ग् + र' },
-      { id: 'samyuktakshara:pra', letter: 'प्र', transliteration: 'pra', components: 'प् + र' },
-      { id: 'samyuktakshara:bra', letter: 'ब्र', transliteration: 'bra', components: 'ब् + र' },
-      { id: 'samyuktakshara:dra', letter: 'द्र', transliteration: 'dra', components: 'द् + र' },
-      { id: 'samyuktakshara:bhra', letter: 'भ्र', transliteration: 'bhra', components: 'भ् + र' },
-      { id: 'samyuktakshara:phra', letter: 'फ्र', transliteration: 'phra', components: 'फ् + र' },
-      { id: 'samyuktakshara:vra', letter: 'व्र', transliteration: 'vra', components: 'व् + र' },
-      { id: 'samyuktakshara:rka', letter: 'र्क', transliteration: 'rka', components: 'र् + क' },
-      { id: 'samyuktakshara:rma', letter: 'र्म', transliteration: 'rma', components: 'र् + म' },
+      { id: 'samyuktakshara:kra', letter: 'क्र', transliteration: 'kra', components: 'क् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['क्र']) },
+      { id: 'samyuktakshara:gra', letter: 'ग्र', transliteration: 'gra', components: 'ग् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['ग्र']) },
+      { id: 'samyuktakshara:pra', letter: 'प्र', transliteration: 'pra', components: 'प् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['प्र']) },
+      { id: 'samyuktakshara:bra', letter: 'ब्र', transliteration: 'bra', components: 'ब् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['ब्र']) },
+      { id: 'samyuktakshara:dra', letter: 'द्र', transliteration: 'dra', components: 'द् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['द्र']) },
+      { id: 'samyuktakshara:bhra', letter: 'भ्र', transliteration: 'bhra', components: 'भ् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['भ्र']) },
+      { id: 'samyuktakshara:phra', letter: 'फ्र', transliteration: 'phra', components: 'फ् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['फ्र']) },
+      { id: 'samyuktakshara:vra', letter: 'व्र', transliteration: 'vra', components: 'व् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['व्र']) },
+      { id: 'samyuktakshara:rka', letter: 'र्क', transliteration: 'rka', components: 'र् + क', artwork: vectorArtwork(CONJUNCT_GUIDES['र्क']) },
+      { id: 'samyuktakshara:rma', letter: 'र्म', transliteration: 'rma', components: 'र् + म', artwork: vectorArtwork(CONJUNCT_GUIDES['र्म']) },
     ],
   },
   {
     title: 'Nasal consonant combinations',
     characters: [
-      { id: 'samyuktakshara:nta', letter: 'न्त', transliteration: 'nta', components: 'न् + त' },
-      { id: 'samyuktakshara:nda', letter: 'न्द', transliteration: 'nda', components: 'न् + द' },
-      { id: 'samyuktakshara:ndha', letter: 'न्ध', transliteration: 'ndha', components: 'न् + ध' },
-      { id: 'samyuktakshara:nna', letter: 'न्न', transliteration: 'nna', components: 'न् + न' },
-      { id: 'samyuktakshara:mpa', letter: 'म्प', transliteration: 'mpa', components: 'म् + प' },
-      { id: 'samyuktakshara:mba', letter: 'म्ब', transliteration: 'mba', components: 'म् + ब' },
-      { id: 'samyuktakshara:mbha', letter: 'म्भ', transliteration: 'mbha', components: 'म् + भ' },
-      { id: 'samyuktakshara:ṅka', letter: 'ङ्क', transliteration: 'ṅka', components: 'ङ् + क' },
-      { id: 'samyuktakshara:ṅga', letter: 'ङ्ग', transliteration: 'ṅga', components: 'ङ् + ग' },
-      { id: 'samyuktakshara:ñca', letter: 'ञ्च', transliteration: 'ñca', components: 'ञ् + च' },
+      { id: 'samyuktakshara:nta', letter: 'न्त', transliteration: 'nta', components: 'न् + त', artwork: vectorArtwork(CONJUNCT_GUIDES['न्त']) },
+      { id: 'samyuktakshara:nda', letter: 'न्द', transliteration: 'nda', components: 'न् + द', artwork: vectorArtwork(CONJUNCT_GUIDES['न्द']) },
+      { id: 'samyuktakshara:ndha', letter: 'न्ध', transliteration: 'ndha', components: 'न् + ध', artwork: vectorArtwork(CONJUNCT_GUIDES['न्ध']) },
+      { id: 'samyuktakshara:nna', letter: 'न्न', transliteration: 'nna', components: 'न् + न', artwork: vectorArtwork(CONJUNCT_GUIDES['न्न']) },
+      { id: 'samyuktakshara:mpa', letter: 'म्प', transliteration: 'mpa', components: 'म् + प', artwork: vectorArtwork(CONJUNCT_GUIDES['म्प']) },
+      { id: 'samyuktakshara:mba', letter: 'म्ब', transliteration: 'mba', components: 'म् + ब', artwork: vectorArtwork(CONJUNCT_GUIDES['म्ब']) },
+      { id: 'samyuktakshara:mbha', letter: 'म्भ', transliteration: 'mbha', components: 'म् + भ', artwork: vectorArtwork(CONJUNCT_GUIDES['म्भ']) },
+      { id: 'samyuktakshara:ṅka', letter: 'ङ्क', transliteration: 'ṅka', components: 'ङ् + क', artwork: vectorArtwork(CONJUNCT_GUIDES['ङ्क']) },
+      { id: 'samyuktakshara:ṅga', letter: 'ङ्ग', transliteration: 'ṅga', components: 'ङ् + ग', artwork: vectorArtwork(CONJUNCT_GUIDES['ङ्ग']) },
+      { id: 'samyuktakshara:ñca', letter: 'ञ्च', transliteration: 'ñca', components: 'ञ् + च', artwork: vectorArtwork(CONJUNCT_GUIDES['ञ्च']) },
     ],
   },
   {
     title: 'Conjuncts involving स, श and ष',
     characters: [
-      { id: 'samyuktakshara:sta', letter: 'स्त', transliteration: 'sta', components: 'स् + त' },
-      { id: 'samyuktakshara:stha', letter: 'स्थ', transliteration: 'stha', components: 'स् + थ' },
-      { id: 'samyuktakshara:sna', letter: 'स्न', transliteration: 'sna', components: 'स् + न' },
-      { id: 'samyuktakshara:sma', letter: 'स्म', transliteration: 'sma', components: 'स् + म' },
-      { id: 'samyuktakshara:sva', letter: 'स्व', transliteration: 'sva', components: 'स् + व' },
-      { id: 'samyuktakshara:ska', letter: 'स्क', transliteration: 'ska', components: 'स् + क' },
-      { id: 'samyuktakshara:śca', letter: 'श्च', transliteration: 'śca', components: 'श् + च' },
-      { id: 'samyuktakshara:śna', letter: 'श्न', transliteration: 'śna', components: 'श् + न' },
-      { id: 'samyuktakshara:ṣṭa', letter: 'ष्ट', transliteration: 'ṣṭa', components: 'ष् + ट' },
-      { id: 'samyuktakshara:ṣṭha', letter: 'ष्ठ', transliteration: 'ṣṭha', components: 'ष् + ठ' },
+      { id: 'samyuktakshara:sta', letter: 'स्त', transliteration: 'sta', components: 'स् + त', artwork: vectorArtwork(CONJUNCT_GUIDES['स्त']) },
+      { id: 'samyuktakshara:stha', letter: 'स्थ', transliteration: 'stha', components: 'स् + थ', artwork: vectorArtwork(CONJUNCT_GUIDES['स्थ']) },
+      { id: 'samyuktakshara:sna', letter: 'स्न', transliteration: 'sna', components: 'स् + न', artwork: vectorArtwork(CONJUNCT_GUIDES['स्न']) },
+      { id: 'samyuktakshara:sma', letter: 'स्म', transliteration: 'sma', components: 'स् + म', artwork: vectorArtwork(CONJUNCT_GUIDES['स्म']) },
+      { id: 'samyuktakshara:sva', letter: 'स्व', transliteration: 'sva', components: 'स् + व', artwork: vectorArtwork(CONJUNCT_GUIDES['स्व']) },
+      { id: 'samyuktakshara:ska', letter: 'स्क', transliteration: 'ska', components: 'स् + क', artwork: vectorArtwork(CONJUNCT_GUIDES['स्क']) },
+      { id: 'samyuktakshara:śca', letter: 'श्च', transliteration: 'śca', components: 'श् + च', artwork: vectorArtwork(CONJUNCT_GUIDES['श्च']) },
+      { id: 'samyuktakshara:śna', letter: 'श्न', transliteration: 'śna', components: 'श् + न', artwork: vectorArtwork(CONJUNCT_GUIDES['श्न']) },
+      { id: 'samyuktakshara:ṣṭa', letter: 'ष्ट', transliteration: 'ṣṭa', components: 'ष् + ट', artwork: vectorArtwork(CONJUNCT_GUIDES['ष्ट']) },
+      { id: 'samyuktakshara:ṣṭha', letter: 'ष्ठ', transliteration: 'ṣṭha', components: 'ष् + ठ', artwork: vectorArtwork(CONJUNCT_GUIDES['ष्ठ']) },
     ],
   },
   {
     title: 'Other useful conjuncts',
     characters: [
-      { id: 'samyuktakshara:cca', letter: 'च्च', transliteration: 'cca', components: 'च् + च' },
-      { id: 'samyuktakshara:ccha', letter: 'च्छ', transliteration: 'ccha', components: 'च् + छ' },
-      { id: 'samyuktakshara:jja', letter: 'ज्ज', transliteration: 'jja', components: 'ज् + ज' },
-      { id: 'samyuktakshara:tna', letter: 'त्न', transliteration: 'tna', components: 'त् + न' },
-      { id: 'samyuktakshara:tma', letter: 'त्म', transliteration: 'tma', components: 'त् + म' },
-      { id: 'samyuktakshara:tya', letter: 'त्य', transliteration: 'tya', components: 'त् + य' },
-      { id: 'samyuktakshara:nya', letter: 'न्य', transliteration: 'nya', components: 'न् + य' },
-      { id: 'samyuktakshara:pya', letter: 'प्य', transliteration: 'pya', components: 'प् + य' },
-      { id: 'samyuktakshara:lla', letter: 'ल्ल', transliteration: 'lla', components: 'ल् + ल' },
-      { id: 'samyuktakshara:stra', letter: 'स्त्र', transliteration: 'stra', components: 'स् + त् + र' },
+      { id: 'samyuktakshara:cca', letter: 'च्च', transliteration: 'cca', components: 'च् + च', artwork: vectorArtwork(CONJUNCT_GUIDES['च्च']) },
+      { id: 'samyuktakshara:ccha', letter: 'च्छ', transliteration: 'ccha', components: 'च् + छ', artwork: vectorArtwork(CONJUNCT_GUIDES['च्छ']) },
+      { id: 'samyuktakshara:jja', letter: 'ज्ज', transliteration: 'jja', components: 'ज् + ज', artwork: vectorArtwork(CONJUNCT_GUIDES['ज्ज']) },
+      { id: 'samyuktakshara:tna', letter: 'त्न', transliteration: 'tna', components: 'त् + न', artwork: vectorArtwork(CONJUNCT_GUIDES['त्न']) },
+      { id: 'samyuktakshara:tma', letter: 'त्म', transliteration: 'tma', components: 'त् + म', artwork: vectorArtwork(CONJUNCT_GUIDES['त्म']) },
+      { id: 'samyuktakshara:tya', letter: 'त्य', transliteration: 'tya', components: 'त् + य', artwork: vectorArtwork(CONJUNCT_GUIDES['त्य']) },
+      { id: 'samyuktakshara:nya', letter: 'न्य', transliteration: 'nya', components: 'न् + य', artwork: vectorArtwork(CONJUNCT_GUIDES['न्य']) },
+      { id: 'samyuktakshara:pya', letter: 'प्य', transliteration: 'pya', components: 'प् + य', artwork: vectorArtwork(CONJUNCT_GUIDES['प्य']) },
+      { id: 'samyuktakshara:lla', letter: 'ल्ल', transliteration: 'lla', components: 'ल् + ल', artwork: vectorArtwork(CONJUNCT_GUIDES['ल्ल']) },
+      { id: 'samyuktakshara:stra', letter: 'स्त्र', transliteration: 'stra', components: 'स् + त् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['स्त्र']) },
     ],
   },
-], compactTextArtwork);
+];
 const WORD_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork }>[] = [
   {
     title: 'Words 1–5',

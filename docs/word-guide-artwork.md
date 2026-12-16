@@ -18,3 +18,17 @@ npm test
 ```
 
 The check command compares the generated artwork byte for byte. The native Practice tests select each Word guide through the picker and check the outline and viewBox bounds in portrait and landscape. For offline generation or verification, pass `--font /path/to/NotoSansDevanagari.ttf` after `--`. The supplied font must match the same checksum.
+
+The same generator shapes the complete consonant and vowel sign for each Mātrā entry in `MATRA_GROUPS`. Pass `--matras` to regenerate or verify the `MATRA_GUIDES` block.
+
+```sh
+npm run generate:word-guides -- --matras
+npm run generate:word-guides -- --matras --check
+```
+
+Pass `--conjuncts` to shape the full Saṃyuktākṣara forms from `SAMYUKTAKSHARA_GROUPS` and update or verify `CONJUNCT_GUIDES`.
+
+```sh
+npm run generate:word-guides -- --conjuncts
+npm run generate:word-guides -- --conjuncts --check
+```

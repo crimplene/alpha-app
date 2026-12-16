@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { type GuideArtwork, type StrokeOrder } from './characterGuideArtwork';
@@ -6,7 +6,7 @@ import { getThemeInkColor, getThemeStyles } from './themeStyles';
 
 import { getCanvasFrame, getInkWidth, type CanvasSize } from './tracerGeometry';
 import { createTracerGestures, type TracerGestureAction } from './tracerGestures';
-import { useTracerInk } from './useTracerInk';
+import { useTracerInk, type PathSection } from './useTracerInk';
 
 export type TracerGuide = {
   artwork: GuideArtwork;
@@ -227,15 +227,10 @@ export function TracerCanvas({
             );
           }
           return (
-            <Path
-              key={mark.id}
-              d={mark.path}
-              stroke={color}
-              strokeWidth={width}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              fill="none"
-            />
+            <Fragment key={mark.id}>
+              <FinishedInk sections={mark.finished} color={color} width={width} />
+              <InkPath path={mark.active.path} color={color} width={width} />
+            </Fragment>
           );
         })}
       </Svg>
@@ -301,6 +296,18 @@ export function TracerCanvas({
 
   return renderLayout({ canvas, tools });
 }
+
+function InkPath({ path, color, width }: { path: string; color: string; width: number }) {
+  return <Path d={path} stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" fill="none" />;
+}
+
+const FinishedInk = memo(function FinishedInk({ sections, color, width }: {
+  sections: readonly PathSection[];
+  color: string;
+  width: number;
+}) {
+  return sections.map(({ path }, index) => <InkPath key={index} path={path} color={color} width={width} />);
+});
 
 const baseStyles = StyleSheet.create({
   landscapeCanvas: {

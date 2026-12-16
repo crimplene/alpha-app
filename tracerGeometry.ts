@@ -95,18 +95,19 @@ export function getInkWidth(width: number, viewport: CanvasSize): number {
   return width * scale;
 }
 
-export function eraseTouchedStrokes<Stroke extends { width: number; points: Point[] }>(
+export function eraseTouchedStrokes<Stroke extends { width: number }>(
   strokes: Stroke[],
   start: Point,
   end: Point,
   viewport: CanvasSize,
+  hasPoint: (stroke: Stroke, matches: (point: Point) => boolean) => boolean,
 ) {
   const dx = end.x - start.x;
   const dy = end.y - start.y;
   const lengthSquared = dx * dx + dy * dy;
   const remaining = strokes.filter((stroke) => {
     const radius = 12 + getInkWidth(stroke.width, viewport) / 2;
-    return !stroke.points.some(({ x, y }) => {
+    return !hasPoint(stroke, ({ x, y }) => {
       const progress = lengthSquared === 0
         ? 0
         : Math.max(0, Math.min(1, ((x - start.x) * dx + (y - start.y) * dy) / lengthSquared));

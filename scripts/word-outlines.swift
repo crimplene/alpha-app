@@ -14,7 +14,8 @@ struct Word: Decodable {
     let glyphs: [Glyph]
 }
 let words = try JSONDecoder().decode([Word].self, from: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[2])))
-print("export const WORD_GUIDES = {")
+let guideName = CommandLine.arguments.count > 3 ? CommandLine.arguments[3] : "WORD_GUIDES"
+print("export const \(guideName) = {")
 for entry in words {
     let word = entry.text
     let result = CGMutablePath()

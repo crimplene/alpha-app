@@ -17,18 +17,16 @@ type DrawingSettingsProps = {
   inkColor: string;
   penWidth: number;
   appTheme: AppTheme;
-  showStrokeOrder: boolean;
   preferencesError: string | null;
   appThemeError: string | null;
   onInkColorChange: (color: string) => void;
   onPenWidthChange: (width: number) => void;
   onAppThemeChange: (theme: AppTheme) => void;
-  onStrokeOrderChange?: (enabled: boolean) => void;
 };
 
 export function DrawingSettings({
-  isLandscape, placement, inkColor, penWidth, appTheme, showStrokeOrder, preferencesError,
-  appThemeError, onInkColorChange, onPenWidthChange, onAppThemeChange, onStrokeOrderChange,
+  isLandscape, placement, inkColor, penWidth, appTheme, preferencesError,
+  appThemeError, onInkColorChange, onPenWidthChange, onAppThemeChange,
 }: DrawingSettingsProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const isDarkMode = appTheme === 'dark';
@@ -200,17 +198,6 @@ export function DrawingSettings({
           </View>
         )}
       </View>
-      {onStrokeOrderChange && (
-        <View style={styles.drawingControlsHeader}>
-          <Text style={styles.drawingControlsTitle}>Stroke order</Text>
-          <Switch
-            accessibilityLabel="Stroke order"
-            accessibilityState={{ checked: showStrokeOrder }}
-            value={showStrokeOrder}
-            onValueChange={onStrokeOrderChange}
-          />
-        </View>
-      )}
       {preferencesError && (
         <Text accessibilityRole="alert" style={styles.preferencesError}>
           {preferencesError}
@@ -276,6 +263,25 @@ export function DrawingSettings({
         </View>
       </Modal>
     </>
+  );
+}
+
+export function StrokeOrderControl({ enabled, isDarkMode, onChange }: {
+  enabled: boolean;
+  isDarkMode: boolean;
+  onChange: (enabled: boolean) => void;
+}) {
+  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
+  return (
+    <View style={styles.drawingControlsHeader}>
+      <Text style={styles.drawingControlsTitle}>Stroke order</Text>
+      <Switch
+        accessibilityLabel="Stroke order"
+        accessibilityState={{ checked: enabled }}
+        value={enabled}
+        onValueChange={onChange}
+      />
+    </View>
   );
 }
 

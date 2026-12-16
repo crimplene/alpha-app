@@ -21,10 +21,11 @@ type WorkspaceLayoutProps = {
   isLandscape: boolean;
   hasWritingTools: boolean;
   controls: ReactNode;
+  strokeOrderControl?: ReactNode;
   children: ReactNode;
 };
 
-export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, children }: WorkspaceLayoutProps) {
+export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, strokeOrderControl, children }: WorkspaceLayoutProps) {
   const boundedPortraitControls = hasWritingTools && !isLandscape;
   const scrollControls = isLandscape || boundedPortraitControls;
 
@@ -42,9 +43,11 @@ export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, childr
           showsVerticalScrollIndicator={scrollControls}
         >
           {controls}
+          {isLandscape && strokeOrderControl}
         </ScrollView>
 
         <View testID="mode-workspace" style={styles.workspace}>
+          {!isLandscape && strokeOrderControl}
           {children}
         </View>
       </View>

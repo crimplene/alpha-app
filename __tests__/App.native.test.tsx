@@ -62,22 +62,29 @@ describe('drawing canvas', () => {
   });
 
   const wordGuides = getLessonGroups('words').flatMap(({ title, characters }, lesson) =>
-    characters.map((template) => ({ ...template, title, lesson })),
+    characters.map((template) => ({ ...template, title, lesson, source: 'Words' })),
+  );
+  const matraGuides = getActiveCharacterGroups('matras', 0).flatMap(({ title, characters }) =>
+    characters.map((template) => ({ ...template, title, lesson: 0, source: 'Mātrā' })),
+  );
+  const conjunctGuides = getLessonGroups('samyuktakshara').flatMap(({ title, characters }, lesson) =>
+    characters.map((template) => ({ ...template, title, lesson, source: 'Saṃyuktākṣara' })),
   );
 
-  it.each(wordGuides)('fits the full $letter guide in portrait and landscape', async ({
-    artwork, letter, transliteration, title, lesson,
+  it.each([...wordGuides, ...matraGuides, ...conjunctGuides])('fits and centres the full $source Character Template $letter in Guided Tracing', async ({
+    artwork, letter, transliteration, components, title, lesson, source,
   }) => {
     const { getByLabelText } = await render(<App />);
     const openPicker = () => fireEvent.press(getByLabelText('Choose Sanskrit character template'));
     await openPicker();
-    await fireEvent.press(getByLabelText('Words'));
+    await fireEvent.press(getByLabelText(source));
     await openPicker();
     if (lesson !== 0) {
       await fireEvent.press(getByLabelText(`Lesson ${lesson + 1}, ${title}`));
       await openPicker();
     }
-    await fireEvent.press(getByLabelText(`${transliteration}, ${letter}`));
+    const label = components ? `${transliteration}, ${letter}, components ${components}` : `${transliteration}, ${letter}`;
+    await fireEvent.press(getByLabelText(label));
     const canvas = getByLabelText('Drawing canvas');
 
     for (const size of [{ width: 280, height: 440 }, { width: 480, height: 220 }]) {
@@ -104,6 +111,8 @@ describe('drawing canvas', () => {
       expect(top).toBeGreaterThan(0);
       expect(left + svg.props.width).toBeLessThan(size.width);
       expect(top + svg.props.height).toBeLessThan(size.height);
+      expect(left + svg.props.width / 2).toBeCloseTo(size.width / 2);
+      expect(top + svg.props.height / 2).toBeCloseTo(size.height / 2);
     }
   });
 
@@ -380,6 +389,7 @@ describe('drawing canvas', () => {
 
   it.each([
     { guide: 'Mātrā' },
+    { guide: 'Saṃyuktākṣara' },
     { guide: 'Words' },
     { guide: 'no guide' },
   ])('keeps ink aligned through repeated rotations with $guide', async ({ guide }) => {
@@ -398,11 +408,9 @@ describe('drawing canvas', () => {
     };
 
     await resize(300, 500);
-    const guideScale = (shortSide: number) => {
-      if (guide === 'Words') return getByTestId('vector-template-guide').props.height;
-      if (guide === 'Mātrā') return StyleSheet.flatten(within(canvas).getByText('का').props.style).fontSize;
-      return shortSide;
-    };
+    const guideScale = (shortSide: number) => guide === 'no guide'
+      ? shortSide
+      : getByTestId('vector-template-guide').props.height;
     const portraitScale = guideScale(300);
     if (guide === 'no guide') {
       expect(canvas.props.accessibilityHint).toBe('Use one finger to draw or erase.');
@@ -482,6 +490,8 @@ describe('drawing canvas', () => {
     const app = await render(<App />);
     expect(app.queryByLabelText('Stroke order')).toBeNull();
     const canvas = await selectAuthoredTemplate(app);
+    expect(within(app.getByTestId('mode-workspace')).getByLabelText('Stroke order')).toBeTruthy();
+    expect(within(app.getByTestId('workspace-controls')).queryByLabelText('Stroke order')).toBeNull();
     expect(app.getAllByTestId('stroke-order-number').map((cue) => cue.children[0])).toEqual(['1', '2']);
     const [body, headline] = app.getAllByTestId('stroke-order-path');
     expect(body.props.d).toContain('M58 12 V37');
@@ -1101,7 +1111,6 @@ describe('appearance settings', () => {
         inkColor="#27312D"
         penWidth={4}
         appTheme="light"
-        showStrokeOrder={false}
         preferencesError={null}
         appThemeError={null}
         onInkColorChange={jest.fn()}

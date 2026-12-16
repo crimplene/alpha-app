@@ -8,13 +8,14 @@ type StrokeStyle = {
   width: number;
 };
 
+export type PathSection = { points: Point[]; path: string };
+
 type RenderMark = StrokeStyle & (
   | { type: 'dot'; point: Point }
-  | { type: 'path'; path: string }
+  | { type: 'path'; finished: readonly PathSection[]; active: PathSection }
 );
 
 type Stroke = RenderMark & {
-  points: Point[];
   source?: { frame: CanvasFrame; points: Point[] };
 };
 
@@ -22,11 +23,45 @@ type Mark = Extract<TracerGestureAction, { type: 'mark' }>;
 
 const EMPTY_STROKES: Stroke[] = [];
 const DRAW_POINT_SPACING = 3;
+const SECTION_POINTS = 64;
+const EMPTY_SECTIONS: readonly PathSection[] = [];
 
-function buildStroke({ id, color, width }: StrokeStyle, points: Point[]): Stroke {
-  if (points.length === 1) return { type: 'dot', id, color, width, points, point: points[0] };
-  const path = points.map(({ x, y }, index) => `${index === 0 ? 'M' : 'L'} ${x} ${y}`).join(' ');
-  return { type: 'path', id, color, width, points, path };
+function buildSection(points: Point[]): PathSection {
+  return {
+    points,
+    path: points.map(({ x, y }, index) => `${index === 0 ? 'M' : 'L'} ${x} ${y}`).join(' '),
+  };
+}
+
+function buildStroke({ id, color, width }: StrokeStyle, points: Point[], finished = EMPTY_SECTIONS): Stroke {
+  if (points.length === 1) return { type: 'dot', id, color, width, point: points[0] };
+
+  const completed: PathSection[] = [];
+  let start = 0;
+  while (points.length - start > SECTION_POINTS) {
+    completed.push(buildSection(points.slice(start, start + SECTION_POINTS)));
+    // The next section begins at this section's endpoint.
+    start += SECTION_POINTS - 1;
+  }
+  return {
+    type: 'path', id, color, width,
+    finished: completed.length ? [...finished, ...completed] : finished,
+    active: buildSection(points.slice(start)),
+  };
+}
+
+function strokePoints(stroke: Stroke): Point[] {
+  if (stroke.type === 'dot') return [stroke.point];
+  if (!stroke.finished.length) return stroke.active.points;
+  return [
+    ...stroke.finished.flatMap(({ points }) => points.slice(0, -1)),
+    ...stroke.active.points,
+  ];
+}
+
+function strokeHasPoint(stroke: Stroke, matches: (point: Point) => boolean) {
+  if (stroke.type === 'dot') return matches(stroke.point);
+  return stroke.finished.some(({ points }) => points.some(matches)) || stroke.active.points.some(matches);
 }
 
 function interpolatePoints(start: Point, end: Point): Point[] {
@@ -74,12 +109,14 @@ export function useTracerInk(attemptId: number) {
 
     const active = current[current.length - 1];
     if (!active || (from.x === to.x && from.y === to.y)) return;
-    const points = [...active.points, ...interpolatePoints(from, to)];
-    publish([...current.slice(0, -1), buildStroke(active, points)]);
+    const tail = active.type === 'path' ? active.active.points : [active.point];
+    const points = [...tail, ...interpolatePoints(from, to)];
+    const finished = active.type === 'path' ? active.finished : EMPTY_SECTIONS;
+    publish([...current.slice(0, -1), buildStroke(active, points, finished)]);
   }
 
   function erase(from: Point, to: Point, viewport: CanvasSize) {
-    const remaining = eraseTouchedStrokes(latestStrokes.current, from, to, viewport);
+    const remaining = eraseTouchedStrokes(latestStrokes.current, from, to, viewport, strokeHasPoint);
     publish(remaining);
     return remaining.length === 0;
   }
@@ -96,7 +133,7 @@ export function useTracerInk(attemptId: number) {
 
     publish(current.map((stroke) => {
       // Project from the drawn geometry so a fitted stroke returns to its original position.
-      const source = stroke.source ?? { frame: from, points: stroke.points };
+      const source = stroke.source ?? { frame: from, points: strokePoints(stroke) };
       const points = reprojectStroke(source.points, source.frame, to);
       return { ...buildStroke(stroke, points), source };
     }));

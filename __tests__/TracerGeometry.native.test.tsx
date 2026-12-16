@@ -15,15 +15,15 @@ it('keeps practice templates within the canvas height on iPad layouts', () => {
     { width: 1100, height: 480 },
   ];
   const guides = [
-    getCharacterTemplate('matras:kḹ')!,
+    getCharacterTemplate('samyuktakshara:kṣa')!,
     getCharacterTemplate('samyuktakshara:stra')!,
   ];
 
   for (const canvasSize of canvasSizes) {
     for (const { artwork } of guides) {
-      const { fontSize } = getCanvasFrame(canvasSize, artwork);
-      expect(fontSize).toBeGreaterThan(0);
-      expect(fontSize * 1.2).toBeLessThanOrEqual(canvasSize.height * 0.75);
+      const { vectorBounds } = getCanvasFrame(canvasSize, artwork);
+      expect(vectorBounds?.height).toBeGreaterThan(0);
+      expect(vectorBounds?.height).toBeLessThanOrEqual(canvasSize.height * 0.75);
     }
   }
 });

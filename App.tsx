@@ -14,7 +14,7 @@ import { CharacterPicker } from './CharacterPicker';
 import { type TracerTool } from './TracerCanvas';
 import { useWritingAttempt, type WritingMode } from './useWritingAttempt';
 import { getThemeStyles } from './themeStyles';
-import { DrawingSettings } from './DrawingSettings';
+import { DrawingSettings, StrokeOrderControl } from './DrawingSettings';
 import { useFlashcardSession } from './useFlashcardSession';
 import { WorkspaceContext } from './src/WorkspaceContext';
 import { getWorkspaceLayout, WorkspaceLayout } from './src/WorkspaceLayout';
@@ -63,6 +63,9 @@ export default function App({ mode, onModeChange, children }: AppProps) {
         <WorkspaceLayout
           isLandscape={isLandscape}
           hasWritingTools={!isFlashcardMode}
+          strokeOrderControl={strokeOrder && (
+            <StrokeOrderControl enabled={showStrokeOrder} isDarkMode={isDarkMode} onChange={updateStrokeOrder} />
+          )}
           controls={
             <>
               <View style={[styles.header, isLandscape && styles.landscapeHeader]}>
@@ -148,13 +151,11 @@ export default function App({ mode, onModeChange, children }: AppProps) {
                   inkColor={inkColor}
                   penWidth={penWidth}
                   appTheme={appTheme}
-                  showStrokeOrder={showStrokeOrder}
                   preferencesError={preferencesError}
                   appThemeError={appThemeError}
                   onInkColorChange={updateInkColor}
                   onPenWidthChange={updatePenWidth}
                   onAppThemeChange={updateAppTheme}
-                  onStrokeOrderChange={strokeOrder ? updateStrokeOrder : undefined}
                 />
               )}
             </>
