@@ -350,6 +350,8 @@ think about a mark sequence guide - the order that the character should be trace
 2026-12-15
 Can you add an optional animation to the stroke guide? Think about how this would be implemented
 
+---
+[Devanagari strokd order guide](https://sanskritguru.srihayavadhana.com/blog/writing-devanagari-by-hand/)
 ----
 Review the User experience.
 Consider usability, effectiveness & accessibility. 

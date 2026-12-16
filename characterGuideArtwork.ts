@@ -81,6 +81,34 @@ export const STARTER_VOWEL_STROKE_ORDERS = {
   ],
 } satisfies Record<string, StrokeOrder>;
 
+// These six outlines use proportionally scaled copies of the same क.
+const KA_BODY_AND_HEADLINE = [
+  {
+    path: 'M35 22 Q9.7 17 9.7 37 Q9.7 52 26 52 Q39 52 46.6 41',
+    arrow: 'M40 43 L46.6 41 L44 47',
+    label: { x: 25, y: 12.5 },
+  },
+  {
+    path: 'M46.6 37 Q54 29 64 29 Q76.5 29 76.5 43 Q76.5 53 68 62',
+    arrow: 'M69 56 L68 62 L74 60',
+    label: { x: 68, y: 18 },
+  },
+  { path: 'M46.6 4 V68', arrow: 'M43 62 L46.6 68 L50 62', label: { x: 57, y: 14 } },
+  { path: 'M3 4 H84', arrow: 'M79 1.7 L84 4 L79 6.3', label: { x: 7, y: 13 } },
+] satisfies StrokeOrder;
+
+function subscriptMatraStrokeOrder(headlineWidth: number, sign: StrokeOrder): StrokeOrder {
+  const factor = headlineWidth / 87.305;
+  const scale = (value: number) => Number((value * factor).toFixed(3));
+  const scalePath = (path: string) => path.replace(/\d+(?:\.\d+)?/g, (value) => String(scale(Number(value))));
+  const [left, right, stem, headline] = KA_BODY_AND_HEADLINE.map(({ path, arrow, label }) => ({
+    path: scalePath(path),
+    arrow: scalePath(arrow),
+    label: { x: Math.max(5.5, scale(label.x)), y: scale(label.y) },
+  }));
+  return [left, right, stem, ...sign, headline];
+}
+
 // Consonant body, vowel sign, then the shared headline, fitted to each outline.
 export const MATRA_STROKE_ORDERS = {
   'का': [
@@ -138,6 +166,68 @@ export const MATRA_STROKE_ORDERS = {
     { path: 'M100 33 V97', arrow: 'M96.5 91 L100 97 L103.5 91', label: { x: 109, y: 45 } },
     { path: 'M3 34.6 H112', arrow: 'M106 31 L112 34.6 L106 38', label: { x: 6, y: 44 } },
   ],
+  'कु': subscriptMatraStrokeOrder(87.892, [
+    {
+      path: 'M34 78 Q40 72.5 47 72.5 Q59 72.5 59 83.8 Q59 96 43 96 Q27 96 14 79',
+      arrow: 'M15 85 L14 79 L20 81',
+      label: { x: 24, y: 67 },
+    },
+  ]),
+  'कू': subscriptMatraStrokeOrder(87.305, [
+    {
+      path: 'M51 92 Q46 95 41 95 Q28 95 28 84 Q28 72 43 72 Q60 72 71 96',
+      arrow: 'M66 92 L71 96 L71 90',
+      label: { x: 58, y: 85 },
+    },
+  ]),
+  'कृ': subscriptMatraStrokeOrder(87.892, [
+    {
+      path: 'M51 71 Q35.7 72 35.7 84 Q35.7 96 49.5 96 Q56 96 62 92',
+      arrow: 'M56 92 L62 92 L59 97',
+      label: { x: 61, y: 72 },
+    },
+  ]),
+  'कॄ': subscriptMatraStrokeOrder(77.089, [
+    {
+      path: 'M45 62.5 Q31.3 63 31.3 72 Q31.3 80.7 43 80.7 Q48 80.7 55 77',
+      arrow: 'M49 77 L55 77 L52 82',
+      label: { x: 22, y: 63 },
+    },
+    {
+      path: 'M38.5 82 Q33.7 84 33.7 88 Q33.7 96.4 45 96.4 Q51 96.4 57 93',
+      arrow: 'M51 93 L57 93 L54 98',
+      label: { x: 22, y: 85 },
+    },
+  ]),
+  'कॢ': subscriptMatraStrokeOrder(78.873, [
+    {
+      path: 'M37.5 69 Q34 64.8 28 64.8 Q17.8 64.8 17.8 75 Q17.8 84 30.7 90.4',
+      arrow: 'M25 90 L30.7 90.4 L28 85.4',
+      label: { x: 10, y: 64 },
+    },
+    {
+      path: 'M37.5 78 Q39 64.8 49.3 64.8 Q59 64.8 59 74.5 Q59 78.5 56.5 82 Q48 84 48 89.7 Q48 97 56.8 97 Q61 97 65.5 94.5',
+      arrow: 'M60 94.5 L65.5 94.5 L63 98',
+      label: { x: 41, y: 88 },
+    },
+  ]),
+  'कॣ': subscriptMatraStrokeOrder(77.165, [
+    {
+      path: 'M37 67.5 Q33.5 63.4 27.5 63.4 Q17.4 63.4 17.4 73.2 Q17.4 82 30 88.4',
+      arrow: 'M24.4 88 L30 88.4 L27.2 83.2',
+      label: { x: 9, y: 63 },
+    },
+    {
+      path: 'M36.4 76 Q38 63.4 47.6 63.4 Q57 63.4 57 72.6 L57 74.8 Q47.6 75.5 47.6 80.6 Q47.6 86 55.8 86 Q60 86 64.8 83.8',
+      arrow: 'M59 83.5 L64.8 83.8 L62 88',
+      label: { x: 43, y: 84 },
+    },
+    {
+      path: 'M53 87.2 Q48.2 88 48.2 91.6 Q48.2 97 56.4 97 Q61 97 65.5 94.8',
+      arrow: 'M60 94.7 L65.5 94.8 L63 98.4',
+      label: { x: 38, y: 94 },
+    },
+  ]),
 } satisfies Record<string, StrokeOrder>;
 
 export const ALPHABET_GUIDES = {
