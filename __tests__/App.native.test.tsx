@@ -395,11 +395,12 @@ describe('drawing canvas', () => {
     { guide: 'Words' },
     { guide: 'no guide' },
   ])('keeps ink aligned through repeated rotations with $guide', async ({ guide }) => {
-    const { getByLabelText, getByRole, getByTestId, queryByTestId } = await render(<App />);
+    const { getByLabelText, getByRole, getByTestId, queryByLabelText, queryByTestId } = await render(<App />);
     if (guide !== 'no guide') {
       await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
       await fireEvent.press(getByLabelText(guide));
-      if (guide === 'Mātrā') await fireEvent(getByLabelText('Stroke order'), 'valueChange', false);
+      const strokeOrder = queryByLabelText('Stroke order');
+      if (strokeOrder) await fireEvent(strokeOrder, 'valueChange', false);
     }
 
     const canvas = getByLabelText('Drawing canvas');
@@ -494,17 +495,22 @@ describe('drawing canvas', () => {
     ['p', 'प्', 4], ['ph', 'फ्', 5], ['b', 'ब्', 5], ['bh', 'भ्', 5], ['m', 'म्', 5],
     ['y', 'य्', 4], ['r', 'र्', 3], ['l', 'ल्', 5], ['v', 'व्', 4],
     ['ś', 'श्', 4], ['ṣ', 'ष्', 5], ['s', 'स्', 5], ['h', 'ह्', 4], ['ḷ', 'ळ्', 4],
+    ['kṣa', 'क्ष', 3, 'Saṃyuktākṣara'], ['tra', 'त्र', 4, 'Saṃyuktākṣara'],
+    ['jña', 'ज्ञ', 3, 'Saṃyuktākṣara'], ['śra', 'श्र', 4, 'Saṃyuktākṣara'],
+    ['kta', 'क्त', 6, 'Saṃyuktākṣara'], ['tta', 'त्त', 4, 'Saṃyuktākṣara'],
+    ['ddha', 'द्ध', 4, 'Saṃyuktākṣara'], ['dya', 'द्य', 4, 'Saṃyuktākṣara'],
+    ['dva', 'द्व', 3, 'Saṃyuktākṣara'], ['tva', 'त्व', 4, 'Saṃyuktākṣara'],
   ] as const)(
     'renders and toggles each stroke-order cue for Guided Tracing %s (%s)',
-    async (transliteration, letter, count) => {
+    async (...[transliteration, letter, count, setLabel]) => {
       const app = await render(<App />);
       await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
-      const characterSet = letter.endsWith('्') ? 'Virāma' : transliteration.startsWith('k') ? 'Mātrā' : undefined;
+      const characterSet = setLabel ?? (letter.endsWith('्') ? 'Virāma' : transliteration.startsWith('k') ? 'Mātrā' : undefined);
       if (characterSet) {
         await fireEvent.press(app.getByLabelText(characterSet));
         await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
       }
-      await fireEvent.press(app.getByLabelText(`${transliteration}, ${letter}`));
+      await fireEvent.press(app.getByLabelText(`${transliteration}, ${letter}`, { exact: !setLabel }));
       const canvas = app.getByLabelText('Drawing canvas');
       for (const layout of [{ width: 280, height: 440 }, { width: 480, height: 220 }]) {
         await fireEvent(canvas, 'layout', { nativeEvent: { layout } });
@@ -529,7 +535,20 @@ describe('drawing canvas', () => {
         }
         const paths = content.getAllByTestId('stroke-order-path');
         expect(paths).toHaveLength(count);
-        expect(content.getAllByTestId('stroke-order-arrow')).toHaveLength(count);
+        const arrows = content.getAllByTestId('stroke-order-arrow');
+        expect(arrows).toHaveLength(count);
+        for (const [index, { props: { d } }] of paths.entries()) {
+          const [, x, y] = d.match(/^M(-?[\d.]+)[ ,]+(-?[\d.]+)/) ?? [];
+          const { cx, cy } = markers[index].props;
+          const distanceToStart = Math.hypot(cx - Number(x), cy - Number(y));
+          expect(distanceToStart).toBeLessThanOrEqual(22);
+          const competingArrow = letter === 'थ्' && index === 2 ? arrows[2]
+            : letter === 'कॣ' && index === 5 ? arrows[4] : undefined;
+          if (competingArrow) {
+            const [, , tipX, tipY] = competingArrow.props.d.match(/-?[\d.]+/g).map(Number);
+            expect(distanceToStart).toBeLessThan(Math.hypot(cx - tipX, cy - tipY));
+          }
+        }
         if (characterSet === 'Virāma') {
           const mark = paths[count - 1].props.d;
           const [, startY] = mark.match(/^M[\d.]+ ([\d.]+)/) ?? [];

@@ -1,4 +1,4 @@
-import { ALPHABET_GUIDES, CONJUNCT_GUIDES, MATRA_GUIDES, MATRA_STROKE_ORDERS, STARTER_VOWEL_STROKE_ORDERS, VIRAMA_GUIDES, VIRAMA_STROKE_ORDERS, WORD_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type VectorArtwork } from './characterGuideArtwork';
+import { ALPHABET_GUIDES, CONJUNCT_GUIDES, CONJUNCT_STROKE_ORDERS, MATRA_GUIDES, MATRA_STROKE_ORDERS, STARTER_VOWEL_STROKE_ORDERS, VIRAMA_GUIDES, VIRAMA_STROKE_ORDERS, WORD_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type VectorArtwork } from './characterGuideArtwork';
 
 export type CharacterTemplate = {
   id: string;
@@ -191,16 +191,16 @@ const SAMYUKTAKSHARA_GROUPS: CharacterGroup[] = [
   {
     title: 'Important and common conjuncts',
     characters: [
-      { id: 'samyuktakshara:kṣa', letter: 'क्ष', transliteration: 'kṣa', components: 'क् + ष', artwork: vectorArtwork(CONJUNCT_GUIDES['क्ष']) },
-      { id: 'samyuktakshara:tra', letter: 'त्र', transliteration: 'tra', components: 'त् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['त्र']) },
-      { id: 'samyuktakshara:jña', letter: 'ज्ञ', transliteration: 'jña', components: 'ज् + ञ', artwork: vectorArtwork(CONJUNCT_GUIDES['ज्ञ']) },
-      { id: 'samyuktakshara:śra', letter: 'श्र', transliteration: 'śra', components: 'श् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['श्र']) },
-      { id: 'samyuktakshara:kta', letter: 'क्त', transliteration: 'kta', components: 'क् + त', artwork: vectorArtwork(CONJUNCT_GUIDES['क्त']) },
-      { id: 'samyuktakshara:tta', letter: 'त्त', transliteration: 'tta', components: 'त् + त', artwork: vectorArtwork(CONJUNCT_GUIDES['त्त']) },
-      { id: 'samyuktakshara:ddha', letter: 'द्ध', transliteration: 'ddha', components: 'द् + ध', artwork: vectorArtwork(CONJUNCT_GUIDES['द्ध']) },
-      { id: 'samyuktakshara:dya', letter: 'द्य', transliteration: 'dya', components: 'द् + य', artwork: vectorArtwork(CONJUNCT_GUIDES['द्य']) },
-      { id: 'samyuktakshara:dva', letter: 'द्व', transliteration: 'dva', components: 'द् + व', artwork: vectorArtwork(CONJUNCT_GUIDES['द्व']) },
-      { id: 'samyuktakshara:tva', letter: 'त्व', transliteration: 'tva', components: 'त् + व', artwork: vectorArtwork(CONJUNCT_GUIDES['त्व']) },
+      { id: 'samyuktakshara:kṣa', letter: 'क्ष', transliteration: 'kṣa', components: 'क् + ष', artwork: vectorArtwork(CONJUNCT_GUIDES['क्ष']), strokeOrder: CONJUNCT_STROKE_ORDERS['क्ष'] },
+      { id: 'samyuktakshara:tra', letter: 'त्र', transliteration: 'tra', components: 'त् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['त्र']), strokeOrder: CONJUNCT_STROKE_ORDERS['त्र'] },
+      { id: 'samyuktakshara:jña', letter: 'ज्ञ', transliteration: 'jña', components: 'ज् + ञ', artwork: vectorArtwork(CONJUNCT_GUIDES['ज्ञ']), strokeOrder: CONJUNCT_STROKE_ORDERS['ज्ञ'] },
+      { id: 'samyuktakshara:śra', letter: 'श्र', transliteration: 'śra', components: 'श् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['श्र']), strokeOrder: CONJUNCT_STROKE_ORDERS['श्र'] },
+      { id: 'samyuktakshara:kta', letter: 'क्त', transliteration: 'kta', components: 'क् + त', artwork: vectorArtwork(CONJUNCT_GUIDES['क्त']), strokeOrder: CONJUNCT_STROKE_ORDERS['क्त'] },
+      { id: 'samyuktakshara:tta', letter: 'त्त', transliteration: 'tta', components: 'त् + त', artwork: vectorArtwork(CONJUNCT_GUIDES['त्त']), strokeOrder: CONJUNCT_STROKE_ORDERS['त्त'] },
+      { id: 'samyuktakshara:ddha', letter: 'द्ध', transliteration: 'ddha', components: 'द् + ध', artwork: vectorArtwork(CONJUNCT_GUIDES['द्ध']), strokeOrder: CONJUNCT_STROKE_ORDERS['द्ध'] },
+      { id: 'samyuktakshara:dya', letter: 'द्य', transliteration: 'dya', components: 'द् + य', artwork: vectorArtwork(CONJUNCT_GUIDES['द्य']), strokeOrder: CONJUNCT_STROKE_ORDERS['द्य'] },
+      { id: 'samyuktakshara:dva', letter: 'द्व', transliteration: 'dva', components: 'द् + व', artwork: vectorArtwork(CONJUNCT_GUIDES['द्व']), strokeOrder: CONJUNCT_STROKE_ORDERS['द्व'] },
+      { id: 'samyuktakshara:tva', letter: 'त्व', transliteration: 'tva', components: 'त् + व', artwork: vectorArtwork(CONJUNCT_GUIDES['त्व']), strokeOrder: CONJUNCT_STROKE_ORDERS['त्व'] },
     ],
   },
   {

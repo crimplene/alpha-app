@@ -91,7 +91,7 @@ const KA_BODY_AND_HEADLINE = [
   {
     path: 'M46.6 37 Q54 29 64 29 Q76.5 29 76.5 43 Q76.5 53 68 62',
     arrow: 'M69 56 L68 62 L74 60',
-    label: { x: 76, y: 22 },
+    label: { x: 60, y: 45 },
   },
   { path: 'M46.6 4 V68', arrow: 'M43 62 L46.6 68 L50 62', label: { x: 57, y: 14 } },
   { path: 'M3 4 H84', arrow: 'M79 1.7 L84 4 L79 6.3', label: { x: 7, y: 13 } },
@@ -119,7 +119,7 @@ const SUPERSCRIPT_MATRA_KA_BODY = [
   {
     path: 'M46.6 67.6 Q54 59.6 64 59.6 Q76.5 59.6 76.5 73.6 Q76.5 83.6 68 92.6',
     arrow: 'M69 86.6 L68 92.6 L74 90.6',
-    label: { x: 74, y: 49 },
+    label: { x: 60, y: 75 },
   },
   {
     path: 'M46.6 34.6 V98.6',
@@ -157,7 +157,7 @@ export const MATRA_STROKE_ORDERS = {
     {
       path: 'M67 54 Q79 41 92 41 Q110 41 110 61 Q110 75 98 89',
       arrow: 'M100 82 L98 89 L105 86',
-      label: { x: 97, y: 26 },
+      label: { x: 83, y: 59 },
     },
     { path: 'M67 8 V96', arrow: 'M63 90 L67 96 L71 90', label: { x: 77, y: 20 } },
     { path: 'M144 8 V96', arrow: 'M140 90 L144 96 L148 90', label: { x: 155, y: 20 } },
@@ -172,7 +172,7 @@ export const MATRA_STROKE_ORDERS = {
     {
       path: 'M75.4 67 Q83 59.5 93 59.5 Q105.3 59.5 105.3 73 Q105.3 83 96.5 92',
       arrow: 'M98 86 L96.5 92 L103 90',
-      label: { x: 98, y: 50 },
+      label: { x: 89, y: 75 },
     },
     { path: 'M75.4 35 V97', arrow: 'M72 91 L75.4 97 L79 91', label: { x: 83, y: 43 } },
     {
@@ -192,7 +192,7 @@ export const MATRA_STROKE_ORDERS = {
     {
       path: 'M46.6 67 Q54 59.5 64 59.5 Q76.5 59.5 76.5 73 Q76.5 83 68 92',
       arrow: 'M69 86 L68 92 L74 90',
-      label: { x: 69, y: 50 },
+      label: { x: 60, y: 75 },
     },
     { path: 'M46.6 35 V97', arrow: 'M43 91 L46.6 97 L50 91', label: { x: 54, y: 43 } },
     {
@@ -228,7 +228,7 @@ export const MATRA_STROKE_ORDERS = {
     {
       path: 'M45 62.5 Q31.3 63 31.3 72 Q31.3 80.7 43 80.7 Q48 80.7 55 77',
       arrow: 'M49 77 L55 77 L52 82',
-      label: { x: 22, y: 63 },
+      label: { x: 26, y: 63 },
     },
     {
       path: 'M38.5 82 Q33.7 84 33.7 88 Q33.7 96.4 45 96.4 Q51 96.4 57 93',
@@ -240,7 +240,7 @@ export const MATRA_STROKE_ORDERS = {
     {
       path: 'M37.5 69 Q34 64.8 28 64.8 Q17.8 64.8 17.8 75 Q17.8 84 30.7 90.4',
       arrow: 'M25 90 L30.7 90.4 L28 85.4',
-      label: { x: 10, y: 64 },
+      label: { x: 19, y: 62 },
     },
     {
       path: 'M37.5 78 Q39 64.8 49.3 64.8 Q59 64.8 59 74.5 Q59 78.5 56.5 82 Q48 84 48 89.7 Q48 97 56.8 97 Q61 97 65.5 94.5',
@@ -252,17 +252,17 @@ export const MATRA_STROKE_ORDERS = {
     {
       path: 'M37 67.5 Q33.5 63.4 27.5 63.4 Q17.4 63.4 17.4 73.2 Q17.4 82 30 88.4',
       arrow: 'M24.4 88 L30 88.4 L27.2 83.2',
-      label: { x: 9, y: 63 },
+      label: { x: 21, y: 60 },
     },
     {
       path: 'M36.4 76 Q38 63.4 47.6 63.4 Q57 63.4 57 72.6 L57 74.8 Q47.6 75.5 47.6 80.6 Q47.6 86 55.8 86 Q60 86 64.8 83.8',
       arrow: 'M59 83.5 L64.8 83.8 L62 88',
-      label: { x: 43, y: 84 },
+      label: { x: 27, y: 77 },
     },
     {
       path: 'M53 87.2 Q48.2 88 48.2 91.6 Q48.2 97 56.4 97 Q61 97 65.5 94.8',
       arrow: 'M60 94.7 L65.5 94.8 L63 98.4',
-      label: { x: 26, y: 94 },
+      label: { x: 49, y: 91 },
     },
   ]),
   'के': [
@@ -553,7 +553,7 @@ export const VIRAMA_STROKE_ORDERS = {
     {
       path: 'M47.9 38 Q55 30.2 65 30.2 Q77.3 30.2 77.3 44 Q77.3 53 69 62',
       arrow: 'M70 56 L69 62 L75 60',
-      label: { x: 74, y: 21 },
+      label: { x: 61, y: 46 },
     },
     viramaStemStroke(47.9),
     viramaHeadlineStroke(85),
@@ -734,10 +734,10 @@ export const VIRAMA_STROKE_ORDERS = {
     {
       path: 'M15.8 24.7 Q6.4 21.2 6.4 14.8 Q6.4 5.5 17.1 5.5 Q29.6 5.5 29.6 18.8 Q29.6 32.5 7.2 38 Q12.8 53.7 29.5 53.7 Q42 53.7 51 44',
       arrow: 'M44.8 46 L51 44 L49.2 50.2',
-      label: { x: 36, y: 24 },
+      label: { x: 21, y: 38 },
     },
-    { ...viramaStemStroke(51), label: { x: 61, y: 30 } },
-    { ...viramaHeadlineStroke(63.5, 40.5), label: { x: 73, y: 11 } },
+    { ...viramaStemStroke(51), label: { x: 60, y: 17 } },
+    { ...viramaHeadlineStroke(63.5, 40.5), label: { x: 36, y: 12 } },
     viramaMarkStroke(47.5),
   ],
   'द्': [
@@ -753,15 +753,15 @@ export const VIRAMA_STROKE_ORDERS = {
     {
       path: 'M24.5 21.8 Q28.1 18 28.1 14.1 Q28.1 5.5 18.2 5.5 Q6.2 5.5 6.2 17.1 Q6.2 26 17.4 31.5',
       arrow: 'M11 31.6 L17.4 31.5 L14.1 25.9',
-      label: { x: 34, y: 16 },
+      label: { x: 32, y: 17 },
     },
     {
       path: 'M30.5 32 Q11.6 30 11.6 43.4 Q11.6 55.7 28.6 55.7 Q42 55.7 49.3 46.8',
       arrow: 'M43.1 48.6 L49.3 46.8 L47.4 53',
       label: { x: 31, y: 43 },
     },
-    { ...viramaStemStroke(49.3), label: { x: 59, y: 28 } },
-    { ...viramaHeadlineStroke(62, 40), label: { x: 70, y: 12 } },
+    { ...viramaStemStroke(49.3), label: { x: 61, y: 17 } },
+    { ...viramaHeadlineStroke(62, 40), label: { x: 45, y: 8 } },
     viramaMarkStroke(46),
   ],
   'न्': [
@@ -793,7 +793,7 @@ export const VIRAMA_STROKE_ORDERS = {
     {
       path: 'M48.1 38.5 Q55.7 30.3 65 30.3 Q77.6 30.3 77.6 44.1 Q77.6 53.7 69.4 62.8',
       arrow: 'M70.5 56.3 L69.4 62.8 L75.4 60.5',
-      label: { x: 72, y: 20 },
+      label: { x: 61, y: 46 },
     },
     viramaStemStroke(48.1),
     viramaHeadlineStroke(85),
@@ -825,8 +825,8 @@ export const VIRAMA_STROKE_ORDERS = {
       arrow: 'M53.5 36.5 L59.3 39.6 L53.5 42.7',
       label: { x: 41, y: 29 },
     },
-    { ...viramaStemStroke(59.3), label: { x: 69, y: 28 } },
-    { ...viramaHeadlineStroke(72, 43), label: { x: 79, y: 12 } },
+    { ...viramaStemStroke(59.3), label: { x: 69, y: 17 } },
+    { ...viramaHeadlineStroke(72, 43), label: { x: 45, y: 12 } },
     viramaMarkStroke(55.5),
   ],
   'म्': [
@@ -906,12 +906,12 @@ export const VIRAMA_STROKE_ORDERS = {
     {
       path: 'M15.1 7 V31.8 Q15.1 49.6 31.1 49.6 Q43 49.6 51.2 41.1',
       arrow: 'M45 43 L51.2 41.1 L49.3 47.3',
-      label: { x: 25, y: 35 },
+      label: { x: 25, y: 26 },
     },
     {
       path: 'M20.3 9.2 L46.1 42.1',
       arrow: 'M40 39.6 L46.1 42.1 L45.1 35.6',
-      label: { x: 32, y: 13.5 },
+      label: { x: 34, y: 12 },
     },
     viramaStemStroke(51.3),
     viramaHeadlineStroke(64),
@@ -1110,6 +1110,133 @@ export const VIRAMA_GUIDES = {
 } satisfies Readonly<Record<string, VectorGuide>>;
 
 // Words are shaped as complete strings so vowel marks and conjuncts stay attached.
+// The conjuncts have their own proportions and joined strokes.
+export const CONJUNCT_STROKE_ORDERS = {
+  'क्ष': [
+    {
+      path: 'M74.7 35 Q58 45 37 40 Q11 32 11 18 Q11 4.7 27 4.7 Q43 4.7 43 18 Q43 27 27 36 Q6 47 6 60 Q6 78.5 28.5 78.5 Q47.4 78.5 47.4 70 Q47.4 64.5 41 64.5 Q34.5 64.5 38 74 Q43 87 49 96',
+      arrow: 'M43 93 L49 96 L48.8 89.2',
+      label: { x: 84, y: 38 },
+    },
+    { path: 'M74.7 8 V85', arrow: 'M71 79 L74.7 85 L78.4 79', label: { x: 85, y: 18 } },
+    { path: 'M60 6.5 H91', arrow: 'M85 3 L91 6.5 L85 10', label: { x: 61, y: 17 } },
+  ],
+  'त्र': [
+    {
+      path: 'M8 38.8 Q20 32.8 29 32.8 Q45 32.8 60.5 57',
+      arrow: 'M54.6 54.6 L60.5 57 L59.2 50.5',
+      label: { x: 17, y: 26 },
+    },
+    { path: 'M61 57 L13.3 82.7', arrow: 'M17.4 77 L13.3 82.7 L20.5 82.7', label: { x: 51, y: 62 } },
+    { path: 'M67.9 7 V96.5', arrow: 'M64 90 L67.9 96.5 L71.8 90', label: { x: 79, y: 18 } },
+    { path: 'M3 5.8 H87.5', arrow: 'M81 2 L87.5 5.8 L81 9.6', label: { x: 7, y: 14 } },
+  ],
+  'ज्ञ': [
+    {
+      path: 'M73.4 31.2 H16 Q46.2 38 46.2 57 Q46.2 74.5 24 74.5 Q10.8 74.5 10.8 68 Q10.8 62.6 17.6 69 Q27 84 41.5 95.7',
+      arrow: 'M34.8 93.7 L41.5 95.7 L39.8 89',
+      label: { x: 62, y: 42 },
+    },
+    { path: 'M73.4 6 V86', arrow: 'M69.7 80 L73.4 86 L77.1 80', label: { x: 85, y: 17 } },
+    { path: 'M3 5.2 H90.5', arrow: 'M84 1.9 L90.5 5.2 L84 8.5', label: { x: 8, y: 15 } },
+  ],
+  'श्र': [
+    {
+      path: 'M85.5 56 Q55 54 34 42 Q19 32 19 21 Q19 5.4 38 5.4 Q56.3 5.4 56.3 21 Q56.3 34 36 44 Q22 52 4 60',
+      arrow: 'M8 54 L4 60 L11 60.8',
+      label: { x: 73, y: 41 },
+    },
+    { path: 'M79 58 L27.1 89.3', arrow: 'M30.8 83.1 L27.1 89.3 L34.4 88.7', label: { x: 73, y: 72 } },
+    { path: 'M87.1 8 V96.5', arrow: 'M83.2 90 L87.1 96.5 L91 90', label: { x: 100, y: 21 } },
+    { path: 'M73.5 7.3 H106.5', arrow: 'M100 3.8 L106.5 7.3 L100 10.8', label: { x: 75, y: 18 } },
+  ],
+  'क्त': [
+    {
+      path: 'M51 32 Q14 24 14 52.3 Q14 73.5 36.7 73.5 Q55 73.5 65.6 58.2',
+      arrow: 'M59.2 60.5 L65.6 58.2 L63.8 64.8',
+      label: { x: 48, y: 20 },
+    },
+    { path: 'M65.6 6 V94', arrow: 'M61.8 88 L65.6 94 L69.4 88', label: { x: 77, y: 18 } },
+    { path: 'M69 54.2 Q80 44.8 98 45.5', arrow: 'M92 42 L98 45.5 L92 49', label: { x: 82, y: 62 } },
+    {
+      path: 'M153.2 40.7 H124 Q97.5 40.7 97.5 60.7 Q97.5 75.5 118.2 95.6',
+      arrow: 'M111.4 93.2 L118.2 95.6 L116.7 88.4',
+      label: { x: 139, y: 29 },
+    },
+    { path: 'M153.2 6 V94', arrow: 'M149.4 88 L153.2 94 L157 88', label: { x: 166, y: 17 } },
+    { path: 'M3 5.7 H172', arrow: 'M165 2 L172 5.7 L165 9.4', label: { x: 8, y: 16 } },
+  ],
+  'त्त': [
+    { path: 'M8.5 40.7 H56', arrow: 'M49.5 37 L56 40.7 L49.5 44.4', label: { x: 10, y: 52 } },
+    {
+      path: 'M88.2 40.7 H59 Q32.5 40.7 32.5 60.7 Q32.5 75.5 53.2 95.6',
+      arrow: 'M46.4 93.2 L53.2 95.6 L51.7 88.4',
+      label: { x: 76, y: 29 },
+    },
+    { path: 'M88.2 6 V94', arrow: 'M84.4 88 L88.2 94 L92 88', label: { x: 100, y: 17 } },
+    { path: 'M3 5.7 H107', arrow: 'M100 2 L107 5.7 L100 9.4', label: { x: 8, y: 16 } },
+  ],
+  'द्ध': [
+    {
+      path: 'M84.4 6 V25.9 H73 Q46.2 25.9 46.2 45 Q46.2 65.1 71.5 65.1 Q90 65.1 90 56.5 Q90 51 84.2 51 Q77.7 51 81.8 62 Q86 79 94.8 97',
+      arrow: 'M88.5 93.1 L94.8 97 L94.7 89.5',
+      label: { x: 72, y: 14 },
+    },
+    {
+      path: 'M31.3 58.3 Q36 44 22 44 Q9.7 44 9.7 56.4 Q9.7 72.6 31.9 71.4',
+      arrow: 'M25.8 67.9 L31.9 71.4 L26 75.1',
+      label: { x: 21, y: 57 },
+    },
+    {
+      path: 'M44 69.6 Q26.3 70 27.3 83.2 Q28 95.4 46.4 95 Q65 94 80.5 70.9',
+      arrow: 'M74.1 74 L80.5 70.9 L79.8 78',
+      label: { x: 49, y: 80 },
+    },
+    { path: 'M3 4.6 H99.5', arrow: 'M93 1.6 L99.5 4.6 L93 7.6', label: { x: 8, y: 15 } },
+  ],
+  'द्य': [
+    {
+      path: 'M48.2 6 V30.4 H31.9 Q13.1 30.4 13.1 43 Q13.1 51.7 22.2 59',
+      arrow: 'M15.5 57 L22.2 59 L20.6 52.2',
+      label: { x: 57, y: 17 },
+    },
+    {
+      path: 'M51 57.5 H41.5 Q17.9 57.5 17.9 74.5 Q17.9 91 41 91 Q63.5 91 78.7 76.3',
+      arrow: 'M71.8 78.1 L78.7 76.3 L76.8 83.2',
+      label: { x: 42, y: 46 },
+    },
+    { path: 'M78.7 6 V96.4', arrow: 'M74.8 90 L78.7 96.4 L82.6 90', label: { x: 91, y: 18 } },
+    { path: 'M3 5.7 H98', arrow: 'M91.5 2 L98 5.7 L91.5 9.4', label: { x: 8, y: 16 } },
+  ],
+  'द्व': [
+    {
+      path: 'M56.5 6 V25.9 H45 Q18.2 25.9 18.2 45 Q18.2 65.2 43.4 65.2 Q62.1 65.2 62.1 56.6 Q62.1 51 56.2 51 Q49.6 51 53.8 62 Q58.2 79 66.8 97',
+      arrow: 'M60.5 93 L66.8 97 L66.7 89.5',
+      label: { x: 45, y: 14 },
+    },
+    {
+      path: 'M24.5 60 Q10.8 64 10.8 76.4 Q10.8 92 27.9 92 Q47 92 53 72.1',
+      arrow: 'M47.8 77 L53 72.1 L54 79.1',
+      label: { x: 34, y: 73 },
+    },
+    { path: 'M3 4.7 H71.5', arrow: 'M65 1.7 L71.5 4.7 L65 7.7', label: { x: 8, y: 15 } },
+  ],
+  'त्व': [
+    {
+      path: 'M58 40.7 H40 Q13.6 40.7 13.6 60.7 Q13.6 75.7 34.6 95.5',
+      arrow: 'M27.8 93.2 L34.6 95.5 L33 88.5',
+      label: { x: 45, y: 29 },
+    },
+    {
+      path: 'M94.5 32 Q88 30.6 81.6 30.6 Q55.3 30.6 55.3 52.5 Q55.3 74 79.5 74 Q98.2 74 108.6 60.5',
+      arrow: 'M102 62.7 L108.6 60.5 L106.7 67.3',
+      label: { x: 87, y: 19 },
+    },
+    { path: 'M108.6 6 V94', arrow: 'M104.8 88 L108.6 94 L112.4 88', label: { x: 120, y: 17 } },
+    { path: 'M3 5.7 H127.5', arrow: 'M121 2 L127.5 5.7 L121 9.4', label: { x: 8, y: 16 } },
+  ],
+} satisfies Record<string, StrokeOrder>;
+
 export const CONJUNCT_GUIDES = {
   "क्ष": {
     aspectRatio: 0.94854,
