@@ -1,17 +1,17 @@
 // Runtime validation coverage for drawing, templates, and orientation behavior.
 import { act, fireEvent, render, waitFor, within } from '@testing-library/react-native';
-import { Dimensions, StyleSheet } from 'react-native';
+import { AppState, Dimensions, StyleSheet, type AppStateStatus } from 'react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import App from '../test-support/TestApp';
 import { getCanvasFrame, getInkWidth } from '../tracerGeometry';
-import { getFlashcardOptions, getNextFlashcardCharacter, getNextReviewCharacter } from '../characterQuestions';
+import { getFlashcardOptions, getNextFlashcardCharacter } from '../characterQuestions';
+import { getFlashcardReview } from '../flashcardReview';
 import { getNextQuizCharacter } from '../WritingQuiz';
 import { loadDrawingPreferences } from '../drawingPreferences';
 import {
-  getDueFlashcardCharacters,
   INCORRECT_RETRY_DELAY_MS,
   loadFlashcardStats,
   recordFlashcardAttempt,
@@ -1029,13 +1029,7 @@ describe('flashcards', () => {
   });
 
   it('selects only due attempted characters, prioritizing the oldest due card', () => {
-    const now = new Date('2026-01-10T00:00:00.000Z');
-    const characters = [
-      { letter: 'अ' },
-      { letter: 'आ' },
-      { letter: 'इ' },
-      { letter: 'ई' },
-    ];
+    const now = Date.parse('2026-01-10T00:00:00.000Z');
     const stats = {
       अ: { attempts: 1, successes: 0 },
       आ: {
@@ -1058,10 +1052,11 @@ describe('flashcards', () => {
       },
     };
 
-    expect(getDueFlashcardCharacters(characters, stats, now).map(({ letter }) => letter))
-      .toEqual(['अ', 'ई', 'आ']);
-    expect(getNextReviewCharacter(stats, undefined, now)?.letter).toBe('अ');
-    expect(getNextReviewCharacter(stats, 'अ', now)?.letter).toBe('ई');
+    const review = getFlashcardReview(stats, now, 'अ');
+    expect(review.count).toBe(3);
+    expect(review.first?.letter).toBe('अ');
+    expect(review.next?.letter).toBe('ई');
+    expect(review.nextDueAt).toBe(Date.parse('2026-01-12T00:00:00.000Z'));
   });
 
   it('renders the catalog outline for the śa Flashcard', async () => {
@@ -1109,6 +1104,47 @@ describe('flashcards', () => {
     ).toBe(true);
   });
 
+  it.each(['deadline', 'foreground'] as const)('refreshes due Flashcards on %s while a Mixed practice question is unanswered', async (trigger) => {
+    const now = new Date('2026-01-10T12:00:00Z');
+    jest.useFakeTimers({ now });
+    let onAppStateChange: ((state: AppStateStatus) => void) | undefined;
+    const subscribe = jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, listener) => {
+      onAppStateChange = listener as (state: AppStateStatus) => void;
+      return { remove: () => { onAppStateChange = undefined; } };
+    });
+    try {
+      const dueAt = new Date(now.getTime() + 60_000);
+      await saveFlashcardStats({ श: { attempts: 1, successes: 0, dueAt: dueAt.toISOString() } });
+      const app = await render(<App />);
+      await fireEvent.press(app.getByLabelText('Flashcards mode'));
+      const question = await app.findByLabelText(/^Flashcard character /);
+      const review = () => app.getByLabelText('Review due cards');
+      expect(review().props.accessibilityState.disabled).toBe(true);
+      expect(app.getByText('Review due (0)')).toBeTruthy();
+
+      await act(async () => {
+        if (trigger === 'deadline') {
+          await jest.advanceTimersByTimeAsync(60_000);
+        } else {
+          onAppStateChange?.('background');
+          jest.setSystemTime(dueAt);
+          onAppStateChange?.('active');
+        }
+      });
+
+      expect(app.getByLabelText(question.props.accessibilityLabel)).toBeTruthy();
+      expect(review().props.accessibilityState.disabled).toBe(false);
+      expect(app.getByText('Review due (1)')).toBeTruthy();
+      await fireEvent.press(review());
+      expect(app.getByLabelText('Flashcard character श')).toBeTruthy();
+      expect(review().props.accessibilityState.selected).toBe(true);
+      await app.unmount();
+    } finally {
+      subscribe.mockRestore();
+      jest.useRealTimers();
+    }
+  });
+
   it('honours Continue mixed practice if a card becomes due while feedback is visible', async () => {
     jest.useFakeTimers({ now: new Date('2026-01-10T12:00:00Z') });
     try {
@@ -1126,7 +1162,10 @@ describe('flashcards', () => {
       expect(getByLabelText('Flashcard character अ')).toBeTruthy();
       await fireEvent.press(getByLabelText('Flashcard option a'));
 
-      jest.setSystemTime(nextDueTime);
+      await act(async () => {
+        await jest.advanceTimersByTimeAsync(nextDueTime.getTime() - Date.now());
+      });
+      expect(getByLabelText('Continue mixed practice')).toBeTruthy();
       await fireEvent.press(getByLabelText('Continue mixed practice'));
 
       expect(getByLabelText('Mixed practice').props.accessibilityState.selected).toBe(true);

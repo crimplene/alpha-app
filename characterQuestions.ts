@@ -1,5 +1,4 @@
 import { FLASHCARD_CHARACTERS, type CharacterTemplate } from './characterCatalog';
-import { getDueFlashcardCharacters, type FlashcardStats } from './flashcardStats';
 
 export const chooseDifferentCharacter = <Character extends CharacterTemplate>(
   characters: readonly Character[],
@@ -12,19 +11,6 @@ export const chooseDifferentCharacter = <Character extends CharacterTemplate>(
 
 export const getNextFlashcardCharacter = (currentId?: string, random = Math.random) =>
   chooseDifferentCharacter(FLASHCARD_CHARACTERS, currentId, random);
-
-export const getNextReviewCharacter = (
-  stats: FlashcardStats,
-  currentLetter?: string,
-  now: Date = new Date(),
-): CharacterTemplate | null => {
-  const dueCharacters = getDueFlashcardCharacters(FLASHCARD_CHARACTERS, stats, now);
-  const candidates =
-    dueCharacters.length > 1 && currentLetter
-      ? dueCharacters.filter(({ letter }) => letter !== currentLetter)
-      : dueCharacters;
-  return candidates[0] ?? null;
-};
 
 export const getFlashcardOptions = (
   target: CharacterTemplate,

@@ -1,13 +1,16 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { FLASHCARD_CHARACTERS, type CharacterTemplate } from './characterCatalog';
-import { getFlashcardOptions, getNextFlashcardCharacter, getNextReviewCharacter } from './characterQuestions';
+import { AppState } from 'react-native';
+import { type CharacterTemplate } from './characterCatalog';
+import { getFlashcardReview } from './flashcardReview';
+import { getFlashcardOptions, getNextFlashcardCharacter } from './characterQuestions';
 import {
-  getDueFlashcardCharacters,
   loadFlashcardStats,
   recordFlashcardAttempt,
   saveFlashcardStats,
   type FlashcardStats,
 } from './flashcardStats';
+
+const MAX_TIMER_DELAY_MS = 2 ** 31 - 1;
 
 type PracticeMode = 'review' | 'mixed';
 
@@ -56,14 +59,14 @@ export function useFlashcardSession(active: boolean) {
 
   const start = useEffectEvent(() => {
     if (!stats) return;
-    const now = new Date();
-    const due = getNextReviewCharacter(stats, undefined, now);
+    const now = Date.now();
+    const due = getFlashcardReview(stats, now).first;
     setSession({
       question: newQuestion(due ?? getNextFlashcardCharacter()),
       score: { successes: 0, failures: 0 },
       mode: due ? 'review' : 'mixed',
       reviewComplete: false,
-      reviewAsOf: now.getTime(),
+      reviewAsOf: now,
     });
   });
 
@@ -74,29 +77,51 @@ export function useFlashcardSession(active: boolean) {
   }, [canStart]);
 
   const reviewAsOf = session?.reviewAsOf;
-  const dueCards = useMemo(
+  const question = session?.question;
+  const currentLetter = question?.character.letter;
+  const answered = question?.answer != null;
+  const review = useMemo(
     () => stats && reviewAsOf !== undefined
-      ? getDueFlashcardCharacters(FLASHCARD_CHARACTERS, stats, new Date(reviewAsOf))
-      : [],
-    [stats, reviewAsOf],
+      ? getFlashcardReview(stats, reviewAsOf, currentLetter)
+      : null,
+    [stats, reviewAsOf, currentLetter],
   );
 
-  const question = session?.question;
-  const answered = question?.answer != null;
-  const nextReviewCard = session?.mode === 'review'
-    ? (dueCards.find(({ letter }) => letter !== question?.character.letter) ?? dueCards[0])
-    : undefined;
-  // Use the same review decision for the displayed action and for advancing.
+  const refreshReview = active && session !== null && !answered;
+  const nextDueAt = review?.nextDueAt;
+  useEffect(() => {
+    if (!refreshReview) return;
+
+    const refresh = () => {
+      const now = Date.now();
+      setSession((current) => current && !current.question.answer && current.reviewAsOf !== now
+        ? { ...current, reviewAsOf: now }
+        : current);
+    };
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') refresh();
+    });
+    const timer = nextDueAt == null ? undefined : setTimeout(
+      refresh,
+      Math.min(MAX_TIMER_DELAY_MS, Math.max(1, nextDueAt - Date.now())),
+    );
+    return () => {
+      subscription?.remove();
+      if (timer !== undefined) clearTimeout(timer);
+    };
+  }, [refreshReview, nextDueAt, reviewAsOf]);
+
+  const nextReviewCard = session?.mode === 'review' ? review?.next : undefined;
+  // The review snapshot stays fixed during answer feedback.
   const continueMixed = session?.mode === 'review' && !nextReviewCard;
-  const canReview = stats !== null && dueCards.length > 0 && !answered;
+  const canReview = review?.first !== undefined && !answered;
   const canAnswer = stats !== null && !answered;
 
   function changeMode(mode: PracticeMode) {
     if (!session || session.mode === mode || answered || (mode === 'review' && !canReview)) return;
 
-    const now = new Date();
-    const character = mode === 'review' && stats
-      ? getNextReviewCharacter(stats, undefined, now)
+    const character = mode === 'review'
+      ? review?.first
       : getNextFlashcardCharacter(session.question.character.id);
     if (!character) return;
 
@@ -104,7 +129,7 @@ export function useFlashcardSession(active: boolean) {
       ...session,
       mode,
       question: newQuestion(character),
-      reviewAsOf: now.getTime(),
+      reviewAsOf: Date.now(),
       reviewComplete: false,
     });
   }
@@ -158,7 +183,7 @@ export function useFlashcardSession(active: boolean) {
       mode: session.mode,
       score: session.score,
       reviewComplete: session.reviewComplete,
-      dueCount: dueCards.length,
+      dueCount: review?.count ?? 0,
       characterProgress: stats?.[session.question.character.letter],
       canReview,
       canChangeToMixed: !answered,

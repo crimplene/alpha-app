@@ -378,4 +378,25 @@ If I have missed any options for either learning or implementation then quiz me
 
 --- 
 
-Think about a long term goal of collecting usage statistics 
+Planning activity - Think about a long term goal of collecting usage statistics for a cohort of users. 
+* What data would be useful to report on? 
+* WHat questions could be asked of the data?
+* Data should be anonymous. No PI or data that would be identifiable under GDPR ruling
+* Assume EU juristiction
+* Consider end user consent, SAR and right to be forgotten if any PI
+* A cohort could be 
+    * all users
+    * Users studying an alphabet
+    * A group of students of a particular teacher / study group / organization
+
+---
+
+Planning activity 
+THink about how you might implement a function where a teacher or user could create a set of activities to support a lesson plan that could be pushed to a group of users...
+* What input would be required
+* Repeatability
+* Option to schedule/push to user group at a predermined time
+* Option to set a due date after which the activity cannot be interacted  with. - read only
+* Option to store users responses
+* Option for scoring
+* Option to template the activity so that it can be pused to different user groups

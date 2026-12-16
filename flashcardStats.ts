@@ -108,28 +108,3 @@ export const recordFlashcardAttempt = (
     },
   };
 };
-
-export const getDueFlashcardCharacters = <Character extends { letter: string }>(
-  characters: readonly Character[],
-  stats: FlashcardStats,
-  now: Date = new Date(),
-): Character[] =>
-  characters
-    .filter(({ letter }) => {
-      const characterStats = stats[letter];
-      const dueAt = characterStats?.dueAt ? Date.parse(characterStats.dueAt) : NaN;
-      return (
-        characterStats !== undefined &&
-        (!Number.isFinite(dueAt) || dueAt <= now.getTime())
-      );
-    })
-    .sort((left, right) => {
-      const leftDueAt = stats[left.letter].dueAt;
-      const rightDueAt = stats[right.letter].dueAt;
-      if (!leftDueAt) return rightDueAt ? -1 : 0;
-      if (!rightDueAt) return 1;
-      const dueDateOrder = Date.parse(leftDueAt) - Date.parse(rightDueAt);
-      if (dueDateOrder !== 0) return dueDateOrder;
-      return (stats[left.letter].reviewLevel ?? 0) -
-        (stats[right.letter].reviewLevel ?? 0);
-    });
