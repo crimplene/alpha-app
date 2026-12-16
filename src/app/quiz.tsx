@@ -1,13 +1,13 @@
 import { WritingQuizPrompt } from '../../WritingQuiz';
 import { useWorkspace } from '../WorkspaceContext';
-import { WritingCanvas } from '../WritingCanvas';
+import { WritingWorkspace } from '../WorkspaceLayout';
 
 export default function QuizRoute() {
   const { writing: { quiz }, isLandscape, isDarkMode } = useWorkspace();
 
   return (
-    <>
-      {quiz.character && (
+    <WritingWorkspace
+      prompt={quiz.character && (
         <WritingQuizPrompt
           character={quiz.character}
           answerVisible={quiz.answerVisible}
@@ -18,7 +18,6 @@ export default function QuizRoute() {
           isDarkMode={isDarkMode}
         />
       )}
-      <WritingCanvas />
-    </>
+    />
   );
 }

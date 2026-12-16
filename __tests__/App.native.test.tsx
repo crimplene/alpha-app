@@ -719,6 +719,55 @@ describe('drawing canvas', () => {
     });
   });
 
+  it.each([1, 2])('keeps Guided Tracing and Quiz tools outside scrollable controls in compact portrait at font scale %s', async (fontScale) => {
+    const window = Dimensions.get('window');
+    const screen = Dimensions.get('screen');
+    const portrait = { ...window, width: 320, height: 568, fontScale };
+    await act(() => Dimensions.set({ window: portrait, screen: portrait }));
+
+    try {
+      const { getByLabelText, getByTestId } = await render(<App />);
+      const controls = getByTestId('workspace-controls');
+      expect(controls.props.scrollEnabled).toBe(true);
+      expect(StyleSheet.flatten(controls.props.style).maxHeight).toBe('36%');
+      await fireEvent.press(within(controls).getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText('a, अ'));
+
+      const exerciseTools = async () => {
+        const workspace = within(getByTestId('mode-workspace'));
+        const surface = workspace.getByTestId('writing-surface');
+        const canvas = within(surface).getByLabelText('Drawing canvas');
+        expect(StyleSheet.flatten(surface.props.style).minHeight).toBe(0);
+        const tools = within(workspace.getByTestId('tracer-tools'));
+        expect(within(getByTestId('workspace-controls')).queryByTestId('tracer-tools')).toBeNull();
+        const pen = tools.getByRole('button', { name: 'Pen' });
+        const eraser = tools.getByRole('button', { name: 'Eraser' });
+        const clear = tools.getByLabelText('Clear drawing');
+
+        await fireEvent.press(pen);
+        await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 272, height: 140 } } });
+        await fireEvent(canvas, 'responderGrant', {
+          nativeEvent: { locationX: 100, locationY: 65, touches: [] },
+        });
+        await fireEvent(canvas, 'responderRelease');
+        expect(clear.props.accessibilityState.disabled).toBe(false);
+        await fireEvent.press(eraser);
+        expect(eraser.props.accessibilityState.selected).toBe(true);
+        await fireEvent.press(clear);
+        expect(clear.props.accessibilityState.disabled).toBe(true);
+      };
+
+      expect(within(getByTestId('mode-workspace')).queryByTestId('writing-prompt')).toBeNull();
+      await exerciseTools();
+      await fireEvent.press(within(controls).getByLabelText('Quiz mode'));
+      await fireEvent.press(getByLabelText('Reveal answer'));
+      expect(within(getByTestId('writing-prompt')).getByLabelText('Retry quiz question')).toBeTruthy();
+      await exerciseTools();
+    } finally {
+      await act(() => Dimensions.set({ window, screen }));
+    }
+  });
+
   it('keeps the Guided Tracing canvas accessible while adjusting ink in compact landscape', async () => {
     const originalWindow = Dimensions.get('window');
     const originalScreen = Dimensions.get('screen');
@@ -1514,7 +1563,7 @@ describe('template picker', () => {
       await setViewport(height, width);
       await resize(height, width);
       expect(getByRole('button', { name: 'Eraser' }).props.accessibilityState.selected).toBe(true);
-      expect(StyleSheet.flatten(getByTestId('quiz-prompt-layer').props.style).minHeight).toBe(58);
+      expect(StyleSheet.flatten(getByTestId('writing-prompt').props.style).minHeight).toBe(58);
       expect(getByLabelText(/^Quiz prompt:/).props.accessibilityLabel).toBe(prompt);
       expect(getByLabelText('Retry quiz question')).toBeTruthy();
       expect(ink().cx).toBeCloseTo(hiddenLandscapeInk.cx);

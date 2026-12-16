@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { type GuideArtwork, type StrokeOrder } from './characterGuideArtwork';
@@ -23,17 +23,17 @@ type TracerCanvasProps = {
   inkColor: string;
   penWidth: number;
   viewport: CanvasSize;
+  isLandscape: boolean;
   isDarkMode: boolean;
   tool: TracerTool;
   onToolChange: (tool: TracerTool) => void;
   onSwipe?: (direction: 1 | -1) => void;
+  renderLayout: (parts: { canvas: ReactNode; tools: ReactNode }) => ReactNode;
 };
 
 export function TracerCanvas({
-  attemptId, guide, inkColor, penWidth, viewport, isDarkMode, tool, onToolChange, onSwipe,
+  attemptId, guide, inkColor, penWidth, viewport, isLandscape, isDarkMode, tool, onToolChange, onSwipe, renderLayout,
 }: TracerCanvasProps) {
-  const { width: windowWidth, height: windowHeight } = viewport;
-  const isLandscape = windowWidth > windowHeight;
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const ink = useTracerInk(attemptId);
   const [showPenCue, setShowPenCue] = useState(false);
@@ -107,206 +107,206 @@ export function TracerCanvas({
     return () => fade.stop();
   }, [penHighlight, showPenCue]);
 
-  return (
-    <>
-      <View
-        style={[styles.canvas, isLandscape && styles.landscapeCanvas]}
-        onLayout={resizeCanvas}
-        onStartShouldSetResponder={() => true}
-        onResponderGrant={({ nativeEvent }) => gestures.grant(nativeEvent, canvasSizeRef.current)}
-        onResponderStart={({ nativeEvent }) => gestures.start(nativeEvent.touches, Boolean(onSwipe))}
-        onResponderMove={({ nativeEvent }) => applyGesture(gestures.move(nativeEvent, canvasSizeRef.current))}
-        onResponderRelease={() => applyGesture(gestures.release())}
-        onResponderTerminate={gestures.cancel}
-        accessibilityLabel="Drawing canvas"
-        accessibilityHint={onSwipe
-          ? 'Use one finger to draw or erase. Swipe with two fingers to move between characters.'
-          : 'Use one finger to draw or erase.'}
-      >
-        {guide?.visible && vectorGuideTemplate && vectorGuideBounds && (
-          <Svg
-            pointerEvents="none"
-            testID="vector-template-guide"
-            width={vectorGuideBounds.width}
-            height={vectorGuideBounds.height}
-            viewBox={`0 0 ${vectorGuideTemplate.aspectRatio * 100} 100`}
-            style={[
-              styles.vectorGuide,
-              {
-                left: vectorGuideBounds.left,
-                top: vectorGuideBounds.top,
-              },
-            ]}
-          >
-            <Path
-              d={vectorGuideTemplate.path}
-              fill={isDarkMode ? '#A1BFA7' : '#718477'}
-              opacity={0.38}
-            />
-            {guide.strokeOrder?.map(({ path, arrow, label }, index) => (
-              <Fragment key={index}>
-                <Path
-                  testID="stroke-order-path"
-                  d={path}
-                  fill="none"
-                  stroke={strokeCueColor}
-                  strokeWidth={1.6}
-                  strokeDasharray="3 2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <Path
-                  testID="stroke-order-arrow"
-                  d={arrow}
-                  fill="none"
-                  stroke={strokeCueColor}
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <Circle cx={label.x} cy={label.y} r={5.5} fill={strokeCueColor} />
-                <SvgText
-                  testID="stroke-order-number"
-                  x={label.x}
-                  y={label.y}
-                  alignmentBaseline="central"
-                  textAnchor="middle"
-                  fontSize={8}
-                  fontWeight="bold"
-                  fill={isDarkMode ? '#172720' : '#FFFFFF'}
-                >
-                  {index + 1}
-                </SvgText>
-              </Fragment>
-            ))}
-          </Svg>
-        )}
-        {guide?.visible && vectorGuideTemplate && guideTransliteration && (
-          <Text pointerEvents="none" style={styles.guideTransliteration}>
-            {guideTransliteration}
-          </Text>
-        )}
-        {guide?.visible &&
-          artwork?.kind === 'text' &&
-          guideFontSize > 0 && (
-            <View
-              pointerEvents="none"
-              style={styles.guideOverlay}
-            >
-              <Text
-                style={[
-                  styles.guideGlyph,
-                    {
-                      fontSize: guideFontSize,
-                      lineHeight: guideFontSize * 1.2,
-                    },
-                ]}
-              >
-                {artwork.text}
-              </Text>
-              {guideTransliteration && (
-                <Text style={styles.guideTransliteration}>
-                  {guideTransliteration}
-                </Text>
-              )}
-            </View>
-          )}
-        <Svg pointerEvents="none" style={StyleSheet.absoluteFill}>
-          {ink.marks.map((mark) => {
-            const color = getThemeInkColor(mark.color, isDarkMode);
-            const width = getInkWidth(mark.width, viewport);
-            if (mark.type === 'dot') {
-              return (
-                <Circle
-                  key={mark.id}
-                  cx={mark.point.x}
-                  cy={mark.point.y}
-                  r={width / 2}
-                  fill={color}
-                />
-              );
-            }
-            return (
-              <Path
-                key={mark.id}
-                d={mark.path}
-                stroke={color}
-                strokeWidth={width}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-              />
-            );
-          })}
-        </Svg>
-        {ink.marks.length === 0 && !guide && (
-          <View pointerEvents="none" style={styles.canvasHint}>
-            <View style={styles.hintIcon}>
-              <View style={styles.hintLine} />
-            </View>
-            <Text style={styles.hintText}>
-              {onSwipe ? 'One finger to draw · two fingers to change template' : 'One finger to draw'}
-            </Text>
-          </View>
-        )}
-      </View>
-
-      <View style={[styles.footer, isLandscape && styles.landscapeFooter]}>
-        {(['pen', 'eraser'] as const).map((option) => {
-          const isPen = option === 'pen';
-          return (
-            <View key={option}>
-              {isPen && showPenCue && (
-                <Text accessibilityLiveRegion="polite" style={styles.penCueText}>Tap Pen to draw</Text>
-              )}
-              <Pressable
-                accessibilityRole="button"
-                accessibilityState={{ selected: tool === option }}
-                onPress={() => {
-                  if (isPen) setShowPenCue(false);
-                  onToolChange(option);
-                }}
-                style={[styles.clearButton, tool === option && styles.selectedTool]}
-              >
-                <Text style={styles.clearText}>{isPen ? 'Pen' : 'Eraser'}</Text>
-                {isPen && showPenCue && (
-                  <Animated.View
-                    pointerEvents="none"
-                    style={[styles.penCueHighlight, { opacity: penHighlight }]}
-                  />
-                )}
-              </Pressable>
-            </View>
-          );
-        })}
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Clear drawing"
-          accessibilityState={{ disabled: ink.marks.length === 0 }}
-          disabled={ink.marks.length === 0}
-          onPress={clearCanvas}
-          style={({ pressed }) => [
-            styles.clearButton,
-            ink.marks.length === 0 && styles.clearButtonDisabled,
-            pressed && ink.marks.length > 0 && styles.clearButtonPressed,
+  const canvas = (
+    <View
+      style={[styles.canvas, isLandscape && styles.landscapeCanvas]}
+      onLayout={resizeCanvas}
+      onStartShouldSetResponder={() => true}
+      onResponderGrant={({ nativeEvent }) => gestures.grant(nativeEvent, canvasSizeRef.current)}
+      onResponderStart={({ nativeEvent }) => gestures.start(nativeEvent.touches, Boolean(onSwipe))}
+      onResponderMove={({ nativeEvent }) => applyGesture(gestures.move(nativeEvent, canvasSizeRef.current))}
+      onResponderRelease={() => applyGesture(gestures.release())}
+      onResponderTerminate={gestures.cancel}
+      accessibilityLabel="Drawing canvas"
+      accessibilityHint={onSwipe
+        ? 'Use one finger to draw or erase. Swipe with two fingers to move between characters.'
+        : 'Use one finger to draw or erase.'}
+    >
+      {guide?.visible && vectorGuideTemplate && vectorGuideBounds && (
+        <Svg
+          pointerEvents="none"
+          testID="vector-template-guide"
+          width={vectorGuideBounds.width}
+          height={vectorGuideBounds.height}
+          viewBox={`0 0 ${vectorGuideTemplate.aspectRatio * 100} 100`}
+          style={[
+            styles.vectorGuide,
+            {
+              left: vectorGuideBounds.left,
+              top: vectorGuideBounds.top,
+            },
           ]}
         >
-          <Text style={[styles.clearIcon, ink.marks.length === 0 && styles.disabledText]}>×</Text>
-          <Text style={[styles.clearText, ink.marks.length === 0 && styles.disabledText]}>Clear</Text>
-        </Pressable>
-      </View>
+          <Path
+            d={vectorGuideTemplate.path}
+            fill={isDarkMode ? '#A1BFA7' : '#718477'}
+            opacity={0.38}
+          />
+          {guide.strokeOrder?.map(({ path, arrow, label }, index) => (
+            <Fragment key={index}>
+              <Path
+                testID="stroke-order-path"
+                d={path}
+                fill="none"
+                stroke={strokeCueColor}
+                strokeWidth={1.6}
+                strokeDasharray="3 2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <Path
+                testID="stroke-order-arrow"
+                d={arrow}
+                fill="none"
+                stroke={strokeCueColor}
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <Circle cx={label.x} cy={label.y} r={5.5} fill={strokeCueColor} />
+              <SvgText
+                testID="stroke-order-number"
+                x={label.x}
+                y={label.y}
+                alignmentBaseline="central"
+                textAnchor="middle"
+                fontSize={8}
+                fontWeight="bold"
+                fill={isDarkMode ? '#172720' : '#FFFFFF'}
+              >
+                {index + 1}
+              </SvgText>
+            </Fragment>
+          ))}
+        </Svg>
+      )}
+      {guide?.visible && vectorGuideTemplate && guideTransliteration && (
+        <Text pointerEvents="none" style={styles.guideTransliteration}>
+          {guideTransliteration}
+        </Text>
+      )}
+      {guide?.visible &&
+        artwork?.kind === 'text' &&
+        guideFontSize > 0 && (
+          <View
+            pointerEvents="none"
+            style={styles.guideOverlay}
+          >
+            <Text
+              style={[
+                styles.guideGlyph,
+                  {
+                    fontSize: guideFontSize,
+                    lineHeight: guideFontSize * 1.2,
+                  },
+              ]}
+            >
+              {artwork.text}
+            </Text>
+            {guideTransliteration && (
+              <Text style={styles.guideTransliteration}>
+                {guideTransliteration}
+              </Text>
+            )}
+          </View>
+        )}
+      <Svg pointerEvents="none" style={StyleSheet.absoluteFill}>
+        {ink.marks.map((mark) => {
+          const color = getThemeInkColor(mark.color, isDarkMode);
+          const width = getInkWidth(mark.width, viewport);
+          if (mark.type === 'dot') {
+            return (
+              <Circle
+                key={mark.id}
+                cx={mark.point.x}
+                cy={mark.point.y}
+                r={width / 2}
+                fill={color}
+              />
+            );
+          }
+          return (
+            <Path
+              key={mark.id}
+              d={mark.path}
+              stroke={color}
+              strokeWidth={width}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              fill="none"
+            />
+          );
+        })}
+      </Svg>
+      {ink.marks.length === 0 && !guide && (
+        <View pointerEvents="none" style={styles.canvasHint}>
+          <View style={styles.hintIcon}>
+            <View style={styles.hintLine} />
+          </View>
+          <Text style={styles.hintText}>
+            {onSwipe ? 'One finger to draw · two fingers to change template' : 'One finger to draw'}
+          </Text>
+        </View>
+      )}
+    </View>
+  );
+
+  const tools = (
+    <>
+      {(['pen', 'eraser'] as const).map((option) => {
+        const isPen = option === 'pen';
+        return (
+          <View key={option} style={styles.toolSlot}>
+            {isPen && showPenCue && (
+              <Text accessibilityLiveRegion="polite" style={styles.penCueText}>Tap Pen to draw</Text>
+            )}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ selected: tool === option }}
+              onPress={() => {
+                if (isPen) setShowPenCue(false);
+                onToolChange(option);
+              }}
+              style={[styles.clearButton, tool === option && styles.selectedTool]}
+            >
+              <Text style={styles.clearText}>{isPen ? 'Pen' : 'Eraser'}</Text>
+              {isPen && showPenCue && (
+                <Animated.View
+                  pointerEvents="none"
+                  style={[styles.penCueHighlight, { opacity: penHighlight }]}
+                />
+              )}
+            </Pressable>
+          </View>
+        );
+      })}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Clear drawing"
+        accessibilityState={{ disabled: ink.marks.length === 0 }}
+        disabled={ink.marks.length === 0}
+        onPress={clearCanvas}
+        style={({ pressed }) => [
+          styles.clearButton,
+          ink.marks.length === 0 && styles.clearButtonDisabled,
+          pressed && ink.marks.length > 0 && styles.clearButtonPressed,
+        ]}
+      >
+        <Text style={[styles.clearIcon, ink.marks.length === 0 && styles.disabledText]}>×</Text>
+        <Text style={[styles.clearText, ink.marks.length === 0 && styles.disabledText]}>Clear</Text>
+      </Pressable>
     </>
   );
+
+  return renderLayout({ canvas, tools });
 }
 
 const baseStyles = StyleSheet.create({
   landscapeCanvas: {
-    minHeight: 0,
     borderRadius: 18,
   },
   canvas: {
     flex: 1,
-    minHeight: 220,
     backgroundColor: '#FFFEFC',
     borderRadius: 24,
     borderWidth: 1,
@@ -361,16 +361,8 @@ const baseStyles = StyleSheet.create({
     color: '#A0A49D',
     fontSize: 13,
   },
-  footer: {
-    minHeight: 76,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-    gap: 8,
-  },
-  landscapeFooter: {
-    minHeight: 69,
-    paddingTop: 8,
+  toolSlot: {
+    flexShrink: 1,
   },
   penCueText: {
     position: 'absolute',
@@ -389,8 +381,10 @@ const baseStyles = StyleSheet.create({
     borderColor: '#718F72',
   },
   clearButton: {
-    height: 42,
-    paddingHorizontal: 15,
+    minHeight: 42,
+    flexShrink: 1,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
     borderRadius: 15,
     backgroundColor: '#E9ECE6',
     flexDirection: 'row',
@@ -413,6 +407,7 @@ const baseStyles = StyleSheet.create({
     fontWeight: '400',
   },
   clearText: {
+    flexShrink: 1,
     color: '#53655A',
     fontSize: 13,
     fontWeight: '600',

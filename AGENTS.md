@@ -29,6 +29,11 @@ Run lint and typecheck before declaring any task done. Fix every lint warning an
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 
+## Native layout verification
+
+- When changing workspace sizing or control placement, verify the rendered Guided Tracing and Quiz layouts in compact portrait and landscape at default and enlarged text sizes. Check rotation after Quiz Reveal. Confirm the canvas remains usable and Pen, Eraser, and Clear are visible and operable inside the safe area. Report native layout checks, browser checks, and tests with simulated dimensions separately. Follow [ADR 0001](docs/adr/0001-share-the-tracer-across-writing-experiences.md#native-layout-and-rotation) for device coverage.
+- Give the shared workspace ownership of space allocation and control placement. Keep available space, orientation, and presentation explicit in layout decisions. Use orientation directly for orientation-dependent behavior. Treat sheet, docked, and inline as presentation choices.
+
 ## Building with EAS
 
 Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.

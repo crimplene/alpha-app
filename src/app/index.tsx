@@ -1,5 +1,5 @@
-import { WritingCanvas } from '../WritingCanvas';
+import { WritingWorkspace } from '../WorkspaceLayout';
 
 export default function PracticeRoute() {
-  return <WritingCanvas />;
+  return <WritingWorkspace />;
 }

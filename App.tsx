@@ -2,7 +2,6 @@ import { StatusBar } from 'expo-status-bar';
 import { useMemo, useState, type ReactNode } from 'react';
 import {
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -18,6 +17,7 @@ import { getThemeStyles } from './themeStyles';
 import { DrawingSettings } from './DrawingSettings';
 import { useFlashcardSession } from './useFlashcardSession';
 import { WorkspaceContext } from './src/WorkspaceContext';
+import { getWorkspaceLayout, WorkspaceLayout } from './src/WorkspaceLayout';
 
 const WRITING_MODES = [
   { id: 'practice', label: 'Practice', accessibilityLabel: 'Practice mode' },
@@ -32,8 +32,10 @@ type AppProps = {
 };
 
 export default function App({ mode, onModeChange, children }: AppProps) {
-  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
-  const isLandscape = windowWidth > windowHeight;
+  const { width, height } = useWindowDimensions();
+  const viewport = { width, height };
+  const layout = getWorkspaceLayout(viewport);
+  const { isLandscape } = layout;
   const {
     inkColor, penWidth, showStrokeOrder, appTheme, preferencesError, appThemeError,
     updateInkColor, updatePenWidth, updateStrokeOrder, updateAppTheme,
@@ -46,7 +48,6 @@ export default function App({ mode, onModeChange, children }: AppProps) {
   const flashcards = useFlashcardSession(isFlashcardMode);
   const [tool, setTool] = useState<TracerTool>('pen');
   if (isFlashcardMode && tool !== 'pen') setTool('pen');
-  const viewport = { width: windowWidth, height: windowHeight };
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
 
@@ -59,127 +60,120 @@ export default function App({ mode, onModeChange, children }: AppProps) {
     <SafeAreaProvider>
       <SafeAreaView style={styles.screen}>
         <StatusBar style={isDarkMode ? 'light' : 'dark'} />
-        <View style={[styles.content, isLandscape && styles.landscapeContent]}>
-          <View style={[styles.mainLayout, isLandscape && styles.landscapeMainLayout]}>
-            <ScrollView
-              style={[styles.sidebar, isLandscape && styles.landscapeSidebar]}
-              contentContainerStyle={styles.sidebarContent}
-              scrollEnabled={isLandscape}
-              showsVerticalScrollIndicator={isLandscape}
-            >
-          <View style={[styles.header, isLandscape && styles.landscapeHeader]}>
-            <Image
-              source={require('./assets/icon.png')}
-              style={[styles.brandIcon, isLandscape && styles.landscapeBrandIcon]}
-              resizeMode="cover"
-              accessible
-              accessibilityLabel="Akshara app icon"
-            />
-            <Text style={styles.brand}>Alphappa</Text>
-          </View>
+        <WorkspaceLayout
+          isLandscape={isLandscape}
+          hasWritingTools={!isFlashcardMode}
+          controls={
+            <>
+              <View style={[styles.header, isLandscape && styles.landscapeHeader]}>
+                <Image
+                  source={require('./assets/icon.png')}
+                  style={[styles.brandIcon, isLandscape && styles.landscapeBrandIcon]}
+                  resizeMode="cover"
+                  accessible
+                  accessibilityLabel="Akshara app icon"
+                />
+                <Text style={styles.brand}>Alphappa</Text>
+              </View>
 
-          <View style={[styles.heading, isLandscape && styles.landscapeHeading]}>
-            <Text style={[styles.title, isLandscape && styles.landscapeTitle]}>
-              Devanāgarī practice
-            </Text>
-          </View>
+              <View style={[styles.heading, isLandscape && styles.landscapeHeading]}>
+                <Text style={[styles.title, isLandscape && styles.landscapeTitle]}>
+                  Devanāgarī practice
+                </Text>
+              </View>
 
-          <View
-            style={[
-              styles.practiceControlRow,
-              isLandscape && styles.landscapePracticeControlRow,
-            ]}
-          >
-            <View style={styles.modeSelector} accessibilityRole="tablist">
-              {WRITING_MODES.map(({ id, label, accessibilityLabel }) => (
-                <Pressable
-                  key={id}
-                  accessibilityRole="tab"
-                  accessibilityLabel={accessibilityLabel}
-                  accessibilityState={{ selected: mode === id }}
-                  onPress={() => onModeChange(id)}
-                  style={({ pressed }) => [
-                    styles.modeButton,
-                    mode === id && styles.activeModeButton,
-                    pressed && styles.vowelButtonPressed,
-                  ]}
-                >
-                  <Text style={[styles.modeText, mode === id && styles.activeModeText]}>
-                    {label}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-
-            {!isQuizMode && !isFlashcardMode && (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Choose Sanskrit character template"
-                accessibilityHint="Opens the character picker grouped by character type."
-                onPress={() => setCharacterPickerVisible(true)}
-                style={({ pressed }) => [
-                  styles.compactTemplateButton,
-                  isLandscape && styles.landscapeCompactTemplateButton,
-                  pressed && styles.vowelButtonPressed,
+              <View
+                style={[
+                  styles.practiceControlRow,
+                  isLandscape && styles.landscapePracticeControlRow,
                 ]}
               >
-                <Text
-                  style={[
-                    styles.compactTemplateLabel,
-                    isLandscape && styles.landscapeCompactTemplateLabel,
-                  ]}
-                >
-                  Template
-                </Text>
-                <Text
-                  style={[
-                    styles.compactTemplateCharacter,
-                    isLandscape && styles.landscapeCompactTemplateCharacter,
-                  ]}
-                >
-                  {selectedTemplate?.letter ?? 'Choose'}
-                </Text>
-              </Pressable>
-            )}
-          </View>
+                <View style={styles.modeSelector} accessibilityRole="tablist">
+                  {WRITING_MODES.map(({ id, label, accessibilityLabel }) => (
+                    <Pressable
+                      key={id}
+                      accessibilityRole="tab"
+                      accessibilityLabel={accessibilityLabel}
+                      accessibilityState={{ selected: mode === id }}
+                      onPress={() => onModeChange(id)}
+                      style={({ pressed }) => [
+                        styles.modeButton,
+                        mode === id && styles.activeModeButton,
+                        pressed && styles.vowelButtonPressed,
+                      ]}
+                    >
+                      <Text style={[styles.modeText, mode === id && styles.activeModeText]}>
+                        {label}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </View>
 
-          {mode !== 'flashcards' && (
-            <DrawingSettings
-              viewport={viewport}
-              inkColor={inkColor}
-              penWidth={penWidth}
-              appTheme={appTheme}
-              showStrokeOrder={showStrokeOrder}
-              preferencesError={preferencesError}
-              appThemeError={appThemeError}
-              onInkColorChange={updateInkColor}
-              onPenWidthChange={updatePenWidth}
-              onAppThemeChange={updateAppTheme}
-              onStrokeOrderChange={strokeOrder ? updateStrokeOrder : undefined}
-            />
-          )}
+                {!isQuizMode && !isFlashcardMode && (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Choose Sanskrit character template"
+                    accessibilityHint="Opens the character picker grouped by character type."
+                    onPress={() => setCharacterPickerVisible(true)}
+                    style={({ pressed }) => [
+                      styles.compactTemplateButton,
+                      isLandscape && styles.landscapeCompactTemplateButton,
+                      pressed && styles.vowelButtonPressed,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.compactTemplateLabel,
+                        isLandscape && styles.landscapeCompactTemplateLabel,
+                      ]}
+                    >
+                      Template
+                    </Text>
+                    <Text
+                      style={[
+                        styles.compactTemplateCharacter,
+                        isLandscape && styles.landscapeCompactTemplateCharacter,
+                      ]}
+                    >
+                      {selectedTemplate?.letter ?? 'Choose'}
+                    </Text>
+                  </Pressable>
+                )}
+              </View>
 
-            </ScrollView>
-
-          <CharacterPicker
-            visible={isCharacterPickerVisible}
-            characterSource={selection?.source ?? 'alphabet'}
-            selectedLesson={selection?.lesson ?? 0}
-            selectedTemplateId={selectedTemplate?.id ?? null}
-            onClose={() => setCharacterPickerVisible(false)}
-            onSelect={chooseGuideCharacter}
-            isDarkMode={isDarkMode}
-          />
-
-          <View style={styles.workspace}>
-            <WorkspaceContext.Provider value={{
-              viewport, isLandscape, isDarkMode, writing, flashcards, inkColor, penWidth, tool, setTool,
-            }}>
-              {children}
-            </WorkspaceContext.Provider>
-          </View>
-          </View>
-        </View>
+              {mode !== 'flashcards' && (
+                <DrawingSettings
+                  placement={layout.inkSettingsPlacement}
+                  inkColor={inkColor}
+                  penWidth={penWidth}
+                  appTheme={appTheme}
+                  showStrokeOrder={showStrokeOrder}
+                  preferencesError={preferencesError}
+                  appThemeError={appThemeError}
+                  onInkColorChange={updateInkColor}
+                  onPenWidthChange={updatePenWidth}
+                  onAppThemeChange={updateAppTheme}
+                  onStrokeOrderChange={strokeOrder ? updateStrokeOrder : undefined}
+                />
+              )}
+            </>
+          }
+        >
+          <WorkspaceContext.Provider value={{
+            viewport, isLandscape, isDarkMode, writing, flashcards, inkColor, penWidth, tool, setTool,
+          }}>
+            {children}
+          </WorkspaceContext.Provider>
+        </WorkspaceLayout>
+        <CharacterPicker
+          visible={isCharacterPickerVisible}
+          characterSource={selection?.source ?? 'alphabet'}
+          selectedLesson={selection?.lesson ?? 0}
+          selectedTemplateId={selectedTemplate?.id ?? null}
+          onClose={() => setCharacterPickerVisible(false)}
+          onSelect={chooseGuideCharacter}
+          isDarkMode={isDarkMode}
+        />
       </SafeAreaView>
     </SafeAreaProvider>
   );
@@ -189,40 +183,6 @@ const baseStyles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: '#F4EFE4',
-  },
-  content: {
-    flex: 1,
-    paddingHorizontal: 24,
-    paddingTop: 16,
-    paddingBottom: 12,
-  },
-  landscapeContent: {
-    paddingHorizontal: 12,
-    paddingTop: 8,
-    paddingBottom: 8,
-  },
-  mainLayout: {
-    flex: 1,
-  },
-  landscapeMainLayout: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-  sidebar: {
-    flexGrow: 0,
-    flexShrink: 0,
-  },
-  sidebarContent: {
-    flexGrow: 0,
-  },
-  landscapeSidebar: {
-    width: '34%',
-    maxWidth: 320,
-  },
-  workspace: {
-    flex: 1,
-    minHeight: 0,
-    minWidth: 0,
   },
   header: {
     height: 40,

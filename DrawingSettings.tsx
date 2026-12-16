@@ -1,6 +1,7 @@
 import Slider from '@react-native-community/slider';
 import { useMemo, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { type InkSettingsPlacement } from './src/WorkspaceLayout';
 import { type AppTheme } from './appearancePreferences';
 import { INK_COLORS, PEN_THICKNESSES } from './drawingPreferences';
 import { getThemeInkColor, getThemeStyles } from './themeStyles';
@@ -11,7 +12,7 @@ const APP_THEMES: { value: AppTheme; label: string }[] = [
 ];
 
 type DrawingSettingsProps = {
-  viewport: { width: number; height: number };
+  placement: InkSettingsPlacement;
   inkColor: string;
   penWidth: number;
   appTheme: AppTheme;
@@ -25,17 +26,17 @@ type DrawingSettingsProps = {
 };
 
 export function DrawingSettings({
-  viewport, inkColor, penWidth, appTheme, showStrokeOrder, preferencesError,
+  placement, inkColor, penWidth, appTheme, showStrokeOrder, preferencesError,
   appThemeError, onInkColorChange, onPenWidthChange, onAppThemeChange, onStrokeOrderChange,
 }: DrawingSettingsProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const isLandscape = viewport.width > viewport.height;
+  const isLandscape = placement !== 'sheet';
   const isDarkMode = appTheme === 'dark';
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const selectedThicknessIndex = PEN_THICKNESSES.findIndex(({ width }) => width === penWidth);
   const effectiveInkColor = getThemeInkColor(inkColor, isDarkMode);
-  const showInlineInkControls = isLandscape && viewport.width >= 1000;
-  const dockInkSettings = isLandscape && !showInlineInkControls;
+  const showInlineInkControls = placement === 'inline';
+  const dockInkSettings = placement === 'docked';
   const inkControls = (
     <>
       <View style={styles.modalColorPicker}>
