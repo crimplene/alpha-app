@@ -3,6 +3,13 @@ import { VIRAMA_GUIDES, VIRAMA_STROKE_ORDERS } from '../characterGuideArtwork';
 import { viramaCueFitsOutline } from '../test-support/viramaCueAlignment';
 
 describe('Virāma cue alignment', () => {
+  it.each(['', 'M44 79', 'M44 79 L45 79', 'M44 79 Q55 77 61 81'])(
+    'rejects an empty or truncated cue %s',
+    (cue) => {
+      expect(viramaCueFitsOutline(VIRAMA_GUIDES['क्'].path, cue)).toBe(false);
+    },
+  );
+
   it.each(['क्', 'ख्', 'ह्'] as const)('rejects displaced cues for %s', (letter) => {
     const outline = VIRAMA_GUIDES[letter].path;
     const cue = VIRAMA_STROKE_ORDERS[letter].at(-1)!.path;
