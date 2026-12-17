@@ -27,6 +27,21 @@ const LONG_VOCALIC_L_BADGE_POSITIONS = [
   { x: 22, y: 59 }, { x: 36, y: 87 }, { x: 72, y: 94 }, { x: 7, y: 14 },
 ];
 
+// Authored badge placements keep numbers clear of paths while dots identify starts.
+function positionStrokeLabels<T extends Record<string, StrokeOrder>>(
+  paths: T,
+  labels: Partial<Record<keyof T, readonly StrokeOrder[number]['label'][]>>,
+): Record<keyof T, StrokeOrder> {
+  const positioned: Record<keyof T, StrokeOrder> = { ...paths };
+  for (const letter of Object.keys(paths) as (keyof T)[]) {
+    positioned[letter] = paths[letter].map((stroke, index) => ({
+      ...stroke,
+      label: labels[letter]?.[index] ?? stroke.label,
+    }));
+  }
+  return positioned;
+}
+
 export const vectorArtwork = (outline: VectorGuide): VectorArtwork => ({ kind: 'vector', outline });
 
 // Authored centre lines fitted to the Alphabet outlines. The headline comes last.
@@ -152,7 +167,7 @@ const LONG_MATRA_HEADLINE = {
 };
 
 // Consonant body, vowel sign, then the shared headline, fitted to each outline.
-export const MATRA_STROKE_ORDERS = {
+const MATRA_STROKE_ORDERS_PATHS = {
   'का': [
     {
       path: 'M52 33 Q14 26 14 53 Q14 75 38 75 Q56 75 67 60',
@@ -319,6 +334,13 @@ export const MATRA_STROKE_ORDERS = {
     LONG_MATRA_HEADLINE,
   ],
 } satisfies Record<string, StrokeOrder>;
+
+export const MATRA_STROKE_ORDERS = positionStrokeLabels(MATRA_STROKE_ORDERS_PATHS, {
+  'कि': [{ x: 60, y: 43 }, { x: 89, y: 75 }, { x: 83, y: 43 }, { x: 60, y: 22.5 }, { x: 23, y: 45 }, { x: 6, y: 44 }],
+  'कू': [{ x: 25, y: 12.5 }, { x: 60, y: 45 }, { x: 57, y: 14 }, { x: 57.5, y: 85.5 }, { x: 7, y: 13 }],
+  'कॢ': [{ x: 22.585, y: 11.293 }, { x: 54.205, y: 40.654 }, { x: 51.495, y: 12.648 }, { x: 19, y: 61 }, { x: 41, y: 88 }, { x: 6.324, y: 11.744 }],
+  'कॣ': [{ x: 23, y: 12 }, { x: 55, y: 42 }, { x: 54, y: 12 }, { x: 22, y: 58 }, { x: 36, y: 87 }, { x: 72, y: 94 }, { x: 7, y: 14 }],
+});
 
 export const ALPHABET_GUIDES = {
   "अ": {
@@ -548,7 +570,7 @@ const RETROFLEX_DA_BODY = {
 };
 
 // Centre lines fitted to the full Virāma outlines, including the final mark.
-export const VIRAMA_STROKE_ORDERS = {
+const VIRAMA_STROKE_ORDERS_PATHS = {
   'क्': [
     {
       path: 'M37 24 Q11.5 19 11.5 38.5 Q11.5 53.4 27.6 53.4 Q40 53.4 47.9 42',
@@ -975,6 +997,14 @@ export const VIRAMA_STROKE_ORDERS = {
   ],
 } satisfies Record<string, StrokeOrder>;
 
+export const VIRAMA_STROKE_ORDERS = positionStrokeLabels(VIRAMA_STROKE_ORDERS_PATHS, {
+  'घ्': [{ x: 25, y: 16 }, { x: 40, y: 19 }, { x: 61.7, y: 16 }, { x: 6, y: 15.5 }, { x: 41, y: 81 }],
+  'छ्': [{ x: 27, y: 12 }, { x: 33, y: 33 }, { x: 65, y: 13.5 }, { x: 7, y: 15.5 }, { x: 29, y: 81 }],
+  'ञ्': [{ x: 24, y: 18 }, { x: 54.5, y: 28 }, { x: 78.3, y: 16 }, { x: 7, y: 15.5 }, { x: 58, y: 81 }],
+  'थ्': [{ x: 22, y: 39 }, { x: 60, y: 17 }, { x: 36, y: 13 }, { x: 39.5, y: 81 }],
+  'ब्': [{ x: 39, y: 13 }, { x: 24.5, y: 39 }, { x: 59.5, y: 16 }, { x: 7, y: 15.5 }, { x: 39, y: 81 }],
+});
+
 export const VIRAMA_GUIDES = {
   "क्": {
     aspectRatio: 0.900046,
@@ -1189,7 +1219,7 @@ const CONJUNCT_TA_BODY = {
 };
 
 // The conjuncts have their own proportions and joined strokes.
-export const CONJUNCT_STROKE_ORDERS = {
+const CONJUNCT_STROKE_ORDERS_PATHS = {
   'क्ष': [
     {
       path: 'M74.7 35 Q58 45 37 40 Q11 32 11 18 Q11 4.7 27 4.7 Q43 4.7 43 18 Q43 27 27 36 Q6 47 6 60 Q6 78.5 28.5 78.5 Q47.4 78.5 47.4 70 Q47.4 64.5 41 64.5 Q34.5 64.5 38 74 Q43 87 49 96',
@@ -1821,6 +1851,17 @@ export const CONJUNCT_STROKE_ORDERS = {
     viramaHeadlineStroke(146.5),
   ],
 } satisfies Record<string, StrokeOrder>;
+
+export const CONJUNCT_STROKE_ORDERS = positionStrokeLabels(CONJUNCT_STROKE_ORDERS_PATHS, {
+  'त्र': [{ x: 17, y: 26 }, { x: 48.5, y: 57 }, { x: 79, y: 18 }, { x: 7, y: 14 }],
+  'भ्र': [{ x: 15, y: 45 }, { x: 49, y: 43 }, { x: 92, y: 17 }, { x: 68, y: 82 }, { x: 60, y: 18 }],
+  'र्म': [{ x: 24.5, y: 48 }, { x: 32, y: 61 }, { x: 61, y: 46 }, { x: 60, y: 16 }, { x: 7, y: 44 }],
+  'ङ्क': [{ x: 63, y: 15 }, { x: 72, y: 44 }, { x: 24, y: 65 }, { x: 49, y: 70 }, { x: 31, y: 53 }, { x: 7, y: 15.5 }],
+  'स्थ': [{ x: 50, y: 17 }, { x: 49, y: 62 }, { x: 74.5, y: 33.5 }, { x: 147, y: 17 }, { x: 8, y: 18 }, { x: 116, y: 17 }],
+  'ष्ट': [{ x: 12, y: 25 }, { x: 40.5, y: 15 }, { x: 84, y: 17 }, { x: 80, y: 59 }, { x: 6, y: 13 }],
+  'ष्ठ': [{ x: 12, y: 25 }, { x: 40.5, y: 15 }, { x: 84, y: 17 }, { x: 81, y: 53 }, { x: 6, y: 13 }],
+  'स्त्र': [{ x: 50, y: 17 }, { x: 49, y: 62 }, { x: 74, y: 25 }, { x: 110, y: 68.5 }, { x: 139, y: 17 }, { x: 7, y: 15.5 }],
+});
 
 export const CONJUNCT_GUIDES = {
   "क्ष": {

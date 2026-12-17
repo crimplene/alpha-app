@@ -6,6 +6,7 @@ import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import App from '../test-support/TestApp';
+import { strokePathPoints } from '../test-support/strokePathPoints';
 import { DrawingSettings } from '../DrawingSettings';
 import { getInkWidth } from '../tracerGeometry';
 import { getFlashcardOptions, getNextFlashcardCharacter } from '../characterQuestions';
@@ -568,6 +569,13 @@ describe('drawing canvas', () => {
         expect(paths).toHaveLength(count);
         const arrows = content.getAllByTestId('stroke-order-arrow');
         expect(arrows).toHaveLength(count);
+        for (const { props: marker } of markers) {
+          for (const { props: path } of [...paths, ...arrows]) {
+            const distance = Math.min(...strokePathPoints(path.d).map(({ x, y }) =>
+              Math.hypot(marker.cx - x, marker.cy - y)));
+            expect(distance).toBeGreaterThanOrEqual(marker.r + path.strokeWidth / 2 + 0.5);
+          }
+        }
         for (const [index, { props: { d } }] of paths.entries()) {
           const [, x, y] = d.match(/^M(-?[\d.]+)[ ,]+(-?[\d.]+)/) ?? [];
           const { cx, cy } = markers[index].props;
