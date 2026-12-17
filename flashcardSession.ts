@@ -18,6 +18,7 @@ export type FlashcardSession = {
   mode: PracticeMode;
   reviewComplete: boolean;
   reviewAsOf: number;
+  feedbackReview?: ReturnType<typeof getFlashcardReview>;
 };
 
 type Action =
@@ -41,7 +42,7 @@ export function startFlashcardSession(stats: FlashcardStats, now: number, questi
 }
 
 export function flashcardSessionView(session: FlashcardSession, stats: FlashcardStats) {
-  const review = getFlashcardReview(stats, session.reviewAsOf, session.question.character.letter);
+  const review = session.feedbackReview ?? getFlashcardReview(stats, session.reviewAsOf, session.question.character.letter);
   const answered = session.question.answer !== null;
   const continueMixed = session.mode === 'review' && !review.next;
   return {
@@ -75,6 +76,7 @@ export function transitionFlashcardSession(
   if (action.type === 'answer') {
     if (answered) return unchanged;
     const correct = action.letter === session.question.character.letter;
+    const nextStats = recordFlashcardAttempt(stats, session.question.character.letter, correct, new Date(now));
     return {
       session: {
         ...session,
@@ -84,12 +86,13 @@ export function transitionFlashcardSession(
           failures: session.score.failures + Number(!correct),
         },
         reviewAsOf: now,
+        feedbackReview: getFlashcardReview(nextStats, now, session.question.character.letter),
       },
-      stats: recordFlashcardAttempt(stats, session.question.character.letter, correct, new Date(now)),
+      stats: nextStats,
     };
   }
   // Review choices during feedback use the answer-time snapshot.
-  const review = getFlashcardReview(stats, session.reviewAsOf, session.question.character.letter);
+  const review = session.feedbackReview ?? getFlashcardReview(stats, session.reviewAsOf, session.question.character.letter);
   if (action.type === 'changeMode') {
     if (answered || action.mode === session.mode) return unchanged;
     const character = action.mode === 'review' ? review.first : questions.next(session.question.character.id);
@@ -109,6 +112,7 @@ export function transitionFlashcardSession(
       mode: complete ? 'mixed' as const : session.mode,
       reviewAsOf: now,
       reviewComplete: complete,
+      feedbackReview: undefined,
     },
     stats,
   };

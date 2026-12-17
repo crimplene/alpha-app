@@ -102,3 +102,56 @@ it('waits for a previous screen save before loading progress after remount', asy
   expect(JSON.parse((await AsyncStorage.getItem('flashcard-character-stats'))!).अ.attempts).toBe(2);
   await second.unmount();
 });
+
+it.each([false, true])('synchronizes mounted sessions with a failed first save %s', async (failSave) => {
+  await saveFlashcardStats({ अ: { attempts: 1, successes: 0 } });
+  const first = await renderHook(() => useFlashcardSession(true));
+  const second = await renderHook(() => useFlashcardSession(true));
+  await waitFor(() => {
+    expect(first.result.current.current?.question.character.letter).toBe('अ');
+    expect(second.result.current.current?.question.character.letter).toBe('अ');
+  });
+  if (failSave) {
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    jest.spyOn(AsyncStorage, 'setItem').mockRejectedValueOnce(new Error('Unavailable'));
+  }
+  await act(() => { first.result.current.answer('अ'); });
+  await waitFor(() => { expect(second.result.current.current?.characterProgress?.attempts).toBe(2); });
+  if (failSave) {
+    await waitFor(() => { expect(first.result.current.progressError).toBe('Flashcard progress could not be saved.'); });
+  }
+  const nextAction = first.result.current.current?.nextAction;
+  await act(() => { second.result.current.answer('अ'); });
+  await waitFor(() => {
+    expect(first.result.current.current?.characterProgress?.attempts).toBe(3);
+    expect(second.result.current.current?.characterProgress?.attempts).toBe(3);
+  });
+  expect(first.result.current.current?.nextAction).toBe(nextAction);
+  expect(first.result.current.current?.score).toEqual({ successes: 1, failures: 0 });
+  expect(second.result.current.current?.score).toEqual({ successes: 1, failures: 0 });
+  await first.unmount();
+  await second.unmount();
+});
+
+it('keeps a second optimistic answer visible while an earlier save is pending', async () => {
+  await saveFlashcardStats({ अ: { attempts: 1, successes: 0 } });
+  const first = await renderHook(() => useFlashcardSession(true));
+  const second = await renderHook(() => useFlashcardSession(true));
+  await waitFor(() => { expect(second.result.current.current?.question.character.letter).toBe('अ'); });
+  const originalSet = AsyncStorage.setItem.bind(AsyncStorage);
+  let finishSave!: () => void;
+  jest.spyOn(AsyncStorage, 'setItem').mockImplementationOnce((key, value) =>
+    new Promise<void>((resolve) => { finishSave = () => { void originalSet(key, value).then(resolve); }; }));
+  await act(() => { first.result.current.answer('अ'); });
+  await waitFor(() => { expect(finishSave).toBeDefined(); });
+  await act(() => { second.result.current.answer('अ'); });
+  expect(first.result.current.current?.characterProgress?.attempts).toBe(3);
+  expect(second.result.current.current?.characterProgress?.attempts).toBe(3);
+  await act(async () => { finishSave(); });
+  await waitFor(async () => {
+    expect(JSON.parse((await AsyncStorage.getItem('flashcard-character-stats'))!).अ.attempts).toBe(3);
+  });
+  expect(first.result.current.current?.characterProgress?.attempts).toBe(3);
+  await first.unmount();
+  await second.unmount();
+});

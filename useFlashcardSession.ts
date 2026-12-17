@@ -5,7 +5,7 @@ import {
   type FlashcardStats,
 } from './flashcardStats';
 import { startFlashcardSession, transitionFlashcardSession, flashcardSessionView, type FlashcardSession } from './flashcardSession';
-import { loadFlashcardProgress, recordFlashcardProgress } from './flashcardProgress';
+import { loadFlashcardProgress, recordFlashcardProgress, subscribeFlashcardProgress } from './flashcardProgress';
 
 const MAX_TIMER_DELAY_MS = 2 ** 31 - 1;
 
@@ -20,10 +20,12 @@ export function useFlashcardSession(active: boolean) {
 
   useEffect(() => {
     let current = true;
+    const unsubscribe = subscribeFlashcardProgress((saved) => {
+      setStats(saved);
+      setProgressError(null);
+    });
     void loadFlashcardProgress().then(
-      (saved) => {
-        if (current) setStats(saved);
-      },
+      undefined,
       (error: unknown) => {
         if (!current) return;
         console.error('Unable to load flashcard statistics.', error);
@@ -32,6 +34,7 @@ export function useFlashcardSession(active: boolean) {
     );
     return () => {
       current = false;
+      unsubscribe();
     };
   }, [loadAttempt]);
 
