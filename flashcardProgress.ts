@@ -1,4 +1,5 @@
-import { loadFlashcardStats, recordFlashcardAttempt, saveFlashcardStats, type FlashcardStats } from './flashcardStats';
+import { loadFlashcardStats, saveFlashcardStats } from './flashcardStats';
+import { recordFlashcardAttempt, type FlashcardStats } from './flashcardScheduling';
 
 let operations: Promise<unknown> = Promise.resolve();
 const pending: { letter: string; correct: boolean; reviewedAt: Date }[] = [];

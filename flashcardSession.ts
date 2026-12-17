@@ -1,6 +1,6 @@
 import { type CharacterTemplate } from './characterCatalog';
 import { getFlashcardReview } from './flashcardReview';
-import { recordFlashcardAttempt, type FlashcardStats } from './flashcardStats';
+import { recordFlashcardAttempt, type FlashcardStats } from './flashcardScheduling';
 
 type PracticeMode = 'review' | 'mixed';
 type Questions = {

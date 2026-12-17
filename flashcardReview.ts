@@ -1,5 +1,5 @@
 import { FLASHCARD_CHARACTERS, type CharacterTemplate } from './characterCatalog';
-import { type FlashcardStats } from './flashcardStats';
+import { type FlashcardStats } from './flashcardScheduling';
 
 export function getFlashcardReview(stats: FlashcardStats, now: number, currentLetter?: string) {
   const due: { character: CharacterTemplate; deadline: number; level: number }[] = [];

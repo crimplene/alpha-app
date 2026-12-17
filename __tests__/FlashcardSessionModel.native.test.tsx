@@ -1,10 +1,6 @@
-import { expect, it, jest } from '@jest/globals';
+import { expect, it } from '@jest/globals';
 import { FLASHCARD_CHARACTERS } from '../characterCatalog';
 import { startFlashcardSession, transitionFlashcardSession, flashcardSessionView } from '../flashcardSession';
-
-jest.mock('@react-native-async-storage/async-storage', () =>
-  jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
-);
 
 const [first, second] = FLASHCARD_CHARACTERS;
 const questions = {

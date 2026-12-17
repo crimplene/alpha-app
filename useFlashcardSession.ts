@@ -3,7 +3,7 @@ import { AppState } from 'react-native';
 import { getFlashcardOptions, getNextFlashcardCharacter } from './characterQuestions';
 import {
   type FlashcardStats,
-} from './flashcardStats';
+} from './flashcardScheduling';
 import { startFlashcardSession, transitionFlashcardSession, flashcardSessionView, type FlashcardSession } from './flashcardSession';
 import { loadFlashcardProgress, recordFlashcardProgress, subscribeFlashcardProgress } from './flashcardProgress';
 
