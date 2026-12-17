@@ -1,7 +1,8 @@
 import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
-import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, Path } from 'react-native-svg';
 import { type GuideArtwork, type StrokeOrder } from './characterGuideArtwork';
+import { StrokeOrderGuide } from './StrokeOrderGuide';
 import { getThemeInkColor, getThemeStyles } from './themeStyles';
 
 import { getCanvasFrame, getInkWidth, type CanvasSize } from './tracerGeometry';
@@ -51,8 +52,6 @@ export function TracerCanvas({
   const vectorGuideTemplate = artwork?.kind === 'vector' ? artwork.outline : null;
   const { vectorBounds: vectorGuideBounds, fontSize: guideFontSize } = getCanvasFrame(canvasSize, artwork);
   const guideTransliteration = guide?.transliteration;
-  const strokeCueColor = isDarkMode ? '#A1BFA7' : '#315746';
-  const solidBadgeText = isDarkMode ? '#172720' : '#FFFFFF';
 
   const resizeCanvas = ({ nativeEvent: { layout } }: LayoutChangeEvent) => {
     const nextSize = { width: layout.width, height: layout.height };
@@ -144,64 +143,9 @@ export function TracerCanvas({
             fill={isDarkMode ? '#A1BFA7' : '#718477'}
             opacity={0.38}
           />
-          {guide.strokeOrder?.map(({ path, arrow }, index) => (
-            <Fragment key={index}>
-              <Path
-                testID="stroke-order-path"
-                d={path}
-                fill="none"
-                stroke={strokeCueColor}
-                strokeWidth={1.6}
-                strokeDasharray="3 2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <Path
-                testID="stroke-order-arrow"
-                d={arrow}
-                fill="none"
-                stroke={strokeCueColor}
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </Fragment>
-          ))}
-          {guide.strokeOrder?.map(({ path, label }, index) => {
-            const [startX, startY] = path.slice(1).split(' ', 2).map(Number);
-            return (
-              <Fragment key={index}>
-                <Path
-                  testID="stroke-order-leader"
-                  d={`M${label.x} ${label.y} L${startX} ${startY}`}
-                  stroke={strokeCueColor}
-                  strokeWidth={0.8}
-                />
-                <Circle
-                  testID="stroke-order-start"
-                  cx={startX}
-                  cy={startY}
-                  r={2.2}
-                  fill={isDarkMode ? '#FFBF69' : '#A33D16'}
-                  stroke={isDarkMode ? '#202824' : '#FFFEFC'}
-                  strokeWidth={0.88}
-                />
-                <Circle cx={label.x} cy={label.y} r={4.5} fill={strokeCueColor} />
-                <SvgText
-                  testID="stroke-order-number"
-                  x={label.x}
-                  y={label.y}
-                  alignmentBaseline="central"
-                  textAnchor="middle"
-                  fontSize={6.5}
-                  fontWeight="bold"
-                  fill={solidBadgeText}
-                >
-                  {index + 1}
-                </SvgText>
-              </Fragment>
-            );
-          })}
+          {guide.strokeOrder && (
+            <StrokeOrderGuide strokeOrder={guide.strokeOrder} isDarkMode={isDarkMode} />
+          )}
         </Svg>
       )}
       {guide?.visible && vectorGuideTemplate && guideTransliteration && (
