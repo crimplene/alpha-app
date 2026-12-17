@@ -7,6 +7,7 @@ import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import App from '../test-support/TestApp';
 import { strokePathPoints } from '../test-support/strokePathPoints';
+import { viramaCueFitsOutline } from '../test-support/viramaCueAlignment';
 import { DrawingSettings } from '../DrawingSettings';
 import { getInkWidth } from '../tracerGeometry';
 import { getFlashcardOptions, getNextFlashcardCharacter } from '../characterQuestions';
@@ -588,10 +589,9 @@ describe('drawing canvas', () => {
           expect(leaders[index].props.d).toBe(`M${cx} ${cy} L${Number(x)} ${Number(y)}`);
         }
         if (characterSet === 'Virāma') {
-          const mark = paths[count - 1].props.d;
-          const [, startY] = mark.match(/^M[\d.]+ ([\d.]+)/) ?? [];
-          expect(Number(startY)).toBeGreaterThan(74);
-          expect(Number(startY)).toBeLessThan(84);
+          const outline = content.getByTestId('svg-root').props.d;
+          const cue = paths[count - 1].props.d;
+          expect(viramaCueFitsOutline(outline, cue)).toBe(true);
         }
       }
       await fireEvent(canvas, 'responderGrant', {

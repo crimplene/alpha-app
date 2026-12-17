@@ -774,7 +774,7 @@ const VIRAMA_STROKE_ORDERS_PATHS = {
       label: { x: 53, y: 16 },
     },
     viramaHeadlineStroke(55.5),
-    viramaMarkStroke(32),
+    viramaMarkStroke(31),
   ],
   'ध्': [
     {
