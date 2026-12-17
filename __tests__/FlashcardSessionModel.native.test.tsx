@@ -1,0 +1,49 @@
+import { expect, it, jest } from '@jest/globals';
+import { FLASHCARD_CHARACTERS } from '../characterCatalog';
+import { startFlashcardSession, transitionFlashcardSession, flashcardSessionView } from '../flashcardSession';
+
+jest.mock('@react-native-async-storage/async-storage', () =>
+  jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
+
+const [first, second] = FLASHCARD_CHARACTERS;
+const questions = {
+  next: () => second,
+  options: () => [first, second],
+};
+const now = new Date('2026-01-10T12:00:00Z').getTime();
+
+it('freezes review exhaustion during feedback until advance', () => {
+  const stats = {
+    [first.letter]: { attempts: 1, successes: 0 },
+    [second.letter]: { attempts: 1, successes: 0, dueAt: new Date(now + 60_000).toISOString() },
+  };
+  const session = startFlashcardSession(stats, now, questions);
+  const answered = transitionFlashcardSession(session, stats, { type: 'answer', letter: first.letter }, now, questions);
+  const later = now + 120_000;
+  expect(transitionFlashcardSession(answered.session, answered.stats, { type: 'refresh' }, later, questions).session).toBe(answered.session);
+  expect(flashcardSessionView(answered.session, answered.stats).nextAction).toBe('continueMixed');
+  const advanced = transitionFlashcardSession(answered.session, answered.stats, { type: 'advance' }, later, questions);
+  expect(advanced.session).toMatchObject({ mode: 'mixed', reviewComplete: true });
+  expect(flashcardSessionView(advanced.session, advanced.stats).canReview).toBe(true);
+});
+
+it('refreshes due reviews before answering without changing the question', () => {
+  const stats = { [first.letter]: { attempts: 1, successes: 0, dueAt: new Date(now + 60_000).toISOString() } };
+  const session = startFlashcardSession(stats, now, questions);
+  const refreshed = transitionFlashcardSession(session, stats, { type: 'refresh' }, now + 60_000, questions);
+  expect(refreshed.session.question).toBe(session.question);
+  expect(flashcardSessionView(refreshed.session, stats).canReview).toBe(true);
+  const review = transitionFlashcardSession(refreshed.session, stats, { type: 'changeMode', mode: 'review' }, now + 60_000, questions);
+  expect(review.session.question.character).toBe(first);
+});
+
+it('ignores advance before answering and repeated answers and mode changes during feedback', () => {
+  const session = startFlashcardSession({}, now, questions);
+  expect(transitionFlashcardSession(session, {}, { type: 'advance' }, now, questions).session).toBe(session);
+  const answered = transitionFlashcardSession(session, {}, { type: 'answer', letter: second.letter }, now, questions);
+  for (const action of [{ type: 'answer', letter: first.letter }, { type: 'changeMode', mode: 'review' }] as const) {
+    expect(transitionFlashcardSession(answered.session, answered.stats, action, now, questions)).toEqual(answered);
+  }
+  expect(answered.session.score).toEqual({ successes: 1, failures: 0 });
+});
