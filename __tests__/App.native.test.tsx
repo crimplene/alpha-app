@@ -485,18 +485,18 @@ describe('drawing canvas', () => {
   });
 
   it.each([
-    ['a', 'अ', 5], ['ā', 'आ', 6], ['i', 'इ', 2], ['ī', 'ई', 3], ['ṭa', 'ट', 2],
-    ['kā', 'का', 5], ['ki', 'कि', 6], ['kī', 'की', 6],
-    ['ku', 'कु', 5], ['kū', 'कू', 5], ['kṛ', 'कृ', 5],
-    ['kṝ', 'कॄ', 6], ['kḷ', 'कॢ', 6], ['kḹ', 'कॣ', 7],
-    ['ke', 'के', 5], ['kai', 'कै', 6], ['ko', 'को', 6], ['kau', 'कौ', 7],
-    ['k', 'क्', 5], ['kh', 'ख्', 5], ['g', 'ग्', 4], ['gh', 'घ्', 5], ['ṅ', 'ङ्', 4],
-    ['c', 'च्', 4], ['ch', 'छ्', 5], ['j', 'ज्', 4], ['jh', 'झ्', 5], ['ñ', 'ञ्', 5],
-    ['ṭ', 'ट्', 3], ['ṭh', 'ठ्', 3], ['ḍ', 'ड्', 3], ['ḍh', 'ढ्', 3], ['ṇ', 'ण्', 4],
-    ['t', 'त्', 4], ['th', 'थ्', 4], ['d', 'द्', 3], ['dh', 'ध्', 5], ['n', 'न्', 4],
-    ['p', 'प्', 4], ['ph', 'फ्', 5], ['b', 'ब्', 5], ['bh', 'भ्', 5], ['m', 'म्', 5],
-    ['y', 'य्', 4], ['r', 'र्', 3], ['l', 'ल्', 5], ['v', 'व्', 4],
-    ['ś', 'श्', 4], ['ṣ', 'ष्', 5], ['s', 'स्', 5], ['h', 'ह्', 4], ['ḷ', 'ळ्', 4],
+    ['a', 'अ', 5, 'Alphabet'], ['ā', 'आ', 6, 'Alphabet'], ['i', 'इ', 2, 'Alphabet'], ['ī', 'ई', 3, 'Alphabet'], ['ṭa', 'ट', 2, 'Alphabet'],
+    ['kā', 'का', 5, 'Mātrā'], ['ki', 'कि', 6, 'Mātrā'], ['kī', 'की', 6, 'Mātrā'],
+    ['ku', 'कु', 5, 'Mātrā'], ['kū', 'कू', 5, 'Mātrā'], ['kṛ', 'कृ', 5, 'Mātrā'],
+    ['kṝ', 'कॄ', 6, 'Mātrā'], ['kḷ', 'कॢ', 6, 'Mātrā'], ['kḹ', 'कॣ', 7, 'Mātrā'],
+    ['ke', 'के', 5, 'Mātrā'], ['kai', 'कै', 6, 'Mātrā'], ['ko', 'को', 6, 'Mātrā'], ['kau', 'कौ', 7, 'Mātrā'],
+    ['k', 'क्', 5, 'Virāma'], ['kh', 'ख्', 5, 'Virāma'], ['g', 'ग्', 4, 'Virāma'], ['gh', 'घ्', 5, 'Virāma'], ['ṅ', 'ङ्', 4, 'Virāma'],
+    ['c', 'च्', 4, 'Virāma'], ['ch', 'छ्', 5, 'Virāma'], ['j', 'ज्', 4, 'Virāma'], ['jh', 'झ्', 5, 'Virāma'], ['ñ', 'ञ्', 5, 'Virāma'],
+    ['ṭ', 'ट्', 3, 'Virāma'], ['ṭh', 'ठ्', 3, 'Virāma'], ['ḍ', 'ड्', 3, 'Virāma'], ['ḍh', 'ढ्', 3, 'Virāma'], ['ṇ', 'ण्', 4, 'Virāma'],
+    ['t', 'त्', 4, 'Virāma'], ['th', 'थ्', 4, 'Virāma'], ['d', 'द्', 3, 'Virāma'], ['dh', 'ध्', 5, 'Virāma'], ['n', 'न्', 4, 'Virāma'],
+    ['p', 'प्', 4, 'Virāma'], ['ph', 'फ्', 5, 'Virāma'], ['b', 'ब्', 5, 'Virāma'], ['bh', 'भ्', 5, 'Virāma'], ['m', 'म्', 5, 'Virāma'],
+    ['y', 'य्', 4, 'Virāma'], ['r', 'र्', 3, 'Virāma'], ['l', 'ल्', 5, 'Virāma'], ['v', 'व्', 4, 'Virāma'],
+    ['ś', 'श्', 4, 'Virāma'], ['ṣ', 'ष्', 5, 'Virāma'], ['s', 'स्', 5, 'Virāma'], ['h', 'ह्', 4, 'Virāma'], ['ḷ', 'ळ्', 4, 'Virāma'],
     ['kṣa', 'क्ष', 3, 'Saṃyuktākṣara'], ['tra', 'त्र', 4, 'Saṃyuktākṣara'],
     ['jña', 'ज्ञ', 3, 'Saṃyuktākṣara'], ['śra', 'श्र', 4, 'Saṃyuktākṣara'],
     ['kta', 'क्त', 6, 'Saṃyuktākṣara'], ['tta', 'त्त', 4, 'Saṃyuktākṣara'],
@@ -524,19 +524,16 @@ describe('drawing canvas', () => {
     ['lla', 'ल्ल', 6, 'Saṃyuktākṣara', 5], ['stra', 'स्त्र', 6, 'Saṃyuktākṣara', 5],
   ] as const)(
     'renders and toggles each stroke-order cue for Guided Tracing %s (%s)',
-    async (...[transliteration, letter, count, setLabel, lesson]) => {
+    async (...[transliteration, letter, count, characterSet, lesson]) => {
       const app = await render(<App />);
       await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
-      const characterSet = setLabel ?? (letter.endsWith('्') ? 'Virāma' : transliteration.startsWith('k') ? 'Mātrā' : undefined);
-      if (characterSet) {
-        await fireEvent.press(app.getByLabelText(characterSet));
-        await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
-      }
+      await fireEvent.press(app.getByLabelText(characterSet));
+      await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
       if (lesson) {
         await fireEvent.press(app.getByLabelText(`Lesson ${lesson},`, { exact: false }));
         await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
       }
-      await fireEvent.press(app.getByLabelText(`${transliteration}, ${letter}`, { exact: !setLabel }));
+      await fireEvent.press(app.getByLabelText(`${transliteration}, ${letter}`, { exact: characterSet !== 'Saṃyuktākṣara' }));
       const canvas = app.getByLabelText('Drawing canvas');
       for (const layout of [{ width: 280, height: 440 }, { width: 480, height: 220 }]) {
         await fireEvent(canvas, 'layout', { nativeEvent: { layout } });

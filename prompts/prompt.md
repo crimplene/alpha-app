@@ -415,4 +415,3 @@ THink about how you might implement a function where a teacher or user could cre
 ---
 
 Hmm how about saving all drawing attempts & doing something with it? IDK What compe back to this - overlaying for accuracy?
-great close 93
