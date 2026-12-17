@@ -516,21 +516,28 @@ describe('drawing canvas', () => {
         await fireEvent(canvas, 'layout', { nativeEvent: { layout } });
         const guide = within(canvas).getByTestId('vector-template-guide');
         const content = within(guide);
-        const [, , width, height] = guide.props.viewBox.split(' ').map(Number);
+        const [left, top, width, height] = guide.props.viewBox.split(' ').map(Number);
         const numbers = content.getAllByTestId('stroke-order-number');
         expect(numbers.map(({ children }) => children[0])).toEqual(
           Array.from({ length: count }, (_, index) => String(index + 1)),
         );
         const markers = content.getAllByTestId('svg-shape');
         expect(markers).toHaveLength(count);
+        const startDots = content.queryAllByTestId('stroke-order-start');
+        const leaders = content.queryAllByTestId('stroke-order-leader');
+        expect(startDots).toHaveLength(count);
+        expect(leaders).toHaveLength(count);
         for (const [index, { props: { cx, cy, r } }] of markers.entries()) {
-          expect(cx - r).toBeGreaterThanOrEqual(0);
-          expect(cx + r).toBeLessThanOrEqual(width);
-          expect(cy - r).toBeGreaterThanOrEqual(0);
-          expect(cy + r).toBeLessThanOrEqual(height);
+          expect(cx - r).toBeGreaterThanOrEqual(left);
+          expect(cx + r).toBeLessThanOrEqual(left + width);
+          expect(cy - r).toBeGreaterThanOrEqual(top);
+          expect(cy + r).toBeLessThanOrEqual(top + height);
           for (const { props: other } of markers.slice(index + 1)) {
             const gap = Math.hypot(cx - other.cx, cy - other.cy) - r - other.r;
             expect(gap).toBeGreaterThanOrEqual(4);
+          }
+          for (const { props: dot } of startDots) {
+            expect(Math.hypot(cx - dot.cx, cy - dot.cy)).toBeGreaterThanOrEqual(r + dot.r + dot.strokeWidth / 2);
           }
         }
         const paths = content.getAllByTestId('stroke-order-path');
@@ -542,12 +549,11 @@ describe('drawing canvas', () => {
           const { cx, cy } = markers[index].props;
           const distanceToStart = Math.hypot(cx - Number(x), cy - Number(y));
           expect(distanceToStart).toBeLessThanOrEqual(22);
-          const competingArrow = letter === 'थ्' && index === 2 ? arrows[2]
-            : letter === 'कॣ' && index === 5 ? arrows[4] : undefined;
-          if (competingArrow) {
-            const [, , tipX, tipY] = competingArrow.props.d.match(/-?[\d.]+/g).map(Number);
-            expect(distanceToStart).toBeLessThan(Math.hypot(cx - tipX, cy - tipY));
-          }
+          expect(startDots[index].props).toMatchObject({ cx: Number(x), cy: Number(y) });
+          expect(startDots[index].props.r).toBeGreaterThan(2);
+          expect(startDots[index].props.fill).not.toBe(paths[index].props.stroke);
+          expect(startDots[index].props.stroke).not.toBe(startDots[index].props.fill);
+          expect(leaders[index].props.d).toBe(`M${cx} ${cy} L${Number(x)} ${Number(y)}`);
         }
         if (characterSet === 'Virāma') {
           const mark = paths[count - 1].props.d;

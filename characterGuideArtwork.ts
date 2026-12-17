@@ -22,6 +22,11 @@ export type StrokeOrder = readonly {
   label: { x: number; y: number };
 }[];
 
+const LONG_VOCALIC_L_BADGE_POSITIONS = [
+  { x: 23, y: 12 }, { x: 55, y: 42 }, { x: 54, y: 12 },
+  { x: 22, y: 59 }, { x: 36, y: 87 }, { x: 72, y: 94 }, { x: 7, y: 14 },
+];
+
 export const vectorArtwork = (outline: VectorGuide): VectorArtwork => ({ kind: 'vector', outline });
 
 // Authored centre lines fitted to the Alphabet outlines. The headline comes last.
@@ -262,9 +267,9 @@ export const MATRA_STROKE_ORDERS = {
     {
       path: 'M53 87.2 Q48.2 88 48.2 91.6 Q48.2 97 56.4 97 Q61 97 65.5 94.8',
       arrow: 'M60 94.7 L65.5 94.8 L63 98.4',
-      label: { x: 49, y: 91 },
+      label: { x: 53, y: 87.2 },
     },
-  ]),
+  ]).map((stroke, index) => ({ ...stroke, label: LONG_VOCALIC_L_BADGE_POSITIONS[index] })),
   'के': [
     ...SUPERSCRIPT_MATRA_KA_BODY,
     {
@@ -737,7 +742,7 @@ export const VIRAMA_STROKE_ORDERS = {
       label: { x: 21, y: 38 },
     },
     { ...viramaStemStroke(51), label: { x: 60, y: 17 } },
-    { ...viramaHeadlineStroke(63.5, 40.5), label: { x: 36, y: 12 } },
+    { ...viramaHeadlineStroke(63.5, 40.5), label: { x: 36, y: 13 } },
     viramaMarkStroke(47.5),
   ],
   'द्': [
@@ -753,7 +758,7 @@ export const VIRAMA_STROKE_ORDERS = {
     {
       path: 'M24.5 21.8 Q28.1 18 28.1 14.1 Q28.1 5.5 18.2 5.5 Q6.2 5.5 6.2 17.1 Q6.2 26 17.4 31.5',
       arrow: 'M11 31.6 L17.4 31.5 L14.1 25.9',
-      label: { x: 32, y: 17 },
+      label: { x: 17, y: 17 },
     },
     {
       path: 'M30.5 32 Q11.6 30 11.6 43.4 Q11.6 55.7 28.6 55.7 Q42 55.7 49.3 46.8',
@@ -761,7 +766,7 @@ export const VIRAMA_STROKE_ORDERS = {
       label: { x: 31, y: 43 },
     },
     { ...viramaStemStroke(49.3), label: { x: 61, y: 17 } },
-    { ...viramaHeadlineStroke(62, 40), label: { x: 45, y: 8 } },
+    { ...viramaHeadlineStroke(62, 40), label: { x: 43, y: 16 } },
     viramaMarkStroke(46),
   ],
   'न्': [
@@ -826,7 +831,7 @@ export const VIRAMA_STROKE_ORDERS = {
       label: { x: 41, y: 29 },
     },
     { ...viramaStemStroke(59.3), label: { x: 69, y: 17 } },
-    { ...viramaHeadlineStroke(72, 43), label: { x: 45, y: 12 } },
+    { ...viramaHeadlineStroke(72, 43), label: { x: 45, y: 14 } },
     viramaMarkStroke(55.5),
   ],
   'म्': [
