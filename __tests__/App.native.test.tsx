@@ -500,14 +500,28 @@ describe('drawing canvas', () => {
     ['kta', 'क्त', 6, 'Saṃyuktākṣara'], ['tta', 'त्त', 4, 'Saṃyuktākṣara'],
     ['ddha', 'द्ध', 4, 'Saṃyuktākṣara'], ['dya', 'द्य', 4, 'Saṃyuktākṣara'],
     ['dva', 'द्व', 3, 'Saṃyuktākṣara'], ['tva', 'त्व', 4, 'Saṃyuktākṣara'],
+    ['kra', 'क्र', 5, 'Saṃyuktākṣara', 2], ['gra', 'ग्र', 4, 'Saṃyuktākṣara', 2],
+    ['pra', 'प्र', 4, 'Saṃyuktākṣara', 2], ['bra', 'ब्र', 5, 'Saṃyuktākṣara', 2],
+    ['dra', 'द्र', 3, 'Saṃyuktākṣara', 2], ['bhra', 'भ्र', 5, 'Saṃyuktākṣara', 2],
+    ['phra', 'फ्र', 5, 'Saṃyuktākṣara', 2], ['vra', 'व्र', 4, 'Saṃyuktākṣara', 2],
+    ['rka', 'र्क', 5, 'Saṃyuktākṣara', 2], ['rma', 'र्म', 5, 'Saṃyuktākṣara', 2],
+    ['nta', 'न्त', 4, 'Saṃyuktākṣara', 3], ['nda', 'न्द', 3, 'Saṃyuktākṣara', 3],
+    ['ndha', 'न्ध', 6, 'Saṃyuktākṣara', 3], ['nna', 'न्न', 4, 'Saṃyuktākṣara', 3],
+    ['mpa', 'म्प', 4, 'Saṃyuktākṣara', 3], ['mba', 'म्ब', 5, 'Saṃyuktākṣara', 3],
+    ['mbha', 'म्भ', 6, 'Saṃyuktākṣara', 3], ['ṅka', 'ङ्क', 6, 'Saṃyuktākṣara', 3],
+    ['ṅga', 'ङ्ग', 5, 'Saṃyuktākṣara', 3], ['ñca', 'ञ्च', 5, 'Saṃyuktākṣara', 3],
   ] as const)(
     'renders and toggles each stroke-order cue for Guided Tracing %s (%s)',
-    async (...[transliteration, letter, count, setLabel]) => {
+    async (...[transliteration, letter, count, setLabel, lesson]) => {
       const app = await render(<App />);
       await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
       const characterSet = setLabel ?? (letter.endsWith('्') ? 'Virāma' : transliteration.startsWith('k') ? 'Mātrā' : undefined);
       if (characterSet) {
         await fireEvent.press(app.getByLabelText(characterSet));
+        await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+      }
+      if (lesson) {
+        await fireEvent.press(app.getByLabelText(`Lesson ${lesson},`, { exact: false }));
         await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
       }
       await fireEvent.press(app.getByLabelText(`${transliteration}, ${letter}`, { exact: !setLabel }));
