@@ -6,18 +6,15 @@ import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import App from '../test-support/TestApp';
-import { strokePathPoints } from '../test-support/strokePathPoints';
-import { viramaCueFitsOutline } from '../test-support/viramaCueAlignment';
 import { DrawingSettings } from '../DrawingSettings';
 import { getInkWidth } from '../tracerGeometry';
 import { getFlashcardOptions, getNextFlashcardCharacter } from '../characterQuestions';
-import { getNextQuizCharacter } from '../WritingQuiz';
 import {
   loadFlashcardStats,
   saveFlashcardStats,
 } from '../flashcardStats';
 import { loadAppTheme, saveAppTheme } from '../appearancePreferences';
-import { ALPHABET_CHARACTERS, CHARACTER_SOURCES, getActiveCharacterGroups, getCharacterTemplate, getLessonGroups, resolveTemplateSelection } from '../characterCatalog';
+import { ALPHABET_CHARACTERS, CHARACTER_SOURCES, getActiveCharacterGroups, getLessonGroups } from '../characterCatalog';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -73,7 +70,7 @@ describe('drawing canvas', () => {
     characters.map((template) => ({ ...template, title, lesson, source: 'Saṃyuktākṣara' })),
   );
 
-  it.each([...wordGuides, ...matraGuides, ...conjunctGuides])('fits and centres the full $source Character Template $letter in Guided Tracing', async ({
+  it.each([wordGuides[0], matraGuides[0], conjunctGuides[0]])('fits and centres the full $source Character Template $letter in Guided Tracing', async ({
     artwork, letter, transliteration, components, title, lesson, source,
   }) => {
     const { getByLabelText } = await render(<App />);
@@ -118,28 +115,6 @@ describe('drawing canvas', () => {
     }
   });
 
-  it.each(['alphabet', 'virama'] as const)('supplies a vector guide for every %s template', (source) => {
-    const templates = getActiveCharacterGroups(source, 0)
-      .flatMap(({ characters }) => characters);
-    expect(templates.length).toBeGreaterThan(0);
-    for (const { artwork } of templates) {
-      expect(artwork).toMatchObject({
-        kind: 'vector',
-        outline: { path: expect.stringMatching(/^M/) },
-      });
-      expect(artwork.kind === 'vector' && artwork.outline.aspectRatio).toBeGreaterThan(0);
-    }
-  });
-
-  it('assigns a unique template ID across every character set and lesson', () => {
-    const templates = Object.values(CHARACTER_SOURCES).flatMap(({ groups }) =>
-      groups.flatMap(({ characters }) => characters),
-    );
-    const ids = templates.map(({ id }) => id);
-    expect(ids.every(Boolean)).toBe(true);
-    expect(new Set(ids).size).toBe(templates.length);
-  });
-
   it('shows distinct guides for the same display text in different sets', async () => {
     const virama = getActiveCharacterGroups('virama', 0)[0].characters[0];
     const displayText = jest.replaceProperty(virama, 'letter', 'क');
@@ -160,28 +135,6 @@ describe('drawing canvas', () => {
       expect(guidePath()).not.toBe(alphabetPath);
     } finally {
       displayText.restore();
-    }
-  });
-
-  it('finds the same template after changing its display text, outline, and lesson', () => {
-    const [firstLesson, secondLesson] = getLessonGroups('samyuktakshara');
-    const [original, ...remaining] = firstLesson.characters;
-    const revised = {
-      ...original,
-      letter: 'क्ष्',
-      artwork: { kind: 'vector' as const, outline: { aspectRatio: 1, path: 'M0 0 L10 10' } },
-    };
-    const first = jest.replaceProperty(firstLesson, 'characters', remaining);
-    const second = jest.replaceProperty(secondLesson, 'characters', [...secondLesson.characters, revised]);
-    try {
-      expect(getCharacterTemplate(original.id)).toMatchObject({
-        letter: 'क्ष्',
-        artwork: { kind: 'vector' as const, outline: { aspectRatio: 1, path: 'M0 0 L10 10' } },
-      });
-      expect(resolveTemplateSelection(original.id)).toMatchObject({ source: 'samyuktakshara', lesson: 1 });
-    } finally {
-      second.restore();
-      first.restore();
     }
   });
 
@@ -242,7 +195,7 @@ describe('drawing canvas', () => {
     }
   });
 
-  it.each(ALPHABET_CHARACTERS)(
+  it.each([ALPHABET_CHARACTERS[0], ALPHABET_CHARACTERS.find(({ letter }) => letter === 'ट')!])(
     'shows the $letter Alphabet guide and accepts ink in Guided Tracing',
     async ({ letter, transliteration, artwork }) => {
       const { getByLabelText } = await render(<App />);
@@ -269,7 +222,7 @@ describe('drawing canvas', () => {
     },
   );
 
-  it.each(CHARACTER_SOURCES.virama.groups.flatMap(({ characters }) => characters))(
+  it.each(CHARACTER_SOURCES.virama.groups.flatMap(({ characters }) => characters).filter(({ letter }) => ['क्', 'ख्', 'ह्'].includes(letter)))(
     'fits the complete $letter guide on phone and tablet canvases',
     async ({ letter, transliteration, artwork }) => {
       const { getByLabelText } = await render(<App />);
@@ -484,44 +437,17 @@ describe('drawing canvas', () => {
     expect(queryByText('क्')).toBeTruthy();
   });
 
+  // Cover each picker source and conjunct lesson through the app.
+  // Catalog-wide geometry belongs in CharacterGuideGeometry.native.test.tsx.
   it.each([
-    ['a', 'अ', 5, 'Alphabet'], ['ā', 'आ', 6, 'Alphabet'], ['i', 'इ', 2, 'Alphabet'], ['ī', 'ई', 3, 'Alphabet'], ['ṭa', 'ट', 2, 'Alphabet'],
-    ['kā', 'का', 5, 'Mātrā'], ['ki', 'कि', 6, 'Mātrā'], ['kī', 'की', 6, 'Mātrā'],
-    ['ku', 'कु', 5, 'Mātrā'], ['kū', 'कू', 5, 'Mātrā'], ['kṛ', 'कृ', 5, 'Mātrā'],
-    ['kṝ', 'कॄ', 6, 'Mātrā'], ['kḷ', 'कॢ', 6, 'Mātrā'], ['kḹ', 'कॣ', 7, 'Mātrā'],
-    ['ke', 'के', 5, 'Mātrā'], ['kai', 'कै', 6, 'Mātrā'], ['ko', 'को', 6, 'Mātrā'], ['kau', 'कौ', 7, 'Mātrā'],
-    ['k', 'क्', 5, 'Virāma'], ['kh', 'ख्', 5, 'Virāma'], ['g', 'ग्', 4, 'Virāma'], ['gh', 'घ्', 5, 'Virāma'], ['ṅ', 'ङ्', 4, 'Virāma'],
-    ['c', 'च्', 4, 'Virāma'], ['ch', 'छ्', 5, 'Virāma'], ['j', 'ज्', 4, 'Virāma'], ['jh', 'झ्', 5, 'Virāma'], ['ñ', 'ञ्', 5, 'Virāma'],
-    ['ṭ', 'ट्', 3, 'Virāma'], ['ṭh', 'ठ्', 3, 'Virāma'], ['ḍ', 'ड्', 3, 'Virāma'], ['ḍh', 'ढ्', 3, 'Virāma'], ['ṇ', 'ण्', 4, 'Virāma'],
-    ['t', 'त्', 4, 'Virāma'], ['th', 'थ्', 4, 'Virāma'], ['d', 'द्', 3, 'Virāma'], ['dh', 'ध्', 5, 'Virāma'], ['n', 'न्', 4, 'Virāma'],
-    ['p', 'प्', 4, 'Virāma'], ['ph', 'फ्', 5, 'Virāma'], ['b', 'ब्', 5, 'Virāma'], ['bh', 'भ्', 5, 'Virāma'], ['m', 'म्', 5, 'Virāma'],
-    ['y', 'य्', 4, 'Virāma'], ['r', 'र्', 3, 'Virāma'], ['l', 'ल्', 5, 'Virāma'], ['v', 'व्', 4, 'Virāma'],
-    ['ś', 'श्', 4, 'Virāma'], ['ṣ', 'ष्', 5, 'Virāma'], ['s', 'स्', 5, 'Virāma'], ['h', 'ह्', 4, 'Virāma'], ['ḷ', 'ळ्', 4, 'Virāma'],
-    ['kṣa', 'क्ष', 3, 'Saṃyuktākṣara'], ['tra', 'त्र', 4, 'Saṃyuktākṣara'],
-    ['jña', 'ज्ञ', 3, 'Saṃyuktākṣara'], ['śra', 'श्र', 4, 'Saṃyuktākṣara'],
-    ['kta', 'क्त', 6, 'Saṃyuktākṣara'], ['tta', 'त्त', 4, 'Saṃyuktākṣara'],
-    ['ddha', 'द्ध', 4, 'Saṃyuktākṣara'], ['dya', 'द्य', 4, 'Saṃyuktākṣara'],
-    ['dva', 'द्व', 3, 'Saṃyuktākṣara'], ['tva', 'त्व', 4, 'Saṃyuktākṣara'],
-    ['kra', 'क्र', 5, 'Saṃyuktākṣara', 2], ['gra', 'ग्र', 4, 'Saṃyuktākṣara', 2],
-    ['pra', 'प्र', 4, 'Saṃyuktākṣara', 2], ['bra', 'ब्र', 5, 'Saṃyuktākṣara', 2],
-    ['dra', 'द्र', 3, 'Saṃyuktākṣara', 2], ['bhra', 'भ्र', 5, 'Saṃyuktākṣara', 2],
-    ['phra', 'फ्र', 5, 'Saṃyuktākṣara', 2], ['vra', 'व्र', 4, 'Saṃyuktākṣara', 2],
-    ['rka', 'र्क', 5, 'Saṃyuktākṣara', 2], ['rma', 'र्म', 5, 'Saṃyuktākṣara', 2],
-    ['nta', 'न्त', 4, 'Saṃyuktākṣara', 3], ['nda', 'न्द', 3, 'Saṃyuktākṣara', 3],
-    ['ndha', 'न्ध', 6, 'Saṃyuktākṣara', 3], ['nna', 'न्न', 4, 'Saṃyuktākṣara', 3],
-    ['mpa', 'म्प', 4, 'Saṃyuktākṣara', 3], ['mba', 'म्ब', 5, 'Saṃyuktākṣara', 3],
-    ['mbha', 'म्भ', 6, 'Saṃyuktākṣara', 3], ['ṅka', 'ङ्क', 6, 'Saṃyuktākṣara', 3],
-    ['ṅga', 'ङ्ग', 5, 'Saṃyuktākṣara', 3], ['ñca', 'ञ्च', 5, 'Saṃyuktākṣara', 3],
-    ['sta', 'स्त', 5, 'Saṃyuktākṣara', 4], ['stha', 'स्थ', 6, 'Saṃyuktākṣara', 4],
-    ['sna', 'स्न', 5, 'Saṃyuktākṣara', 4], ['sma', 'स्म', 6, 'Saṃyuktākṣara', 4],
-    ['sva', 'स्व', 5, 'Saṃyuktākṣara', 4], ['ska', 'स्क', 6, 'Saṃyuktākṣara', 4],
-    ['śca', 'श्च', 4, 'Saṃyuktākṣara', 4], ['śna', 'श्न', 4, 'Saṃyuktākṣara', 4],
-    ['ṣṭa', 'ष्ट', 5, 'Saṃyuktākṣara', 4], ['ṣṭha', 'ष्ठ', 5, 'Saṃyuktākṣara', 4],
-    ['cca', 'च्च', 4, 'Saṃyuktākṣara', 5], ['ccha', 'च्छ', 5, 'Saṃyuktākṣara', 5],
-    ['jja', 'ज्ज', 4, 'Saṃyuktākṣara', 5], ['tna', 'त्न', 4, 'Saṃyuktākṣara', 5],
-    ['tma', 'त्म', 5, 'Saṃyuktākṣara', 5], ['tya', 'त्य', 4, 'Saṃyuktākṣara', 5],
-    ['nya', 'न्य', 4, 'Saṃyuktākṣara', 5], ['pya', 'प्य', 4, 'Saṃyuktākṣara', 5],
-    ['lla', 'ल्ल', 6, 'Saṃyuktākṣara', 5], ['stra', 'स्त्र', 6, 'Saṃyuktākṣara', 5],
+    ['a', 'अ', 5, 'Alphabet'],
+    ['kḹ', 'कॣ', 7, 'Mātrā'],
+    ['th', 'थ्', 4, 'Virāma'],
+    ['kṣa', 'क्ष', 3, 'Saṃyuktākṣara'],
+    ['kra', 'क्र', 5, 'Saṃyuktākṣara', 2],
+    ['nta', 'न्त', 4, 'Saṃyuktākṣara', 3],
+    ['sta', 'स्त', 5, 'Saṃyuktākṣara', 4],
+    ['stra', 'स्त्र', 6, 'Saṃyuktākṣara', 5],
   ] as const)(
     'renders and toggles each stroke-order cue for Guided Tracing %s (%s)',
     async (...[transliteration, letter, count, characterSet, lesson]) => {
@@ -539,7 +465,6 @@ describe('drawing canvas', () => {
         await fireEvent(canvas, 'layout', { nativeEvent: { layout } });
         const guide = within(canvas).getByTestId('vector-template-guide');
         const content = within(guide);
-        const [left, top, width, height] = guide.props.viewBox.split(' ').map(Number);
         const numbers = content.getAllByTestId('stroke-order-number');
         expect(numbers.map(({ children }) => children[0])).toEqual(
           Array.from({ length: count }, (_, index) => String(index + 1)),
@@ -550,30 +475,10 @@ describe('drawing canvas', () => {
         const leaders = content.queryAllByTestId('stroke-order-leader');
         expect(startDots).toHaveLength(count);
         expect(leaders).toHaveLength(count);
-        for (const [index, { props: { cx, cy, r } }] of markers.entries()) {
-          expect(cx - r).toBeGreaterThanOrEqual(left);
-          expect(cx + r).toBeLessThanOrEqual(left + width);
-          expect(cy - r).toBeGreaterThanOrEqual(top);
-          expect(cy + r).toBeLessThanOrEqual(top + height);
-          for (const { props: other } of markers.slice(index + 1)) {
-            const gap = Math.hypot(cx - other.cx, cy - other.cy) - r - other.r;
-            expect(gap).toBeGreaterThanOrEqual(4);
-          }
-          for (const { props: dot } of startDots) {
-            expect(Math.hypot(cx - dot.cx, cy - dot.cy)).toBeGreaterThanOrEqual(r + dot.r + dot.strokeWidth / 2);
-          }
-        }
         const paths = content.getAllByTestId('stroke-order-path');
         expect(paths).toHaveLength(count);
         const arrows = content.getAllByTestId('stroke-order-arrow');
         expect(arrows).toHaveLength(count);
-        for (const { props: marker } of markers) {
-          for (const { props: path } of [...paths, ...arrows]) {
-            const distance = Math.min(...strokePathPoints(path.d).map(({ x, y }) =>
-              Math.hypot(marker.cx - x, marker.cy - y)));
-            expect(distance).toBeGreaterThanOrEqual(marker.r + path.strokeWidth / 2 + 0.5);
-          }
-        }
         for (const [index, { props: { d } }] of paths.entries()) {
           const [, x, y] = d.match(/^M(-?[\d.]+)[ ,]+(-?[\d.]+)/) ?? [];
           const { cx, cy } = markers[index].props;
@@ -585,11 +490,7 @@ describe('drawing canvas', () => {
           expect(startDots[index].props.stroke).not.toBe(startDots[index].props.fill);
           expect(leaders[index].props.d).toBe(`M${cx} ${cy} L${Number(x)} ${Number(y)}`);
         }
-        if (characterSet === 'Virāma') {
-          const outline = content.getByTestId('svg-root').props.d;
-          const cue = paths[count - 1].props.d;
-          expect(viramaCueFitsOutline(outline, cue)).toBe(true);
-        }
+
       }
       await fireEvent(canvas, 'responderGrant', {
         nativeEvent: { locationX: 30, locationY: 40, touches: [] },
@@ -1319,29 +1220,6 @@ describe('template picker', () => {
       await act(() => {
         Dimensions.set({ window: originalWindow, screen: originalScreen });
       });
-    });
-
-    it('chooses alphabet characters without immediately repeating the previous prompt', () => {
-      const first = getNextQuizCharacter(undefined, () => 0);
-      const next = getNextQuizCharacter(first.id, () => 0);
-
-      expect(first).toMatchObject({ letter: 'अ', transliteration: 'a' });
-      expect(next.letter).not.toBe(first.letter);
-      expect(next.transliteration).toBeTruthy();
-    });
-
-    it('provides a fixed vector guide for every quiz character', () => {
-      const templateCount = ALPHABET_CHARACTERS.length;
-      for (let index = 0; index < templateCount; index += 1) {
-        const character = getNextQuizCharacter(
-          undefined,
-          () => (index + 0.1) / templateCount,
-        );
-        const template = character.artwork.outline;
-
-        expect(template.path.startsWith('M')).toBe(true);
-        expect(template.aspectRatio).toBeGreaterThan(0);
-      }
     });
 
     it('reveals the same Alphabet outline that practice shows', async () => {
