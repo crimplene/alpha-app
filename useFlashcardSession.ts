@@ -4,11 +4,10 @@ import { type CharacterTemplate } from './characterCatalog';
 import { getFlashcardReview } from './flashcardReview';
 import { getFlashcardOptions, getNextFlashcardCharacter } from './characterQuestions';
 import {
-  loadFlashcardStats,
   recordFlashcardAttempt,
-  saveFlashcardStats,
   type FlashcardStats,
 } from './flashcardStats';
+import { loadFlashcardProgress, recordFlashcardProgress } from './flashcardProgress';
 
 const MAX_TIMER_DELAY_MS = 2 ** 31 - 1;
 
@@ -37,12 +36,11 @@ export function useFlashcardSession(active: boolean) {
   const [stats, setStats] = useState<FlashcardStats | null>(null);
   const [progressError, setProgressError] = useState<string | null>(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
-  const saveQueue = useRef<Promise<void>>(Promise.resolve());
   const entryStarted = useRef(false);
 
   useEffect(() => {
     let current = true;
-    void loadFlashcardStats().then(
+    void loadFlashcardProgress().then(
       (saved) => {
         if (current) setStats(saved);
       },
@@ -152,9 +150,7 @@ export function useFlashcardSession(active: boolean) {
     });
     setStats(nextStats);
     setProgressError(null);
-    saveQueue.current = saveQueue.current
-      .then(() => saveFlashcardStats(nextStats))
-      .then(
+    void recordFlashcardProgress(character.letter, correct, now).then(
         () => setProgressError(null),
         (error: unknown) => {
           console.error('Unable to save flashcard statistics.', error);

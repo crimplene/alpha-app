@@ -81,3 +81,24 @@ it('honours Continue mixed practice if a card becomes due while Flashcards feedb
   expect(result.current.current?.question.character.letter).toBe('आ');
   await unmount();
 });
+
+it('waits for a previous screen save before loading progress after remount', async () => {
+  await saveFlashcardStats({ अ: { attempts: 1, successes: 0 } });
+  const first = await renderHook(() => useFlashcardSession(true));
+  await waitFor(() => { expect(first.result.current.current?.question.character.letter).toBe('अ'); });
+  const originalSet = AsyncStorage.setItem.bind(AsyncStorage);
+  let finishSave!: () => void;
+  jest.spyOn(AsyncStorage, 'setItem').mockImplementationOnce((key, value) =>
+    new Promise<void>((resolve) => {
+      finishSave = () => { void originalSet(key, value).then(resolve); };
+    }));
+  await act(() => { first.result.current.answer('अ'); });
+  await waitFor(() => { expect(finishSave).toBeDefined(); });
+  await first.unmount();
+  const second = await renderHook(() => useFlashcardSession(true));
+  expect(second.result.current.current).toBeNull();
+  await act(async () => { finishSave(); });
+  await waitFor(() => { expect(second.result.current.current?.mode).toBe('mixed'); });
+  expect(JSON.parse((await AsyncStorage.getItem('flashcard-character-stats'))!).अ.attempts).toBe(2);
+  await second.unmount();
+});
