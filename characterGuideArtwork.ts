@@ -1150,6 +1150,38 @@ const CONJUNCT_MA_BODY = {
   label: { x: 37, y: 18 },
 };
 
+// The स component has the same shape across the स conjuncts in this lesson.
+const CONJUNCT_SA_BODY = [
+  {
+    path: 'M38.8 8 Q42 17 42 27 Q42 46 23.6 53 Q13 57 13 44.7 Q13 36.5 24 48 Q28 70 49.5 95.4',
+    arrow: 'M42.6 93.1 L49.5 95.4 L48.2 88.3',
+    label: { x: 50, y: 17 },
+  },
+  {
+    path: 'M36.5 47.7 Q53 58 74.5 53.5',
+    arrow: 'M67.8 50.8 L74.5 53.5 L68.4 57.5',
+    label: { x: 49, y: 62 },
+  },
+] satisfies StrokeOrder;
+
+const CONJUNCT_SSA_BODY = [
+  {
+    path: 'M20 8 V32 Q20 45 29 51',
+    arrow: 'M22.8 49.6 L29 51 L27.7 44.7',
+    label: { x: 12, y: 25 },
+  },
+  {
+    path: 'M26 9.2 L65.4 48',
+    arrow: 'M58.8 46.3 L65.4 48 L63.6 41.4',
+    label: { x: 39, y: 17 },
+  },
+  {
+    path: 'M73 7 V47',
+    arrow: 'M69.3 41 L73 47 L76.7 41',
+    label: { x: 84, y: 17 },
+  },
+] satisfies StrokeOrder;
+
 // The conjuncts have their own proportions and joined strokes.
 export const CONJUNCT_STROKE_ORDERS = {
   'क्ष': [
@@ -1527,6 +1559,119 @@ export const CONJUNCT_STROKE_ORDERS = {
     },
     conjunctStem(159.1, 171),
     viramaHeadlineStroke(178.5),
+  ],
+  'स्त': [
+    ...CONJUNCT_SA_BODY,
+    {
+      path: 'M130.2 40.7 H101.4 Q74.5 40.7 74.5 60.7 Q74.5 75.8 95.5 95.5',
+      arrow: 'M88.6 93 L95.5 95.5 L94 88.4',
+      label: { x: 118, y: 28 },
+    },
+    conjunctStem(130.2, 142),
+    viramaHeadlineStroke(149),
+  ],
+  'स्थ': [
+    ...CONJUNCT_SA_BODY,
+    {
+      path: 'M85.9 32.8 Q72.3 28 72.3 18.4 Q72.3 5.2 87.4 5.2 Q105.4 5.2 105.4 23.9 Q105.4 43.8 74.5 51.5 Q83.8 73.7 105 73.7 Q123 73.7 135.7 59.5',
+      arrow: 'M129 61.5 L135.7 59.5 L134 66.2',
+      label: { x: 75, y: 32 },
+    },
+    conjunctStem(135.7, 147),
+    { path: 'M4 7.2 H70', arrow: 'M64 3.8 L70 7.2 L64 10.6', label: { x: 8, y: 18 } },
+    { path: 'M121 7.2 H154.5', arrow: 'M148.5 3.8 L154.5 7.2 L148.5 10.6', label: { x: 116, y: 17 } },
+  ],
+  'स्न': [
+    ...CONJUNCT_SA_BODY,
+    {
+      path: 'M126.7 45.4 H75.5 Q66.6 45.4 75.9 57 Q85.7 67.7 85.7 59.2 V45.4',
+      arrow: 'M81.7 51.7 L85.7 45.4 L89.7 51.7',
+      label: { x: 113, y: 35 },
+    },
+    conjunctStem(126.7, 138),
+    viramaHeadlineStroke(146),
+  ],
+  'स्म': [
+    ...CONJUNCT_SA_BODY,
+    {
+      path: 'M87.2 7 V64.3 Q87.2 74 78 64.4 Q67 52.9 76.9 52.9 H85.6',
+      arrow: 'M79.6 49.5 L85.6 52.9 L79.6 56.3',
+      label: { x: 98, y: 17 },
+    },
+    { path: 'M87.2 52.9 H134.6', arrow: 'M128.1 49.4 L134.6 52.9 L128.1 56.4', label: { x: 101, y: 64 } },
+    conjunctStem(134.6, 146),
+    viramaHeadlineStroke(153.5),
+  ],
+  'स्व': [
+    ...CONJUNCT_SA_BODY,
+    {
+      path: 'M113.2 32 Q107 30.6 101 30.6 Q74.7 30.6 74.7 52.5 Q74.7 74 98.9 74 Q117.6 74 128 60.5',
+      arrow: 'M121.4 62.7 L128 60.5 L126.1 67.3',
+      label: { x: 106, y: 19 },
+    },
+    conjunctStem(128, 139),
+    viramaHeadlineStroke(147),
+  ],
+  'स्क': [
+    ...CONJUNCT_SA_BODY,
+    {
+      path: 'M112.8 32 Q74.7 24 74.7 52.5 Q74.7 73.5 97.6 73.5 Q116 73.5 126.6 58.2',
+      arrow: 'M120 60.4 L126.6 58.2 L124.8 64.8',
+      label: { x: 105, y: 20 },
+    },
+    {
+      path: 'M126.6 51.2 Q136.7 40.5 151 40.5 Q168.6 40.5 168.6 60.1 Q168.6 73.5 156.8 87.1',
+      arrow: 'M158 80 L156.8 87.1 L163.5 84.6',
+      label: { x: 141, y: 55 },
+    },
+    conjunctStem(126.6, 138),
+    viramaHeadlineStroke(180.5),
+  ],
+  'श्च': [
+    {
+      path: 'M81.5 50.6 Q50 50.6 31.5 38.9 Q18.3 30.5 18.3 19.7 Q18.3 5.2 36 5.2 Q53.3 5.2 53.3 19.8 Q53.3 31.2 37 40.3 Q23 48.6 3.6 56.8',
+      arrow: 'M8.1 51.2 L3.6 56.8 L10.7 57.7',
+      label: { x: 90, y: 41 },
+    },
+    {
+      path: 'M18.5 82.4 L52.8 62.6 Q41.8 68.5 41.8 77 Q41.8 91.3 56.4 91.3 Q71.5 91.3 82.2 78.8',
+      arrow: 'M75.6 81 L82.2 78.8 L80.3 85.4',
+      label: { x: 13, y: 69 },
+    },
+    { path: 'M82.2 8 V97', arrow: 'M78.5 91 L82.2 97 L85.9 91', label: { x: 94, y: 18 } },
+    { path: 'M69 7.1 H101', arrow: 'M95 3.8 L101 7.1 L95 10.4', label: { x: 67, y: 18 } },
+  ],
+  'श्न': [
+    {
+      path: 'M86.8 56 Q51 53.3 30.6 41.2 Q16 32 16 21 Q16 5.4 34.5 5.4 Q52.3 5.4 52.3 21 Q52.3 34 34.6 44.1 Q21 53.4 4.1 62',
+      arrow: 'M8.2 56.1 L4.1 62 L11.2 62.6',
+      label: { x: 96, y: 45 },
+    },
+    {
+      path: 'M78.8 59.7 L37.1 81.5 Q24.7 86.9 40.4 93.7 Q54.4 99.4 49 88.2 L45.8 82',
+      arrow: 'M45.1 89 L45.8 82 L51.6 86',
+      label: { x: 72, y: 73 },
+    },
+    { path: 'M86.8 8 V97', arrow: 'M83.1 91 L86.8 97 L90.5 91', label: { x: 99, y: 19 } },
+    { path: 'M71 7.3 H106', arrow: 'M100 4 L106 7.3 L100 10.6', label: { x: 70, y: 19 } },
+  ],
+  'ष्ट': [
+    ...CONJUNCT_SSA_BODY,
+    {
+      path: 'M69.5 51 H58 Q19.7 51 19.7 72.3 Q19.7 93.8 50.6 93.8 Q66.5 93.8 80 85.3',
+      arrow: 'M73 85.4 L80 85.3 L76.5 91.2',
+      label: { x: 80, y: 59 },
+    },
+    { ...viramaHeadlineStroke(93), label: { x: 6, y: 13 } },
+  ],
+  'ष्ठ': [
+    ...CONJUNCT_SSA_BODY,
+    {
+      path: 'M69 51.1 H53 Q18.3 51.1 18.3 72.5 Q18.3 94.1 48.7 94.1 Q80.3 94.1 80.3 73.8 Q80.3 57.9 61.6 53',
+      arrow: 'M66.7 58 L61.6 53 L68.6 51.9',
+      label: { x: 81, y: 53 },
+    },
+    { ...viramaHeadlineStroke(93.5), label: { x: 6, y: 13 } },
   ],
 } satisfies Record<string, StrokeOrder>;
 

@@ -510,6 +510,11 @@ describe('drawing canvas', () => {
     ['mpa', 'म्प', 4, 'Saṃyuktākṣara', 3], ['mba', 'म्ब', 5, 'Saṃyuktākṣara', 3],
     ['mbha', 'म्भ', 6, 'Saṃyuktākṣara', 3], ['ṅka', 'ङ्क', 6, 'Saṃyuktākṣara', 3],
     ['ṅga', 'ङ्ग', 5, 'Saṃyuktākṣara', 3], ['ñca', 'ञ्च', 5, 'Saṃyuktākṣara', 3],
+    ['sta', 'स्त', 5, 'Saṃyuktākṣara', 4], ['stha', 'स्थ', 6, 'Saṃyuktākṣara', 4],
+    ['sna', 'स्न', 5, 'Saṃyuktākṣara', 4], ['sma', 'स्म', 6, 'Saṃyuktākṣara', 4],
+    ['sva', 'स्व', 5, 'Saṃyuktākṣara', 4], ['ska', 'स्क', 6, 'Saṃyuktākṣara', 4],
+    ['śca', 'श्च', 4, 'Saṃyuktākṣara', 4], ['śna', 'श्न', 4, 'Saṃyuktākṣara', 4],
+    ['ṣṭa', 'ष्ट', 5, 'Saṃyuktākṣara', 4], ['ṣṭha', 'ष्ठ', 5, 'Saṃyuktākṣara', 4],
   ] as const)(
     'renders and toggles each stroke-order cue for Guided Tracing %s (%s)',
     async (...[transliteration, letter, count, setLabel, lesson]) => {
