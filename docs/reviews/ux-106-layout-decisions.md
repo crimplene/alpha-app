@@ -43,3 +43,29 @@ Architectural ownership remains shared: the app shell handles activity/system co
 Accepted: keep Pen, Eraser, Clear and Stroke order together as drawing controls. Keep Previous, Reveal/Retry and Next together near the Quiz prompt. Keep Practice/Quiz/Flashcards and Choose character (Choose word for word content) together as activity/content controls.
 
 Keep each group in a predictable location across portrait and landscape, adapting placement and reflow to available space and enlarged text. Retain eligibility rules for Stroke order; grouping does not introduce stroke guides for words. Colour and thickness remain under Settings. The revised mockup must show these three groups before production implementation; exact native sizing and accessibility remain to be verified.
+
+## Enlarged-text verification requirement
+
+Enlarged-text coverage is required for the accepted workspace redesign, not just its HTML mockup.
+
+Automated coverage:
+- Exercise real activity/workspace interfaces at default and enlarged font scales, compact portrait and landscape; include Practice, Quiz before/after Reveal, and Flashcards.
+- Verify every activity choice and applicable content, Quiz and drawing action remains available and operable. Include Pen, Eraser, Clear and eligible Stroke order; assert labels and selected states, and that Pen only selects the tool.
+- Use rendered native bounds/screenshot or equivalent layout evidence to detect clipped/overlapping text, inaccessible controls, safe-area violations and unusable canvas space. Component presence and mocked dimensions alone do not prove layout correctness.
+- Cover rotation after Quiz Reveal with existing ink: preserve answer/reveal state and guide/ink alignment. Include long labels and complex character/word artwork.
+- Test shared layout decisions through the shared workspace interface; keep experience-specific behaviour assertions with its owning experience. Do not duplicate layout policy per screen.
+- For each bug fix, demonstrate the covering regression fails on the unfixed implementation for the reported reason and passes with the fix.
+
+Native verification remains separate: actual iOS/Android system text settings, phone/tablet and both orientations per ADR 0001, with usable touch targets and all controls inside the safe area. Record actual font-scale settings, devices and evidence; distinguish simulated tests, browser mockup inspection and native checks. No native checks or new executable tests are claimed by recording this requirement.
+
+Implementation acceptance: include the automated cases and native evidence with the workspace change. Coordinate #127 (rendered native regression coverage), #128 (native verification), #121/#122 (existing enlarged-text failures) and #131 (workspace proposal).
+
+## Selected-character context preview
+
+Accepted: use a 48–56 pt starting size for the selected-character preview, refined through mockup and native checks with matras and conjuncts. Place it beside the romanised name within the activity/content group; keep Choose character alongside or below when text is enlarged. In Quiz hide the character preview until Reveal to avoid disclosing the answer.
+
+Long-word preview treatment is undecided. The existing mockup contains only a word-proportions placeholder, not a representative long-word mockup. Create and review an actual long-word example before deciding its sizing, wrapping or placement; do not treat the proposed word treatment as accepted.
+
+## Long-word writing area
+
+Confirmed feedback: a word-shaped narrow strip is unsuitable for the writing canvas. Revise the mockup to use the available writing-area height, with the full word outline centred and proportionally contained. Artwork aspect ratio must not dictate a shallow canvas. Exact dimensions remain subject to mockup review and native verification.

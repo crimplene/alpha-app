@@ -418,4 +418,17 @@ Hmm how about saving all drawing attempts & doing something with it? IDK What co
 
 ----
 
-hmm we've got sanskrit as the default for devanagari - add pali for the buddhists
+hmm we've got sanskrit as the default for devanagari - add pali for the buddhists in devanagari
+
+Later we should add hindi
+
+----
+
+add tamil
+
+--- 
+
+add grantha
+
+---
+vocabulary?

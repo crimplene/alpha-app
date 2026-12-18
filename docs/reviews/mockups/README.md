@@ -1,17 +1,22 @@
-# Proposed native layout — review artifact
+# Revised native layout — review artifact
 
-Open `layout-proposal.html` directly, or run `python3 -m http.server 8766 --bind 127.0.0.1 --directory docs/reviews/mockups` from the repository root and open http://127.0.0.1:8766/layout-proposal.html.
+Open [the local preview](http://127.0.0.1:8766/layout-proposal.html), or run `python3 -m http.server 8766 --bind 127.0.0.1 --directory docs/reviews/mockups` from the repository root.
 
-This is a standalone, in-memory visual study for #131, not a new web product or Expo route. It does not draw, persist progress, score handwriting or replace native verification. It uses a copied snapshot of the current authored `alphabet:a` vector artwork; `template-a.json` records that extraction.
+Standalone, throwaway, in-memory visual study for #131. This revision replaces the earlier task-first/focus alternatives with the accepted layout in [layout decisions](../ux-106-layout-decisions.md).
 
-The recommended task-first layout provides a compact writing-system/group header, app-wide Settings and optional Help, activity tabs, character context, discoverable guides, a shared drawing area and direct Pen/Eraser/Clear controls. Quiz separates the prompt and revealed answer and exposes Previous/Next. Enlarged labels stack rather than clipping. The focus alternative explores placing the activity choice in the header. Compare discovery against canvas space before choosing.
+- Activity tabs and explicit Choose character/Choose word controls form one group.
+- Previous, Reveal/Retry and Next form one group beside the Quiz prompt.
+- Pen, Eraser, Clear and eligible Stroke order form one drawing group beneath the canvas.
+- Colour and thickness live in Settings; Pen only selects the tool and displays current preferences.
+- Landscape uses a left sidebar and a centred square character canvas; word proportions are wider.
+- Toolbar actions use illustrative icons plus persistent labels.
 
-Controls are illustrative. Click activity buttons, Settings/Help/Pen, theme and orientation, or choose an activity from the focus header. The bottom state text distinguishes the local mockup from real learner activity. Quiz Reveal shows the expected outline; authored stroke cues are a Practice feature. Flashcards shows a solid character with no tracing cues. Any implementation must retain the existing mode/attempt/persistence contracts and follow the shared-workspace architectural view in #131.
+Board controls switch portrait/landscape, light/dark, enlarged text and character/long words. Activity buttons, tool selection, stroke order, Quiz Reveal/Retry and Settings update local illustrative state. Three portrait panels show Practice, revealed Quiz and enlarged text. Landscape shows the interactive first panel; switch its activity to inspect Quiz or Flashcards. Long-word examples use actual vector outlines for देवनागरी (devanāgarī), प्राणायाम (prāṇāyāma) and प्रत्याहार (pratyāhāra), copied from `WORD_GUIDES` in `characterGuideArtwork.ts` into `word-examples.json` and embedded in the standalone HTML. Select an example from the board dropdown. Source artwork is derived from Noto Sans Devanagari; see `assets/licenses/Noto-Sans-Devanagari-OFL.txt`. The existing character vector is copied from `template-a.json`.
 
-The browser pass confirmed that the initial board renders. This is browser inspection of a design artifact, not browser or native verification of the application. No production layout has changed. Native default/enlarged text, safe areas, screen-reader behaviour and rotation remain required after implementation.
+The selected-character context now uses a larger vector preview beside the name; enlarged text increases its size. Word previews use a full-width row, a proposed treatment still awaiting review. Quiz previews and canvas artwork hide before Reveal and after Retry. Words do not expose Stroke order. Browser inspection covered actual long-word artwork in portrait/default and enlarged panels, landscape/default and enlarged text, and hiding the answer through Quiz Retry. This is not native application verification. Native safe areas, default/enlarged text, screen readers and rotation after Quiz Reveal remain required during implementation. There is no drawing, persistence, handwriting scoring or production source change.
 
-The snapshot image `layout-proposal-initial.png` captures the initial visual pass before the mockup was corrected to keep Practice-only stroke cues out of Quiz/Flashcards. Use the HTML as the current proposal; the image is historical review evidence, not the selected design.
+`layout-proposal-initial.png` is historical evidence of the original proposal, not this revision. The live HTML is the current review artifact. Keep the prototype separate from production implementation and archive it on a throwaway branch when the design is settled.
 
-## Subsequent accepted decisions
+Long-word canvas revision: reserve the available workspace height for handwriting instead of sizing the canvas to the outline’s aspect ratio. Centre and contain the complete vector guide inside that taller area. This responds to the narrow-strip feedback; the word artwork itself retains its proportions.
 
-See [layout decisions](../ux-106-layout-decisions.md): landscape canvas proportions should follow selected content, and colour/thickness move under Settings. Pen remains a tool selector only, with a current-choice indicator. This mockup predates those decisions and is not the final selected layout.
+Scope correction: the current app’s Quiz draws from `ALPHABET_CHARACTERS` (WritingQuiz.tsx). The mockup now limits long-word examples to Practice; switching to Quiz or Flashcards shows alphabet context/artwork. A word Quiz is an exploratory idea, not an approved feature. The earlier word Quiz rendering was a mockup error.
