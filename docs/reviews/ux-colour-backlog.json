@@ -1,0 +1,32 @@
+[
+  {
+    "number": 149,
+    "title": "Improve tracing-guide visibility without obscuring learner ink",
+    "url": "https://github.com/crimplene/alpha-app/issues/149",
+    "labels": [
+      "bug",
+      "needs-triage",
+      "priority:P1"
+    ]
+  },
+  {
+    "number": 150,
+    "title": "Strengthen Gold drawing-ink contrast on the light canvas",
+    "url": "https://github.com/crimplene/alpha-app/issues/150",
+    "labels": [
+      "bug",
+      "priority:P2",
+      "ready-for-agent"
+    ]
+  },
+  {
+    "number": 151,
+    "title": "Refine Paper and Forest palette after accessibility fixes",
+    "url": "https://github.com/crimplene/alpha-app/issues/151",
+    "labels": [
+      "enhancement",
+      "needs-triage",
+      "priority:P3"
+    ]
+  }
+]

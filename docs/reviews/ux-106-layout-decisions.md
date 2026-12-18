@@ -69,3 +69,7 @@ Long-word preview treatment is undecided. The existing mockup contains only a wo
 ## Long-word writing area
 
 Confirmed feedback: a word-shaped narrow strip is unsuitable for the writing canvas. Revise the mockup to use the available writing-area height, with the full word outline centred and proportionally contained. Artwork aspect ratio must not dictate a shallow canvas. Exact dimensions remain subject to mockup review and native verification.
+
+## Design direction accepted for implementation planning
+
+The user accepted proceeding with the revised mockup direction, architectural review, four incremental implementation tasks and enlarged-text/native regression coverage. See [implementation plan](ux-106-implementation-plan.md). This accepts the layout direction, including the taller word writing area; native dimensions and usability still require evidence. Word Quiz (#144) remains separate backlog exploration.

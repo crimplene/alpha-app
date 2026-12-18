@@ -20,3 +20,5 @@ The selected-character context now uses a larger vector preview beside the name;
 Long-word canvas revision: reserve the available workspace height for handwriting instead of sizing the canvas to the outline’s aspect ratio. Centre and contain the complete vector guide inside that taller area. This responds to the narrow-strip feedback; the word artwork itself retains its proportions.
 
 Scope correction: the current app’s Quiz draws from `ALPHABET_CHARACTERS` (WritingQuiz.tsx). The mockup now limits long-word examples to Practice; switching to Quiz or Flashcards shows alphabet context/artwork. A word Quiz is an exploratory idea, not an approved feature. The earlier word Quiz rendering was a mockup error.
+
+The revised design direction is accepted for implementation planning. See [the architecture, delivery sequence and verification matrix](../ux-106-implementation-plan.md), tracked as #145–#148 under #131. The prototype remains a visual reference; native dimensions and behaviour require implementation evidence.

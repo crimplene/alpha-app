@@ -1,0 +1,155 @@
+{
+  "method": "WCAG sRGB relative luminance; rounded 8-bit alpha-composited hex for transparent examples; static source-colour checks, not native conformance certification",
+  "pairs": [
+    {
+      "pair": "App: inactive activity label",
+      "foreground": "#7E877F",
+      "background": "#ECEDE8",
+      "ratio": 3.1533729166421254
+    },
+    {
+      "pair": "App: Flashcard statistics",
+      "foreground": "#858B84",
+      "background": "#FFFEFC",
+      "ratio": 3.458823431790051
+    },
+    {
+      "pair": "App: progress copy on page",
+      "foreground": "#858B84",
+      "background": "#F4EFE4",
+      "ratio": 3.040320387374055
+    },
+    {
+      "pair": "App: Gold ink on canvas",
+      "foreground": "#C18A35",
+      "background": "#FFFEFC",
+      "ratio": 2.9959026764117445
+    },
+    {
+      "pair": "App: Blue ink on canvas",
+      "foreground": "#4577A8",
+      "background": "#FFFEFC",
+      "ratio": 4.674317167106769
+    },
+    {
+      "pair": "App: Green ink on canvas",
+      "foreground": "#548267",
+      "background": "#FFFEFC",
+      "ratio": 4.371578741397579
+    },
+    {
+      "pair": "App: dark Gold ink",
+      "foreground": "#F0BD65",
+      "background": "#202824",
+      "ratio": 8.754277770731907
+    },
+    {
+      "pair": "App: guide 38% light",
+      "foreground": "#C9D0C9",
+      "background": "#FFFEFC",
+      "ratio": 1.5607140943555784
+    },
+    {
+      "pair": "App: guide 38% dark",
+      "foreground": "#516156",
+      "background": "#202824",
+      "ratio": 2.297256162100397
+    },
+    {
+      "pair": "Mockup: secondary text light",
+      "foreground": "#526457",
+      "background": "#F4EFE4",
+      "ratio": 5.517346093980202
+    },
+    {
+      "pair": "Mockup: secondary text dark",
+      "foreground": "#B3C1B5",
+      "background": "#151B17",
+      "ratio": 9.335281012742914
+    },
+    {
+      "pair": "Mockup: active Pen fill vs canvas",
+      "foreground": "#DCE7DB",
+      "background": "#FFFEFC",
+      "ratio": 1.2629660620540983
+    },
+    {
+      "pair": "Mockup: dark active Pen fill vs canvas",
+      "foreground": "#344A3B",
+      "background": "#202824",
+      "ratio": 1.5741276424529078
+    },
+    {
+      "pair": "Mockup: guide 20% light",
+      "foreground": "#D6DDD8",
+      "background": "#FFFEFC",
+      "ratio": 1.3712798616876087
+    },
+    {
+      "pair": "Proposed: body light",
+      "foreground": "#202D26",
+      "background": "#F7F6F2",
+      "ratio": 13.25768625670631
+    },
+    {
+      "pair": "Proposed: secondary light",
+      "foreground": "#526457",
+      "background": "#F7F6F2",
+      "ratio": 5.850490160681328
+    },
+    {
+      "pair": "Proposed: primary button",
+      "foreground": "#FFFFFF",
+      "background": "#245C46",
+      "ratio": 7.79419941174758
+    },
+    {
+      "pair": "Proposed: selected text",
+      "foreground": "#163F2E",
+      "background": "#DCEBDD",
+      "ratio": 9.509610165333587
+    },
+    {
+      "pair": "Proposed: outline on surface",
+      "foreground": "#708274",
+      "background": "#FFFEFC",
+      "ratio": 4.057966188195842
+    },
+    {
+      "pair": "Proposed: body dark",
+      "foreground": "#EDF3ED",
+      "background": "#141B17",
+      "ratio": 15.551073160539712
+    },
+    {
+      "pair": "Proposed: secondary dark",
+      "foreground": "#BBCABE",
+      "background": "#202A23",
+      "ratio": 8.684427614262676
+    },
+    {
+      "pair": "Proposed: primary dark",
+      "foreground": "#102C1B",
+      "background": "#A6D6B4",
+      "ratio": 9.225946928953626
+    },
+    {
+      "pair": "Proposed: outline dark",
+      "foreground": "#829689",
+      "background": "#202A23",
+      "ratio": 4.709626500916958
+    },
+    {
+      "pair": "Stroke start light on canvas",
+      "foreground": "#A33D16",
+      "background": "#FFFEFC",
+      "ratio": 6.437538842768199
+    },
+    {
+      "pair": "Stroke start dark on canvas",
+      "foreground": "#FFBF69",
+      "background": "#202824",
+      "ratio": 9.28383237746359
+    }
+  ]
+}
