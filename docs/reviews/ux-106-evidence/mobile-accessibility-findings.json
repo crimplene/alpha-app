@@ -1,0 +1,86 @@
+{
+  "skill": "mobile-accessibility",
+  "scope": [
+    "App.tsx",
+    "CharacterPicker.tsx",
+    "DrawingSettings.tsx",
+    "FlashcardsScreen.tsx",
+    "StrokeOrderGuide.tsx",
+    "TracerCanvas.tsx",
+    "WritingQuiz.tsx",
+    "src/WorkspaceLayout.tsx",
+    "src/app",
+    "docs/reviews/ux-106-evidence"
+  ],
+  "findings": [
+    {
+      "rule": "RN-001",
+      "wcag": "2.5.1 A",
+      "severity": "serious",
+      "location": "TracerCanvas.tsx:115",
+      "summary": "Returning to a previous Quiz question requires a two-finger swipe without a single-pointer alternative.",
+      "fix": "Render a Previous quiz question button wired to quiz back navigation, disabled when there is no history; retain the swipe shortcut.",
+      "evidence": "Quiz exposes Next, Reveal/Retry; previous-question history is reachable only through multi-touch canvas navigation."
+    },
+    {
+      "rule": "RN-002",
+      "wcag": "n/a",
+      "severity": "moderate",
+      "location": "WritingQuiz.tsx:92",
+      "summary": "The revealed answer's accessibility label replaces the actual character with the generic phrase Devanāgarī answer.",
+      "fix": "Include the revealed character and a meaningful spoken description in the answer label; verify actual VoiceOver/TalkBack pronunciation and announcements. Treat the exact WCAG mapping as pending native assessment.",
+      "evidence": "accessibilityLabel=\"Devanāgarī answer\" overrides the child character.letter."
+    },
+    {
+      "rule": "RN-003",
+      "wcag": "n/a",
+      "severity": "moderate",
+      "location": "TracerCanvas.tsx:359",
+      "summary": "Several primary controls fall below native recommended touch target heights at default text size.",
+      "fix": "Use at least 48 logical units for interactive bounds across both platforms. Cover tracer tools (42), Quiz actions (38), mode tabs (34), picker source controls (40/34), picker Close, settings Done (36), and flashcard mode/retry controls.",
+      "evidence": "Tool minHeight 42; Quiz action minHeight 38; landscape source minHeight 34; no hitSlop expansion. Actual native effective bounds still need measurement."
+    },
+    {
+      "rule": "RN-004",
+      "wcag": "1.4.4 AA",
+      "severity": "serious",
+      "location": "App.tsx:222",
+      "summary": "The Flashcards mode label is clipped in landscape with enlarged native text.",
+      "fix": "Allow mode navigation to wrap or stack within the workspace sidebar, preserving full labels and operable targets at enlarged text sizes.",
+      "evidence": "quiz-large-text-landscape.png shows Flashcards cut off at the sidebar edge; vertical scrolling cannot reveal the right-hand content."
+    },
+    {
+      "rule": "RN-005",
+      "wcag": "1.4.4 AA",
+      "severity": "serious",
+      "location": "WritingQuiz.tsx:172",
+      "summary": "Enlarged Quiz prompt and revealed Devanagari answer overlap.",
+      "fix": "Allocate separate layout space to the romanised prompt and answer with script-aware line metrics; verify native glyph bounds at enlarged text in both orientations.",
+      "evidence": "quiz-large-text-portrait.png and landscape screenshot show romanised ṛ and revealed ऋ occupying overlapping visual bounds."
+    },
+    {
+      "rule": "RN-006",
+      "wcag": "1.4.3 AA",
+      "severity": "moderate",
+      "location": "CharacterPicker.tsx:586",
+      "summary": "Light-theme secondary labels have insufficient contrast against their surfaces.",
+      "fix": "Replace secondary text colours with semantic tokens meeting 4.5:1 for small text; include mode/source labels, transliteration and component labels in both-theme checks.",
+      "evidence": "Review U3 calculations: #7E877F on #E9ECE6 ≈3.11:1; #858B84 on #FFFEFC ≈3.46:1; #929790 on #FFFEFC ≈2.95:1."
+    }
+  ],
+  "passed": [
+    "Picker options, ink swatches, and mode controls expose selected or checked state in source.",
+    "Pen/Eraser obtain names from child Text; supplied native AX tree confirms both names.",
+    "Native modal components provide Android onRequestClose handlers."
+  ],
+  "notes": [
+    "Source review only; no product edits or UI automation performed. Existing coverage baseline is not a screen-reader test.",
+    "Physical VoiceOver/TalkBack, Switch Control/Switch Access, focus restoration, pronunciation, modal traversal and announcement behavior remain pending on iPhone/iPad and Android phone/tablet.",
+    "No compliance sign-off. Web excluded. Touch target recommendation finding uses n/a rather than claiming WCAG AA failure.",
+    "Practice picker supplies single-pointer template selection; adjacent Practice buttons remain a discoverability recommendation, not an established WCAG failure.",
+    "Supplied enlarged-text iOS screenshots inspected directly; exact preferred text-size category was not captured. Android/iPad reproduction remains pending.",
+    "Parent review corrected the touch-target source location to the actual clearButton minHeight, not the decorative hint icon.",
+    "Revealed-answer naming is a source-confirmed native accessibility issue; formal WCAG mapping is not asserted for the Text label in this triage.",
+    "No new native device or participant session was run for the skill-informed source pass."
+  ]
+}

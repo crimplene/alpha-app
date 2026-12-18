@@ -1,0 +1,207 @@
+{
+  "kind": "candidate inventory, not compliance score",
+  "reviewedCommit": "6e0f588",
+  "method": "One hit per matching physical line/category. No named spacing scale exists; all numeric spacing is inventoried, not classified as non-step. Theme adapter excluded from hits. Application denominator includes artwork data; presentation is the useful comparison.",
+  "scopes": {
+    "application": {
+      "files": 30,
+      "physicalSourceLines": 6894,
+      "themeExcludedFromHits": "themeStyles.ts",
+      "categories": {
+        "color": {
+          "candidateLines": 118,
+          "per100Lines": 1.7,
+          "topFiles": [
+            [
+              "CharacterPicker.tsx",
+              27
+            ],
+            [
+              "FlashcardsScreen.tsx",
+              26
+            ],
+            [
+              "DrawingSettings.tsx",
+              24
+            ],
+            [
+              "TracerCanvas.tsx",
+              16
+            ]
+          ]
+        },
+        "fontSize": {
+          "candidateLines": 62,
+          "per100Lines": 0.9,
+          "topFiles": [
+            [
+              "CharacterPicker.tsx",
+              16
+            ],
+            [
+              "FlashcardsScreen.tsx",
+              12
+            ],
+            [
+              "DrawingSettings.tsx",
+              11
+            ],
+            [
+              "App.tsx",
+              8
+            ]
+          ]
+        },
+        "spacing": {
+          "candidateLines": 130,
+          "per100Lines": 1.9,
+          "topFiles": [
+            [
+              "CharacterPicker.tsx",
+              48
+            ],
+            [
+              "DrawingSettings.tsx",
+              24
+            ],
+            [
+              "FlashcardsScreen.tsx",
+              17
+            ],
+            [
+              "App.tsx",
+              15
+            ]
+          ]
+        },
+        "radius": {
+          "candidateLines": 36,
+          "per100Lines": 0.5,
+          "topFiles": [
+            [
+              "CharacterPicker.tsx",
+              8
+            ],
+            [
+              "DrawingSettings.tsx",
+              8
+            ],
+            [
+              "App.tsx",
+              6
+            ],
+            [
+              "TracerCanvas.tsx",
+              6
+            ]
+          ]
+        },
+        "legacyShadow": {
+          "candidateLines": 0,
+          "per100Lines": 0.0,
+          "topFiles": []
+        }
+      }
+    },
+    "presentation": {
+      "files": 12,
+      "physicalSourceLines": 2784,
+      "themeExcludedFromHits": "themeStyles.ts",
+      "categories": {
+        "color": {
+          "candidateLines": 113,
+          "per100Lines": 4.1,
+          "topFiles": [
+            [
+              "CharacterPicker.tsx",
+              27
+            ],
+            [
+              "FlashcardsScreen.tsx",
+              26
+            ],
+            [
+              "DrawingSettings.tsx",
+              24
+            ],
+            [
+              "TracerCanvas.tsx",
+              16
+            ]
+          ]
+        },
+        "fontSize": {
+          "candidateLines": 61,
+          "per100Lines": 2.2,
+          "topFiles": [
+            [
+              "CharacterPicker.tsx",
+              16
+            ],
+            [
+              "FlashcardsScreen.tsx",
+              12
+            ],
+            [
+              "DrawingSettings.tsx",
+              11
+            ],
+            [
+              "App.tsx",
+              8
+            ]
+          ]
+        },
+        "spacing": {
+          "candidateLines": 130,
+          "per100Lines": 4.7,
+          "topFiles": [
+            [
+              "CharacterPicker.tsx",
+              48
+            ],
+            [
+              "DrawingSettings.tsx",
+              24
+            ],
+            [
+              "FlashcardsScreen.tsx",
+              17
+            ],
+            [
+              "App.tsx",
+              15
+            ]
+          ]
+        },
+        "radius": {
+          "candidateLines": 36,
+          "per100Lines": 1.3,
+          "topFiles": [
+            [
+              "CharacterPicker.tsx",
+              8
+            ],
+            [
+              "DrawingSettings.tsx",
+              8
+            ],
+            [
+              "App.tsx",
+              6
+            ],
+            [
+              "TracerCanvas.tsx",
+              6
+            ]
+          ]
+        },
+        "legacyShadow": {
+          "candidateLines": 0,
+          "per100Lines": 0.0,
+          "topFiles": []
+        }
+      }
+    }
+  }
+}

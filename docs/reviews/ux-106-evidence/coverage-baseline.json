@@ -1,0 +1,114 @@
+{
+  "reviewedCommit": "6e0f588",
+  "date": "2026-12-18",
+  "runs": {
+    "configured": {
+      "testsPassed": 773,
+      "suitesPassed": 35,
+      "coverage": {
+        "lines": {
+          "total": 804,
+          "covered": 786,
+          "skipped": 0,
+          "pct": 97.76
+        },
+        "statements": {
+          "total": 919,
+          "covered": 876,
+          "skipped": 0,
+          "pct": 95.32
+        },
+        "functions": {
+          "total": 261,
+          "covered": 253,
+          "skipped": 0,
+          "pct": 96.93
+        },
+        "branches": {
+          "total": 862,
+          "covered": 768,
+          "skipped": 0,
+          "pct": 89.09
+        },
+        "branchesTrue": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      }
+    },
+    "iOS": {
+      "testsPassed": 384,
+      "suitesPassed": 17,
+      "coverage": {
+        "lines": {
+          "total": 804,
+          "covered": 786,
+          "skipped": 0,
+          "pct": 97.76
+        },
+        "statements": {
+          "total": 919,
+          "covered": 876,
+          "skipped": 0,
+          "pct": 95.32
+        },
+        "functions": {
+          "total": 261,
+          "covered": 253,
+          "skipped": 0,
+          "pct": 96.93
+        },
+        "branches": {
+          "total": 862,
+          "covered": 768,
+          "skipped": 0,
+          "pct": 89.09
+        },
+        "branchesTrue": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      }
+    },
+    "Android": {
+      "testsPassed": 384,
+      "suitesPassed": 17,
+      "coverage": {
+        "lines": {
+          "total": 804,
+          "covered": 786,
+          "skipped": 0,
+          "pct": 97.76
+        },
+        "statements": {
+          "total": 919,
+          "covered": 876,
+          "skipped": 0,
+          "pct": 95.32
+        },
+        "functions": {
+          "total": 261,
+          "covered": 253,
+          "skipped": 0,
+          "pct": 96.93
+        },
+        "branches": {
+          "total": 862,
+          "covered": 768,
+          "skipped": 0,
+          "pct": 89.09
+        },
+        "branchesTrue": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      }
+    }
+  }
+}
