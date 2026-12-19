@@ -287,8 +287,8 @@ export function StrokeOrderControl({ enabled, isDarkMode, onChange }: {
     thicknessLabel: 'secondaryText',
   }), [isDarkMode]);
   return (
-    <View style={styles.drawingControlsHeader}>
-      <Text style={styles.drawingControlsTitle}>Stroke order</Text>
+    <View style={styles.strokeOrderRow}>
+      <Text style={styles.strokeOrderLabel}>Stroke order</Text>
       <Switch
         accessibilityLabel="Stroke order"
         accessibilityState={{ checked: enabled }}
@@ -359,6 +359,20 @@ const baseStyles = StyleSheet.create({
     marginBottom: 8,
     color: '#A33B32',
     fontSize: 12,
+  },
+  strokeOrderRow: {
+    minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    paddingHorizontal: 4,
+  },
+  strokeOrderLabel: {
+    flexShrink: 1,
+    color: '#53655A',
+    fontSize: 12,
+    fontWeight: '600',
   },
   drawingControlsHeader: {
     minHeight: 40,

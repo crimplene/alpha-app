@@ -2,6 +2,7 @@ import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, 
 import { Animated, Platform, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { type GuideArtwork, type StrokeOrder } from './characterGuideArtwork';
+import { DrawingToolIcon } from './DrawingToolIcon';
 import { StrokeOrderGuide } from './StrokeOrderGuide';
 import { getThemeInkColor, getThemeStyles, THEME_COLORS } from './themeStyles';
 
@@ -228,14 +229,17 @@ export function TracerCanvas({
             )}
             <Pressable
               accessibilityRole="button"
+              accessibilityLabel={isPen ? 'Pen' : 'Eraser'}
               accessibilityState={{ selected: tool === option }}
               onPress={() => {
                 if (isPen) setShowPenCue(false);
                 onToolChange(option);
               }}
-              style={[styles.clearButton, tool === option && styles.selectedTool]}
+              style={({ pressed }) => [styles.clearButton, tool === option && styles.selectedTool, pressed && styles.clearButtonPressed]}
             >
+              <DrawingToolIcon name={option} isDarkMode={isDarkMode} />
               <Text style={styles.clearText}>{isPen ? 'Pen' : 'Eraser'}</Text>
+              {tool === option && <Text style={styles.selectedToolMark} accessible={false} accessibilityElementsHidden>✓</Text>}
               {isPen && showPenCue && (
                 <Animated.View
                   pointerEvents="none"
@@ -254,11 +258,12 @@ export function TracerCanvas({
         onPress={clearCanvas}
         style={({ pressed }) => [
           styles.clearButton,
+          styles.clearAction,
           ink.marks.length === 0 && styles.clearButtonDisabled,
           pressed && ink.marks.length > 0 && styles.clearButtonPressed,
         ]}
       >
-        <Text style={[styles.clearIcon, ink.marks.length === 0 && styles.disabledText]}>×</Text>
+        <DrawingToolIcon name="clear" isDarkMode={isDarkMode} disabled={ink.marks.length === 0} />
         <Text style={[styles.clearText, ink.marks.length === 0 && styles.disabledText]}>Clear</Text>
       </Pressable>
     </>
@@ -339,7 +344,8 @@ const baseStyles = StyleSheet.create({
     fontSize: 13,
   },
   toolSlot: {
-    flexShrink: 1,
+    flex: 1,
+    minWidth: 0,
   },
   penCueText: {
     position: 'absolute',
@@ -357,15 +363,27 @@ const baseStyles = StyleSheet.create({
     borderColor: '#718F72',
   },
   clearButton: {
-    minHeight: 42,
+    minHeight: 48,
     flexShrink: 1,
-    paddingHorizontal: 12,
-    paddingVertical: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
     borderRadius: 15,
     backgroundColor: THEME_COLORS.light.control,
-    flexDirection: 'row',
+    flexDirection: 'column',
     alignItems: 'center',
-    gap: 6,
+    justifyContent: 'center',
+    gap: 2,
+  },
+  clearAction: {
+    flex: 1,
+  },
+  selectedToolMark: {
+    position: 'absolute',
+    top: 2,
+    right: 4,
+    color: '#394A3F',
+    fontSize: 12,
+    fontWeight: '700',
   },
   selectedTool: {
     backgroundColor: THEME_COLORS.light.selected,
@@ -374,19 +392,14 @@ const baseStyles = StyleSheet.create({
     backgroundColor: '#ECEDE9',
   },
   clearButtonPressed: {
-    opacity: 0.7,
-  },
-  clearIcon: {
-    color: '#53655A',
-    fontSize: 19,
-    lineHeight: 21,
-    fontWeight: '400',
+    backgroundColor: THEME_COLORS.light.pressed,
   },
   clearText: {
     flexShrink: 1,
     color: '#53655A',
     fontSize: 13,
     fontWeight: '600',
+    textAlign: 'center',
   },
   disabledText: {
     color: '#B8BCB5',

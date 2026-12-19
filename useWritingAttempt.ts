@@ -71,6 +71,8 @@ export function useWritingAttempt(mode: WritingMode, showStrokeOrder: boolean) {
         quiz.retry();
         startAttempt();
       },
+      canGoBack: quiz.canGoBack,
+      previous: () => moveQuiz(-1),
       next: () => moveQuiz(1),
     },
   };

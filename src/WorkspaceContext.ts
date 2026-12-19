@@ -14,6 +14,7 @@ type Workspace = {
   penWidth: number;
   tool: TracerTool;
   setTool: (tool: TracerTool) => void;
+  strokeOrderPreference: { enabled: boolean; onChange: (enabled: boolean) => void };
 };
 
 export const WorkspaceContext = createContext<Workspace | null>(null);

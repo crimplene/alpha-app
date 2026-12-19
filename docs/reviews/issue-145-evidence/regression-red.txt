@@ -1,0 +1,48 @@
+  ● shared workspace control groups › keeps stroke order with drawing tools at 320 × 568, font scale 1
+
+    Unable to find an element with accessibility label: Stroke order
+
+    <safe-area-view
+      testID="safe-area-view"
+
+  ● shared workspace control groups › keeps stroke order with drawing tools at 320 × 568, font scale 2
+
+    Unable to find an element with accessibility label: Stroke order
+
+    <safe-area-view
+      testID="safe-area-view"
+
+  ● shared workspace control groups › keeps stroke order with drawing tools at 844 × 390, font scale 1
+
+    Unable to find an element with accessibility label: Stroke order
+
+    <safe-area-view
+      testID="safe-area-view"
+
+  ● shared workspace control groups › keeps stroke order with drawing tools at 844 × 390, font scale 2
+
+    Unable to find an element with accessibility label: Stroke order
+
+    <safe-area-view
+      testID="safe-area-view"
+
+  ● shared workspace control groups › provides Previous beside Reveal/Retry and Next, preserving history while starting fresh drawings
+
+    Unable to find an element with accessibility label: Previous quiz question
+
+    <safe-area-view
+      testID="safe-area-view"
+
+  ● shared workspace control groups › reflows activity choices for enlarged text instead of squeezing labels into a horizontal row
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "column"
+    Received: "row"
+
+
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 69 skipped, 75 total
+Snapshots:   0 total
+Time:        1.01 s, estimated 4 s
+Ran all test suites within paths "__tests__/App.native.test.tsx".

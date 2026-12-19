@@ -14,6 +14,8 @@ export default function QuizRoute() {
           onReveal={quiz.reveal}
           onRetry={quiz.retry}
           onNext={quiz.next}
+          onPrevious={quiz.previous}
+          canGoBack={quiz.canGoBack}
           isLandscape={isLandscape}
           isDarkMode={isDarkMode}
         />

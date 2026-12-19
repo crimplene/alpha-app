@@ -1,18 +1,21 @@
 import { type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { StrokeOrderControl } from '../DrawingSettings';
 import { TracerCanvas } from '../TracerCanvas';
 import { useWorkspace } from './WorkspaceContext';
 import { type CanvasSize } from '../tracerGeometry';
 
 export type InkSettingsPlacement = 'sheet' | 'docked' | 'inline';
 
-export function getWorkspaceLayout({ width, height }: CanvasSize): {
+export function getWorkspaceLayout({ width, height }: CanvasSize, fontScale = 1): {
   isLandscape: boolean;
   inkSettingsPlacement: InkSettingsPlacement;
+  stackActivityChoices: boolean;
 } {
   const isLandscape = width > height;
   return {
     isLandscape,
+    stackActivityChoices: isLandscape || width / fontScale < 360,
     inkSettingsPlacement: isLandscape ? (width >= 1000 ? 'inline' : 'docked') : 'sheet',
   };
 }
@@ -21,11 +24,10 @@ type WorkspaceLayoutProps = {
   isLandscape: boolean;
   hasWritingTools: boolean;
   controls: ReactNode;
-  strokeOrderControl?: ReactNode;
   children: ReactNode;
 };
 
-export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, strokeOrderControl, children }: WorkspaceLayoutProps) {
+export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, children }: WorkspaceLayoutProps) {
   const boundedPortraitControls = hasWritingTools && !isLandscape;
   const scrollControls = isLandscape || boundedPortraitControls;
 
@@ -43,11 +45,9 @@ export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, stroke
           showsVerticalScrollIndicator={scrollControls}
         >
           {controls}
-          {isLandscape && strokeOrderControl}
         </ScrollView>
 
         <View testID="mode-workspace" style={styles.workspace}>
-          {!isLandscape && strokeOrderControl}
           {children}
         </View>
       </View>
@@ -56,7 +56,7 @@ export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, stroke
 }
 
 export function WritingWorkspace({ prompt }: { prompt?: ReactNode }) {
-  const { writing, viewport, isLandscape, isDarkMode, inkColor, penWidth, tool, setTool } = useWorkspace();
+  const { writing, viewport, isLandscape, isDarkMode, inkColor, penWidth, tool, setTool, strokeOrderPreference } = useWorkspace();
 
   return (
     <TracerCanvas
@@ -79,7 +79,16 @@ export function WritingWorkspace({ prompt }: { prompt?: ReactNode }) {
           )}
           <View testID="writing-surface" style={styles.writingSurface}>{canvas}</View>
           <View testID="tracer-tools" style={[styles.tools, isLandscape && styles.landscapeTools]}>
-            {tools}
+            <View style={styles.toolRow}>{tools}</View>
+            {writing.strokeOrder && (
+              <View style={styles.strokeControl}>
+                <StrokeOrderControl
+                  enabled={strokeOrderPreference.enabled}
+                  isDarkMode={isDarkMode}
+                  onChange={strokeOrderPreference.onChange}
+                />
+              </View>
+            )}
           </View>
         </>
       )}
@@ -132,14 +141,25 @@ const styles = StyleSheet.create({
   },
   tools: {
     minHeight: 76,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-    gap: 8,
+    flexDirection: 'column',
+    gap: 4,
+    paddingTop: 6,
   },
   landscapeTools: {
-    minHeight: 69,
-    paddingTop: 8,
+    minHeight: 64,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  toolRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: 6,
+    flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 0,
+  },
+  strokeControl: {
+    flexShrink: 1,
   },
   workspace: {
     flex: 1,

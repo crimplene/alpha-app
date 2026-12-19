@@ -1643,3 +1643,112 @@ describe('readable secondary text', () => {
     expect(contrast(stats)).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+describe('shared workspace control groups', () => {
+  beforeEach(async () => { await AsyncStorage.clear(); });
+
+  it.each([
+    { width: 320, height: 568, fontScale: 1 },
+    { width: 320, height: 568, fontScale: 2 },
+    { width: 844, height: 390, fontScale: 1 },
+    { width: 844, height: 390, fontScale: 2 },
+  ])('keeps stroke order with drawing tools at $width × $height, font scale $fontScale', async (size) => {
+    const window = Dimensions.get('window');
+    const screen = Dimensions.get('screen');
+    await act(() => Dimensions.set({ window: { ...window, ...size }, screen: { ...screen, ...size } }));
+    try {
+      const app = await render(<App />);
+      await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(app.getByLabelText('a, अ'));
+      const tools = within(app.getByTestId('tracer-tools'));
+      expect(tools.getByLabelText('Stroke order')).toBeTruthy();
+      expect(within(app.getByTestId('workspace-controls')).queryByLabelText('Stroke order')).toBeNull();
+      for (const label of ['Pen', 'Eraser']) expect(tools.getByRole('button', { name: label })).toBeTruthy();
+      const canvas = app.getByLabelText('Drawing canvas');
+      await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 250, height: 180 } } });
+      await fireEvent(canvas, 'responderGrant', { nativeEvent: { locationX: 30, locationY: 40, touches: [] } });
+      await fireEvent(canvas, 'responderRelease');
+      await fireEvent(tools.getByLabelText('Stroke order'), 'valueChange', false);
+      expect(within(canvas).getByTestId('svg-shape').props).toMatchObject({ cx: 30, cy: 40 });
+      expect(app.queryByTestId('stroke-order-path')).toBeNull();
+      await fireEvent.press(tools.getByRole('button', { name: 'Eraser' }));
+      await fireEvent.press(tools.getByLabelText('Clear drawing'));
+      expect(app.getByText('Tap Pen to draw')).toBeTruthy();
+    } finally { await act(() => Dimensions.set({ window, screen })); }
+  });
+
+  it('provides Previous beside Reveal/Retry and Next, preserving history while starting fresh drawings', async () => {
+    const app = await render(<App />);
+    await fireEvent.press(app.getByLabelText('Quiz mode'));
+    const prompt = within(app.getByTestId('writing-prompt'));
+    expect(prompt.getByLabelText('Previous quiz question').props.accessibilityState.disabled).toBe(true);
+    const first = app.getByTestId('quiz-prompt').props.accessibilityLabel;
+    await fireEvent.press(prompt.getByLabelText('Next quiz question'));
+    const canvas = app.getByLabelText('Drawing canvas');
+    await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 250, height: 180 } } });
+    await fireEvent(canvas, 'responderGrant', { nativeEvent: { locationX: 60, locationY: 50, touches: [] } });
+    await fireEvent(canvas, 'responderRelease');
+    await fireEvent.press(prompt.getByLabelText('Reveal answer'));
+    expect(prompt.getByLabelText('Retry quiz question')).toBeTruthy();
+    await fireEvent.press(prompt.getByLabelText('Previous quiz question'));
+    expect(app.getByTestId('quiz-prompt').props.accessibilityLabel).toBe(first);
+    expect(within(canvas).queryByTestId('svg-shape')).toBeNull();
+    expect(prompt.queryByLabelText('Devanāgarī answer')).toBeNull();
+    expect(prompt.getByLabelText('Reveal answer')).toBeTruthy();
+    expect(prompt.getByLabelText('Previous quiz question').props.accessibilityState.disabled).toBe(true);
+  });
+
+  it.each([1, 2])('preserves Quiz Reveal and completed ink through workspace rotation at font scale %s', async (fontScale) => {
+    const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
+    const portrait = { ...window, width: 390, height: 844, fontScale };
+    await act(() => Dimensions.set({ window: portrait, screen: portrait }));
+    try {
+      const app = await render(<App />);
+      await fireEvent.press(app.getByLabelText('Quiz mode'));
+      const prompt = app.getByTestId('quiz-prompt').props.accessibilityLabel;
+      const canvas = app.getByLabelText('Drawing canvas');
+      await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 360, height: 640 } } });
+      await fireEvent(canvas, 'responderGrant', { nativeEvent: { locationX: 180, locationY: 320, touches: [] } });
+      await fireEvent(canvas, 'responderRelease');
+      await fireEvent.press(app.getByLabelText('Reveal answer'));
+      const guideHeight = app.getByTestId('vector-template-guide').props.height;
+      await fireEvent(canvas, 'responderGrant', { nativeEvent: { locationX: 180, locationY: 320 + guideHeight / 4, touches: [] } });
+      await fireEvent(canvas, 'responderRelease');
+      const landscape = { ...window, width: 844, height: 390, fontScale };
+      await act(() => Dimensions.set({ window: landscape, screen: landscape }));
+      await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 640, height: 360 } } });
+      const marks = within(canvas).getAllByTestId('svg-shape');
+      expect(marks).toHaveLength(2);
+      expect(marks[0].props.cx).toBeCloseTo(320);
+      expect(marks[0].props.cy).toBeCloseTo(180);
+      expect(marks[1].props.cy).toBeCloseTo(180 + app.getByTestId('vector-template-guide').props.height / 4);
+      expect(app.getByTestId('quiz-prompt').props.accessibilityLabel).toBe(prompt);
+      expect(app.getByLabelText('Retry quiz question')).toBeTruthy();
+      const tools = within(app.getByTestId('tracer-tools'));
+      expect(tools.getByRole('button', { name: 'Pen' })).toBeTruthy();
+      expect(tools.getByRole('button', { name: 'Eraser' })).toBeTruthy();
+      expect(tools.getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(false);
+      expect(tools.queryByLabelText('Stroke order')).toBeNull();
+    } finally { await act(() => Dimensions.set({ window, screen })); }
+  });
+
+  it('reflows activity choices for enlarged text instead of squeezing labels into a horizontal row', async () => {
+    const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
+    const size = { ...window, width: 320, height: 568, fontScale: 2 };
+    await act(() => Dimensions.set({ window: size, screen: size }));
+    try {
+      const app = await render(<App />);
+      let choices = app.getByLabelText('Practice mode').parent;
+      while (choices && choices.props.accessibilityRole !== 'tablist') choices = choices.parent;
+      if (!choices) throw new Error('Activity choices must be grouped');
+      expect(StyleSheet.flatten(choices.props.style).flexDirection).toBe('column');
+      for (const mode of ['Practice', 'Quiz', 'Flashcards']) {
+        const button = within(choices).getByLabelText(`${mode} mode`);
+        expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+        expect(within(button).getByText(mode).props.numberOfLines).toBeUndefined();
+        await fireEvent.press(button);
+        expect(button.props.accessibilityState.selected).toBe(true);
+      }
+    } finally { await act(() => Dimensions.set({ window, screen })); }
+  });
+});

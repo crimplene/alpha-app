@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ALPHABET_CHARACTERS, type CharacterTemplate } from './characterCatalog';
 import { chooseDifferentCharacter } from './characterQuestions';
-import { getThemeStyles } from './themeStyles';
+import { getThemeStyles, THEME_COLORS } from './themeStyles';
 
 export const getNextQuizCharacter = (currentId?: string, random = Math.random) =>
   chooseDifferentCharacter(ALPHABET_CHARACTERS, currentId, random);
@@ -50,6 +50,8 @@ type WritingQuizPromptProps = {
   onReveal: () => void;
   onRetry: () => void;
   onNext: () => void;
+  onPrevious: () => void;
+  canGoBack: boolean;
   isLandscape: boolean;
   isDarkMode: boolean;
 };
@@ -60,6 +62,8 @@ export function WritingQuizPrompt({
   onReveal,
   onRetry,
   onNext,
+  onPrevious,
+  canGoBack,
   isLandscape,
   isDarkMode,
 }: WritingQuizPromptProps) {
@@ -109,7 +113,17 @@ export function WritingQuizPrompt({
           </Text>
         )}
       </View>
-      <View style={styles.quizActions}>
+      <View style={styles.quizActions} accessibilityLabel="Quiz actions">
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Previous quiz question"
+          accessibilityState={{ disabled: !canGoBack }}
+          disabled={!canGoBack}
+          onPress={onPrevious}
+          style={({ pressed }) => [styles.quizActionButton, pressed && styles.vowelButtonPressed]}
+        >
+          <Text style={styles.quizActionText}>Previous</Text>
+        </Pressable>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={promptAction.accessibilityLabel}
@@ -140,7 +154,8 @@ export function WritingQuizPrompt({
 const baseStyles = StyleSheet.create({
   quizActionButton: {
     minWidth: 48,
-    minHeight: 38,
+    minHeight: 48,
+    paddingVertical: 8,
     paddingHorizontal: 10,
     borderRadius: 12,
     backgroundColor: '#DDE8DD',
@@ -173,12 +188,13 @@ const baseStyles = StyleSheet.create({
     flexBasis: 100,
     flexGrow: 1,
     flexShrink: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    columnGap: 10,
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    gap: 2,
   },
   quizActions: {
+    flexShrink: 1,
+    flexWrap: 'wrap',
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
@@ -215,6 +231,6 @@ const baseStyles = StyleSheet.create({
     lineHeight: 32,
   },
   vowelButtonPressed: {
-    opacity: 0.7,
+    backgroundColor: THEME_COLORS.light.pressed,
   },
 });

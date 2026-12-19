@@ -14,7 +14,7 @@ import { CharacterPicker } from './CharacterPicker';
 import { type TracerTool } from './TracerCanvas';
 import { useWritingAttempt, type WritingMode } from './useWritingAttempt';
 import { getThemeStyles, THEME_COLORS } from './themeStyles';
-import { DrawingSettings, StrokeOrderControl } from './DrawingSettings';
+import { DrawingSettings } from './DrawingSettings';
 import { useFlashcardSession } from './useFlashcardSession';
 import { WorkspaceContext } from './src/WorkspaceContext';
 import { getWorkspaceLayout, WorkspaceLayout } from './src/WorkspaceLayout';
@@ -32,9 +32,9 @@ type AppProps = {
 };
 
 export default function App({ mode, onModeChange, children }: AppProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
   const viewport = { width, height };
-  const layout = getWorkspaceLayout(viewport);
+  const layout = getWorkspaceLayout(viewport, fontScale);
   const { isLandscape } = layout;
   const {
     inkColor, penWidth, showStrokeOrder, appTheme, preferencesError, appThemeError,
@@ -42,7 +42,7 @@ export default function App({ mode, onModeChange, children }: AppProps) {
   } = usePreferences();
   const isDarkMode = appTheme === 'dark';
   const writing = useWritingAttempt(mode, showStrokeOrder);
-  const { selection, selectedTemplate, strokeOrder } = writing;
+  const { selection, selectedTemplate } = writing;
   const isQuizMode = mode === 'quiz';
   const isFlashcardMode = mode === 'flashcards';
   const flashcards = useFlashcardSession(isFlashcardMode);
@@ -69,9 +69,6 @@ export default function App({ mode, onModeChange, children }: AppProps) {
         <WorkspaceLayout
           isLandscape={isLandscape}
           hasWritingTools={!isFlashcardMode}
-          strokeOrderControl={strokeOrder && (
-            <StrokeOrderControl enabled={showStrokeOrder} isDarkMode={isDarkMode} onChange={updateStrokeOrder} />
-          )}
           controls={
             <>
               <View style={[styles.header, isLandscape && styles.landscapeHeader]}>
@@ -82,13 +79,10 @@ export default function App({ mode, onModeChange, children }: AppProps) {
                   accessible
                   accessibilityLabel="Akshara app icon"
                 />
-                <Text style={styles.brand}>Alphappa</Text>
-              </View>
-
-              <View style={[styles.heading, isLandscape && styles.landscapeHeading]}>
-                <Text style={[styles.title, isLandscape && styles.landscapeTitle]}>
-                  Devanāgarī practice
-                </Text>
+                <View style={styles.identity}>
+                  <Text style={styles.brand}>Alphappa</Text>
+                  <Text style={styles.title}>Devanāgarī practice</Text>
+                </View>
               </View>
 
               <View
@@ -97,7 +91,7 @@ export default function App({ mode, onModeChange, children }: AppProps) {
                   isLandscape && styles.landscapePracticeControlRow,
                 ]}
               >
-                <View style={styles.modeSelector} accessibilityRole="tablist">
+                <View style={[styles.modeSelector, layout.stackActivityChoices && styles.stackedModeSelector]} accessibilityRole="tablist" accessibilityLabel="Activity">
                   {WRITING_MODES.map(({ id, label, accessibilityLabel }) => (
                     <Pressable
                       key={id}
@@ -169,6 +163,7 @@ export default function App({ mode, onModeChange, children }: AppProps) {
         >
           <WorkspaceContext.Provider value={{
             viewport, isLandscape, isDarkMode, writing, flashcards, inkColor, penWidth, tool, setTool,
+            strokeOrderPreference: { enabled: showStrokeOrder, onChange: updateStrokeOrder },
           }}>
             {children}
           </WorkspaceContext.Provider>
@@ -193,13 +188,14 @@ const baseStyles = StyleSheet.create({
     backgroundColor: THEME_COLORS.light.page,
   },
   header: {
-    height: 40,
+    minHeight: 48,
+    marginBottom: 10,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
   },
   landscapeHeader: {
-    height: 30,
+    minHeight: 44,
   },
   brandIcon: {
     width: 40,
@@ -217,16 +213,12 @@ const baseStyles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: 2.2,
   },
-  heading: {
-    marginTop: 30,
-    marginBottom: 12,
-  },
-  landscapeHeading: {
-    marginTop: 10,
-    marginBottom: 8,
+  identity: {
+    flex: 1,
+    minWidth: 0,
   },
   modeSelector: {
-    alignSelf: 'flex-start',
+    alignSelf: 'stretch',
     flexDirection: 'row',
     marginBottom: 0,
     padding: 3,
@@ -234,9 +226,14 @@ const baseStyles = StyleSheet.create({
     backgroundColor: THEME_COLORS.light.control,
     gap: 3,
   },
+  stackedModeSelector: {
+    flexDirection: 'column',
+  },
   modeButton: {
-    minWidth: 68,
-    minHeight: 34,
+    flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 0,
+    minHeight: 48,
     paddingHorizontal: 6,
     borderRadius: 9,
     alignItems: 'center',
@@ -252,8 +249,8 @@ const baseStyles = StyleSheet.create({
   activeModeText: {
   },
   practiceControlRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: 'column',
+    alignItems: 'stretch',
     flexWrap: 'wrap',
     gap: 8,
     marginBottom: 12,
@@ -263,7 +260,7 @@ const baseStyles = StyleSheet.create({
     marginBottom: 8,
   },
   compactTemplateButton: {
-    height: 40,
+    minHeight: 48,
     minWidth: 82,
     paddingHorizontal: 10,
     borderRadius: 12,
@@ -272,7 +269,7 @@ const baseStyles = StyleSheet.create({
     justifyContent: 'center',
   },
   landscapeCompactTemplateButton: {
-    height: 36,
+    minHeight: 48,
     minWidth: 72,
     paddingHorizontal: 8,
     borderRadius: 10,
@@ -295,14 +292,10 @@ const baseStyles = StyleSheet.create({
     lineHeight: 16,
   },
   title: {
-    fontSize: 27,
-    lineHeight: 34,
+    fontSize: 18,
+    lineHeight: 24,
     fontWeight: '600',
     letterSpacing: -0.8,
-  },
-  landscapeTitle: {
-    fontSize: 20,
-    lineHeight: 24,
   },
   vowelButtonPressed: {
     backgroundColor: THEME_COLORS.light.pressed,
