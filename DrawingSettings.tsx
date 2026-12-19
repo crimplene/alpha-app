@@ -4,7 +4,7 @@ import { Modal, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { type InkSettingsPlacement } from './src/WorkspaceLayout';
 import { type AppTheme } from './appearancePreferences';
 import { INK_COLORS, PEN_THICKNESSES } from './drawingPreferences';
-import { getThemeInkColor, getThemeStyles } from './themeStyles';
+import { getThemeInkColor, getThemeStyles, THEME_COLORS } from './themeStyles';
 
 const APP_THEMES: { value: AppTheme; label: string }[] = [
   { value: 'light', label: 'Light' },
@@ -30,7 +30,14 @@ export function DrawingSettings({
 }: DrawingSettingsProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const isDarkMode = appTheme === 'dark';
-  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
+  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode, {
+    selectedThemeOptionText: 'selectedText',
+    activeThicknessLabel: 'selectedText',
+    inkSettingsTitle: 'primaryText',
+    themeOptionText: 'secondaryText',
+    summaryText: 'secondaryText',
+    thicknessLabel: 'secondaryText',
+  }), [isDarkMode]);
   const selectedThicknessIndex = PEN_THICKNESSES.findIndex(({ width }) => width === penWidth);
   const effectiveInkColor = getThemeInkColor(inkColor, isDarkMode);
   const showInlineInkControls = placement === 'inline';
@@ -271,7 +278,14 @@ export function StrokeOrderControl({ enabled, isDarkMode, onChange }: {
   isDarkMode: boolean;
   onChange: (enabled: boolean) => void;
 }) {
-  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
+  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode, {
+    selectedThemeOptionText: 'selectedText',
+    activeThicknessLabel: 'selectedText',
+    inkSettingsTitle: 'primaryText',
+    themeOptionText: 'secondaryText',
+    summaryText: 'secondaryText',
+    thicknessLabel: 'secondaryText',
+  }), [isDarkMode]);
   return (
     <View style={styles.drawingControlsHeader}>
       <Text style={styles.drawingControlsTitle}>Stroke order</Text>
@@ -294,7 +308,7 @@ const baseStyles = StyleSheet.create({
     flexDirection: 'row',
     padding: 3,
     borderRadius: 12,
-    backgroundColor: '#E9ECE6',
+    backgroundColor: THEME_COLORS.light.control,
     gap: 3,
   },
   themeOption: {
@@ -306,15 +320,13 @@ const baseStyles = StyleSheet.create({
     justifyContent: 'center',
   },
   selectedThemeOption: {
-    backgroundColor: '#FFFEFC',
+    backgroundColor: THEME_COLORS.light.surface,
   },
   themeOptionText: {
-    color: '#7E877F',
     fontSize: 12,
     fontWeight: '600',
   },
   selectedThemeOptionText: {
-    color: '#394A3F',
   },
   appearanceError: {
     marginTop: 6,
@@ -328,7 +340,7 @@ const baseStyles = StyleSheet.create({
     borderColor: '#B9C6B9',
   },
   colorOptionPressed: {
-    opacity: 0.7,
+    backgroundColor: THEME_COLORS.light.pressed,
   },
   inlineInkControls: {
     paddingHorizontal: 12,
@@ -373,7 +385,6 @@ const baseStyles = StyleSheet.create({
     borderColor: '#FFFFFF',
   },
   summaryText: {
-    color: '#7E877F',
     fontSize: 11,
   },
   disclosureIcon: {
@@ -398,11 +409,9 @@ const baseStyles = StyleSheet.create({
     marginTop: -4,
   },
   thicknessLabel: {
-    color: '#929790',
     fontSize: 10,
   },
   activeThicknessLabel: {
-    color: '#394A3F',
     fontWeight: '600',
   },
   inkSettingsBackdrop: {
@@ -415,7 +424,7 @@ const baseStyles = StyleSheet.create({
     alignItems: 'center',
   },
   inkSettingsSheet: {
-    backgroundColor: '#FFFEFC',
+    backgroundColor: THEME_COLORS.light.surface,
     borderColor: '#E4E6DF',
   },
   portraitInkSettingsSheet: {
@@ -443,7 +452,6 @@ const baseStyles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   inkSettingsTitle: {
-    color: '#26312B',
     fontSize: 17,
     fontWeight: '700',
   },

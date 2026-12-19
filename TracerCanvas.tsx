@@ -3,7 +3,7 @@ import { Animated, Platform, Pressable, StyleSheet, Text, View, type LayoutChang
 import Svg, { Circle, Path } from 'react-native-svg';
 import { type GuideArtwork, type StrokeOrder } from './characterGuideArtwork';
 import { StrokeOrderGuide } from './StrokeOrderGuide';
-import { getThemeInkColor, getThemeStyles } from './themeStyles';
+import { getThemeInkColor, getThemeStyles, THEME_COLORS } from './themeStyles';
 
 import { getCanvasFrame, getInkWidth, type CanvasSize } from './tracerGeometry';
 import { createTracerGestures, type TracerGestureAction } from './tracerGestures';
@@ -35,7 +35,10 @@ type TracerCanvasProps = {
 export function TracerCanvas({
   attemptId, guide, inkColor, penWidth, viewport, isLandscape, isDarkMode, tool, onToolChange, onSwipe, renderLayout,
 }: TracerCanvasProps) {
-  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
+  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode, {
+    penCueText: 'selectedText',
+    hintText: 'secondaryText',
+  }), [isDarkMode]);
   const ink = useTracerInk(attemptId);
   const [showPenCue, setShowPenCue] = useState(false);
   const [penHighlight] = useState(() => new Animated.Value(1));
@@ -282,7 +285,7 @@ const baseStyles = StyleSheet.create({
   },
   canvas: {
     flex: 1,
-    backgroundColor: '#FFFEFC',
+    backgroundColor: THEME_COLORS.light.surface,
     borderRadius: 24,
     borderWidth: 1,
     borderColor: '#E8E8E2',
@@ -333,7 +336,6 @@ const baseStyles = StyleSheet.create({
     transform: [{ rotate: '-35deg' }],
   },
   hintText: {
-    color: '#A0A49D',
     fontSize: 13,
   },
   toolSlot: {
@@ -345,7 +347,6 @@ const baseStyles = StyleSheet.create({
     left: 0,
     width: 160,
     marginBottom: 1,
-    color: '#394A3F',
     fontSize: 12,
     fontWeight: '600',
   },
@@ -361,13 +362,13 @@ const baseStyles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 4,
     borderRadius: 15,
-    backgroundColor: '#E9ECE6',
+    backgroundColor: THEME_COLORS.light.control,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
   },
   selectedTool: {
-    backgroundColor: '#DDE8DD',
+    backgroundColor: THEME_COLORS.light.selected,
   },
   clearButtonDisabled: {
     backgroundColor: '#ECEDE9',

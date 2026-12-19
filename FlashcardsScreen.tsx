@@ -1,7 +1,7 @@
 import { useMemo, useRef, type ComponentRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { getThemeStyles } from './themeStyles';
+import { getThemeStyles, THEME_COLORS } from './themeStyles';
 import { type useFlashcardSession } from './useFlashcardSession';
 
 type FlashcardsScreenProps = {
@@ -11,7 +11,17 @@ type FlashcardsScreenProps = {
 };
 
 export function FlashcardsScreen({ session, isLandscape, isDarkMode }: FlashcardsScreenProps) {
-  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
+  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode, {
+    activeFlashcardPracticeModeText: 'selectedText',
+    flashcardCharacter: 'primaryText',
+    flashcardRetryText: 'selectedText',
+    flashcardOptionText: 'selectedText',
+    flashcardOptionTextAnswered: 'primaryText',
+    flashcardNextText: 'selectedText',
+    flashcardPracticeModeText: 'secondaryText',
+    flashcardCharacterStats: 'secondaryText',
+    flashcardProgressText: 'secondaryText',
+  }), [isDarkMode]);
   const { fontScale } = useWindowDimensions();
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const { current, progressError, retryLoad, changeMode, answer, advance } =
@@ -295,24 +305,22 @@ const baseStyles = StyleSheet.create({
     minHeight: 40,
     paddingHorizontal: 10,
     borderRadius: 12,
-    backgroundColor: '#E9ECE6',
+    backgroundColor: THEME_COLORS.light.control,
     alignItems: 'center',
     justifyContent: 'center',
   },
   activeFlashcardPracticeModeButton: {
-    backgroundColor: '#DDE8DD',
+    backgroundColor: THEME_COLORS.light.selected,
   },
   disabledFlashcardPracticeModeButton: {
     backgroundColor: '#ECEDE8',
   },
   flashcardPracticeModeText: {
-    color: '#7E877F',
     fontSize: 12,
     fontWeight: '600',
     textAlign: 'center',
   },
   activeFlashcardPracticeModeText: {
-    color: '#394A3F',
   },
   flashcardReviewComplete: {
     color: '#53655A',
@@ -339,7 +347,7 @@ const baseStyles = StyleSheet.create({
     justifyContent: 'center',
     padding: 18,
     borderRadius: 20,
-    backgroundColor: '#FFFEFC',
+    backgroundColor: THEME_COLORS.light.surface,
   },
   landscapeFlashcardCard: {
     minHeight: 120,
@@ -350,7 +358,6 @@ const baseStyles = StyleSheet.create({
     justifyContent: 'center',
   },
   flashcardCharacter: {
-    color: '#26312B',
     fontSize: 78,
     lineHeight: 104,
     textAlign: 'center',
@@ -361,7 +368,6 @@ const baseStyles = StyleSheet.create({
   },
   flashcardCharacterStats: {
     marginTop: 6,
-    color: '#858B84',
     fontSize: 12,
     textAlign: 'center',
   },
@@ -372,7 +378,6 @@ const baseStyles = StyleSheet.create({
     justifyContent: 'center',
   },
   flashcardProgressText: {
-    color: '#858B84',
     fontSize: 12,
   },
   flashcardError: {
@@ -385,12 +390,11 @@ const baseStyles = StyleSheet.create({
     minWidth: 80,
     paddingHorizontal: 14,
     borderRadius: 10,
-    backgroundColor: '#E9ECE6',
+    backgroundColor: THEME_COLORS.light.control,
     alignItems: 'center',
     justifyContent: 'center',
   },
   flashcardRetryText: {
-    color: '#394A3F',
     fontSize: 12,
     fontWeight: '600',
   },
@@ -412,7 +416,7 @@ const baseStyles = StyleSheet.create({
     borderRadius: 13,
     borderWidth: 1,
     borderColor: '#E8E8E2',
-    backgroundColor: '#FFFEFC',
+    backgroundColor: THEME_COLORS.light.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -420,13 +424,11 @@ const baseStyles = StyleSheet.create({
     minHeight: 50,
   },
   flashcardOptionText: {
-    color: '#394A3F',
     fontSize: 16,
     fontWeight: '600',
     textAlign: 'center',
   },
   flashcardOptionTextAnswered: {
-    color: '#26312B',
   },
   flashcardCorrectOption: {
     borderColor: '#718F72',
@@ -452,16 +454,15 @@ const baseStyles = StyleSheet.create({
     minWidth: 150,
     paddingHorizontal: 18,
     borderRadius: 12,
-    backgroundColor: '#DDE8DD',
+    backgroundColor: THEME_COLORS.light.selected,
     alignItems: 'center',
     justifyContent: 'center',
   },
   flashcardNextText: {
-    color: '#394A3F',
     fontSize: 14,
     fontWeight: '600',
   },
   vowelButtonPressed: {
-    opacity: 0.7,
+    backgroundColor: THEME_COLORS.light.pressed,
   },
 });

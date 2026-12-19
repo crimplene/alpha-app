@@ -1,0 +1,83 @@
+Running one project: iOS
+FAIL iOS __tests__/App.native.test.tsx
+  ● readable secondary text › keeps enabled activity and template labels readable in light mode
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 4.5
+    Received:    3.1109737553244075
+
+      1615 |     for (const text of ['Practice', 'Quiz', 'Flashcards', 'Template']) {
+      1616 |       expect({ text, ratio: contrast(app.getByText(text)) }).toEqual({ text, ratio: expect.any(Number) });
+    > 1617 |       expect(contrast(app.getByText(text))).toBeGreaterThanOrEqual(4.5);
+           |                                             ^
+      1618 |     }
+      1619 |   });
+      1620 |
+
+      at toBeGreaterThanOrEqual (__tests__/App.native.test.tsx:1617:45)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● readable secondary text › keeps picker context, selected and unselected transliterations and components readable in light mode
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 4.5
+    Received:    3.1617836562201256
+
+      1625 |       .toBe(theme === 'dark' ? '#151B17' : '#F4EFE4'));
+      1626 |     await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+    > 1627 |     expect(contrast(app.getByText('Choose an alphabet character to trace'))).toBeGreaterThanOrEqual(4.5);
+           |                                                                              ^
+      1628 |     expect(contrast(app.getByText('Words'))).toBeGreaterThanOrEqual(4.5);
+      1629 |     await fireEvent.press(app.getByLabelText('Saṃyuktākṣara'));
+      1630 |     await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+
+      at toBeGreaterThanOrEqual (__tests__/App.native.test.tsx:1627:78)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● readable secondary text › keeps picker context, selected and unselected transliterations and components readable in dark mode
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 4.5
+    Received:    3.8082641979252427
+
+      1631 |     const picker = within(app.getByTestId('character-picker-modal'));
+      1632 |     for (const label of ['kṣa', 'kta', 'क् + ष', 'क् + त', 'LESSON 1', 'LESSON 2']) {
+    > 1633 |       expect(contrast(picker.getByText(label))).toBeGreaterThanOrEqual(4.5);
+           |                                                 ^
+      1634 |     }
+      1635 |   });
+      1636 |
+
+      at toBeGreaterThanOrEqual (__tests__/App.native.test.tsx:1633:49)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● readable secondary text › keeps Flashcard recognition statistics readable in light mode
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 4.5
+    Received:    3.458823431790051
+
+      1642 |     await fireEvent.press(app.getByLabelText('Flashcards mode'));
+      1643 |     const stats = await app.findByText(/Correctly identified/);
+    > 1644 |     expect(contrast(stats)).toBeGreaterThanOrEqual(4.5);
+           |                             ^
+      1645 |   });
+      1646 | });
+      1647 |
+
+      at toBeGreaterThanOrEqual (__tests__/App.native.test.tsx:1644:29)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 63 skipped, 2 passed, 69 total
+Snapshots:   0 total
+Time:        4.474 s
+Ran all test suites within paths "__tests__/App.native.test.tsx".

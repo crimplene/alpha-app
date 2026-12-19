@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CHARACTER_SOURCES, CHARACTER_SOURCE_ORDER, getActiveCharacterGroups, getDefaultTemplateId, getLessonGroups, type CharacterSource } from './characterCatalog';
-import { getThemeStyles } from './themeStyles';
+import { getThemeStyles, THEME_COLORS } from './themeStyles';
 
 type CharacterPickerProps = {
   visible: boolean;
@@ -17,7 +17,17 @@ type CharacterPickerProps = {
 export function CharacterPicker({
   visible, characterSource, selectedLesson, selectedTemplateId, isDarkMode, onClose, onSelect,
 }: CharacterPickerProps) {
-  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
+  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode, {
+    characterPickerTitle: 'primaryText',
+    selectedCharacterSourceText: 'selectedText',
+    selectedLessonText: 'selectedText',
+    characterPickerSubtitle: 'secondaryText',
+    characterSourceText: 'secondaryText',
+    matraNote: 'secondaryText',
+    lessonNumber: 'secondaryText',
+    characterOptionTransliteration: 'secondaryText',
+    characterOptionComponents: 'secondaryText',
+  }), [isDarkMode]);
   const [pickerSize, setPickerSize] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
   const isPickerLandscape = pickerSize.width > pickerSize.height;
   const activeLessonGroups = getLessonGroups(characterSource);
@@ -327,7 +337,7 @@ const baseStyles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 12,
-    backgroundColor: '#E9ECE6',
+    backgroundColor: THEME_COLORS.light.control,
   },
   hideGuideText: {
     color: '#53655A',
@@ -335,7 +345,7 @@ const baseStyles = StyleSheet.create({
     fontWeight: '600',
   },
   vowelButtonPressed: {
-    opacity: 0.7,
+    backgroundColor: THEME_COLORS.light.pressed,
   },
   characterPickerScreen: {
     flex: 1,
@@ -379,7 +389,6 @@ const baseStyles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   characterPickerTitle: {
-    color: '#26312B',
     fontSize: 20,
     fontWeight: '600',
   },
@@ -387,7 +396,6 @@ const baseStyles = StyleSheet.create({
     fontSize: 17,
   },
   characterPickerSubtitle: {
-    color: '#858B84',
     fontSize: 13,
     marginTop: 4,
   },
@@ -409,7 +417,7 @@ const baseStyles = StyleSheet.create({
     borderRadius: 14,
     flexDirection: 'row',
     flexWrap: 'wrap',
-    backgroundColor: '#E9ECE6',
+    backgroundColor: THEME_COLORS.light.control,
     gap: 4,
   },
   landscapeCharacterSourceSelector: {
@@ -431,20 +439,17 @@ const baseStyles = StyleSheet.create({
     borderRadius: 8,
   },
   selectedCharacterSourceButton: {
-    backgroundColor: '#FFFEFC',
+    backgroundColor: THEME_COLORS.light.surface,
   },
   characterSourceText: {
-    color: '#7E877F',
     fontSize: 13,
     fontWeight: '600',
   },
   selectedCharacterSourceText: {
-    color: '#394A3F',
   },
   matraNote: {
     paddingHorizontal: 22,
     paddingTop: 10,
-    color: '#858B84',
     fontSize: 12,
   },
   landscapeMatraNote: {
@@ -489,7 +494,7 @@ const baseStyles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 9,
     borderRadius: 13,
-    backgroundColor: '#FFFEFC',
+    backgroundColor: THEME_COLORS.light.surface,
     borderWidth: 1,
     borderColor: '#E8E8E2',
     justifyContent: 'center',
@@ -504,11 +509,10 @@ const baseStyles = StyleSheet.create({
     gap: 2,
   },
   selectedLessonOption: {
-    backgroundColor: '#DDE8DD',
+    backgroundColor: THEME_COLORS.light.selected,
     borderColor: '#9EAF9F',
   },
   lessonNumber: {
-    color: '#929790',
     fontSize: 9,
     fontWeight: '700',
     letterSpacing: 0.7,
@@ -519,7 +523,6 @@ const baseStyles = StyleSheet.create({
     fontWeight: '600',
   },
   selectedLessonText: {
-    color: '#394A3F',
   },
   characterGroup: {
     gap: 10,
@@ -546,7 +549,7 @@ const baseStyles = StyleSheet.create({
     minHeight: 68,
     paddingVertical: 6,
     borderRadius: 14,
-    backgroundColor: '#FFFEFC',
+    backgroundColor: THEME_COLORS.light.surface,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
@@ -572,7 +575,7 @@ const baseStyles = StyleSheet.create({
     minHeight: 82,
   },
   selectedCharacterOption: {
-    backgroundColor: '#DDE8DD',
+    backgroundColor: THEME_COLORS.light.selected,
     borderColor: '#9EAF9F',
   },
   characterOptionLetter: {
@@ -584,11 +587,9 @@ const baseStyles = StyleSheet.create({
     fontSize: 20,
   },
   characterOptionTransliteration: {
-    color: '#858B84',
     fontSize: 10,
   },
   characterOptionComponents: {
-    color: '#929790',
     fontSize: 9,
     marginTop: 2,
   },

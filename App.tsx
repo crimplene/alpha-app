@@ -13,7 +13,7 @@ import { usePreferences } from './usePreferences';
 import { CharacterPicker } from './CharacterPicker';
 import { type TracerTool } from './TracerCanvas';
 import { useWritingAttempt, type WritingMode } from './useWritingAttempt';
-import { getThemeStyles } from './themeStyles';
+import { getThemeStyles, THEME_COLORS } from './themeStyles';
 import { DrawingSettings, StrokeOrderControl } from './DrawingSettings';
 import { useFlashcardSession } from './useFlashcardSession';
 import { WorkspaceContext } from './src/WorkspaceContext';
@@ -48,7 +48,13 @@ export default function App({ mode, onModeChange, children }: AppProps) {
   const flashcards = useFlashcardSession(isFlashcardMode);
   const [tool, setTool] = useState<TracerTool>('pen');
   if (isFlashcardMode && tool !== 'pen') setTool('pen');
-  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
+  const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode, {
+    activeModeText: 'selectedText',
+    compactTemplateCharacter: 'selectedText',
+    title: 'primaryText',
+    modeText: 'secondaryText',
+    compactTemplateLabel: 'secondaryText',
+  }), [isDarkMode]);
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
 
   const chooseGuideCharacter = (id: string) => {
@@ -184,7 +190,7 @@ export default function App({ mode, onModeChange, children }: AppProps) {
 const baseStyles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#F4EFE4',
+    backgroundColor: THEME_COLORS.light.page,
   },
   header: {
     height: 40,
@@ -225,7 +231,7 @@ const baseStyles = StyleSheet.create({
     marginBottom: 0,
     padding: 3,
     borderRadius: 12,
-    backgroundColor: '#E9ECE6',
+    backgroundColor: THEME_COLORS.light.control,
     gap: 3,
   },
   modeButton: {
@@ -237,15 +243,13 @@ const baseStyles = StyleSheet.create({
     justifyContent: 'center',
   },
   activeModeButton: {
-    backgroundColor: '#FFFEFC',
+    backgroundColor: THEME_COLORS.light.surface,
   },
   modeText: {
-    color: '#7E877F',
     fontSize: 12,
     fontWeight: '600',
   },
   activeModeText: {
-    color: '#394A3F',
   },
   practiceControlRow: {
     flexDirection: 'row',
@@ -263,7 +267,7 @@ const baseStyles = StyleSheet.create({
     minWidth: 82,
     paddingHorizontal: 10,
     borderRadius: 12,
-    backgroundColor: '#DDE8DD',
+    backgroundColor: THEME_COLORS.light.selected,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -274,7 +278,6 @@ const baseStyles = StyleSheet.create({
     borderRadius: 10,
   },
   compactTemplateLabel: {
-    color: '#7E877F',
     fontSize: 9,
     lineHeight: 11,
     fontWeight: '600',
@@ -283,7 +286,6 @@ const baseStyles = StyleSheet.create({
     fontSize: 8,
   },
   compactTemplateCharacter: {
-    color: '#394A3F',
     fontSize: 16,
     lineHeight: 18,
     fontWeight: '700',
@@ -293,7 +295,6 @@ const baseStyles = StyleSheet.create({
     lineHeight: 16,
   },
   title: {
-    color: '#26312B',
     fontSize: 27,
     lineHeight: 34,
     fontWeight: '600',
@@ -304,6 +305,6 @@ const baseStyles = StyleSheet.create({
     lineHeight: 24,
   },
   vowelButtonPressed: {
-    opacity: 0.7,
+    backgroundColor: THEME_COLORS.light.pressed,
   },
 });

@@ -1,28 +1,56 @@
+// Shared colour roles for interface copy. Drawing ink and tracing artwork have
+// separate contracts; changing text contrast must not recolour instructional art.
+export const THEME_COLORS = {
+  light: {
+    primaryText: '#26312B',
+    secondaryText: '#425648',
+    selectedText: '#394A3F',
+    page: '#F4EFE4',
+    surface: '#FFFEFC',
+    control: '#E9ECE6',
+    selected: '#DDE8DD',
+    pressed: '#D3DFD2',
+  },
+  dark: {
+    primaryText: '#F1F1E9',
+    secondaryText: '#BBCABE',
+    selectedText: '#E1E9E0',
+    page: '#151B17',
+    surface: '#202824',
+    control: '#2D3630',
+    selected: '#344A3B',
+    pressed: '#3A5141',
+  },
+} as const;
+
+type TextColourRole = 'primaryText' | 'secondaryText' | 'selectedText';
+
+export const getThemeColors = (isDarkMode: boolean) =>
+  THEME_COLORS[isDarkMode ? 'dark' : 'light'];
+
+// Legacy literal mappings support styles not yet migrated to explicit roles.
 const darkBackgroundColors: Record<string, string> = {
-  '#F4EFE4': '#151B17',
+  '#F4EFE4': THEME_COLORS.dark.page,
   '#F4F4F0': '#1B221E',
   '#F3F4EF': '#2B332D',
-  '#FFFEFC': '#202824',
-  '#E9ECE6': '#2D3630',
+  '#FFFEFC': THEME_COLORS.dark.surface,
+  '#E9ECE6': THEME_COLORS.dark.control,
   '#ECEDE8': '#28302B',
   '#ECEDE9': '#292F2B',
-  '#DDE8DD': '#344A3B',
+  '#DDE8DD': THEME_COLORS.dark.selected,
   '#E2EEE0': '#304837',
   '#F6E5E1': '#4E3030',
   '#A6ADA4': '#46514A',
+  '#D3DFD2': THEME_COLORS.dark.pressed,
 };
 
 const darkTextColors: Record<string, string> = {
-  '#26312B': '#F1F1E9',
-  '#394A3F': '#E1E9E0',
+  '#26312B': THEME_COLORS.dark.primaryText,
+  '#394A3F': THEME_COLORS.dark.selectedText,
   '#39443E': '#DCE5DD',
   '#526D5D': '#A8C4AB',
   '#53655A': '#B7C6B8',
   '#718477': '#A1BFA7',
-  '#7E877F': '#AAB5AB',
-  '#858B84': '#9BA69D',
-  '#929790': '#A5AFA6',
-  '#A0A49D': '#9DA8A0',
   '#A33B32': '#F18C81',
   '#446C48': '#9BCB9D',
   '#B8BCB5': '#7E8980',
@@ -37,17 +65,25 @@ const darkBorderColors: Record<string, string> = {
   '#B9C6B9': '#607663',
 };
 
-export const getThemeStyles = <T extends Record<string, object>>(
+type ThemedStyles<T, Roles> = {
+  [Name in keyof T]: Name extends keyof Roles ? T[Name] & { color: string } : T[Name];
+};
+
+export const getThemeStyles = <
+  T extends Record<string, object>,
+  Roles extends Partial<Record<keyof T, TextColourRole>> = Record<never, never>,
+>(
   styles: T,
   isDarkMode: boolean,
-): T => {
-  if (!isDarkMode) return styles;
+  textRoles: Roles = {} as Roles,
+): ThemedStyles<T, Roles> => {
+  const colours = getThemeColors(isDarkMode);
 
   const themedStyles = Object.fromEntries(
     Object.entries(styles).map(([name, style]) => {
       const themedStyle = Object.fromEntries(
         Object.entries(style).map(([property, value]) => {
-          if (typeof value !== 'string') return [property, value];
+          if (!isDarkMode || typeof value !== 'string') return [property, value];
           if (property === 'backgroundColor') {
             return [property, darkBackgroundColors[value] ?? value];
           }
@@ -60,11 +96,12 @@ export const getThemeStyles = <T extends Record<string, object>>(
           return [property, value];
         }),
       );
-      return [name, themedStyle];
+      const role = (textRoles as Partial<Record<string, TextColourRole>>)[name];
+      return [name, role ? { ...themedStyle, color: colours[role] } : themedStyle];
     }),
   );
 
-  return themedStyles as T;
+  return themedStyles as ThemedStyles<T, Roles>;
 };
 
 const DARK_THEME_INK_COLORS: Record<string, string> = {

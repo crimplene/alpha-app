@@ -1579,3 +1579,67 @@ describe('template picker', () => {
     expect(getByLabelText('Words')).toBeTruthy();
   });
 });
+
+// Contrast is evaluated from the rendered label and its nearest painted ancestor,
+// not a second copy of the theme's expected hex values.
+describe('readable secondary text', () => {
+  type Node = ReturnType<ReturnType<typeof within>['getByText']>;
+  const channels = (hex: string) => {
+    if (!/^#[\da-f]{6}$/i.test(hex)) throw new Error(`Expected opaque sRGB colour: ${hex}`);
+    return [1, 3, 5].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255);
+  };
+  const luminance = (hex: string) => channels(hex).reduce((sum, value, index) => {
+    const linear = value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    return sum + linear * [0.2126, 0.7152, 0.0722][index];
+  }, 0);
+  const contrast = (label: Node) => {
+    const foreground = StyleSheet.flatten(label.props.style).color;
+    let ancestor: Node | null = label;
+    let background: string | undefined;
+    while (ancestor && !background) {
+      background = StyleSheet.flatten(ancestor.props.style)?.backgroundColor;
+      ancestor = ancestor.parent;
+    }
+    if (!background) throw new Error('Label has no painted background');
+    const [dark, light] = [luminance(foreground), luminance(background)].sort((a, b) => a - b);
+    return (light + 0.05) / (dark + 0.05);
+  };
+
+  beforeEach(async () => { await AsyncStorage.clear(); });
+
+  it.each(['light', 'dark'] as const)('keeps enabled activity and template labels readable in %s mode', async (theme) => {
+    await saveAppTheme(theme);
+    const app = await render(<App />);
+    await waitFor(() => expect(StyleSheet.flatten(app.getByTestId('safe-area-view').props.style).backgroundColor)
+      .toBe(theme === 'dark' ? '#151B17' : '#F4EFE4'));
+    for (const text of ['Practice', 'Quiz', 'Flashcards', 'Template']) {
+      expect(contrast(app.getByText(text))).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it.each(['light', 'dark'] as const)('keeps picker context, selected and unselected transliterations and components readable in %s mode', async (theme) => {
+    await saveAppTheme(theme);
+    const app = await render(<App />);
+    await waitFor(() => expect(StyleSheet.flatten(app.getByTestId('safe-area-view').props.style).backgroundColor)
+      .toBe(theme === 'dark' ? '#151B17' : '#F4EFE4'));
+    await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+    expect(contrast(app.getByText('Choose an alphabet character to trace'))).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(app.getByText('Words'))).toBeGreaterThanOrEqual(4.5);
+    await fireEvent.press(app.getByLabelText('Saṃyuktākṣara'));
+    await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+    const picker = within(app.getByTestId('character-picker-modal'));
+    for (const label of ['kṣa', 'kta', 'क् + ष', 'क् + त', 'LESSON 1', 'LESSON 2']) {
+      expect(contrast(picker.getByText(label))).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it.each(['light', 'dark'] as const)('keeps Flashcard recognition statistics readable in %s mode', async (theme) => {
+    await saveAppTheme(theme);
+    const app = await render(<App />);
+    await waitFor(() => expect(StyleSheet.flatten(app.getByTestId('safe-area-view').props.style).backgroundColor)
+      .toBe(theme === 'dark' ? '#151B17' : '#F4EFE4'));
+    await fireEvent.press(app.getByLabelText('Flashcards mode'));
+    const stats = await app.findByText(/Correctly identified/);
+    expect(contrast(stats)).toBeGreaterThanOrEqual(4.5);
+  });
+});
