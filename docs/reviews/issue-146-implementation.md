@@ -1,6 +1,6 @@
 # #146 — app-wide Settings for ink and pen
 
-Implemented for review; keep the issue open pending native user sign-off.
+User verified and requested closure on 2026-12-20.
 
 Settings is available in the identity header in Practice, Quiz and Flashcards. It contains Appearance, named ink choices and the existing discrete thickness slider. Done, the backdrop and Android Back dismiss it. The title/Done stay outside the scrolling content; safe-area-aware bounds and scrolling accommodate landscape/enlarged text. Opening resets the scroll position. Presentation owns initial and return-focus requests; VoiceOver/TalkBack behaviour still needs manual verification.
 
@@ -34,3 +34,5 @@ GitHub publication: the implementation comment timed out after 25 seconds even t
 Android feedback identified Pen growing taller due to its summary. Regression scenarios failed against the bottom-aligned tool row before the fix. The common row now stretches equal-height buttons, and the user subsequently requested removing the visible summary entirely. Removed that summary and obsolete toolbar minimum heights so content determines compact height while every button retains a minimum 48-unit target. Tests cover both writing modes at compact portrait/landscape and font scales 1/2; native iPhone screenshots confirm matching edges. Android visual confirmation remains required.
 
 Final compact-button verification: 854 tests / 40 suites pass; lint and typecheck pass without warnings. iPhone Simulator confirms the reduced toolbar height with equal button edges; Android visual recheck is outstanding. No interactive browser check.
+
+User sign-off: all verification accepted on 2026-12-20, including the final ink selection and compact-button refinements. GitHub closure must be confirmed separately.

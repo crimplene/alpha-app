@@ -1,6 +1,6 @@
 # #148 — character and word canvas allocation
 
-Implemented for user verification; keep #148 open pending sign-off. The user explicitly selected this slice before #147; selected-content previews are unchanged.
+User verified and requested closure on 2026-12-20. The user explicitly selected this slice before #147; selected-content previews are unchanged.
 
 ## Result and ownership
 
@@ -34,3 +34,5 @@ Android phone, iPad, Android tablet, physical-device, dark-theme layout and assi
 4. Repeat at enlarged system text and on available Android/iOS phones and tablets. Check both themes, safe areas and usable controls.
 
 GitHub publication: the implementation comment timed out after 15 seconds; publication is unconfirmed. The exact comment is saved in issue-148-pending-comment.md. No closure attempted.
+
+User sign-off: all verification accepted on 2026-12-20, including the final ink selection and compact-button refinements. GitHub closure must be confirmed separately.
