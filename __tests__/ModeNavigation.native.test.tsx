@@ -88,7 +88,7 @@ describe('mode navigation', () => {
     expect(app.getPathname()).toBe('/');
     expect(app.getByLabelText('Practice mode').props.accessibilityState.selected).toBe(true);
 
-    await fireEvent.press(app.getByLabelText('Ink and pen settings'));
+    await fireEvent.press(app.getByLabelText('Settings'));
     await fireEvent.press(app.getByLabelText('Blue ink'));
     await fireEvent.press(app.getByLabelText('Done'));
 
@@ -123,7 +123,7 @@ describe('mode navigation', () => {
     expect(app.getByText('Reveal')).toBeTruthy();
     await testRouter.back('/');
     expect(clearDisabled()).toBe(true);
-    await fireEvent.press(app.getByLabelText('Ink and pen settings'));
+    await fireEvent.press(app.getByLabelText('Settings'));
     expect(app.getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
     await fireEvent.press(app.getByLabelText('Done'));
 

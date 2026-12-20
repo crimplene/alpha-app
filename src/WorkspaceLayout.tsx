@@ -1,15 +1,12 @@
 import { type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { StrokeOrderControl } from '../DrawingSettings';
+import { StrokeOrderControl } from '../StrokeOrderControl';
 import { TracerCanvas } from '../TracerCanvas';
 import { useWorkspace } from './WorkspaceContext';
 import { type CanvasSize } from '../tracerGeometry';
 
-export type InkSettingsPlacement = 'sheet' | 'docked' | 'inline';
-
 export function getWorkspaceLayout({ width, height }: CanvasSize, fontScale = 1): {
   isLandscape: boolean;
-  inkSettingsPlacement: InkSettingsPlacement;
   stackActivityChoices: boolean;
   stackDrawingControls: boolean;
 } {
@@ -20,7 +17,6 @@ export function getWorkspaceLayout({ width, height }: CanvasSize, fontScale = 1)
     // Keep the switch label out of the flexible tool row when scaled text
     // cannot fit alongside it. The sidebar width matches landscapeControls.
     stackDrawingControls: !isLandscape || (width - Math.min(width * 0.34, 320) - 36) / fontScale < 360,
-    inkSettingsPlacement: isLandscape ? (width >= 1000 ? 'inline' : 'docked') : 'sheet',
   };
 }
 
@@ -147,19 +143,17 @@ const styles = StyleSheet.create({
     minHeight: 0,
   },
   tools: {
-    minHeight: 76,
     flexDirection: 'column',
     gap: 4,
     paddingTop: 6,
   },
   landscapeTools: {
-    minHeight: 64,
     flexDirection: 'row',
     alignItems: 'center',
   },
   toolRow: {
     flexDirection: 'row',
-    alignItems: 'flex-end',
+    alignItems: 'stretch',
     gap: 6,
     flexGrow: 1,
     flexShrink: 1,

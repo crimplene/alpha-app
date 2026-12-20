@@ -11,14 +11,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 );
 
 jest.mock('react-native-safe-area-context', () => {
-  const SafeAreaView = ({
-    children,
-    onLayout,
-    ...props
-  }: PropsWithChildren<Record<string, unknown> & { onLayout?: unknown }>) => {
-    void onLayout;
-    return mockReact.createElement('div', props, children);
-  };
+  const SafeAreaView = jest.requireActual<typeof import('react-native')>('react-native-web').View;
 
   return {
     SafeAreaProvider: ({ children }: PropsWithChildren) =>
@@ -75,7 +68,7 @@ describe('web template picker', () => {
 
   it('switches appearance from the settings dialog and persists dark mode', async () => {
     await renderReadyApp();
-    fireEvent.click(screen.getByRole('button', { name: 'Ink and pen settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('radio', { name: 'Dark theme' }));
 
     await waitFor(async () => {
@@ -84,7 +77,7 @@ describe('web template picker', () => {
     await waitFor(() => {
       expect(
         screen.getByRole('radio', { name: 'Dark theme' }).getAttribute('style'),
-      ).toContain('rgb(32, 40, 36)');
+      ).toContain('rgb(52, 74, 59)');
     });
   });
 
@@ -94,13 +87,13 @@ describe('web template picker', () => {
       JSON.stringify({ inkColor: '#4577A8', penWidth: 7 }),
     );
     await renderReadyApp();
-    fireEvent.click(screen.getByRole('button', { name: 'Ink and pen settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
 
     await waitFor(() => {
       expect(screen.getByLabelText('Blue ink').firstElementChild?.getAttribute('style')).toContain(
         'rgb(69, 119, 168)',
       );
-      expect(screen.getAllByText('Bold')).toHaveLength(2);
+      expect(screen.getAllByText('Bold')).toHaveLength(1);
     });
   });
 

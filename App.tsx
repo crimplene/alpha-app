@@ -14,7 +14,7 @@ import { CharacterPicker } from './CharacterPicker';
 import { type TracerTool } from './TracerCanvas';
 import { useWritingAttempt, type WritingMode } from './useWritingAttempt';
 import { getThemeStyles, THEME_COLORS } from './themeStyles';
-import { DrawingSettings } from './DrawingSettings';
+import { AppSettings } from './AppSettings';
 import { useFlashcardSession } from './useFlashcardSession';
 import { WorkspaceContext } from './src/WorkspaceContext';
 import { getWorkspaceLayout, WorkspaceLayout } from './src/WorkspaceLayout';
@@ -83,6 +83,17 @@ export default function App({ mode, onModeChange, children }: AppProps) {
                   <Text style={styles.brand}>Alphappa</Text>
                   <Text style={styles.title}>Devanāgarī practice</Text>
                 </View>
+                <AppSettings
+                  isLandscape={isLandscape}
+                  inkColor={inkColor}
+                  penWidth={penWidth}
+                  appTheme={appTheme}
+                  preferencesError={preferencesError}
+                  appThemeError={appThemeError}
+                  onInkColorChange={updateInkColor}
+                  onPenWidthChange={updatePenWidth}
+                  onAppThemeChange={updateAppTheme}
+                />
               </View>
 
               <View
@@ -144,20 +155,7 @@ export default function App({ mode, onModeChange, children }: AppProps) {
                 )}
               </View>
 
-              {mode !== 'flashcards' && (
-                <DrawingSettings
-                  isLandscape={isLandscape}
-                  placement={layout.inkSettingsPlacement}
-                  inkColor={inkColor}
-                  penWidth={penWidth}
-                  appTheme={appTheme}
-                  preferencesError={preferencesError}
-                  appThemeError={appThemeError}
-                  onInkColorChange={updateInkColor}
-                  onPenWidthChange={updatePenWidth}
-                  onAppThemeChange={updateAppTheme}
-                />
-              )}
+
             </>
           }
         >
@@ -193,6 +191,7 @@ const baseStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
+    flexWrap: 'wrap',
   },
   landscapeHeader: {
     minHeight: 44,

@@ -6,7 +6,7 @@ import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import App from '../test-support/TestApp';
-import { DrawingSettings } from '../DrawingSettings';
+import { AppSettings } from '../AppSettings';
 import { getInkWidth } from '../tracerGeometry';
 import { getFlashcardOptions, getNextFlashcardCharacter } from '../characterQuestions';
 import {
@@ -24,7 +24,7 @@ jest.mock('react-native-safe-area-context', () => {
   const SafeAreaView = ({ children, ...props }: PropsWithChildren<Record<string, unknown>>) =>
     mockReact.createElement(
       'safe-area-view',
-      { ...props, testID: 'safe-area-view' },
+      { ...props, testID: props.testID ?? 'safe-area-view' },
       children,
     );
 
@@ -553,13 +553,13 @@ describe('drawing canvas', () => {
       JSON.stringify({ inkColor: '#4577A8', penWidth: 7 }),
     );
     const { getByLabelText, getByTestId } = await render(<App />);
-    await fireEvent.press(getByLabelText('Ink and pen settings'));
+    await fireEvent.press(getByLabelText('Settings'));
 
     await waitFor(() => {
       expect(getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
       expect(getByLabelText('Pen thickness').props.accessibilityValue.now).toBe(2);
     });
-    expect(getByTestId('ink-settings-modal')).toBeTruthy();
+    expect(getByTestId('app-settings-modal')).toBeTruthy();
     await fireEvent.press(getByLabelText('Done'));
   });
 
@@ -574,7 +574,7 @@ describe('drawing canvas', () => {
 
     try {
       const { getByLabelText } = await render(<App />);
-      await fireEvent.press(getByLabelText('Ink and pen settings'));
+      await fireEvent.press(getByLabelText('Settings'));
       await fireEvent(getByLabelText('Pen thickness'), 'valueChange', 0);
       await act(() => finishRead(JSON.stringify({ inkColor: '#4577A8', penWidth: 7 })));
 
@@ -601,7 +601,7 @@ describe('drawing canvas', () => {
 
     try {
       const app = await render(<App />);
-      await fireEvent.press(app.getByLabelText('Ink and pen settings'));
+      await fireEvent.press(app.getByLabelText('Settings'));
       await fireEvent.press(app.getByLabelText('Blue ink'));
       await waitFor(() => expect(writes.some((value) => value.includes('#4577A8'))).toBe(true));
       await fireEvent.press(app.getByLabelText('Red ink'));
@@ -610,7 +610,7 @@ describe('drawing canvas', () => {
 
       const relaunched = await render(<App />);
       await act(() => finishFirstWrite());
-      await fireEvent.press(relaunched.getByLabelText('Ink and pen settings'));
+      await fireEvent.press(relaunched.getByLabelText('Settings'));
       await waitFor(() => {
         expect(relaunched.getByLabelText('Red ink').props.accessibilityState.checked).toBe(true);
       });
@@ -627,7 +627,7 @@ describe('drawing canvas', () => {
     const app = await render(<App />);
     expect(await AsyncStorage.getItem('drawing-preferences')).toBe(malformed);
 
-    await fireEvent.press(app.getByLabelText('Ink and pen settings'));
+    await fireEvent.press(app.getByLabelText('Settings'));
     await fireEvent.press(app.getByLabelText('Blue ink'));
     await waitFor(async () => {
       expect(await AsyncStorage.getItem('drawing-preferences')).toBe(
@@ -637,7 +637,7 @@ describe('drawing canvas', () => {
     await app.unmount();
 
     const relaunched = await render(<App />);
-    await fireEvent.press(relaunched.getByLabelText('Ink and pen settings'));
+    await fireEvent.press(relaunched.getByLabelText('Settings'));
     expect(relaunched.getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
   });
 
@@ -664,7 +664,7 @@ describe('drawing canvas', () => {
       expect(await findByText(error)).toBeTruthy();
       expect(await AsyncStorage.getItem('drawing-preferences')).toContain('#4577A8');
 
-      await fireEvent.press(getByLabelText('Ink and pen settings'));
+      await fireEvent.press(getByLabelText('Settings'));
       await fireEvent(getByLabelText('Pen thickness'), 'valueChange', 0);
       await waitFor(async () => {
         expect(queryByText(error)).toBeNull();
@@ -684,7 +684,7 @@ describe('drawing canvas', () => {
 
     try {
       const { getByLabelText, findByText, queryByText } = await render(<App />);
-      await fireEvent.press(getByLabelText('Ink and pen settings'));
+      await fireEvent.press(getByLabelText('Settings'));
       jest.mocked(AsyncStorage.setItem).mockRejectedValueOnce(new Error('Write unavailable'));
       await fireEvent.press(getByLabelText('Blue ink'));
       const error = 'Drawing preferences could not be saved.';
@@ -703,7 +703,7 @@ describe('drawing canvas', () => {
 
   it('saves ink and pen size choices for the next session', async () => {
     const { getByLabelText } = await render(<App />);
-    await fireEvent.press(getByLabelText('Ink and pen settings'));
+    await fireEvent.press(getByLabelText('Settings'));
     await waitFor(() => expect(getByLabelText('Pen thickness')).toBeTruthy());
 
     await fireEvent.press(getByLabelText('Blue ink'));
@@ -765,7 +765,7 @@ describe('drawing canvas', () => {
     }
   });
 
-  it('keeps the Guided Tracing canvas accessible while adjusting ink in compact landscape', async () => {
+  it('preserves Guided Tracing ink while changing Settings in compact landscape', async () => {
     const originalWindow = Dimensions.get('window');
     const originalScreen = Dimensions.get('screen');
     const landscape = { ...originalWindow, width: 844, height: 390 };
@@ -783,13 +783,14 @@ describe('drawing canvas', () => {
       });
       await fireEvent(canvas, 'responderRelease');
 
-      await fireEvent.press(getByLabelText('Ink and pen settings'));
-      expect(queryByTestId('ink-settings-modal')).toBeNull();
-      const dock = within(getByTestId('docked-ink-settings'));
-      await fireEvent.press(dock.getByLabelText('Blue ink'));
-      await fireEvent(dock.getByLabelText('Pen thickness'), 'valueChange', 2);
-      expect(dock.getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
-      expect(dock.getByLabelText('Pen thickness').props.accessibilityValue.now).toBe(2);
+      await fireEvent.press(getByLabelText('Settings'));
+      expect(queryByTestId('docked-ink-settings')).toBeNull();
+      const settings = within(getByTestId('app-settings-modal'));
+      await fireEvent.press(settings.getByLabelText('Blue ink'));
+      await fireEvent(settings.getByLabelText('Pen thickness'), 'valueChange', 2);
+      expect(settings.getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
+      expect(settings.getByLabelText('Pen thickness').props.accessibilityValue.now).toBe(2);
+      await fireEvent.press(getByLabelText('Done'));
       expect(within(canvas).getByTestId('vector-template-guide')).toBeTruthy();
       expect(within(canvas).getByTestId('svg-shape').props).toMatchObject({ cx: 100, cy: 120 });
       expect(getByRole('button', { name: 'Pen' })).toBeTruthy();
@@ -802,13 +803,14 @@ describe('drawing canvas', () => {
 
   it('applies selected ink and pen thickness to a new stroke', async () => {
     const { getByLabelText, getAllByTestId, getAllByText } = await render(<App />);
-    await fireEvent.press(getByLabelText('Ink and pen settings'));
+    await fireEvent.press(getByLabelText('Settings'));
     await fireEvent.press(getByLabelText('Blue ink'));
     await fireEvent(getByLabelText('Pen thickness'), 'valueChange', 2);
 
     expect(getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
     expect(getByLabelText('Pen thickness').props.accessibilityValue.now).toBe(2);
-    expect(getAllByText('Bold')).toHaveLength(2);
+    expect(getAllByText('Bold')).toHaveLength(1);
+    await fireEvent.press(getByLabelText('Done'));
 
     const canvas = getByLabelText('Drawing canvas');
     await fireEvent(canvas, 'responderGrant', {
@@ -1072,7 +1074,7 @@ describe('flashcards', () => {
       ).toBe(false);
     });
     expect(queryByLabelText('Drawing canvas')).toBeNull();
-    expect(queryByLabelText('Ink and pen settings')).toBeNull();
+    expect(queryByLabelText('Settings')).toBeTruthy();
 
     await fireEvent.press(
       getByLabelText(`Flashcard option ${firstTarget.transliteration}`),
@@ -1131,9 +1133,8 @@ describe('flashcards', () => {
 describe('appearance settings', () => {
   it('uses landscape animation when Drawing Settings is presented as a sheet', async () => {
     const app = await render(
-      <DrawingSettings
+      <AppSettings
         isLandscape
-        placement="sheet"
         inkColor="#27312D"
         penWidth={4}
         appTheme="light"
@@ -1144,9 +1145,9 @@ describe('appearance settings', () => {
         onAppThemeChange={jest.fn()}
       />,
     );
-    await fireEvent.press(app.getByLabelText('Ink and pen settings'));
+    await fireEvent.press(app.getByLabelText('Settings'));
 
-    const modal = app.getByTestId('ink-settings-modal');
+    const modal = app.getByTestId('app-settings-modal');
     expect(modal.props.animationType).toBe('fade');
     expect(within(modal).getByLabelText('Pen thickness')).toBeTruthy();
   });
@@ -1176,7 +1177,7 @@ describe('appearance settings', () => {
     await fireEvent(canvas, 'responderRelease');
     expect(getByTestId('svg-shape').props.fill).toBe('#F1F1E9');
 
-    await fireEvent.press(getByLabelText('Ink and pen settings'));
+    await fireEvent.press(getByLabelText('Settings'));
     expect(getByLabelText('Dark theme').props.accessibilityState.checked).toBe(true);
     await fireEvent.press(getByLabelText('Light theme'));
 
@@ -1303,7 +1304,7 @@ describe('template picker', () => {
       expect(clearDrawing()).toBe(true);
     });
 
-    it('keeps open Quiz settings available across portrait, docked and wide layouts', async () => {
+    it('keeps open Quiz Settings available across portrait and narrow/wide landscape layouts', async () => {
       await setViewport(390, 844);
       const { getByLabelText, getByTestId, getByRole, queryByTestId } = await render(<App />);
       await fireEvent.press(getByLabelText('Quiz mode'));
@@ -1314,14 +1315,14 @@ describe('template picker', () => {
       });
       await fireEvent(canvas, 'responderRelease');
       await fireEvent.press(getByLabelText('Reveal answer'));
-      await fireEvent.press(getByLabelText('Ink and pen settings'));
-      expect(within(getByTestId('ink-settings-modal')).getByLabelText('Pen thickness')).toBeTruthy();
+      await fireEvent.press(getByLabelText('Settings'));
+      expect(within(getByTestId('app-settings-modal')).getByLabelText('Pen thickness')).toBeTruthy();
       await fireEvent.press(getByLabelText('Blue ink'));
 
       await setViewport(844, 390);
-      expect(queryByTestId('ink-settings-modal')).toBeNull();
-      const dock = within(getByTestId('docked-ink-settings'));
-      expect(dock.getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
+      expect(queryByTestId('docked-ink-settings')).toBeNull();
+      const settings = within(getByTestId('app-settings-modal'));
+      expect(settings.getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
       expect(getByTestId('vector-template-guide')).toBeTruthy();
       expect(getByTestId('svg-shape')).toBeTruthy();
       expect(getByRole('button', { name: 'Pen' })).toBeTruthy();
@@ -1330,40 +1331,41 @@ describe('template picker', () => {
 
       await setViewport(1100, 760);
       expect(queryByTestId('docked-ink-settings')).toBeNull();
-      const appearance = within(getByTestId('ink-settings-modal'));
+      const appearance = within(getByTestId('app-settings-modal'));
       expect(appearance.getByLabelText('Light theme')).toBeTruthy();
-      expect(appearance.queryByLabelText('Pen thickness')).toBeNull();
+      expect(appearance.getByLabelText('Pen thickness')).toBeTruthy();
 
       await setViewport(390, 844);
-      expect(within(getByTestId('ink-settings-modal')).getByLabelText('Pen thickness')).toBeTruthy();
+      expect(within(getByTestId('app-settings-modal')).getByLabelText('Pen thickness')).toBeTruthy();
       expect(getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
       await fireEvent.press(getByLabelText('Done'));
-      expect(queryByTestId('ink-settings-modal')).toBeNull();
+      expect(queryByTestId('app-settings-modal')).toBeNull();
       expect(getByTestId('vector-template-guide')).toBeTruthy();
     });
 
-    it('closes docked ink settings when switching from Quiz to Flashcards', async () => {
+    it('keeps Settings reachable after closing and switching from Quiz to Flashcards', async () => {
       await setViewport(844, 390);
       const { getByLabelText, getByTestId, queryByTestId } = await render(<App />);
       await fireEvent.press(getByLabelText('Quiz mode'));
-      await fireEvent.press(getByLabelText('Ink and pen settings'));
-      expect(getByTestId('docked-ink-settings')).toBeTruthy();
+      await fireEvent.press(getByLabelText('Settings'));
+      expect(getByTestId('app-settings-modal')).toBeTruthy();
+      await fireEvent.press(getByLabelText('Done'));
 
       await fireEvent.press(getByLabelText('Flashcards mode'));
-      expect(queryByTestId('ink-settings-modal')).toBeNull();
+      expect(queryByTestId('app-settings-modal')).toBeNull();
 
       await fireEvent.press(getByLabelText('Quiz mode'));
       expect(queryByTestId('docked-ink-settings')).toBeNull();
     });
 
     it.each([
-      { width: 300, height: 500, expectedSettings: 'docked' },
-      { width: 760, height: 1100, expectedSettings: 'inline' },
-    ])('preserves a revealed attempt through rotation with $expectedSettings settings', async ({ width, height, expectedSettings }) => {
+      { width: 300, height: 500 },
+      { width: 760, height: 1100 },
+    ])('preserves a revealed attempt through rotation from $width × $height', async ({ width, height }) => {
       await setViewport(width, height);
       const { getByLabelText, getByRole, getByTestId, getAllByTestId, queryByTestId } = await render(<App />);
       await fireEvent.press(getByLabelText('Quiz mode'));
-      await fireEvent.press(getByLabelText('Ink and pen settings'));
+      await fireEvent.press(getByLabelText('Settings'));
       await fireEvent.press(getByLabelText('Blue ink'));
       await fireEvent(getByLabelText('Pen thickness'), 'valueChange', 2);
       await fireEvent.press(getByLabelText('Done'));
@@ -1415,20 +1417,12 @@ describe('template picker', () => {
       );
       expect(ink().fill).toBe('#4577A8');
 
-      if (expectedSettings === 'docked') {
-        const settings = getByLabelText('Ink and pen settings');
-        await fireEvent.press(settings);
-        expect(queryByTestId('ink-settings-modal')).toBeNull();
-        const dockedSettings = within(getByTestId('docked-ink-settings'));
-        expect(dockedSettings.getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
-        expect(dockedSettings.getByLabelText('Pen thickness').props.accessibilityValue.now).toBe(2);
-        expect(getByTestId('vector-template-guide')).toBeTruthy();
-        await fireEvent.press(settings);
-      } else {
-        expect(getByLabelText('Appearance settings')).toBeTruthy();
-        expect(getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
-        expect(getByLabelText('Pen thickness').props.accessibilityValue.now).toBe(2);
-      }
+      await fireEvent.press(getByLabelText('Settings'));
+      const settings = within(getByTestId('app-settings-modal'));
+      expect(settings.getByLabelText('Blue ink').props.accessibilityState.checked).toBe(true);
+      expect(settings.getByLabelText('Pen thickness').props.accessibilityValue.now).toBe(2);
+      expect(getByTestId('vector-template-guide')).toBeTruthy();
+      await fireEvent.press(getByLabelText('Done'));
 
       await fireEvent.press(getByLabelText('Retry quiz question'));
       expect(getByLabelText(/^Quiz prompt:/).props.accessibilityLabel).toBe(prompt);
@@ -1742,6 +1736,35 @@ describe('shared workspace control groups', () => {
       expect(app.getByText('Write in Devanāgarī')).toBeTruthy();
       await fireEvent.press(app.getByLabelText('Retry quiz question'));
       expect(app.queryByLabelText('Devanāgarī answer')).toBeNull();
+    } finally { await act(() => Dimensions.set({ window, screen })); }
+  });
+
+  it.each([
+    { width: 320, height: 568, fontScale: 1 },
+    { width: 320, height: 568, fontScale: 2 },
+    { width: 844, height: 390, fontScale: 1 },
+    { width: 844, height: 390, fontScale: 2 },
+  ])('keeps compact drawing buttons equal without a Pen summary at $width / $fontScale', async (size) => {
+    const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
+    await act(() => Dimensions.set({ window: { ...window, ...size }, screen: { ...screen, ...size } }));
+    try {
+      const app = await render(<App />);
+      for (const mode of ['Practice', 'Quiz']) {
+        await fireEvent.press(app.getByLabelText(`${mode} mode`));
+        expect(StyleSheet.flatten(app.getByTestId('tracer-tools').props.style).minHeight ?? 0).toBe(0);
+        const tools = within(app.getByTestId('tracer-tools'));
+        const pen = tools.getByRole('button', { name: 'Pen' });
+        const eraser = tools.getByRole('button', { name: 'Eraser' });
+        const clear = tools.getByLabelText('Clear drawing');
+        // Stretch the common row to its tallest content, then fill each tool slot.
+        const row = pen.parent?.parent;
+        expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+        for (const button of [pen, eraser, clear]) {
+          expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+          expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+        }
+        expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+      }
     } finally { await act(() => Dimensions.set({ window, screen })); }
   });
 

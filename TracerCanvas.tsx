@@ -1,3 +1,4 @@
+import { INK_COLORS, PEN_THICKNESSES } from './drawingPreferences';
 import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
@@ -218,6 +219,9 @@ export function TracerCanvas({
     </View>
   );
 
+  const inkName = INK_COLORS.find(({ value }) => value === inkColor)?.name ?? 'Custom';
+  const thicknessName = PEN_THICKNESSES.find(({ width }) => width === penWidth)?.label ?? `${penWidth}`;
+
   const tools = (
     <>
       {(['pen', 'eraser'] as const).map((option) => {
@@ -230,6 +234,7 @@ export function TracerCanvas({
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={isPen ? 'Pen' : 'Eraser'}
+              accessibilityValue={isPen ? { text: `${inkName} ink, ${thicknessName} thickness` } : undefined}
               accessibilityState={{ selected: tool === option }}
               onPress={() => {
                 if (isPen) setShowPenCue(false);
@@ -364,6 +369,7 @@ const baseStyles = StyleSheet.create({
   },
   clearButton: {
     minHeight: 48,
+    flexGrow: 1,
     flexShrink: 1,
     paddingHorizontal: 8,
     paddingVertical: 6,
