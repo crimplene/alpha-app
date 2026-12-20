@@ -33,3 +33,6 @@ Once `cua.getState()` lists apps and `cua.getApp('com.apple.iphonesimulator')` r
 `python3 scripts/check-github-connection.py --gh /tmp/alpha-spec-cli/gh_2.65.0_macOS_arm64/bin/gh --attempts 2 --timeout 8`
 
 This intentionally prints only credential availability/timing and redacted transport results; it does not persist credentials.
+
+
+Recovery confirmed: reopening the conversation in the desktop app restored native Simulator computer-use authentication. iPhone 16e / iOS 26.1 interaction, orientation menus, text-size controls and app checks worked. No credential or security settings were weakened. See issue-145-implementation.md for native verification scope.

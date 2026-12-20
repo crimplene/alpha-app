@@ -1,6 +1,6 @@
 # Issue #145 — consistent workspace control groups
 
-Implementation is ready for rendered-native verification; it is not signed off. The computer-use native pipe failed to start, followed by native app discovery timeout and unavailable browser host. No new iOS/Android screenshot, layout-bounds, safe-area, default/enlarged-text or device rotation pass is claimed.
+Native verification resumed after reopening the desktop app. The iPhone 16e Simulator checks below are complete; the wider device acceptance matrix remains open.
 
 ## Changes
 
@@ -30,3 +30,25 @@ A temporary localhost Expo verification session was stopped after the native con
 GitHub issue read/update also timed out. The exact implementation/verification comment is saved in issue-145-evidence/pending-github-comment.md for later publication. No closure or status mutation was confirmed.
 
 Connection diagnosis update: GitHub recovered; the queued comment is now published at https://github.com/crimplene/alpha-app/issues/145#issuecomment-7876595071 and #125 is confirmed closed. Simulator is booted, but the computer-use helper rejects the current sender as unauthenticated; see connection-recovery-2026-12-19.md. Native verification remains blocked pending a fresh authenticated host session.
+
+
+## Native verification after desktop reconnect
+
+Computer-use authentication recovered in the reopened desktop session. On iPhone 16e / iOS 26.1, checked Guided Tracing and Quiz in portrait and explicit landscape orientation, at the starting text category and three Preferred Text Size increases. Text size was restored with three decreases; Stroke order was restored on and Pen selected.
+
+The native landscape check exposed a squeezed Stroke order label. The fix reserves label width, prevents its container shrinking, and moves the drawing controls into separate rows when the available width and text scale require it. Activity choices and template selection also fill the sidebar width. Two new regression cases reproduced the label-width failure before the fix and pass afterwards on both iOS and Android (20 focused shared-control tests passed).
+
+Native observations: activity choices and drawing controls were readable; the canvas remained usable. Quiz Previous/Next navigation and Reveal worked. Two completed ink marks and the revealed guide retained alignment/state after rotation. Enlarged portrait activity choices stack; the bounded content-controls region scrolls rather than forcing every control to be simultaneously visible. At restored text size, Pen, Eraser and Clear operated, and clearing while Eraser was selected showed the Tap Pen cue. This is not a continuous multi-stroke gesture or assistive-technology verification.
+
+No Android, iPad, Android tablet, physical-device or browser check was completed in this session. The full native acceptance matrix above remains required before closing #145. Historical connection-blocked statements above describe the earlier attempt, not the current connection state.
+
+Final automated verification after the native fix: 814 tests across 38 suites passed; lint and typecheck passed with no warnings.
+
+
+## Quiz Reveal position follow-up
+
+The revealed answer now sits beside the transliteration in a persistent horizontal pair. Its invisible, accessibility-hidden slot reserves the same dimensions before Reveal; the instruction remains present, and Reveal/Retry share one reserved label width. Revealing therefore changes visibility rather than adding vertical content or changing action widths. No answer is exposed to accessibility while hidden.
+
+Regression evidence: eight iOS/Android App scenarios (320×568 and 844×390, font scales 1 and 2) failed before the change because no persistent adjacent answer slot existed, and passed after it. They exercise Reveal/Retry and verify stable answer geometry and hidden-answer accessibility. These are simulated dimensions, not measured native bounds. The web compatibility test checks invisibility and aria-hidden rather than requiring absent content.
+
+Native checks: iPhone 16e / iOS 26.1, Quiz Reveal/Retry in portrait and landscape at starting text size and three Preferred Text Size increases. The answer appeared beside the prompt and canvas/actions remained in place. Rotated the revealed answer to landscape and back. Controls stayed inside the safe area; text size restored. Guided Tracing shared layout was unchanged by this follow-up and was checked in the preceding native pass. Android/tablets remain unverified. Browser checks: none.

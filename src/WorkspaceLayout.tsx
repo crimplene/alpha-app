@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { StrokeOrderControl } from '../DrawingSettings';
 import { TracerCanvas } from '../TracerCanvas';
 import { useWorkspace } from './WorkspaceContext';
@@ -11,11 +11,15 @@ export function getWorkspaceLayout({ width, height }: CanvasSize, fontScale = 1)
   isLandscape: boolean;
   inkSettingsPlacement: InkSettingsPlacement;
   stackActivityChoices: boolean;
+  stackDrawingControls: boolean;
 } {
   const isLandscape = width > height;
   return {
     isLandscape,
     stackActivityChoices: isLandscape || width / fontScale < 360,
+    // Keep the switch label out of the flexible tool row when scaled text
+    // cannot fit alongside it. The sidebar width matches landscapeControls.
+    stackDrawingControls: !isLandscape || (width - Math.min(width * 0.34, 320) - 36) / fontScale < 360,
     inkSettingsPlacement: isLandscape ? (width >= 1000 ? 'inline' : 'docked') : 'sheet',
   };
 }
@@ -58,6 +62,9 @@ export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, childr
 export function WritingWorkspace({ prompt }: { prompt?: ReactNode }) {
   const { writing, viewport, isLandscape, isDarkMode, inkColor, penWidth, tool, setTool, strokeOrderPreference } = useWorkspace();
 
+  const { fontScale } = useWindowDimensions();
+  const { stackDrawingControls } = getWorkspaceLayout(viewport, fontScale);
+
   return (
     <TracerCanvas
       attemptId={writing.attemptId}
@@ -78,7 +85,7 @@ export function WritingWorkspace({ prompt }: { prompt?: ReactNode }) {
             </View>
           )}
           <View testID="writing-surface" style={styles.writingSurface}>{canvas}</View>
-          <View testID="tracer-tools" style={[styles.tools, isLandscape && styles.landscapeTools]}>
+          <View testID="tracer-tools" style={[styles.tools, isLandscape && !stackDrawingControls && styles.landscapeTools]}>
             <View style={styles.toolRow}>{tools}</View>
             {writing.strokeOrder && (
               <View style={styles.strokeControl}>
@@ -159,7 +166,7 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   strokeControl: {
-    flexShrink: 1,
+    flexShrink: 0,
   },
   workspace: {
     flex: 1,

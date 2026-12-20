@@ -50,7 +50,9 @@ describe('web template picker', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: 'Quiz mode' }));
     expect(screen.getByLabelText(/^Quiz prompt:/)).toBeTruthy();
-    expect(screen.queryByText(/[\u0900-\u097f]/)).toBeNull();
+    expect(screen.queryByLabelText('Devanāgarī answer')).toBeNull();
+    expect(screen.getByTestId('quiz-answer-slot').style.opacity).toBe('0');
+    expect(screen.getByTestId('quiz-answer-slot').getAttribute('aria-hidden')).toBe('true');
 
     fireEvent.click(screen.getByRole('button', { name: 'Reveal answer' }));
     expect(screen.getByLabelText('Devanāgarī answer')).toBeTruthy();

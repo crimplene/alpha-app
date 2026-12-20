@@ -1652,6 +1652,28 @@ describe('shared workspace control groups', () => {
     { width: 320, height: 568, fontScale: 2 },
     { width: 844, height: 390, fontScale: 1 },
     { width: 844, height: 390, fontScale: 2 },
+  ])('matches Quiz script size and baseline at $width / $fontScale', async (size) => {
+    const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
+    await act(() => Dimensions.set({ window: { ...window, ...size }, screen: { ...screen, ...size } }));
+    try {
+      const app = await render(<App />);
+      await fireEvent.press(app.getByLabelText('Quiz mode'));
+      await fireEvent.press(app.getByLabelText('Reveal answer'));
+      const prompt = StyleSheet.flatten(app.getByTestId('quiz-prompt').props.style);
+      const answer = StyleSheet.flatten(app.getByLabelText('Devanāgarī answer').props.style);
+      expect(answer.fontSize).toBe(prompt.fontSize);
+      expect(answer.lineHeight).toBe(prompt.lineHeight);
+      expect(prompt.includeFontPadding).toBe(false);
+      expect(answer.includeFontPadding).toBe(false);
+      expect(StyleSheet.flatten(app.getByTestId('quiz-character-pair').props.style).alignItems).toBe('baseline');
+    } finally { await act(() => Dimensions.set({ window, screen })); }
+  });
+
+  it.each([
+    { width: 320, height: 568, fontScale: 1 },
+    { width: 320, height: 568, fontScale: 2 },
+    { width: 844, height: 390, fontScale: 1 },
+    { width: 844, height: 390, fontScale: 2 },
   ])('keeps stroke order with drawing tools at $width × $height, font scale $fontScale', async (size) => {
     const window = Dimensions.get('window');
     const screen = Dimensions.get('screen');
@@ -1674,6 +1696,52 @@ describe('shared workspace control groups', () => {
       await fireEvent.press(tools.getByRole('button', { name: 'Eraser' }));
       await fireEvent.press(tools.getByLabelText('Clear drawing'));
       expect(app.getByText('Tap Pen to draw')).toBeTruthy();
+    } finally { await act(() => Dimensions.set({ window, screen })); }
+  });
+
+  it.each([1, 2])('reserves space for the landscape Stroke order label at font scale %s', async (fontScale) => {
+    const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
+    const landscape = { ...window, width: 844, height: 390, fontScale };
+    await act(() => Dimensions.set({ window: landscape, screen: landscape }));
+    try {
+      const app = await render(<App />);
+      await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(app.getByLabelText('a, अ'));
+      const row = app.getByText('Stroke order').parent;
+      expect(StyleSheet.flatten(row?.props.style).minWidth ?? 0).toBeGreaterThanOrEqual(150);
+      if (fontScale === 2) {
+        expect(StyleSheet.flatten(app.getByTestId('tracer-tools').props.style).flexDirection).toBe('column');
+      }
+    } finally { await act(() => Dimensions.set({ window, screen })); }
+  });
+
+  it.each([
+    { width: 320, height: 568, fontScale: 1 },
+    { width: 320, height: 568, fontScale: 2 },
+    { width: 844, height: 390, fontScale: 1 },
+    { width: 844, height: 390, fontScale: 2 },
+  ])('reserves the answer beside the Quiz prompt before Reveal at $width / $fontScale', async (size) => {
+    const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
+    await act(() => Dimensions.set({ window: { ...window, ...size }, screen: { ...screen, ...size } }));
+    try {
+      const app = await render(<App />);
+      await fireEvent.press(app.getByLabelText('Quiz mode'));
+      const pair = app.getByTestId('quiz-character-pair');
+      expect(StyleSheet.flatten(pair.props.style).flexDirection).toBe('row');
+      const reserved = app.getByTestId('quiz-answer-slot', { includeHiddenElements: true });
+      const beforeStyle = StyleSheet.flatten(reserved.props.style);
+      expect(beforeStyle.opacity).toBe(0);
+      expect(app.queryByLabelText('Devanāgarī answer')).toBeNull();
+      expect(within(pair).getByTestId('quiz-prompt')).toBeTruthy();
+      await fireEvent.press(app.getByLabelText('Reveal answer'));
+      expect(within(pair).getByLabelText('Devanāgarī answer')).toBeTruthy();
+      const { opacity: beforeOpacity, ...beforeGeometry } = beforeStyle;
+      const { opacity: afterOpacity, ...afterGeometry } = StyleSheet.flatten(app.getByTestId('quiz-answer-slot', { includeHiddenElements: true }).props.style);
+      expect(beforeOpacity).toBe(0); expect(afterOpacity).toBe(1);
+      expect(afterGeometry).toEqual(beforeGeometry);
+      expect(app.getByText('Write in Devanāgarī')).toBeTruthy();
+      await fireEvent.press(app.getByLabelText('Retry quiz question'));
+      expect(app.queryByLabelText('Devanāgarī answer')).toBeNull();
     } finally { await act(() => Dimensions.set({ window, screen })); }
   });
 

@@ -362,6 +362,7 @@ const baseStyles = StyleSheet.create({
   },
   strokeOrderRow: {
     minHeight: 48,
+    minWidth: 150,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

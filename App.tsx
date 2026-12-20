@@ -218,6 +218,7 @@ const baseStyles = StyleSheet.create({
     minWidth: 0,
   },
   modeSelector: {
+    width: '100%',
     alignSelf: 'stretch',
     flexDirection: 'row',
     marginBottom: 0,
@@ -251,7 +252,6 @@ const baseStyles = StyleSheet.create({
   practiceControlRow: {
     flexDirection: 'column',
     alignItems: 'stretch',
-    flexWrap: 'wrap',
     gap: 8,
     marginBottom: 12,
   },

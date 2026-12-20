@@ -81,37 +81,37 @@ export function WritingQuizPrompt({
       ]}
     >
       <View style={styles.quizPromptCopy}>
-        <Text
-          accessibilityLabel={`Quiz prompt: ${character.transliteration}`}
-          testID="quiz-prompt"
-          style={[
-            styles.quizPrompt,
-            isLandscape && styles.landscapeQuizPrompt,
-          ]}
-        >
-          {character.transliteration}
-        </Text>
-        {answerVisible && (
+        <View testID="quiz-character-pair" style={styles.quizCharacterPair}>
           <Text
-            accessibilityLabel="Devanāgarī answer"
+            accessibilityLabel={`Quiz prompt: ${character.transliteration}`}
+            testID="quiz-prompt"
+            style={[styles.quizPrompt, isLandscape && styles.landscapeQuizPrompt]}
+          >
+            {character.transliteration}
+          </Text>
+          <Text
+            testID="quiz-answer-slot"
+            accessibilityLabel={answerVisible ? 'Devanāgarī answer' : undefined}
+            aria-hidden={!answerVisible}
+            accessibilityElementsHidden={!answerVisible}
+            importantForAccessibility={answerVisible ? 'auto' : 'no-hide-descendants'}
             style={[
-              styles.quizAnswer,
-              isLandscape && styles.landscapeQuizAnswer,
+              styles.quizPrompt,
+              isLandscape && styles.landscapeQuizPrompt,
+              { opacity: answerVisible ? 1 : 0 },
             ]}
           >
             {character.letter}
           </Text>
-        )}
-        {!answerVisible && (
-          <Text
-            style={[
-              styles.quizPromptHint,
-              isLandscape && styles.landscapeQuizPromptHint,
-            ]}
-          >
-            Write in Devanāgarī
-          </Text>
-        )}
+        </View>
+        <Text
+          style={[
+            styles.quizPromptHint,
+            isLandscape && styles.landscapeQuizPromptHint,
+          ]}
+        >
+          Write in Devanāgarī
+        </Text>
       </View>
       <View style={styles.quizActions} accessibilityLabel="Quiz actions">
         <Pressable
@@ -133,7 +133,10 @@ export function WritingQuizPrompt({
             pressed && styles.vowelButtonPressed,
           ]}
         >
-          <Text style={styles.quizActionText}>{promptAction.label}</Text>
+          <View>
+            <Text style={[styles.quizActionText, { opacity: answerVisible ? 0 : 1 }]}>Reveal</Text>
+            {answerVisible && <Text style={[styles.quizActionText, styles.retryLabel]}>Retry</Text>}
+          </View>
         </Pressable>
         <Pressable
           accessibilityRole="button"
@@ -161,6 +164,10 @@ const baseStyles = StyleSheet.create({
     backgroundColor: '#DDE8DD',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  retryLabel: {
+    position: 'absolute',
+    alignSelf: 'center',
   },
   quizActionText: {
     color: '#394A3F',
@@ -192,6 +199,11 @@ const baseStyles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 2,
   },
+  quizCharacterPair: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 12,
+  },
   quizActions: {
     flexShrink: 1,
     flexWrap: 'wrap',
@@ -202,13 +214,15 @@ const baseStyles = StyleSheet.create({
   quizPrompt: {
     color: '#26312B',
     fontSize: 34,
-    lineHeight: 40,
+    lineHeight: 44,
+    includeFontPadding: false,
+    textAlignVertical: 'center',
     fontWeight: '700',
     textAlign: 'center',
   },
   landscapeQuizPrompt: {
     fontSize: 32,
-    lineHeight: 38,
+    lineHeight: 42,
   },
   quizPromptHint: {
     color: '#53655A',
@@ -219,16 +233,6 @@ const baseStyles = StyleSheet.create({
   landscapeQuizPromptHint: {
     fontSize: 11,
     marginTop: 0,
-  },
-  quizAnswer: {
-    color: '#26312B',
-    fontSize: 30,
-    lineHeight: 36,
-    fontWeight: '700',
-  },
-  landscapeQuizAnswer: {
-    fontSize: 26,
-    lineHeight: 32,
   },
   vowelButtonPressed: {
     backgroundColor: THEME_COLORS.light.pressed,
