@@ -71,7 +71,7 @@ export function AppSettings({
                 ]}
               >
                 <View style={[styles.modalColorSwatch, { backgroundColor: swatchColor }]} />
-                <Text style={styles.colorName}>{color.name}{selected ? ' ✓' : ''}</Text>
+                <Text style={styles.colorName}>{color.name}</Text>
               </Pressable>
             );
           })}

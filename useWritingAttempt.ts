@@ -61,6 +61,7 @@ export function useWritingAttempt(mode: WritingMode, showStrokeOrder: boolean) {
     selectedTemplate,
     strokeOrder,
     guide,
+    canvasKind: !isQuizMode && selection?.source === 'words' ? 'word' as const : 'character' as const,
     selectTemplate,
     onSwipe: mode === 'quiz' ? moveQuiz : selectedTemplate ? swipePractice : undefined,
     quiz: {

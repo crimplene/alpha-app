@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { StrokeOrderControl } from '../StrokeOrderControl';
 import { TracerCanvas } from '../TracerCanvas';
@@ -18,6 +18,14 @@ export function getWorkspaceLayout({ width, height }: CanvasSize, fontScale = 1)
     // cannot fit alongside it. The sidebar width matches landscapeControls.
     stackDrawingControls: !isLandscape || (width - Math.min(width * 0.34, 320) - 36) / fontScale < 360,
   };
+}
+
+// Canvas allocation is separate from the outline's aspect ratio. Word artwork
+// is contained by the tracer within a full-height writing area, never a strip.
+export function getWritingCanvasSize(available: CanvasSize, kind: 'character' | 'word'): CanvasSize {
+  if (kind === 'word') return available;
+  const side = Math.min(available.width, available.height);
+  return { width: side, height: side };
 }
 
 type WorkspaceLayoutProps = {
@@ -58,6 +66,8 @@ export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, childr
 export function WritingWorkspace({ prompt }: { prompt?: ReactNode }) {
   const { writing, viewport, isLandscape, isDarkMode, inkColor, penWidth, tool, setTool, strokeOrderPreference } = useWorkspace();
 
+  const [availableSurface, setAvailableSurface] = useState<CanvasSize | null>(null);
+  const canvasSize = availableSurface && getWritingCanvasSize(availableSurface, writing.canvasKind);
   const { fontScale } = useWindowDimensions();
   const { stackDrawingControls } = getWorkspaceLayout(viewport, fontScale);
 
@@ -80,7 +90,18 @@ export function WritingWorkspace({ prompt }: { prompt?: ReactNode }) {
               {prompt}
             </View>
           )}
-          <View testID="writing-surface" style={styles.writingSurface}>{canvas}</View>
+          <View
+            testID="writing-surface"
+            style={styles.writingSurface}
+            onLayout={({ nativeEvent: { layout: { width, height } } }) => {
+              if (width <= 0 || height <= 0) return;
+              setAvailableSurface((current) => current?.width === width && current.height === height ? current : { width, height });
+            }}
+          >
+            <View testID="writing-canvas-frame" style={[styles.canvasFrame, canvasSize ?? styles.unmeasuredFrame]}>
+              {canvas}
+            </View>
+          </View>
           <View testID="tracer-tools" style={[styles.tools, isLandscape && !stackDrawingControls && styles.landscapeTools]}>
             <View style={styles.toolRow}>{tools}</View>
             {writing.strokeOrder && (
@@ -141,6 +162,16 @@ const styles = StyleSheet.create({
   writingSurface: {
     flex: 1,
     minHeight: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  canvasFrame: {
+    maxWidth: '100%',
+    maxHeight: '100%',
+  },
+  unmeasuredFrame: {
+    width: '100%',
+    height: '100%',
   },
   tools: {
     flexDirection: 'column',
