@@ -78,7 +78,7 @@ describe('app-wide Settings', () => {
       await fireEvent.press(app.getByLabelText('Done'));
       expect(app.getByTestId('quiz-prompt').props.accessibilityLabel).toBe(prompt);
       expect(app.getByLabelText('Retry quiz question')).toBeTruthy();
-      expect(app.getByLabelText('Devanāgarī answer')).toBeTruthy();
+      expect(app.getByLabelText(/^Devanāgarī answer:/)).toBeTruthy();
       expect(app.getByTestId('svg-shape').props.cx).toBe(30);
       await draw(100);
       const marks = app.getAllByTestId('svg-shape');

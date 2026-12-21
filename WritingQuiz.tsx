@@ -93,7 +93,7 @@ export function WritingQuizPrompt({
           </Text>
           <CharacterPreview artwork={character.artwork} height={(isLandscape ? 32 : 34) * fontScale}
             frameHeight={(isLandscape ? 42 : 44) * fontScale} visible={answerVisible} isDarkMode={isDarkMode}
-            accessibilityLabel="Devanāgarī answer" testID="quiz-answer-slot" />
+            accessibilityLabel={`Devanāgarī answer: ${character.letter}, ${character.transliteration}`} testID="quiz-answer-slot" />
         </View>
         <Text
           style={[

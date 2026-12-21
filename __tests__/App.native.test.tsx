@@ -1281,13 +1281,13 @@ describe('template picker', () => {
       await swipe('right');
       expect(prompt()).toBe(first);
       expect(clearDrawing()).toBe(false);
-      expect(getByLabelText('Devanāgarī answer')).toBeTruthy();
+      expect(getByLabelText(/^Devanāgarī answer:/)).toBeTruthy();
 
       await swipe('left');
       const second = prompt();
       expect(second).not.toBe(first);
       expect(clearDrawing()).toBe(true);
-      expect(queryByLabelText('Devanāgarī answer')).toBeNull();
+      expect(queryByLabelText(/^Devanāgarī answer:/)).toBeNull();
 
       await fireEvent.press(getByLabelText('Next quiz question'));
       const third = prompt();
@@ -1399,7 +1399,7 @@ describe('template picker', () => {
       expect(ink().cy).toBeCloseTo(originalInk.cy);
 
       await fireEvent.press(getByLabelText('Reveal answer'));
-      expect(getByLabelText('Devanāgarī answer')).toBeTruthy();
+      expect(getByLabelText(/^Devanāgarī answer:/)).toBeTruthy();
       expect(ink()).toMatchObject({ cx: originalInk.cx, cy: originalInk.cy, fill: originalInk.fill });
       const portraitGuideHeight = guideHeight();
 
@@ -1655,7 +1655,7 @@ describe('shared workspace control groups', () => {
       await fireEvent.press(app.getByLabelText('Quiz mode'));
       await fireEvent.press(app.getByLabelText('Reveal answer'));
       const prompt = StyleSheet.flatten(app.getByTestId('quiz-prompt').props.style);
-      const answer = StyleSheet.flatten(app.getByLabelText('Devanāgarī answer').props.style);
+      const answer = StyleSheet.flatten(app.getByLabelText(/^Devanāgarī answer:/).props.style);
       expect(answer.height).toBe(prompt.lineHeight * size.fontScale);
       expect(prompt.includeFontPadding).toBe(false);
       expect(StyleSheet.flatten(app.getByTestId('quiz-character-pair').props.style).alignItems).toBe('center');
@@ -1726,17 +1726,17 @@ describe('shared workspace control groups', () => {
       const reserved = app.getByTestId('quiz-answer-slot', { includeHiddenElements: true });
       const beforeStyle = StyleSheet.flatten(reserved.props.style);
       expect(beforeStyle.opacity).toBe(0);
-      expect(app.queryByLabelText('Devanāgarī answer')).toBeNull();
+      expect(app.queryByLabelText(/^Devanāgarī answer:/)).toBeNull();
       expect(within(pair).getByTestId('quiz-prompt')).toBeTruthy();
       await fireEvent.press(app.getByLabelText('Reveal answer'));
-      expect(within(pair).getByLabelText('Devanāgarī answer')).toBeTruthy();
+      expect(within(pair).getByLabelText(/^Devanāgarī answer:/)).toBeTruthy();
       const { opacity: beforeOpacity, ...beforeGeometry } = beforeStyle;
       const { opacity: afterOpacity, ...afterGeometry } = StyleSheet.flatten(app.getByTestId('quiz-answer-slot', { includeHiddenElements: true }).props.style);
       expect(beforeOpacity).toBe(0); expect(afterOpacity).toBe(1);
       expect(afterGeometry).toEqual(beforeGeometry);
       expect(app.getByText('Write in Devanāgarī')).toBeTruthy();
       await fireEvent.press(app.getByLabelText('Retry quiz question'));
-      expect(app.queryByLabelText('Devanāgarī answer')).toBeNull();
+      expect(app.queryByLabelText(/^Devanāgarī answer:/)).toBeNull();
     } finally { await act(() => Dimensions.set({ window, screen })); }
   });
 
@@ -1785,7 +1785,7 @@ describe('shared workspace control groups', () => {
     await fireEvent.press(prompt.getByLabelText('Previous quiz question'));
     expect(app.getByTestId('quiz-prompt').props.accessibilityLabel).toBe(first);
     expect(within(canvas).queryByTestId('svg-shape')).toBeNull();
-    expect(prompt.queryByLabelText('Devanāgarī answer')).toBeNull();
+    expect(prompt.queryByLabelText(/^Devanāgarī answer:/)).toBeNull();
     expect(prompt.getByLabelText('Reveal answer')).toBeTruthy();
     expect(prompt.getByLabelText('Previous quiz question').props.accessibilityState.disabled).toBe(true);
   });
@@ -1843,5 +1843,42 @@ describe('shared workspace control groups', () => {
         expect(button.props.accessibilityState.selected).toBe(true);
       }
     } finally { await act(() => Dimensions.set({ window, screen })); }
+  });
+});
+
+
+describe('Quiz answer accessibility', () => {
+  beforeEach(async () => { await AsyncStorage.clear(); });
+
+  it('names the revealed form from its own template without leaking answers after navigation', async () => {
+    const app = await render(<App />);
+    await fireEvent.press(app.getByLabelText('Choose character'));
+    await fireEvent.press(app.getByLabelText('Words'));
+    await fireEvent.press(app.getByLabelText('Quiz mode'));
+    const character = () => {
+      const romanisation = app.getByLabelText(/^Quiz prompt:/).props.accessibilityLabel.replace('Quiz prompt: ', '');
+      const entry = ALPHABET_CHARACTERS.find((template) => template.transliteration === romanisation);
+      if (!entry) throw new Error('Quiz prompt must use its own Alphabet template');
+      return entry;
+    };
+    const hiddenAnswer = () => {
+      const slot = app.getByTestId('quiz-answer-slot', { includeHiddenElements: true });
+      expect(slot.props.accessibilityLabel).toBeUndefined();
+      expect(slot.props.accessible).toBe(false);
+      expect(slot.props.accessibilityElementsHidden).toBe(true);
+      expect(slot.props.importantForAccessibility).toBe('no-hide-descendants');
+      expect(app.queryByTestId('character-preview-vector', { includeHiddenElements: true })).toBeNull();
+      expect(app.queryByLabelText(new RegExp(character().letter), { includeHiddenElements: true })).toBeNull();
+    };
+    hiddenAnswer();
+    for (const action of ['Retry quiz question', 'Next quiz question', 'Previous quiz question']) {
+      const expected = character();
+      await fireEvent.press(app.getByLabelText('Reveal answer'));
+      const answer = app.getByLabelText(`Devanāgarī answer: ${expected.letter}, ${expected.transliteration}`);
+      expect(answer.props.accessible).toBe(true);
+      expect(answer.props.accessibilityElementsHidden).toBe(false);
+      await fireEvent.press(app.getByLabelText(action));
+      hiddenAnswer();
+    }
   });
 });

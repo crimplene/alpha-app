@@ -70,7 +70,7 @@ describe('selected catalog context', () => {
       await fireEvent.press(app.getByLabelText('Quiz mode'));
       expect(app.queryByTestId('selected-content-context')).toBeNull();
       expect(app.queryByTestId('character-preview-vector')).toBeNull();
-      expect(app.queryByLabelText('Devanāgarī answer')).toBeNull();
+      expect(app.queryByLabelText(/^Devanāgarī answer:/)).toBeNull();
       const prompt = app.getByTestId('quiz-prompt').props.accessibilityLabel;
       const id = 'alphabet:' + prompt.replace('Quiz prompt: ', '');
       await fireEvent.press(app.getByLabelText('Reveal answer'));
@@ -80,7 +80,7 @@ describe('selected catalog context', () => {
       for (const action of ['Retry quiz question', 'Next quiz question', 'Previous quiz question']) {
         await fireEvent.press(app.getByLabelText(action));
         expect(app.queryByTestId('character-preview-vector')).toBeNull();
-        expect(app.queryByLabelText('Devanāgarī answer')).toBeNull();
+        expect(app.queryByLabelText(/^Devanāgarī answer:/)).toBeNull();
         await fireEvent.press(app.getByLabelText('Reveal answer'));
       }
       expect(StyleSheet.flatten(app.getByTestId('quiz-answer-slot').props.style).height).toBe(geometry.height);
