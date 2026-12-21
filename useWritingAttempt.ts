@@ -50,7 +50,6 @@ export function useWritingAttempt(mode: WritingMode, showStrokeOrder: boolean) {
   const guideTemplate = isQuizMode ? quiz.character : selectedTemplate;
   const guide: TracerGuide | null = guideTemplate ? {
     artwork: guideTemplate.artwork,
-    transliteration: isQuizMode ? undefined : guideTemplate.transliteration,
     strokeOrder: showStrokeOrder ? strokeOrder : undefined,
     visible: !isQuizMode || quiz.answerVisible,
   } : null;

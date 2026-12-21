@@ -36,3 +36,7 @@ Android feedback identified Pen growing taller due to its summary. Regression sc
 Final compact-button verification: 854 tests / 40 suites pass; lint and typecheck pass without warnings. iPhone Simulator confirms the reduced toolbar height with equal button edges; Android visual recheck is outstanding. No interactive browser check.
 
 User sign-off: all verification accepted on 2026-12-20, including the final ink selection and compact-button refinements. GitHub closure must be confirmed separately.
+
+Closure confirmed 2026-12-20: https://github.com/crimplene/alpha-app/issues/146 is CLOSED following user sign-off.
+
+Final implementation comment published after GitHub setup recovery: https://github.com/crimplene/alpha-app/issues/146#issuecomment-7886744923.

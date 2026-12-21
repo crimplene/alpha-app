@@ -1,3 +1,5 @@
+import { StrokeOrderControl } from './StrokeOrderControl';
+import { SelectedContentContext } from './SelectedContentContext';
 import { StatusBar } from 'expo-status-bar';
 import { useMemo, useState, type ReactNode } from 'react';
 import {
@@ -17,7 +19,7 @@ import { getThemeStyles, THEME_COLORS } from './themeStyles';
 import { AppSettings } from './AppSettings';
 import { useFlashcardSession } from './useFlashcardSession';
 import { WorkspaceContext } from './src/WorkspaceContext';
-import { getWorkspaceLayout, WorkspaceLayout } from './src/WorkspaceLayout';
+import { WorkspaceLayout } from './src/WorkspaceLayout';
 
 const WRITING_MODES = [
   { id: 'practice', label: 'Practice', accessibilityLabel: 'Practice mode' },
@@ -34,8 +36,7 @@ type AppProps = {
 export default function App({ mode, onModeChange, children }: AppProps) {
   const { width, height, fontScale } = useWindowDimensions();
   const viewport = { width, height };
-  const layout = getWorkspaceLayout(viewport, fontScale);
-  const { isLandscape } = layout;
+  const isLandscape = width > height;
   const {
     inkColor, penWidth, showStrokeOrder, appTheme, preferencesError, appThemeError,
     updateInkColor, updatePenWidth, updateStrokeOrder, updateAppTheme,
@@ -50,10 +51,8 @@ export default function App({ mode, onModeChange, children }: AppProps) {
   if (isFlashcardMode && tool !== 'pen') setTool('pen');
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode, {
     activeModeText: 'selectedText',
-    compactTemplateCharacter: 'selectedText',
     title: 'primaryText',
     modeText: 'secondaryText',
-    compactTemplateLabel: 'secondaryText',
   }), [isDarkMode]);
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
 
@@ -69,6 +68,12 @@ export default function App({ mode, onModeChange, children }: AppProps) {
         <WorkspaceLayout
           isLandscape={isLandscape}
           hasWritingTools={!isFlashcardMode}
+          selectedContent={!isQuizMode && !isFlashcardMode ? (
+            <SelectedContentContext selection={selection} isDarkMode={isDarkMode} onChoose={() => setCharacterPickerVisible(true)} />
+          ) : undefined}
+          drawingOptions={writing.strokeOrder && !isQuizMode && !isFlashcardMode ? (
+            <StrokeOrderControl enabled={showStrokeOrder} isDarkMode={isDarkMode} onChange={updateStrokeOrder} />
+          ) : undefined}
           controls={
             <>
               <View style={[styles.header, isLandscape && styles.landscapeHeader]}>
@@ -102,7 +107,7 @@ export default function App({ mode, onModeChange, children }: AppProps) {
                   isLandscape && styles.landscapePracticeControlRow,
                 ]}
               >
-                <View style={[styles.modeSelector, layout.stackActivityChoices && styles.stackedModeSelector]} accessibilityRole="tablist" accessibilityLabel="Activity">
+                <View style={styles.modeSelector} accessibilityRole="tablist" accessibilityLabel="Activity">
                   {WRITING_MODES.map(({ id, label, accessibilityLabel }) => (
                     <Pressable
                       key={id}
@@ -112,6 +117,7 @@ export default function App({ mode, onModeChange, children }: AppProps) {
                       onPress={() => onModeChange(id)}
                       style={({ pressed }) => [
                         styles.modeButton,
+                        { minWidth: 70 * fontScale },
                         mode === id && styles.activeModeButton,
                         pressed && styles.vowelButtonPressed,
                       ]}
@@ -123,36 +129,7 @@ export default function App({ mode, onModeChange, children }: AppProps) {
                   ))}
                 </View>
 
-                {!isQuizMode && !isFlashcardMode && (
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel="Choose Sanskrit character template"
-                    accessibilityHint="Opens the character picker grouped by character type."
-                    onPress={() => setCharacterPickerVisible(true)}
-                    style={({ pressed }) => [
-                      styles.compactTemplateButton,
-                      isLandscape && styles.landscapeCompactTemplateButton,
-                      pressed && styles.vowelButtonPressed,
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.compactTemplateLabel,
-                        isLandscape && styles.landscapeCompactTemplateLabel,
-                      ]}
-                    >
-                      Template
-                    </Text>
-                    <Text
-                      style={[
-                        styles.compactTemplateCharacter,
-                        isLandscape && styles.landscapeCompactTemplateCharacter,
-                      ]}
-                    >
-                      {selectedTemplate?.letter ?? 'Choose'}
-                    </Text>
-                  </Pressable>
-                )}
+
               </View>
 
 
@@ -217,6 +194,7 @@ const baseStyles = StyleSheet.create({
     minWidth: 0,
   },
   modeSelector: {
+    flexWrap: 'wrap',
     width: '100%',
     alignSelf: 'stretch',
     flexDirection: 'row',
@@ -226,10 +204,9 @@ const baseStyles = StyleSheet.create({
     backgroundColor: THEME_COLORS.light.control,
     gap: 3,
   },
-  stackedModeSelector: {
-    flexDirection: 'column',
-  },
+
   modeButton: {
+    flexBasis: 0,
     flexGrow: 1,
     flexShrink: 1,
     minWidth: 0,
@@ -257,38 +234,6 @@ const baseStyles = StyleSheet.create({
   landscapePracticeControlRow: {
     gap: 6,
     marginBottom: 8,
-  },
-  compactTemplateButton: {
-    minHeight: 48,
-    minWidth: 82,
-    paddingHorizontal: 10,
-    borderRadius: 12,
-    backgroundColor: THEME_COLORS.light.selected,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  landscapeCompactTemplateButton: {
-    minHeight: 48,
-    minWidth: 72,
-    paddingHorizontal: 8,
-    borderRadius: 10,
-  },
-  compactTemplateLabel: {
-    fontSize: 9,
-    lineHeight: 11,
-    fontWeight: '600',
-  },
-  landscapeCompactTemplateLabel: {
-    fontSize: 8,
-  },
-  compactTemplateCharacter: {
-    fontSize: 16,
-    lineHeight: 18,
-    fontWeight: '700',
-  },
-  landscapeCompactTemplateCharacter: {
-    fontSize: 14,
-    lineHeight: 16,
   },
   title: {
     fontSize: 18,

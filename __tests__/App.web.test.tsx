@@ -22,9 +22,9 @@ jest.mock('react-native-safe-area-context', () => {
 
 jest.mock('react-native-svg', () => ({
   __esModule: true,
-  default: () => null,
+  default: ({ children, testID }: PropsWithChildren<{ testID?: string }>) => mockReact.createElement('svg', { 'data-testid': testID }, children),
   Circle: () => null,
-  Path: () => null,
+  Path: ({ d, testID }: { d: string; testID?: string }) => mockReact.createElement('path', { d, 'data-testid': testID }),
 }));
 
 const renderReadyApp = async () => {
@@ -49,7 +49,7 @@ describe('web template picker', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Reveal answer' }));
     expect(screen.getByLabelText('Devanāgarī answer')).toBeTruthy();
-    expect(screen.getAllByText(/[\u0900-\u097f]/).length).toBeGreaterThan(0);
+    expect(screen.getByTestId('character-preview-path').getAttribute('d')).toBeTruthy();
   });
 
   it('shows three flashcard choices without the drawing workspace', async () => {
@@ -100,7 +100,7 @@ describe('web template picker', () => {
   it('opens the picker and applies a selected word template', async () => {
     await renderReadyApp();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Choose Sanskrit character template' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Choose (character|word)$/ }));
     fireEvent.click(screen.getByRole('radio', { name: 'Words' }));
 
     expect(screen.getAllByText('अहिंसा').length).toBeGreaterThan(0);

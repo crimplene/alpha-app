@@ -5,21 +5,6 @@ import { TracerCanvas } from '../TracerCanvas';
 import { useWorkspace } from './WorkspaceContext';
 import { type CanvasSize } from '../tracerGeometry';
 
-export function getWorkspaceLayout({ width, height }: CanvasSize, fontScale = 1): {
-  isLandscape: boolean;
-  stackActivityChoices: boolean;
-  stackDrawingControls: boolean;
-} {
-  const isLandscape = width > height;
-  return {
-    isLandscape,
-    stackActivityChoices: isLandscape || width / fontScale < 360,
-    // Keep the switch label out of the flexible tool row when scaled text
-    // cannot fit alongside it. The sidebar width matches landscapeControls.
-    stackDrawingControls: !isLandscape || (width - Math.min(width * 0.34, 320) - 36) / fontScale < 360,
-  };
-}
-
 // Canvas allocation is separate from the outline's aspect ratio. Word artwork
 // is contained by the tracer within a full-height writing area, never a strip.
 export function getWritingCanvasSize(available: CanvasSize, kind: 'character' | 'word'): CanvasSize {
@@ -32,10 +17,12 @@ type WorkspaceLayoutProps = {
   isLandscape: boolean;
   hasWritingTools: boolean;
   controls: ReactNode;
+  selectedContent?: ReactNode;
+  drawingOptions?: ReactNode;
   children: ReactNode;
 };
 
-export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, children }: WorkspaceLayoutProps) {
+export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, selectedContent, drawingOptions, children }: WorkspaceLayoutProps) {
   const boundedPortraitControls = hasWritingTools && !isLandscape;
   const scrollControls = isLandscape || boundedPortraitControls;
 
@@ -53,7 +40,12 @@ export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, childr
           showsVerticalScrollIndicator={scrollControls}
         >
           {controls}
+          {isLandscape && selectedContent}
+          {isLandscape && drawingOptions}
         </ScrollView>
+        {!isLandscape && selectedContent && (
+          <View testID="workspace-selected-content" style={styles.selectedContent}>{selectedContent}</View>
+        )}
 
         <View testID="mode-workspace" style={styles.workspace}>
           {children}
@@ -66,10 +58,9 @@ export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, childr
 export function WritingWorkspace({ prompt }: { prompt?: ReactNode }) {
   const { writing, viewport, isLandscape, isDarkMode, inkColor, penWidth, tool, setTool, strokeOrderPreference } = useWorkspace();
 
+  const { fontScale } = useWindowDimensions();
   const [availableSurface, setAvailableSurface] = useState<CanvasSize | null>(null);
   const canvasSize = availableSurface && getWritingCanvasSize(availableSurface, writing.canvasKind);
-  const { fontScale } = useWindowDimensions();
-  const { stackDrawingControls } = getWorkspaceLayout(viewport, fontScale);
 
   return (
     <TracerCanvas
@@ -83,7 +74,7 @@ export function WritingWorkspace({ prompt }: { prompt?: ReactNode }) {
       tool={tool}
       onToolChange={setTool}
       onSwipe={writing.onSwipe}
-      renderLayout={({ canvas, tools }) => (
+      renderLayout={({ canvas, tools, cue }) => (
         <>
           {prompt && (
             <View testID="writing-prompt" style={[styles.prompt, isLandscape && styles.landscapePrompt]}>
@@ -102,9 +93,10 @@ export function WritingWorkspace({ prompt }: { prompt?: ReactNode }) {
               {canvas}
             </View>
           </View>
-          <View testID="tracer-tools" style={[styles.tools, isLandscape && !stackDrawingControls && styles.landscapeTools]}>
+          <View testID="tracer-tools" style={styles.tools}>
+            <View testID="tracer-tool-cue" style={{ minHeight: 16 * fontScale }}>{cue}</View>
             <View style={styles.toolRow}>{tools}</View>
-            {writing.strokeOrder && (
+            {writing.strokeOrder && !isLandscape && (
               <View style={styles.strokeControl}>
                 <StrokeOrderControl
                   enabled={strokeOrderPreference.enabled}
@@ -148,8 +140,8 @@ const styles = StyleSheet.create({
     maxWidth: 320,
   },
   portraitWritingControls: {
-    // Keep space for the prompt, drawable area, and tools as text wraps.
-    maxHeight: '36%',
+    // Bound only the app header and activities; selected content stays in normal flow.
+    maxHeight: '24%',
   },
   prompt: {
     minHeight: 76,
@@ -178,10 +170,7 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingTop: 6,
   },
-  landscapeTools: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
+  selectedContent: { flexShrink: 0, marginBottom: 8 },
   toolRow: {
     flexDirection: 'row',
     alignItems: 'stretch',

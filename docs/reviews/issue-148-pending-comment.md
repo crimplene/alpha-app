@@ -1,9 +1,7 @@
-Implemented #148 for user verification.
+Pending: automatic approval review hit its usage limit before this publication could execute. #148 is independently confirmed CLOSED.
 
-- Shared WritingWorkspace measures the space left after prompt/tools. Character templates get a centred square; words retain all available height and width. Existing tracerGeometry contains full vector artwork without distortion.
-- Writing-session state exposes character/word canvas needs explicitly. Quiz uses the same character allocation before/after Reveal; guide/ink transforms remain with the tracer. No route-specific fitting or new dependency.
-- New App-level coverage selects Alphabet, complex Mātrā, Virāma, conjuncts and three long catalog words at compact portrait/landscape, enlarged text and wide dimensions. Integration cases draw two line strokes, Reveal, rotate the allocated canvas, check alignment, erase and continue drawing.
+Final implementation and user verification completed; issue is closed following sign-off.
 
-868 tests / 42 suites pass; lint and typecheck clean. iPhone 16e / iOS 26.1 native review covers square Quiz/character canvases, tall complete word artwork, default/enlarged text and both orientations, rotation with completed ink and erasing after resize. Complex kḹ/kṣa and devanāgarī/prāṇāyāma/pratyāhāra inspected. Continuous further-line input through automation was inconsistent; automated coverage verifies that path. Android/tablets/physical devices, dark-theme layout and assistive technology remain unverified. No interactive browser check.
+The shared workspace fits centred square character canvases into measured available space. Word canvases retain the remaining width and height, with complete artwork contained by the existing tracer geometry. The frame allocation is separate from artwork bounds and does not change on Quiz Reveal.
 
-Details and user steps: docs/reviews/issue-148-implementation.md. Keeping #148 open for sign-off. #147 selected-content previews remain separate, per the user's explicit choice to work on #148 now.
+868 tests / 42 suites passed, including actual catalog forms/long words and multi-stroke Quiz resize, erase and continued drawing. Lint/typecheck clean. iPhone rendered checks and the subsequent user sign-off are recorded in docs/reviews/issue-148-implementation.md. GitHub publication had previously timed out; this publishes the final result.

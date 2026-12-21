@@ -33,17 +33,17 @@ describe('shared writing canvas allocation', () => {
     try {
       const app = await render(<App />);
       const select = async (group: string, label: string) => {
-        await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+        await fireEvent.press(app.getByLabelText(/^Choose (character|word)$/));
         if (!app.getByLabelText(group).props.accessibilityState.checked) {
           await fireEvent.press(app.getByLabelText(group));
-          await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+          await fireEvent.press(app.getByLabelText(/^Choose (character|word)$/));
         }
         if (group === 'Words') {
           const lesson = label.startsWith('prāṇāyāma') || label.startsWith('pratyāhāra') ? 3 : 1;
           const choice = app.getByLabelText(new RegExp(`^Lesson ${lesson},`));
           if (!choice.props.accessibilityState.checked) {
             await fireEvent.press(choice);
-            await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+            await fireEvent.press(app.getByLabelText(/^Choose (character|word)$/));
           }
         }
         await fireEvent.press(app.getByLabelText(new RegExp(`^${label}`)));
@@ -130,4 +130,147 @@ describe('shared writing canvas allocation', () => {
     } finally { await act(() => Dimensions.set({ window, screen })); }
   });
 
+});
+
+describe('unobscured content and compact controls', () => {
+  it.each([1, 2])('keeps ahiṃsā and Choose word outside the bounded portrait header at scale %s', async (fontScale) => {
+    const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
+    await act(() => Dimensions.set({ window: { ...window, width: 320, height: 568, fontScale }, screen: { ...screen, width: 320, height: 568, fontScale } }));
+    try {
+      const app = await render(<App />);
+      await fireEvent.press(app.getByLabelText('Choose character'));
+      await fireEvent.press(app.getByLabelText('Words'));
+      const boundedHeader = within(app.getByTestId('workspace-controls'));
+      expect(boundedHeader.queryByTestId('selected-content-context')).toBeNull();
+      const context = within(app.getByTestId('workspace-selected-content'));
+      expect(context.getByLabelText('Selected word: ahiṃsā, अहिंसा')).toBeTruthy();
+      await fireEvent.press(context.getByRole('button', { name: 'Choose word' }));
+      expect(app.getByText('Choose a template')).toBeTruthy();
+    } finally { await act(() => Dimensions.set({ window, screen })); }
+  });
+
+  it('uses compact landscape activities and keeps stroke options out of the bottom tool row', async () => {
+    const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
+    await act(() => Dimensions.set({ window: { ...window, width: 844, height: 390, fontScale: 1 }, screen: { ...screen, width: 844, height: 390, fontScale: 1 } }));
+    try {
+      const app = await render(<App />);
+      const activities = app.getByLabelText('Activity');
+      expect(StyleSheet.flatten(activities.props.style).flexDirection).toBe('row');
+      await fireEvent.press(app.getByLabelText('Choose character'));
+      await fireEvent.press(app.getByLabelText('a, अ'));
+      const bottom = within(app.getByTestId('tracer-tools'));
+      expect(bottom.queryByLabelText('Stroke order')).toBeNull();
+      const sidebar = within(app.getByTestId('workspace-controls'));
+      const stroke = sidebar.getByLabelText('Stroke order');
+      await fireEvent(stroke, 'valueChange', false);
+      expect(app.queryByTestId('stroke-order-path')).toBeNull();
+      for (const mode of ['Quiz mode', 'Flashcards mode', 'Practice mode']) {
+        await fireEvent.press(app.getByLabelText(mode));
+        expect(app.getByLabelText(mode).props.accessibilityState.selected).toBe(true);
+      }
+    } finally { await act(() => Dimensions.set({ window, screen })); }
+  });
+
+  it('selects Pen and Eraser without a tick decoration', async () => {
+    const app = await render(<App />);
+    for (const name of ['Eraser', 'Pen']) {
+      await fireEvent.press(app.getByRole('button', { name }));
+      expect(app.getByRole('button', { name }).props.accessibilityState.selected).toBe(true);
+      expect(app.queryAllByText('✓', { includeHiddenElements: true })).toHaveLength(0);
+    }
+  });
+});
+
+describe('visible Pen recovery cue', () => {
+  it.each([
+    { width: 320, height: 568, fontScale: 1 },
+    { width: 320, height: 568, fontScale: 2 },
+    { width: 844, height: 390, fontScale: 1 },
+    { width: 844, height: 390, fontScale: 2 },
+  ])('keeps the empty-canvas Eraser cue inside layout at $width / $fontScale', async (size) => {
+    const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
+    await act(() => Dimensions.set({ window: { ...window, ...size }, screen: { ...screen, ...size } }));
+    try {
+      const app = await render(<App />);
+      await fireEvent.press(app.getByLabelText('Choose character'));
+      await fireEvent.press(app.getByLabelText('Words'));
+      const canvas = app.getByLabelText('Drawing canvas');
+      await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 260, height: 180 } } });
+      const reserved = StyleSheet.flatten(app.getByTestId('tracer-tool-cue').props.style);
+      expect(reserved.minHeight).toBeGreaterThanOrEqual(16 * size.fontScale);
+      await fireEvent.press(app.getByRole('button', { name: 'Eraser' }));
+      await fireEvent(canvas, 'responderGrant', { nativeEvent: { identifier: 1, locationX: 30, locationY: 40, touches: [] } });
+      await fireEvent(canvas, 'responderMove', { nativeEvent: { identifier: 1, locationX: 80, locationY: 40, touches: [] } });
+      await fireEvent(canvas, 'responderRelease');
+      const cue = app.getByText('Tap Pen to draw');
+      // Android may clip children outside their native parent: the cue must
+      // take layout space rather than float above its tool slot over the canvas.
+      expect(StyleSheet.flatten(cue.props.style).position).not.toBe('absolute');
+      expect(within(app.getByTestId('tracer-tool-cue')).getByText('Tap Pen to draw')).toBe(cue);
+      expect(StyleSheet.flatten(app.getByTestId('tracer-tool-cue').props.style)).toEqual(reserved);
+      expect(app.getByRole('button', { name: 'Eraser' }).props.accessibilityState.selected).toBe(true);
+      expect(app.getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
+      await fireEvent.press(app.getByRole('button', { name: 'Pen' }));
+      expect(app.queryByText('Tap Pen to draw')).toBeNull();
+    } finally { await act(() => Dimensions.set({ window, screen })); }
+  });
+});
+
+describe('Eraser recovery with existing ink', () => {
+  it.each([
+    { width: 320, height: 568, fontScale: 1 },
+    { width: 320, height: 568, fontScale: 2 },
+    { width: 844, height: 390, fontScale: 1 },
+    { width: 844, height: 390, fontScale: 2 },
+  ])('prompts after an Eraser gesture misses the drawing at $width / $fontScale', async (size) => {
+    const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
+    await act(() => Dimensions.set({ window: { ...window, ...size }, screen: { ...screen, ...size } }));
+    try {
+      const app = await render(<App />);
+      await fireEvent.press(app.getByLabelText('Choose character'));
+      await fireEvent.press(app.getByLabelText('Words'));
+      for (const mode of ['Practice mode', 'Quiz mode']) {
+        await fireEvent.press(app.getByLabelText(mode));
+        const canvas = app.getByLabelText('Drawing canvas');
+        await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 260, height: 180 } } });
+        const sample = (x: number, y: number) => ({ nativeEvent: { identifier: 1, locationX: x, locationY: y, touches: [] } });
+        const tap = async (x: number, y: number) => {
+          await fireEvent(canvas, 'responderGrant', sample(x, y));
+          await fireEvent(canvas, 'responderRelease');
+        };
+        const marks = () => within(canvas).queryAllByTestId('svg-shape');
+        await fireEvent.press(app.getByRole('button', { name: 'Pen' }));
+        await tap(30, 40); await tap(100, 40);
+        const before = marks().map((mark) => mark.props);
+        await fireEvent.press(app.getByRole('button', { name: 'Eraser' }));
+        expect(app.queryByText('Tap Pen to draw')).toBeNull();
+        await fireEvent(canvas, 'responderGrant', sample(200, 130));
+        await fireEvent(canvas, 'responderMove', sample(230, 130));
+        await fireEvent(canvas, 'responderRelease');
+        expect(app.getByText('Tap Pen to draw')).toBeTruthy();
+        expect(marks().map((mark) => mark.props)).toEqual(before);
+        expect(app.getByRole('button', { name: 'Eraser' }).props.accessibilityState.selected).toBe(true);
+        await fireEvent.press(app.getByRole('button', { name: 'Pen' }));
+        expect(app.queryByText('Tap Pen to draw')).toBeNull();
+        await fireEvent.press(app.getByRole('button', { name: 'Eraser' }));
+        await fireEvent(canvas, 'responderGrant', sample(200, 130));
+        await fireEvent(canvas, 'responderMove', sample(230, 130));
+        await fireEvent(canvas, 'responderTerminate');
+        await fireEvent(canvas, 'responderRelease');
+        expect(app.queryByText('Tap Pen to draw')).toBeNull();
+        // Start and finish in blank space, but erase one stroke along the way.
+        // A useful erasing gesture must not prompt for Pen just because its tail misses.
+        await fireEvent(canvas, 'responderGrant', sample(10, 40));
+        await fireEvent(canvas, 'responderMove', sample(50, 40));
+        await fireEvent(canvas, 'responderMove', sample(70, 40));
+        await fireEvent(canvas, 'responderRelease');
+        expect(marks()).toHaveLength(1);
+        expect(app.queryByText('Tap Pen to draw')).toBeNull();
+        await tap(100, 40);
+        expect(marks()).toHaveLength(0);
+        expect(app.getByText('Tap Pen to draw')).toBeTruthy();
+        await fireEvent.press(app.getByRole('button', { name: 'Pen' }));
+      }
+    } finally { await act(() => Dimensions.set({ window, screen })); }
+  });
 });

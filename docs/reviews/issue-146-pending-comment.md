@@ -1,3 +1,5 @@
+Published final verified result: https://github.com/crimplene/alpha-app/issues/146#issuecomment-7886744923. Historical draft below is superseded by that final comment.
+
 User decision update: remove the visible colour/thickness summary from Pen so Pen, Eraser and Clear remain compact. Settings retains colour/thickness choices. This supersedes the indicator wording below. Final tests: 854 / 40 suites pass; lint/typecheck clean. Android recheck remains.
 
 Implemented #146; ready for user verification.

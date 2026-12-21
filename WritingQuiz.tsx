@@ -1,5 +1,6 @@
+import { CharacterPreview } from './CharacterPreview';
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { ALPHABET_CHARACTERS, type CharacterTemplate } from './characterCatalog';
 import { chooseDifferentCharacter } from './characterQuestions';
 import { getThemeStyles, THEME_COLORS } from './themeStyles';
@@ -67,6 +68,7 @@ export function WritingQuizPrompt({
   isLandscape,
   isDarkMode,
 }: WritingQuizPromptProps) {
+  const { fontScale } = useWindowDimensions();
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const promptAction = answerVisible
     ? { label: 'Retry', accessibilityLabel: 'Retry quiz question', onPress: onRetry }
@@ -89,20 +91,9 @@ export function WritingQuizPrompt({
           >
             {character.transliteration}
           </Text>
-          <Text
-            testID="quiz-answer-slot"
-            accessibilityLabel={answerVisible ? 'Devanāgarī answer' : undefined}
-            aria-hidden={!answerVisible}
-            accessibilityElementsHidden={!answerVisible}
-            importantForAccessibility={answerVisible ? 'auto' : 'no-hide-descendants'}
-            style={[
-              styles.quizPrompt,
-              isLandscape && styles.landscapeQuizPrompt,
-              { opacity: answerVisible ? 1 : 0 },
-            ]}
-          >
-            {character.letter}
-          </Text>
+          <CharacterPreview artwork={character.artwork} height={(isLandscape ? 32 : 34) * fontScale}
+            frameHeight={(isLandscape ? 42 : 44) * fontScale} visible={answerVisible} isDarkMode={isDarkMode}
+            accessibilityLabel="Devanāgarī answer" testID="quiz-answer-slot" />
         </View>
         <Text
           style={[
@@ -201,7 +192,7 @@ const baseStyles = StyleSheet.create({
   },
   quizCharacterPair: {
     flexDirection: 'row',
-    alignItems: 'baseline',
+    alignItems: 'center',
     gap: 12,
   },
   quizActions: {

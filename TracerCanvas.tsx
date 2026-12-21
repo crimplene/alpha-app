@@ -13,7 +13,6 @@ import { useTracerInk, type PathSection } from './useTracerInk';
 
 export type TracerGuide = {
   artwork: GuideArtwork;
-  transliteration?: string;
   strokeOrder?: StrokeOrder;
   visible: boolean;
 };
@@ -31,7 +30,7 @@ type TracerCanvasProps = {
   tool: TracerTool;
   onToolChange: (tool: TracerTool) => void;
   onSwipe?: (direction: 1 | -1) => void;
-  renderLayout: (parts: { canvas: ReactNode; tools: ReactNode }) => ReactNode;
+  renderLayout: (parts: { canvas: ReactNode; tools: ReactNode; cue: ReactNode }) => ReactNode;
 };
 
 export function TracerCanvas({
@@ -52,11 +51,12 @@ export function TracerCanvas({
   const [canvasSize, setCanvasSize] = useState<CanvasSize>({ width: 0, height: 0 });
   const canvasSizeRef = useRef(canvasSize);
   const [gestures] = useState(createTracerGestures);
+  const eraserGesture = useRef({ hasInput: false, erased: false });
+  const resetEraserGesture = () => { eraserGesture.current = { hasInput: false, erased: false }; };
 
   const artwork = guide?.artwork ?? null;
   const vectorGuideTemplate = artwork?.kind === 'vector' ? artwork.outline : null;
   const { vectorBounds: vectorGuideBounds, fontSize: guideFontSize } = getCanvasFrame(canvasSize, artwork);
-  const guideTransliteration = guide?.transliteration;
 
   const resizeCanvas = ({ nativeEvent: { layout } }: LayoutChangeEvent) => {
     const nextSize = { width: layout.width, height: layout.height };
@@ -70,6 +70,7 @@ export function TracerCanvas({
         getCanvasFrame(nextSize, artwork),
       );
       gestures.cancel();
+      resetEraserGesture();
     }
     canvasSizeRef.current = nextSize;
     setCanvasSize(nextSize);
@@ -83,7 +84,11 @@ export function TracerCanvas({
     }
 
     if (tool === 'eraser') {
-      if (ink.erase(action.from, action.to, viewport)) setShowPenCue(true);
+      const result = ink.erase(action.from, action.to, viewport);
+      eraserGesture.current.hasInput = true;
+      eraserGesture.current.erased ||= result.erased;
+      if (result.empty) setShowPenCue(true);
+      else if (result.erased) setShowPenCue(false);
       return;
     }
 
@@ -94,10 +99,12 @@ export function TracerCanvas({
     const hadInk = ink.clear();
     if (tool === 'eraser' && hadInk) setShowPenCue(true);
     gestures.cancel();
+    resetEraserGesture();
   };
 
   useLayoutEffect(() => {
     gestures.cancel();
+    eraserGesture.current = { hasInput: false, erased: false };
   }, [attemptId, gestures]);
 
   useEffect(() => {
@@ -117,12 +124,21 @@ export function TracerCanvas({
       style={[styles.canvas, isLandscape && styles.landscapeCanvas]}
       onLayout={resizeCanvas}
       onStartShouldSetResponder={() => true}
-      onResponderGrant={({ nativeEvent }) => gestures.grant(nativeEvent, canvasSizeRef.current)}
+      onResponderGrant={({ nativeEvent }) => {
+        resetEraserGesture();
+        gestures.grant(nativeEvent, canvasSizeRef.current);
+      }}
       onResponderStart={({ nativeEvent }) => gestures.start(nativeEvent.touches, Boolean(onSwipe))}
       onResponderMove={({ nativeEvent }) => applyGesture(gestures.move(nativeEvent, canvasSizeRef.current))}
       onResponderEnd={({ nativeEvent }) => gestures.end(nativeEvent.touches)}
-      onResponderRelease={() => applyGesture(gestures.release())}
-      onResponderTerminate={gestures.cancel}
+      onResponderRelease={() => {
+        applyGesture(gestures.release());
+        // A miss can mean the learner tried to draw with Eraser selected.
+        // Judge the whole gesture so a successful erase with a blank tail stays quiet.
+        if (tool === 'eraser' && eraserGesture.current.hasInput && !eraserGesture.current.erased) setShowPenCue(true);
+        resetEraserGesture();
+      }}
+      onResponderTerminate={() => { gestures.cancel(); resetEraserGesture(); }}
       accessibilityLabel="Drawing canvas"
       accessibilityHint={onSwipe
         ? 'Use one finger to draw or erase. Swipe with two fingers to move between characters.'
@@ -153,11 +169,6 @@ export function TracerCanvas({
           )}
         </Svg>
       )}
-      {guide?.visible && vectorGuideTemplate && guideTransliteration && (
-        <Text pointerEvents="none" style={styles.guideTransliteration}>
-          {guideTransliteration}
-        </Text>
-      )}
       {guide?.visible &&
         artwork?.kind === 'text' &&
         guideFontSize > 0 && (
@@ -176,11 +187,7 @@ export function TracerCanvas({
             >
               {artwork.text}
             </Text>
-            {guideTransliteration && (
-              <Text style={styles.guideTransliteration}>
-                {guideTransliteration}
-              </Text>
-            )}
+
           </View>
         )}
       <Svg pointerEvents="none" style={StyleSheet.absoluteFill}>
@@ -228,9 +235,6 @@ export function TracerCanvas({
         const isPen = option === 'pen';
         return (
           <View key={option} style={styles.toolSlot}>
-            {isPen && showPenCue && (
-              <Text accessibilityLiveRegion="polite" style={styles.penCueText}>Tap Pen to draw</Text>
-            )}
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={isPen ? 'Pen' : 'Eraser'}
@@ -240,11 +244,10 @@ export function TracerCanvas({
                 if (isPen) setShowPenCue(false);
                 onToolChange(option);
               }}
-              style={({ pressed }) => [styles.clearButton, tool === option && styles.selectedTool, pressed && styles.clearButtonPressed]}
+              style={({ pressed }) => [styles.clearButton, isLandscape && styles.landscapeTool, tool === option && styles.selectedTool, pressed && styles.clearButtonPressed]}
             >
               <DrawingToolIcon name={option} isDarkMode={isDarkMode} />
               <Text style={styles.clearText}>{isPen ? 'Pen' : 'Eraser'}</Text>
-              {tool === option && <Text style={styles.selectedToolMark} accessible={false} accessibilityElementsHidden>✓</Text>}
               {isPen && showPenCue && (
                 <Animated.View
                   pointerEvents="none"
@@ -263,6 +266,7 @@ export function TracerCanvas({
         onPress={clearCanvas}
         style={({ pressed }) => [
           styles.clearButton,
+          isLandscape && styles.landscapeTool,
           styles.clearAction,
           ink.marks.length === 0 && styles.clearButtonDisabled,
           pressed && ink.marks.length > 0 && styles.clearButtonPressed,
@@ -274,7 +278,10 @@ export function TracerCanvas({
     </>
   );
 
-  return renderLayout({ canvas, tools });
+  const cue = showPenCue
+    ? <Text accessibilityLiveRegion="polite" style={styles.penCueText}>Tap Pen to draw</Text>
+    : null;
+  return renderLayout({ canvas, tools, cue });
 }
 
 function InkPath({ path, color, width }: { path: string; color: string; width: number }) {
@@ -315,15 +322,6 @@ const baseStyles = StyleSheet.create({
     textAlign: 'center',
     includeFontPadding: false,
   },
-  guideTransliteration: {
-    position: 'absolute',
-    right: '6%',
-    bottom: '5%',
-    color: '#718477',
-    fontSize: 20,
-    fontWeight: '700',
-    opacity: 0.9,
-  },
   canvasHint: {
     ...StyleSheet.absoluteFill,
     alignItems: 'center',
@@ -353,12 +351,8 @@ const baseStyles = StyleSheet.create({
     minWidth: 0,
   },
   penCueText: {
-    position: 'absolute',
-    bottom: '100%',
-    left: 0,
-    width: 160,
-    marginBottom: 1,
     fontSize: 12,
+    lineHeight: 16,
     fontWeight: '600',
   },
   penCueHighlight: {
@@ -383,14 +377,7 @@ const baseStyles = StyleSheet.create({
   clearAction: {
     flex: 1,
   },
-  selectedToolMark: {
-    position: 'absolute',
-    top: 2,
-    right: 4,
-    color: '#394A3F',
-    fontSize: 12,
-    fontWeight: '700',
-  },
+  landscapeTool: { flexDirection: 'row', gap: 6 },
   selectedTool: {
     backgroundColor: THEME_COLORS.light.selected,
   },

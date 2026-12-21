@@ -1,6 +1,6 @@
 # GitHub Issues
 
-Track issues and specs in [crimplene/alpha-app](https://github.com/crimplene/alpha-app/issues). Use the `gh` CLI for all operations.
+Track issues and specs in [crimplene/alpha-app](https://github.com/crimplene/alpha-app/issues). Use the `gh` CLI for all operations through `python3 scripts/github.py <gh arguments>`; the launcher reuses the existing Keychain credential without persisting it.
 
 For GitHub CLI authentication and sandbox approvals, follow [GitHub access in Codex](github-access.md).
 

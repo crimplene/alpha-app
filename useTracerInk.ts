@@ -116,9 +116,10 @@ export function useTracerInk(attemptId: number) {
   }
 
   function erase(from: Point, to: Point, viewport: CanvasSize) {
-    const remaining = eraseTouchedStrokes(latestStrokes.current, from, to, viewport, strokeHasPoint);
+    const before = latestStrokes.current;
+    const remaining = eraseTouchedStrokes(before, from, to, viewport, strokeHasPoint);
     publish(remaining);
-    return remaining.length === 0;
+    return { empty: remaining.length === 0, erased: remaining.length < before.length };
   }
 
   function clear() {

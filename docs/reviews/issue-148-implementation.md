@@ -36,3 +36,5 @@ Android phone, iPad, Android tablet, physical-device, dark-theme layout and assi
 GitHub publication: the implementation comment timed out after 15 seconds; publication is unconfirmed. The exact comment is saved in issue-148-pending-comment.md. No closure attempted.
 
 User sign-off: all verification accepted on 2026-12-20, including the final ink selection and compact-button refinements. GitHub closure must be confirmed separately.
+
+Closure confirmed 2026-12-20: https://github.com/crimplene/alpha-app/issues/148 is CLOSED following user sign-off.

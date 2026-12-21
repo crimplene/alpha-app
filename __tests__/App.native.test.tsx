@@ -74,7 +74,7 @@ describe('drawing canvas', () => {
     artwork, letter, transliteration, components, title, lesson, source,
   }) => {
     const { getByLabelText } = await render(<App />);
-    const openPicker = () => fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    const openPicker = () => fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     await openPicker();
     await fireEvent.press(getByLabelText(source));
     await openPicker();
@@ -120,7 +120,7 @@ describe('drawing canvas', () => {
     const displayText = jest.replaceProperty(virama, 'letter', 'क');
     try {
       const { getByLabelText, getByTestId } = await render(<App />);
-      const openPicker = () => fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      const openPicker = () => fireEvent.press(getByLabelText(/^Choose (character|word)$/));
       await openPicker();
       await fireEvent.press(getByLabelText('ka, क'));
       await fireEvent(getByLabelText('Drawing canvas'), 'layout', {
@@ -140,9 +140,9 @@ describe('drawing canvas', () => {
 
   it('fits the complete Virāma kh outline and keeps ink aligned with its mark on resize', async () => {
     const { getByLabelText } = await render(<App />);
-    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     await fireEvent.press(getByLabelText('Virāma'));
-    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     await fireEvent.press(getByLabelText('kh, ख्'));
     await fireEvent(getByLabelText('Stroke order'), 'valueChange', false);
 
@@ -157,7 +157,8 @@ describe('drawing canvas', () => {
       expect(top).toBeGreaterThan(0);
       expect(left * 2 + outline.props.width).toBeCloseTo(width);
       expect(top * 2 + outline.props.height).toBeCloseTo(height);
-      expect(within(canvas).getByText('kh')).toBeTruthy();
+      expect(within(canvas).queryByText('kh')).toBeNull();
+      expect(getByLabelText('Selected character: kh, ख्')).toBeTruthy();
 
       const [, , viewBoxWidth, viewBoxHeight] = outline.props.viewBox.split(' ').map(Number);
       const path = outline.children[0];
@@ -199,7 +200,7 @@ describe('drawing canvas', () => {
     'shows the $letter Alphabet guide and accepts ink in Guided Tracing',
     async ({ letter, transliteration, artwork }) => {
       const { getByLabelText } = await render(<App />);
-      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
       await fireEvent.press(getByLabelText(`${transliteration}, ${letter}`));
 
       const canvas = getByLabelText('Drawing canvas');
@@ -226,9 +227,9 @@ describe('drawing canvas', () => {
     'fits the complete $letter guide on phone and tablet canvases',
     async ({ letter, transliteration, artwork }) => {
       const { getByLabelText } = await render(<App />);
-      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
       await fireEvent.press(getByLabelText('Virāma'));
-      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
       await fireEvent.press(getByLabelText(`${transliteration}, ${letter}`));
 
       const canvas = getByLabelText('Drawing canvas');
@@ -272,7 +273,7 @@ describe('drawing canvas', () => {
 
   it('keeps ink at the same relative position on an alphabet guide after rotation', async () => {
     const { getByLabelText, getByTestId, getAllByTestId } = await render(<App />);
-    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     await fireEvent.press(getByLabelText('Alphabet'));
     await fireEvent(getByLabelText('Stroke order'), 'valueChange', false);
 
@@ -296,7 +297,7 @@ describe('drawing canvas', () => {
 
   it('keeps ink near the canvas edges visible after rotating a wide word guide', async () => {
     const { getByLabelText, getAllByTestId, getByRole } = await render(<App />);
-    const openPicker = () => fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    const openPicker = () => fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     await openPicker();
     await fireEvent.press(getByLabelText('Words'));
     await openPicker();
@@ -352,7 +353,7 @@ describe('drawing canvas', () => {
   ])('keeps ink aligned through repeated rotations with $guide', async ({ guide }) => {
     const { getByLabelText, getByRole, getByTestId, queryByLabelText, queryByTestId } = await render(<App />);
     if (guide !== 'no guide') {
-      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
       await fireEvent.press(getByLabelText(guide));
       const strokeOrder = queryByLabelText('Stroke order');
       if (strokeOrder) await fireEvent(strokeOrder, 'valueChange', false);
@@ -418,7 +419,7 @@ describe('drawing canvas', () => {
 
   it('switches from Practice to Quiz immediately and clears the previous drawing', async () => {
     const { getByLabelText, queryByText } = await render(<App />);
-    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     await fireEvent.press(getByLabelText('Virāma'));
 
     const canvas = getByLabelText('Drawing canvas');
@@ -434,7 +435,7 @@ describe('drawing canvas', () => {
     expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
 
     await fireEvent.press(getByLabelText('Practice mode'));
-    expect(queryByText('क्')).toBeTruthy();
+    expect(getByLabelText('Selected character: k, क्')).toBeTruthy();
   });
 
   // Cover each picker source and conjunct lesson through the app.
@@ -452,14 +453,14 @@ describe('drawing canvas', () => {
     'renders and toggles each stroke-order cue for Guided Tracing %s (%s)',
     async (...[transliteration, letter, count, characterSet, lesson]) => {
       const app = await render(<App />);
-      await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(app.getByLabelText(/^Choose (character|word)$/));
       await fireEvent.press(app.getByLabelText(characterSet));
-      await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(app.getByLabelText(/^Choose (character|word)$/));
       if (lesson) {
         await fireEvent.press(app.getByLabelText(`Lesson ${lesson},`, { exact: false }));
-        await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+        await fireEvent.press(app.getByLabelText(/^Choose (character|word)$/));
       }
-      await fireEvent.press(app.getByLabelText(`${transliteration}, ${letter}`, { exact: characterSet !== 'Saṃyuktākṣara' }));
+      await fireEvent.press(app.getByRole('radio', { name: new RegExp(`^${transliteration}, ${letter}`) }));
       const canvas = app.getByLabelText('Drawing canvas');
       for (const layout of [{ width: 280, height: 440 }, { width: 480, height: 220 }]) {
         await fireEvent(canvas, 'layout', { nativeEvent: { layout } });
@@ -505,7 +506,7 @@ describe('drawing canvas', () => {
 
   it('toggles authored stroke order without clearing ink and restores the choice on relaunch', async () => {
     const selectAuthoredTemplate = async (app: Awaited<ReturnType<typeof render>>) => {
-      await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(app.getByLabelText(/^Choose (character|word)$/));
       await fireEvent.press(app.getByLabelText('ṭa, ट'));
       const canvas = app.getByLabelText('Drawing canvas');
       await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 300, height: 500 } } });
@@ -726,8 +727,8 @@ describe('drawing canvas', () => {
       const { getByLabelText, getByTestId } = await render(<App />);
       const controls = getByTestId('workspace-controls');
       expect(controls.props.scrollEnabled).toBe(true);
-      expect(StyleSheet.flatten(controls.props.style).maxHeight).toBe('36%');
-      await fireEvent.press(within(controls).getByLabelText('Choose Sanskrit character template'));
+      expect(StyleSheet.flatten(controls.props.style).maxHeight).toBe('24%');
+      await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
       await fireEvent.press(getByLabelText('a, अ'));
 
       const exerciseTools = async () => {
@@ -773,7 +774,7 @@ describe('drawing canvas', () => {
 
     try {
       const { getByLabelText, getByRole, getByTestId, queryByTestId } = await render(<App />);
-      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
       await fireEvent.press(getByLabelText('a, अ'));
       await fireEvent(getByLabelText('Stroke order'), 'valueChange', false);
       const canvas = getByLabelText('Drawing canvas');
@@ -891,7 +892,7 @@ describe('drawing canvas', () => {
 
   it.each(['Pen', 'Eraser'] as const)('handles the Pen cue after Clear with %s selected', async (tool) => {
     const { getByLabelText, getByRole, queryByText } = await render(<App />);
-    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     await fireEvent.press(getByLabelText('Alphabet'));
 
     const canvas = getByLabelText('Drawing canvas');
@@ -914,7 +915,7 @@ describe('drawing canvas', () => {
     expect(queryByText(/two fingers/i)).toBeNull();
     expect(canvas().props.accessibilityHint).toBe('Use one finger to draw or erase.');
 
-    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     await fireEvent.press(getByLabelText('Alphabet'));
 
     expect(canvas().props.accessibilityHint).toContain('Swipe with two fingers');
@@ -1194,7 +1195,7 @@ describe('appearance settings', () => {
 describe('template picker', () => {
   it('keeps the picker full-screen and allows landscape rotation', async () => {
     const { getByLabelText, getByTestId } = await render(<App />);
-    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
 
     expect(getByTestId('character-picker-modal').props).toMatchObject({
       presentationStyle: 'fullScreen',
@@ -1225,7 +1226,7 @@ describe('template picker', () => {
 
     it('reveals the same Alphabet outline that practice shows', async () => {
       const { getByLabelText, getByTestId, queryByTestId } = await render(<App />);
-      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
       await fireEvent.press(getByLabelText('Alphabet'));
       const canvas = getByLabelText('Drawing canvas');
       await fireEvent(canvas, 'layout', {
@@ -1444,7 +1445,7 @@ describe('template picker', () => {
 
   it('switches template sources and updates the canvas guide', async () => {
     const { getByLabelText, getByText, queryByText } = await render(<App />);
-    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     expect(within(getByLabelText('Template source')).getAllByRole('radio')
       .map(({ props }) => props.accessibilityLabel))
       .toEqual(['Alphabet', 'Mātrā', 'Virāma', 'Saṃyuktākṣara', 'Words']);
@@ -1452,13 +1453,13 @@ describe('template picker', () => {
     await fireEvent.press(getByLabelText('Words'));
 
     expect(queryByText('Choose a template')).toBeNull();
-    expect(getByText('अहिंसा')).toBeTruthy();
+    expect(getByLabelText('Selected word: ahiṃsā, अहिंसा')).toBeTruthy();
     await fireEvent(getByLabelText('Drawing canvas'), 'layout', {
       nativeEvent: { layout: { width: 800, height: 600, x: 0, y: 0 } },
     });
-    expect(getByText('ahiṃsā')).toBeTruthy();
+    expect(getByLabelText(/^Selected (character|word): ahiṃsā,/)).toBeTruthy();
 
-    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     expect(getByText('Choose a Sanskrit word to trace')).toBeTruthy();
     expect(getByLabelText('ahiṃsā, अहिंसा').props.accessibilityState.checked).toBe(true);
   });
@@ -1466,7 +1467,7 @@ describe('template picker', () => {
   it('keeps ink for the current template and clears it immediately for a different template', async () => {
     const { getByLabelText, getByText, queryByText } = await render(<App />);
     const choose = async (label: string) => {
-      await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
       await fireEvent.press(getByLabelText(label));
     };
     await choose('a, अ');
@@ -1477,27 +1478,27 @@ describe('template picker', () => {
     await fireEvent(canvas, 'responderRelease');
 
     await choose('a, अ');
-    expect(getByText('अ')).toBeTruthy();
+    expect(getByLabelText('Selected character: a, अ')).toBeTruthy();
     expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(false);
 
     await choose('ā, आ');
     expect(queryByText('Change template?')).toBeNull();
-    expect(getByText('आ')).toBeTruthy();
+    expect(getByLabelText('Selected character: ā, आ')).toBeTruthy();
     expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
   });
 
   it('swipes through a lesson and clears ink without prompting', async () => {
     const { getByLabelText, getByText, queryByText } = await render(<App />);
-    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     await fireEvent.press(getByLabelText('Saṃyuktākṣara'));
-    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     await fireEvent.press(getByLabelText('Lesson 2, Conjuncts involving र (ra)'));
 
-    expect(getByText('क्र')).toBeTruthy();
+    expect(getByLabelText('Selected character: kra, क्र')).toBeTruthy();
     await fireEvent(getByLabelText('Drawing canvas'), 'layout', {
       nativeEvent: { layout: { width: 800, height: 600, x: 0, y: 0 } },
     });
-    expect(getByText('kra')).toBeTruthy();
+    expect(getByLabelText(/^Selected (character|word): kra,/)).toBeTruthy();
 
     const canvas = getByLabelText('Drawing canvas');
     const swipe = async (pageX: number) => {
@@ -1523,23 +1524,23 @@ describe('template picker', () => {
     await draw();
     await swipe(50);
     expect(queryByText('Change template?')).toBeNull();
-    expect(getByText('gra')).toBeTruthy();
+    expect(getByLabelText(/^Selected (character|word): gra,/)).toBeTruthy();
     expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
 
     await draw();
     await swipe(250);
     expect(queryByText('Change template?')).toBeNull();
-    expect(getByText('kra')).toBeTruthy();
+    expect(getByLabelText(/^Selected (character|word): kra,/)).toBeTruthy();
     expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
     await swipe(250);
-    expect(getByText('rma')).toBeTruthy();
+    expect(getByLabelText(/^Selected (character|word): rma,/)).toBeTruthy();
     await swipe(50);
-    expect(getByText('kra')).toBeTruthy();
+    expect(getByLabelText(/^Selected (character|word): kra,/)).toBeTruthy();
   });
 
   it('cancels a Guided Tracing swipe when the native responder reports a partial lift', async () => {
     const { getByLabelText, getByText } = await render(<App />);
-    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     await fireEvent.press(getByLabelText('Alphabet'));
     const canvas = getByLabelText('Drawing canvas');
     const fingers = (pageX: number) => [
@@ -1554,14 +1555,14 @@ describe('template picker', () => {
     await fireEvent(canvas, 'responderEnd', { nativeEvent: { touches: contacts.slice(0, 1) } });
     await fireEvent(canvas, 'responderMove', { nativeEvent: { touches: fingers(50) } });
     await fireEvent(canvas, 'responderRelease');
-    expect(getByText('a')).toBeTruthy();
+    expect(getByLabelText(/^Selected (character|word): a,/)).toBeTruthy();
     expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
   });
 
   it('adapts picker navigation to a landscape layout', async () => {
     const { getByLabelText, getAllByTestId, getByTestId } = await render(<App />);
 
-    await fireEvent.press(getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     const safeAreas = getAllByTestId('safe-area-view');
     await fireEvent(safeAreas[safeAreas.length - 1], 'layout', {
       nativeEvent: { layout: { width: 844, height: 390, x: 0, y: 0 } },
@@ -1606,7 +1607,7 @@ describe('readable secondary text', () => {
     const app = await render(<App />);
     await waitFor(() => expect(StyleSheet.flatten(app.getByTestId('safe-area-view').props.style).backgroundColor)
       .toBe(theme === 'dark' ? '#151B17' : '#F4EFE4'));
-    for (const text of ['Practice', 'Quiz', 'Flashcards', 'Template']) {
+    for (const text of ['Practice', 'Quiz', 'Flashcards', 'Choose character']) {
       expect(contrast(app.getByText(text))).toBeGreaterThanOrEqual(4.5);
     }
   });
@@ -1616,11 +1617,11 @@ describe('readable secondary text', () => {
     const app = await render(<App />);
     await waitFor(() => expect(StyleSheet.flatten(app.getByTestId('safe-area-view').props.style).backgroundColor)
       .toBe(theme === 'dark' ? '#151B17' : '#F4EFE4'));
-    await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(app.getByLabelText(/^Choose (character|word)$/));
     expect(contrast(app.getByText('Choose an alphabet character to trace'))).toBeGreaterThanOrEqual(4.5);
     expect(contrast(app.getByText('Words'))).toBeGreaterThanOrEqual(4.5);
     await fireEvent.press(app.getByLabelText('Saṃyuktākṣara'));
-    await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+    await fireEvent.press(app.getByLabelText(/^Choose (character|word)$/));
     const picker = within(app.getByTestId('character-picker-modal'));
     for (const label of ['kṣa', 'kta', 'क् + ष', 'क् + त', 'LESSON 1', 'LESSON 2']) {
       expect(contrast(picker.getByText(label))).toBeGreaterThanOrEqual(4.5);
@@ -1646,7 +1647,7 @@ describe('shared workspace control groups', () => {
     { width: 320, height: 568, fontScale: 2 },
     { width: 844, height: 390, fontScale: 1 },
     { width: 844, height: 390, fontScale: 2 },
-  ])('matches Quiz script size and baseline at $width / $fontScale', async (size) => {
+  ])('centres the Quiz vector in a matching prompt line box at $width / $fontScale', async (size) => {
     const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
     await act(() => Dimensions.set({ window: { ...window, ...size }, screen: { ...screen, ...size } }));
     try {
@@ -1655,11 +1656,9 @@ describe('shared workspace control groups', () => {
       await fireEvent.press(app.getByLabelText('Reveal answer'));
       const prompt = StyleSheet.flatten(app.getByTestId('quiz-prompt').props.style);
       const answer = StyleSheet.flatten(app.getByLabelText('Devanāgarī answer').props.style);
-      expect(answer.fontSize).toBe(prompt.fontSize);
-      expect(answer.lineHeight).toBe(prompt.lineHeight);
+      expect(answer.height).toBe(prompt.lineHeight * size.fontScale);
       expect(prompt.includeFontPadding).toBe(false);
-      expect(answer.includeFontPadding).toBe(false);
-      expect(StyleSheet.flatten(app.getByTestId('quiz-character-pair').props.style).alignItems).toBe('baseline');
+      expect(StyleSheet.flatten(app.getByTestId('quiz-character-pair').props.style).alignItems).toBe('center');
     } finally { await act(() => Dimensions.set({ window, screen })); }
   });
 
@@ -1668,23 +1667,25 @@ describe('shared workspace control groups', () => {
     { width: 320, height: 568, fontScale: 2 },
     { width: 844, height: 390, fontScale: 1 },
     { width: 844, height: 390, fontScale: 2 },
-  ])('keeps stroke order with drawing tools at $width × $height, font scale $fontScale', async (size) => {
+  ])('places stroke order by orientation at $width × $height, font scale $fontScale', async (size) => {
     const window = Dimensions.get('window');
     const screen = Dimensions.get('screen');
     await act(() => Dimensions.set({ window: { ...window, ...size }, screen: { ...screen, ...size } }));
     try {
       const app = await render(<App />);
-      await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(app.getByLabelText(/^Choose (character|word)$/));
       await fireEvent.press(app.getByLabelText('a, अ'));
       const tools = within(app.getByTestId('tracer-tools'));
-      expect(tools.getByLabelText('Stroke order')).toBeTruthy();
-      expect(within(app.getByTestId('workspace-controls')).queryByLabelText('Stroke order')).toBeNull();
+      const sidebar = within(app.getByTestId('workspace-controls'));
+      const isLandscape = size.width > size.height;
+      expect((isLandscape ? sidebar : tools).getByLabelText('Stroke order')).toBeTruthy();
+      expect((isLandscape ? tools : sidebar).queryByLabelText('Stroke order')).toBeNull();
       for (const label of ['Pen', 'Eraser']) expect(tools.getByRole('button', { name: label })).toBeTruthy();
       const canvas = app.getByLabelText('Drawing canvas');
       await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 250, height: 180 } } });
       await fireEvent(canvas, 'responderGrant', { nativeEvent: { locationX: 30, locationY: 40, touches: [] } });
       await fireEvent(canvas, 'responderRelease');
-      await fireEvent(tools.getByLabelText('Stroke order'), 'valueChange', false);
+      await fireEvent(app.getByLabelText('Stroke order'), 'valueChange', false);
       expect(within(canvas).getByTestId('svg-shape').props).toMatchObject({ cx: 30, cy: 40 });
       expect(app.queryByTestId('stroke-order-path')).toBeNull();
       await fireEvent.press(tools.getByRole('button', { name: 'Eraser' }));
@@ -1699,7 +1700,7 @@ describe('shared workspace control groups', () => {
     await act(() => Dimensions.set({ window: landscape, screen: landscape }));
     try {
       const app = await render(<App />);
-      await fireEvent.press(app.getByLabelText('Choose Sanskrit character template'));
+      await fireEvent.press(app.getByLabelText(/^Choose (character|word)$/));
       await fireEvent.press(app.getByLabelText('a, अ'));
       const row = app.getByText('Stroke order').parent;
       expect(StyleSheet.flatten(row?.props.style).minWidth ?? 0).toBeGreaterThanOrEqual(150);
@@ -1832,7 +1833,8 @@ describe('shared workspace control groups', () => {
       let choices = app.getByLabelText('Practice mode').parent;
       while (choices && choices.props.accessibilityRole !== 'tablist') choices = choices.parent;
       if (!choices) throw new Error('Activity choices must be grouped');
-      expect(StyleSheet.flatten(choices.props.style).flexDirection).toBe('column');
+      expect(StyleSheet.flatten(choices.props.style).flexDirection).toBe('row');
+      expect(StyleSheet.flatten(choices.props.style).flexWrap).toBe('wrap');
       for (const mode of ['Practice', 'Quiz', 'Flashcards']) {
         const button = within(choices).getByLabelText(`${mode} mode`);
         expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
