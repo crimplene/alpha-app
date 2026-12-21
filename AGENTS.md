@@ -38,6 +38,16 @@ Every bug fix must have a regression test that reproduces the reported failure t
 - When changing workspace sizing or control placement, verify the rendered Guided Tracing and Quiz layouts in compact portrait and landscape at default and enlarged text sizes. Check rotation after Quiz Reveal. Confirm the canvas remains usable and Pen, Eraser, and Clear are visible and operable inside the safe area. Report native layout checks, browser checks, and tests with simulated dimensions separately. Follow [ADR 0001](docs/adr/0001-share-the-tracer-across-writing-experiences.md#native-layout-and-rotation) for device coverage.
 - Give the shared workspace ownership of space allocation and control placement. Keep available space, orientation, and presentation explicit in layout decisions. Use orientation directly for orientation-dependent behavior. Treat sheet, docked, and inline as presentation choices.
 
+## Deferred screen-reader work
+
+TalkBack, VoiceOver and other screen-reader support remain important, but are deferred and are not a current implementation priority (user decision, 2026-12-21).
+
+- Record future screen-reader findings, options, enhancements and testing needs in the backlog; do not implement, expand or resume them without the user's explicit prioritisation. A generic request to work on the next task does not authorise picking this deferred work.
+- Keep screen-reader issues out of `ready-for-agent`. Record their deferred status and unresolved verification needs; do not close them as verified or treat automated accessibility-property checks as actual screen-reader testing.
+- A thorough, agreed testing approach is needed before resuming, including device/OS/reader versions, focus and navigation, gestures and alternatives, hidden answers, announcements, recovery and repeatable pass/fail evidence. Do not add pronunciation features or voice-configuration work by inference.
+- Preserve existing accessibility behavior unless a change is explicitly authorised. This deferral does not postpone readable text, contrast, touch targets, safe areas or ordinary native layout checks. Track screen-reader verification separately rather than making it an unrequested completion gate for unrelated work.
+- Current backlog references: #124 (Quiz answer name, implementation already written but unverified), #129 (nonvisual stroke instructions/alternatives), and the screen-reader testing portion of #128. See [the recorded decision](docs/agents/screen-reader-backlog.md).
+
 ## Building with EAS
 
 Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.

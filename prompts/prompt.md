@@ -432,3 +432,7 @@ add grantha
 
 ---
 vocabulary? - goes beyod writing skills
+
+---
+2026-12-21 — Project foundation: screen-reader work is important but deferred.
+Record TalkBack/VoiceOver options, findings and testing needs in the backlog; do not implement or resume them until explicitly prioritised. Establish a thorough testing approach first. This includes the current #124, #129 and the screen-reader portion of #128. Existing support is preserved; ordinary readability, contrast, target-size and native layout work continue. Canonical agent rule: AGENTS.md / Deferred screen-reader work; decision: docs/agents/screen-reader-backlog.md.

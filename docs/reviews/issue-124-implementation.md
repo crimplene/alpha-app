@@ -1,6 +1,6 @@
 # #124 — meaningful accessible Quiz answers
 
-Implemented 2026-12-21; awaiting user verification.
+DEFERRED BACKLOG by user decision, 2026-12-21. The code below was already written; further implementation and screen-reader verification are paused until explicitly prioritised. No user verification or completion is claimed. See docs/agents/screen-reader-backlog.md.
 
 The revealed Quiz vector now has the accessible name `Devanāgarī answer: <written form>, <romanised name>`, derived from the same Character Template as its visible artwork and prompt. No new pronunciation model, synthetic phonetic description, language setting, automatic announcement or parallel content source was added. CharacterPreview continues to remove the label and SVG and hide the answer from accessibility before Reveal and after Retry/Next/Previous. Visual layout is unchanged.
 
@@ -21,3 +21,5 @@ On an iPhone with VoiceOver or Android with TalkBack:
 3. Retry, then repeat with Next and Previous. Each fresh/returned question must hide its answer until Reveal.
 
 Record actual speech/focus findings separately from the automated checks. #124 remains open for verification.
+
+The user deferred all current and future TalkBack/screen-reader work on 2026-12-21. The verification steps above are retained as backlog material, not a current testing request. A thorough testing protocol must be agreed before resuming.
