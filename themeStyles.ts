@@ -111,5 +111,9 @@ const DARK_THEME_INK_COLORS: Record<string, string> = {
   '#548267': '#85C99E',
   '#C18A35': '#F0BD65',
 };
+// Persisted values identify inks; display variants can change independently.
+const LIGHT_THEME_INK_COLORS: Record<string, string> = {
+  '#C18A35': '#96651F',
+};
 export const getThemeInkColor = (color: string, isDarkMode: boolean) =>
-  isDarkMode ? DARK_THEME_INK_COLORS[color] ?? color : color;
+  (isDarkMode ? DARK_THEME_INK_COLORS : LIGHT_THEME_INK_COLORS)[color] ?? color;

@@ -1,0 +1,100 @@
+{
+  "method": "sRGB relative luminance; opaque ink; guide RGB alpha-composited over the actual theme canvas without RGB or ratio rounding. These are source-colour calculations, not native pixel measurements, anti-aliasing evaluation or whole-app conformance.",
+  "themes": {
+    "light": {
+      "canvas": "#FFFEFC",
+      "guide": "#718477",
+      "guideOpacity": 0.38,
+      "guideCompositeRGB": [
+        201.04,
+        207.64,
+        201.46
+      ],
+      "inks": [
+        {
+          "name": "Charcoal",
+          "savedIdentity": "#27312D",
+          "display": "#27312D",
+          "againstCanvas": 13.325607521596574,
+          "againstCompositedOutline": 8.519200002042007
+        },
+        {
+          "name": "Blue",
+          "savedIdentity": "#4577A8",
+          "display": "#4577A8",
+          "againstCanvas": 4.674317167106769,
+          "againstCompositedOutline": 2.9883397627480077
+        },
+        {
+          "name": "Red",
+          "savedIdentity": "#C45B4D",
+          "display": "#C45B4D",
+          "againstCanvas": 4.208327007807546,
+          "againstCompositedOutline": 2.6904273891755754
+        },
+        {
+          "name": "Green",
+          "savedIdentity": "#548267",
+          "display": "#548267",
+          "againstCanvas": 4.371578741397579,
+          "againstCompositedOutline": 2.7947959267360263
+        },
+        {
+          "name": "Gold",
+          "savedIdentity": "#C18A35",
+          "display": "#96651F",
+          "againstCanvas": 4.986610843498358,
+          "againstCompositedOutline": 3.1879923702738653
+        }
+      ]
+    },
+    "dark": {
+      "canvas": "#202824",
+      "guide": "#A1BFA7",
+      "guideOpacity": 0.38,
+      "guideCompositeRGB": [
+        81.02,
+        97.38,
+        85.78
+      ],
+      "inks": [
+        {
+          "name": "Charcoal",
+          "savedIdentity": "#27312D",
+          "display": "#F1F1E9",
+          "againstCanvas": 13.304674518070026,
+          "againstCompositedOutline": 5.767089372594832
+        },
+        {
+          "name": "Blue",
+          "savedIdentity": "#4577A8",
+          "display": "#78ACDD",
+          "againstCanvas": 6.288601478226056,
+          "againstCompositedOutline": 2.725878540230724
+        },
+        {
+          "name": "Red",
+          "savedIdentity": "#C45B4D",
+          "display": "#F08373",
+          "againstCanvas": 5.8969310494769545,
+          "againstCompositedOutline": 2.556103746857856
+        },
+        {
+          "name": "Green",
+          "savedIdentity": "#548267",
+          "display": "#85C99E",
+          "againstCanvas": 7.800371936440746,
+          "againstCompositedOutline": 3.3811756939890905
+        },
+        {
+          "name": "Gold",
+          "savedIdentity": "#C18A35",
+          "display": "#F0BD65",
+          "againstCanvas": 8.754277770731907,
+          "againstCompositedOutline": 3.7946589544720966
+        }
+      ]
+    }
+  },
+  "oldLightGoldAgainstCanvas": 2.9959026764117445
+}

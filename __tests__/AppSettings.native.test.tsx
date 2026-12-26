@@ -1,5 +1,5 @@
 import { act, fireEvent, render, waitFor, within } from '@testing-library/react-native';
-import { Dimensions } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import * as mockReact from 'react';
 import type { PropsWithChildren } from 'react';
@@ -88,5 +88,56 @@ describe('app-wide Settings', () => {
       expect(app.queryByTestId('pen-settings-indicator')).toBeNull();
       expect(app.queryByTestId('docked-ink-settings')).toBeNull();
     } finally { await act(() => Dimensions.set({ window, screen })); }
+  });
+});
+
+
+describe('Gold display mapping through Settings and drawing', () => {
+  it.each(['Practice', 'Quiz'])('retains saved Gold/Fine and recolours existing %s ink through both themes', async (mode) => {
+    const app = await render(<App />);
+    if (mode === 'Practice') {
+      await fireEvent.press(app.getByLabelText('Choose character'));
+      await fireEvent.press(app.getByLabelText('a, अ'));
+    } else await fireEvent.press(app.getByLabelText('Quiz mode'));
+    await fireEvent.press(app.getByLabelText('Settings'));
+    await fireEvent.press(app.getByLabelText('Gold ink'));
+    await fireEvent(app.getByLabelText('Pen thickness'), 'valueChange', 0);
+    await fireEvent.press(app.getByLabelText('Done'));
+    const canvas = app.getByLabelText('Drawing canvas');
+    await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 260, height: 180 } } });
+    const sample = (x: number) => ({ nativeEvent: { identifier: 1, locationX: x, locationY: 50, touches: [] } });
+    await fireEvent(canvas, 'responderGrant', sample(30));
+    await fireEvent(canvas, 'responderMove', sample(100));
+    await fireEvent(canvas, 'responderRelease');
+    if (mode === 'Quiz') await fireEvent.press(app.getByLabelText('Reveal answer'));
+    const path = () => within(canvas).getAllByTestId('svg-root').find((node) => node.props.stroke && node.props.d)!;
+    const geometry = { d: path().props.d, strokeWidth: path().props.strokeWidth };
+    const colours = [
+      ['Light theme', '#96651F'],
+      ['Dark theme', '#F0BD65'],
+      ['Light theme', '#96651F'],
+    ];
+    for (const [theme, expected] of colours) {
+      await fireEvent.press(app.getByLabelText('Settings'));
+      await fireEvent.press(app.getByLabelText(theme));
+      const gold = app.getByLabelText('Gold ink');
+      expect(gold.props.accessibilityState.checked).toBe(true);
+      const swatch = gold.children[0];
+      if (typeof swatch === 'string') throw new Error('Expected the ink colour swatch');
+      expect(StyleSheet.flatten(swatch.props.style).backgroundColor).toBe(expected);
+      await fireEvent.press(app.getByLabelText('Done'));
+      expect(path().props.stroke).toBe(expected);
+      expect({ d: path().props.d, strokeWidth: path().props.strokeWidth }).toEqual(geometry);
+      expect(app.getByRole('button', { name: 'Pen' }).props.accessibilityValue.text).toBe('Gold ink, Fine thickness');
+      expect(app.getByTestId('vector-template-guide')).toBeTruthy();
+      if (mode === 'Quiz') expect(app.getByLabelText('Retry quiz question')).toBeTruthy();
+    }
+    await waitFor(async () => expect(JSON.parse((await AsyncStorage.getItem('drawing-preferences'))!))
+      .toMatchObject({ inkColor: '#C18A35', penWidth: 2 }));
+    await app.unmount();
+    const relaunched = await render(<App />);
+    await fireEvent.press(relaunched.getByLabelText('Settings'));
+    expect(relaunched.getByLabelText('Gold ink').props.accessibilityState.checked).toBe(true);
+    expect(relaunched.getByLabelText('Pen thickness').props.accessibilityValue.now).toBe(0);
   });
 });
