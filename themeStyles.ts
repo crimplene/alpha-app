@@ -23,6 +23,19 @@ export const THEME_COLORS = {
   },
 } as const;
 
+// Option C (#149): readable guide plus a canvas-coloured ink boundary.
+// Plan B is the same guide fill with inkSeparationWidth set to 0 in both themes.
+// Width is the boundary on each side, scaled like learner ink by the tracer.
+const TRACING_APPEARANCE = {
+  light: { guideFill: '#718477', guideOpacity: 0.88, inkSeparationColor: THEME_COLORS.light.surface, inkSeparationWidth: 1.2,
+    strokeCueColor: '#263F31', strokeCueText: '#FFFFFF', strokeStartColor: '#A33D16' },
+  dark: { guideFill: '#A1BFA7', guideOpacity: 0.54, inkSeparationColor: THEME_COLORS.dark.surface, inkSeparationWidth: 1.2,
+    strokeCueColor: '#D2E8D6', strokeCueText: '#172720', strokeStartColor: '#FFBF69' },
+} as const;
+
+export const getTracingAppearance = (isDarkMode: boolean) =>
+  TRACING_APPEARANCE[isDarkMode ? 'dark' : 'light'];
+
 type TextColourRole = 'primaryText' | 'secondaryText' | 'selectedText';
 
 export const getThemeColors = (isDarkMode: boolean) =>

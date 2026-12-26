@@ -10,7 +10,7 @@ type StrokeStyle = {
 
 export type PathSection = { points: Point[]; path: string };
 
-type RenderMark = StrokeStyle & (
+export type RenderMark = StrokeStyle & (
   | { type: 'dot'; point: Point }
   | { type: 'path'; finished: readonly PathSection[]; active: PathSection }
 );

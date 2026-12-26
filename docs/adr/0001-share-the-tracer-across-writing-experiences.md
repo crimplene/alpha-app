@@ -51,3 +51,7 @@ The 2026-12-21 #147 verification found that bounding the entire portrait header 
 The user accepted a simpler Practice display on 2026-12-21: show the Devanāgarī form only as the tracing guide inside the canvas, and the romanised name only outside beside the chooser. Do not duplicate either as a selected-content preview or canvas caption. Keep the secondary content-group label and explicit Choose character/Choose word action. Quiz retains its separate prompt and revealed-answer behavior.
 
 Pen recovery: when Eraser is selected, a completed gesture that removes no ink offers Tap Pen to draw, including when drawing remains. Successful erasing remains quiet unless it empties the canvas. The cue never switches tools automatically, disappears when Pen is selected, and has reserved space within the shared drawing-control layout rather than overflowing a tool slot.
+
+## Guide and learner ink visibility
+
+For #149, the user selected option C on 2026-12-26: a stronger filled guide plus a narrow canvas-coloured separation around learner ink. Theme rendering roles own the guide hue/opacity and separation colour/width; tracer geometry and stored marks are unchanged. All separation underlays render before all coloured ink so crossings retain earlier strokes. Hidden Quiz guides do not add separation. Preserve existing stroke-order cues. Option B (the stronger guide without separation) is the recorded fallback if native review rejects C; no automatic fallback or new settings control is needed. See [the comparison and decision](../reviews/issue-149-options.md).

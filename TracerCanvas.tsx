@@ -5,11 +5,11 @@ import Svg, { Circle, Path } from 'react-native-svg';
 import { type GuideArtwork, type StrokeOrder } from './characterGuideArtwork';
 import { DrawingToolIcon } from './DrawingToolIcon';
 import { StrokeOrderGuide } from './StrokeOrderGuide';
-import { getThemeInkColor, getThemeStyles, THEME_COLORS } from './themeStyles';
+import { getThemeInkColor, getThemeStyles, getTracingAppearance, THEME_COLORS } from './themeStyles';
 
 import { getCanvasFrame, getInkWidth, type CanvasSize } from './tracerGeometry';
 import { createTracerGestures, type TracerGestureAction } from './tracerGestures';
-import { useTracerInk, type PathSection } from './useTracerInk';
+import { useTracerInk, type PathSection, type RenderMark } from './useTracerInk';
 
 export type TracerGuide = {
   artwork: GuideArtwork;
@@ -41,6 +41,8 @@ export function TracerCanvas({
     hintText: 'secondaryText',
   }), [isDarkMode]);
   const ink = useTracerInk(attemptId);
+  const appearance = getTracingAppearance(isDarkMode);
+  const separation = guide?.visible ? getInkWidth(appearance.inkSeparationWidth, viewport) : 0;
   const [showPenCue, setShowPenCue] = useState(false);
   const [penHighlight] = useState(() => new Animated.Value(1));
   const [drawingAttemptId, setDrawingAttemptId] = useState(attemptId);
@@ -161,8 +163,8 @@ export function TracerCanvas({
         >
           <Path
             d={vectorGuideTemplate.path}
-            fill={isDarkMode ? '#A1BFA7' : '#718477'}
-            opacity={0.38}
+            fill={appearance.guideFill}
+            opacity={appearance.guideOpacity}
           />
           {guide.strokeOrder && (
             <StrokeOrderGuide strokeOrder={guide.strokeOrder} isDarkMode={isDarkMode} />
@@ -180,6 +182,8 @@ export function TracerCanvas({
               style={[
                 styles.guideGlyph,
                   {
+                    color: appearance.guideFill,
+                    opacity: appearance.guideOpacity,
                     fontSize: guideFontSize,
                     lineHeight: guideFontSize * 1.2,
                   },
@@ -190,28 +194,25 @@ export function TracerCanvas({
 
           </View>
         )}
-      <Svg pointerEvents="none" style={StyleSheet.absoluteFill}>
-        {ink.marks.map((mark) => {
-          const color = getThemeInkColor(mark.color, isDarkMode);
-          const width = getInkWidth(mark.width, viewport);
-          if (mark.type === 'dot') {
-            return (
-              <Circle
-                key={mark.id}
-                cx={mark.point.x}
-                cy={mark.point.y}
-                r={width / 2}
-                fill={color}
-              />
-            );
-          }
-          return (
-            <Fragment key={mark.id}>
-              <FinishedInk sections={mark.finished} color={color} width={width} />
-              <InkPath path={mark.active.path} color={color} width={width} />
-            </Fragment>
-          );
-        })}
+      <Svg testID="learner-ink" pointerEvents="none" style={StyleSheet.absoluteFill}>
+        {/* Complete every boundary before coloured ink so crossings retain both strokes. */}
+        {separation > 0 && ink.marks.map((mark) => (
+          <InkMark
+            key={`separation-${mark.id}`}
+            mark={mark}
+            color={appearance.inkSeparationColor}
+            width={getInkWidth(mark.width, viewport) + separation * 2}
+            separation
+          />
+        ))}
+        {ink.marks.map((mark) => (
+          <InkMark
+            key={mark.id}
+            mark={mark}
+            color={getThemeInkColor(mark.color, isDarkMode)}
+            width={getInkWidth(mark.width, viewport)}
+          />
+        ))}
       </Svg>
       {ink.marks.length === 0 && !guide && (
         <View pointerEvents="none" style={styles.canvasHint}>
@@ -284,16 +285,34 @@ export function TracerCanvas({
   return renderLayout({ canvas, tools, cue });
 }
 
-function InkPath({ path, color, width }: { path: string; color: string; width: number }) {
-  return <Path d={path} stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" fill="none" />;
+const InkMark = memo(function InkMark({ mark, color, width, separation = false }: {
+  mark: RenderMark;
+  color: string;
+  width: number;
+  separation?: boolean;
+}) {
+  if (mark.type === 'dot') {
+    return <Circle testID={separation ? 'ink-separation-dot' : undefined} cx={mark.point.x} cy={mark.point.y} r={width / 2} fill={color} />;
+  }
+  return (
+    <Fragment>
+      <FinishedInk sections={mark.finished} color={color} width={width} separation={separation} />
+      <InkPath path={mark.active.path} color={color} width={width} separation={separation} />
+    </Fragment>
+  );
+});
+
+function InkPath({ path, color, width, separation }: { path: string; color: string; width: number; separation: boolean }) {
+  return <Path testID={separation ? 'ink-separation-path' : undefined} d={path} stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" fill="none" />;
 }
 
-const FinishedInk = memo(function FinishedInk({ sections, color, width }: {
+const FinishedInk = memo(function FinishedInk({ sections, color, width, separation }: {
   sections: readonly PathSection[];
   color: string;
   width: number;
+  separation: boolean;
 }) {
-  return sections.map(({ path }, index) => <InkPath key={index} path={path} color={color} width={width} />);
+  return sections.map(({ path }, index) => <InkPath key={index} path={path} color={color} width={width} separation={separation} />);
 });
 
 const baseStyles = StyleSheet.create({
@@ -317,8 +336,6 @@ const baseStyles = StyleSheet.create({
     justifyContent: 'center',
   },
   guideGlyph: {
-    color: '#718477',
-    opacity: 0.38,
     textAlign: 'center',
     includeFontPadding: false,
   },

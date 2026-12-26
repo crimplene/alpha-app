@@ -1,0 +1,107 @@
+{
+  "light": {
+    "currentOpacity": 0.38,
+    "currentGuideCanvas": 1.564185312987428,
+    "strongFillOpacityFor3_2": 0.8743194211642555,
+    "strongFillGuideCanvas": 3.2,
+    "edgeGuideCanvas": 3.954120745396625,
+    "inks": [
+      {
+        "name": "Charcoal",
+        "againstStrongFill": 4.16425235049893,
+        "againstCanvasHalo": 13.325607521596574,
+        "againstSolidEdgeWithoutHalo": 3.370055792330117
+      },
+      {
+        "name": "Blue",
+        "againstStrongFill": 1.4607241147208652,
+        "againstCanvasHalo": 4.674317167106769,
+        "againstSolidEdgeWithoutHalo": 1.182138196601253
+      },
+      {
+        "name": "Red",
+        "againstStrongFill": 1.315102189939858,
+        "againstCanvasHalo": 4.208327007807546,
+        "againstSolidEdgeWithoutHalo": 1.0642889478544293
+      },
+      {
+        "name": "Green",
+        "againstStrongFill": 1.3661183566867436,
+        "againstCanvasHalo": 4.371578741397579,
+        "againstSolidEdgeWithoutHalo": 1.105575429502743
+      },
+      {
+        "name": "Gold",
+        "againstStrongFill": 1.5583158885932369,
+        "againstCanvasHalo": 4.986610843498358,
+        "againstSolidEdgeWithoutHalo": 1.2611174935170493
+      }
+    ]
+  },
+  "dark": {
+    "currentOpacity": 0.38,
+    "currentGuideCanvas": 2.306999884776148,
+    "strongFillOpacityFor3_2": 0.5310134364884611,
+    "strongFillGuideCanvas": 3.2,
+    "edgeGuideCanvas": 7.570257289288004,
+    "inks": [
+      {
+        "name": "Charcoal",
+        "againstStrongFill": 4.1577107868968834,
+        "againstCanvasHalo": 13.304674518070026,
+        "againstSolidEdgeWithoutHalo": 1.7574930427921236
+      },
+      {
+        "name": "Blue",
+        "againstStrongFill": 1.9651879619456425,
+        "againstCanvasHalo": 6.288601478226056,
+        "againstSolidEdgeWithoutHalo": 1.2038061746319293
+      },
+      {
+        "name": "Red",
+        "againstStrongFill": 1.842790952961548,
+        "againstCanvasHalo": 5.8969310494769545,
+        "againstSolidEdgeWithoutHalo": 1.2837622189866829
+      },
+      {
+        "name": "Green",
+        "againstStrongFill": 2.4376162301377327,
+        "againstCanvasHalo": 7.800371936440746,
+        "againstSolidEdgeWithoutHalo": 1.0303972029429378
+      },
+      {
+        "name": "Gold",
+        "againstStrongFill": 2.7357118033537207,
+        "againstCanvasHalo": 8.754277770731907,
+        "againstSolidEdgeWithoutHalo": 1.156404258956866
+      }
+    ]
+  },
+  "notes": [
+    "Stronger fill plus canvas-coloured ink separation is the recommended candidate, pending native verification.",
+    "A contour-only variant was visually rejected: stroking the existing compound paths exposes internal overlap seams. It would require a separate build-time contour union, which is not proposed here.",
+    "Edge contrast values are retained only as analysis of that rejected contour variant."
+  ],
+  "implementedOptionC": {
+    "light": {
+      "guideFill": "#718477",
+      "guideOpacity": 0.88,
+      "canvas": "#FFFEFC",
+      "guideCanvas": 3.2298580661808334,
+      "strokeCue": "#263F31",
+      "cueGuide": 3.5099969987848088,
+      "cueCanvas": 11.33679211879563,
+      "inkSeparationEachSide": 1.2
+    },
+    "dark": {
+      "guideFill": "#A1BFA7",
+      "guideOpacity": 0.54,
+      "canvas": "#202824",
+      "guideCanvas": 3.260540674508083,
+      "strokeCue": "#D2E8D6",
+      "cueGuide": 3.585322212061523,
+      "cueCanvas": 11.690088903643892,
+      "inkSeparationEachSide": 1.2
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { Fragment, useMemo } from 'react';
 import { Circle, Path, Text as SvgText } from 'react-native-svg';
 import { type StrokeOrder } from './characterGuideArtwork';
+import { getTracingAppearance } from './themeStyles';
 
 type StrokeOrderGuideProps = {
   strokeOrder: StrokeOrder;
@@ -13,8 +14,8 @@ export function StrokeOrderGuide({ strokeOrder, isDarkMode }: StrokeOrderGuidePr
     if (!match) throw new Error('A stroke guide must begin with an absolute SVG move.');
     return { ...stroke, start: { x: Number(match[1]), y: Number(match[2]) } };
   }), [strokeOrder]);
-  const strokeCueColor = isDarkMode ? '#A1BFA7' : '#315746';
-  const solidBadgeText = isDarkMode ? '#172720' : '#FFFFFF';
+  const appearance = getTracingAppearance(isDarkMode);
+  const strokeCueColor = appearance.strokeCueColor;
 
   return (
     <>
@@ -56,8 +57,8 @@ export function StrokeOrderGuide({ strokeOrder, isDarkMode }: StrokeOrderGuidePr
               cx={startX}
               cy={startY}
               r={2.2}
-              fill={isDarkMode ? '#FFBF69' : '#A33D16'}
-              stroke={isDarkMode ? '#202824' : '#FFFEFC'}
+              fill={appearance.strokeStartColor}
+              stroke={appearance.inkSeparationColor}
               strokeWidth={0.88}
             />
             <Circle cx={label.x} cy={label.y} r={4.5} fill={strokeCueColor} />
@@ -69,7 +70,7 @@ export function StrokeOrderGuide({ strokeOrder, isDarkMode }: StrokeOrderGuidePr
               textAnchor="middle"
               fontSize={6.5}
               fontWeight="bold"
-              fill={solidBadgeText}
+              fill={appearance.strokeCueText}
             >
               {index + 1}
             </SvgText>
