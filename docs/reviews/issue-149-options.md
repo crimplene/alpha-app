@@ -1,6 +1,6 @@
 # Issue 149: guide and learner ink visibility
 
-Review date: 2026-12-26. Status: option C accepted by the user and implemented for verification. Option B retained as the fallback (2026-12-26).
+Review date: 2026-12-26. Status: option C implemented and verified by the user; completion requested on 2026-12-26. Option B retained as the fallback (2026-12-26).
 
 ## Recommendation
 
@@ -49,7 +49,7 @@ Native checks must include Android and iPhone, dense matras/conjuncts and long w
 - Simulated native tests: none added or run for this documentation-only review.
 - Native app verification: none for this proposal. The diagram does not prove native usability, performance or conformance.
 
-Keep #149 open until native verification and user sign-off. See [implementation evidence](issue-149-implementation.md).
+The user confirmed verification and requested completion on 2026-12-26. See [implementation evidence](issue-149-implementation.md).
 
 ## Accepted decision and fallback
 

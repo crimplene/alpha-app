@@ -1,6 +1,6 @@
 # Issue 149: option C implementation
 
-Date: 2026-12-26. Implemented; native verification and user sign-off remain open.
+Date: 2026-12-26. Completed: the user confirmed verification was good and requested completion on 2026-12-26.
 
 ## Accepted treatment
 
@@ -38,11 +38,11 @@ Native simulator: iPhone 16e, iOS 26.1, Expo Go. Inspected Alphabet a in both th
 
 Automation drag produced a dot rather than a continuous line, and an attempted slider change left Bold selected. Do not treat this as native Fine/Medium, line-crossing or performance verification. No Android, tablet, native rotation or enlarged-text check is claimed. Workspace sizing/control placement was not changed.
 
-Before closing #149, verify continuous strokes on Android and iPhone:
+The verification checklist supplied for user sign-off was:
 
 1. In both themes, draw over the guide and across earlier ink using all five inks and Fine, Medium and Bold. The coloured width should stay consistent; the boundary should help without looking like a wide eraser trail.
 2. Check Alphabet a, Matra kḹ, conjunct kṣa and a long Word. Dense curves and counters should remain understandable. Toggle authored stroke cues; numbers, arrows and start dots should remain clear. Words gain no stroke-order control.
 3. In Quiz, draw before Reveal, then reveal. Ink geometry must stay fixed while the stronger guide and boundary appear. Retry/Next must clear the attempt as before.
 4. Rotate with a revealed guide; check alignment, erase/clear and theme changes. Draw a long continuous stroke and many crossing strokes to check responsiveness and section joins.
 
-Keep the issue open for this verification and user acceptance of C. Screen-reader work remains deferred under the project decision.
+The user accepted option C after verification on 2026-12-26 and requested completion. No extra device/OS matrix details were supplied, so the earlier simulator limitations remain recorded rather than being recast as agent-observed native results. Option B remains the fallback. Screen-reader work remains deferred under the project decision.
