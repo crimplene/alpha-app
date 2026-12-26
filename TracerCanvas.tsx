@@ -1,3 +1,4 @@
+import { useNativeLayoutTarget } from './test-support/native-layout/NativeLayoutChecks';
 import { INK_COLORS, PEN_THICKNESSES } from './drawingPreferences';
 import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
@@ -40,6 +41,13 @@ export function TracerCanvas({
     penCueText: 'selectedText',
     hintText: 'secondaryText',
   }), [isDarkMode]);
+  const canvasTarget = useNativeLayoutTarget('canvas', { parent: 'workspace' });
+  const penTarget = useNativeLayoutTarget('tool-pen', { parent: 'tools' });
+  const eraserTarget = useNativeLayoutTarget('tool-eraser', { parent: 'tools' });
+  const clearTarget = useNativeLayoutTarget('tool-clear', { parent: 'tools' });
+  const penText = useNativeLayoutTarget('pen-text', { parent: 'tool-pen', text: true });
+  const eraserText = useNativeLayoutTarget('eraser-text', { parent: 'tool-eraser', text: true });
+  const clearText = useNativeLayoutTarget('clear-text', { parent: 'tool-clear', text: true });
   const ink = useTracerInk(attemptId);
   const appearance = getTracingAppearance(isDarkMode);
   const separation = guide?.visible ? getInkWidth(appearance.inkSeparationWidth, viewport) : 0;
@@ -123,6 +131,7 @@ export function TracerCanvas({
 
   const canvas = (
     <View
+      {...canvasTarget}
       style={[styles.canvas, isLandscape && styles.landscapeCanvas]}
       onLayout={resizeCanvas}
       onStartShouldSetResponder={() => true}
@@ -237,6 +246,7 @@ export function TracerCanvas({
         return (
           <View key={option} style={styles.toolSlot}>
             <Pressable
+              {...(isPen ? penTarget : eraserTarget)}
               accessibilityRole="button"
               accessibilityLabel={isPen ? 'Pen' : 'Eraser'}
               accessibilityValue={isPen ? { text: `${inkName} ink, ${thicknessName} thickness` } : undefined}
@@ -248,7 +258,7 @@ export function TracerCanvas({
               style={({ pressed }) => [styles.clearButton, isLandscape && styles.landscapeTool, tool === option && styles.selectedTool, pressed && styles.clearButtonPressed]}
             >
               <DrawingToolIcon name={option} isDarkMode={isDarkMode} />
-              <Text style={styles.clearText}>{isPen ? 'Pen' : 'Eraser'}</Text>
+              <Text {...(isPen ? penText : eraserText)} style={styles.clearText}>{isPen ? 'Pen' : 'Eraser'}</Text>
               {isPen && showPenCue && (
                 <Animated.View
                   pointerEvents="none"
@@ -260,6 +270,7 @@ export function TracerCanvas({
         );
       })}
       <Pressable
+        {...clearTarget}
         accessibilityRole="button"
         accessibilityLabel="Clear drawing"
         accessibilityState={{ disabled: ink.marks.length === 0 }}
@@ -274,7 +285,7 @@ export function TracerCanvas({
         ]}
       >
         <DrawingToolIcon name="clear" isDarkMode={isDarkMode} disabled={ink.marks.length === 0} />
-        <Text style={[styles.clearText, ink.marks.length === 0 && styles.disabledText]}>Clear</Text>
+        <Text {...clearText} style={[styles.clearText, ink.marks.length === 0 && styles.disabledText]}>Clear</Text>
       </Pressable>
     </>
   );

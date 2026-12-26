@@ -36,7 +36,8 @@
     "lint": "expo lint",
     "generate:word-guides": "node scripts/generate-word-guides.mjs",
     "test": "jest --coverage --runInBand",
-    "eas-build-on-success": "npm test"
+    "eas-build-on-success": "npm test",
+    "start:native-layout": "EXPO_PUBLIC_NATIVE_LAYOUT_CHECKS=1 expo start"
   },
   "jest": {
     "projects": [

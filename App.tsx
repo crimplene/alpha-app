@@ -1,3 +1,4 @@
+import { NativeLayoutChecks, useNativeLayoutTarget } from './test-support/native-layout/NativeLayoutChecks';
 import { StrokeOrderControl } from './StrokeOrderControl';
 import { SelectedContentContext } from './SelectedContentContext';
 import { StatusBar } from 'expo-status-bar';
@@ -63,6 +64,7 @@ export default function App({ mode, onModeChange, children }: AppProps) {
 
   return (
     <SafeAreaProvider>
+      <NativeLayoutChecks enabled={process.env.EXPO_PUBLIC_NATIVE_LAYOUT_CHECKS === '1'} mode={mode} revealed={isQuizMode && writing.quiz.answerVisible}>
       <SafeAreaView style={styles.screen}>
         <StatusBar style={isDarkMode ? 'light' : 'dark'} />
         <WorkspaceLayout
@@ -108,24 +110,8 @@ export default function App({ mode, onModeChange, children }: AppProps) {
                 ]}
               >
                 <View style={styles.modeSelector} accessibilityRole="tablist" accessibilityLabel="Activity">
-                  {WRITING_MODES.map(({ id, label, accessibilityLabel }) => (
-                    <Pressable
-                      key={id}
-                      accessibilityRole="tab"
-                      accessibilityLabel={accessibilityLabel}
-                      accessibilityState={{ selected: mode === id }}
-                      onPress={() => onModeChange(id)}
-                      style={({ pressed }) => [
-                        styles.modeButton,
-                        { minWidth: 70 * fontScale },
-                        mode === id && styles.activeModeButton,
-                        pressed && styles.vowelButtonPressed,
-                      ]}
-                    >
-                      <Text style={[styles.modeText, mode === id && styles.activeModeText]}>
-                        {label}
-                      </Text>
-                    </Pressable>
+                  {WRITING_MODES.map((option) => (
+                    <ActivityButton key={option.id} option={option} selected={mode === option.id} onPress={() => onModeChange(option.id)} styles={styles} fontScale={fontScale} />
                   ))}
                 </View>
 
@@ -153,7 +139,23 @@ export default function App({ mode, onModeChange, children }: AppProps) {
           isDarkMode={isDarkMode}
         />
       </SafeAreaView>
+      </NativeLayoutChecks>
     </SafeAreaProvider>
+  );
+}
+
+function ActivityButton({ option: { id, label, accessibilityLabel }, selected, onPress, styles, fontScale }: {
+  option: typeof WRITING_MODES[number]; selected: boolean; onPress: () => void;
+  styles: ReturnType<typeof getThemeStyles<typeof baseStyles>>; fontScale: number;
+}) {
+  const target = useNativeLayoutTarget(`activity-${id}`, { clip: 'controls' });
+  const text = useNativeLayoutTarget(`activity-${id}-text`, { parent: `activity-${id}`, clip: 'controls', text: true });
+  return (
+    <Pressable {...target} accessibilityRole="tab" accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ selected }} onPress={onPress}
+      style={({ pressed }) => [styles.modeButton, { minWidth: 70 * fontScale }, selected && styles.activeModeButton, pressed && styles.vowelButtonPressed]}>
+      <Text {...text} style={[styles.modeText, selected && styles.activeModeText]}>{label}</Text>
+    </Pressable>
   );
 }
 

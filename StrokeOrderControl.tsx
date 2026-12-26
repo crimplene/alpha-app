@@ -1,3 +1,4 @@
+import { useNativeLayoutTarget } from './test-support/native-layout/NativeLayoutChecks';
 import { useMemo } from 'react';
 import { StyleSheet, Switch, Text, View } from 'react-native';
 import { getThemeStyles } from './themeStyles';
@@ -7,10 +8,12 @@ export function StrokeOrderControl({ enabled, isDarkMode, onChange }: {
   isDarkMode: boolean;
   onChange: (enabled: boolean) => void;
 }) {
+  const row = useNativeLayoutTarget('stroke-control');
+  const label = useNativeLayoutTarget('stroke-control-text', { parent: 'stroke-control', text: true });
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   return (
-    <View style={styles.strokeOrderRow}>
-      <Text style={styles.strokeOrderLabel}>Stroke order</Text>
+    <View {...row} style={styles.strokeOrderRow}>
+      <Text {...label} style={styles.strokeOrderLabel}>Stroke order</Text>
       <Switch
         accessibilityLabel="Stroke order"
         accessibilityState={{ checked: enabled }}

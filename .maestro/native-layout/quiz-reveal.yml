@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+---
+- tapOn: Quiz mode
+- assertVisible: Reveal answer
+- assertNotVisible:
+    id: quiz-answer-slot
+- tapOn: Open native layout checks
+- tapOn: Save pre-Reveal checkpoint
+- assertVisible: 'Reveal checkpoint saved.*'
+- assertVisible: '.*font scale ${FONT_SCALE}.*'
+- tapOn: Dismiss layout checks
+- tapOn: Reveal answer
+- assertVisible:
+    id: quiz-answer-slot
+- tapOn: Open native layout checks
+- tapOn: Check Reveal stability
+- assertVisible: 'Reveal stability passed.*'
+- takeScreenshot: ${RUN_LABEL}-reveal-stability
+- tapOn: Dismiss layout checks
+- tapOn: Eraser
+- tapOn: Pen
+- tapOn: Retry quiz question

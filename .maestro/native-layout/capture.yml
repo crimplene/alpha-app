@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+---
+- tapOn: Open native layout checks
+- tapOn: Capture native layout
+- assertVisible: 'Native layout passed.*'
+- assertVisible: '.*font scale ${FONT_SCALE}.*'
+- takeScreenshot: ${RUN_LABEL}-report
+- tapOn: Dismiss layout checks

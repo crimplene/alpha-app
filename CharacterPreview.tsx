@@ -1,3 +1,4 @@
+import { useNativeLayoutTarget } from './test-support/native-layout/NativeLayoutChecks';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { type GuideArtwork } from './characterGuideArtwork';
@@ -14,9 +15,11 @@ export function CharacterPreview({ artwork, height, frameHeight = height, fullWi
   accessibilityLabel: string;
   testID: string;
 }) {
+  const target = useNativeLayoutTarget(testID === 'quiz-answer-slot' ? 'quiz-answer' : testID, { parent: testID === 'quiz-answer-slot' ? 'quiz-pair' : undefined });
   const outline = artwork.kind === 'vector' ? artwork.outline : null;
   return (
     <View
+      {...target}
       testID={testID}
       accessible={visible}
       accessibilityRole="image"

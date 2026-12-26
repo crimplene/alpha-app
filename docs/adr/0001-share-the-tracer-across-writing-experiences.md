@@ -55,3 +55,7 @@ Pen recovery: when Eraser is selected, a completed gesture that removes no ink o
 ## Guide and learner ink visibility
 
 For #149, the user selected option C on 2026-12-26: a stronger filled guide plus a narrow canvas-coloured separation around learner ink. Theme rendering roles own the guide hue/opacity and separation colour/width; tracer geometry and stored marks are unchanged. All separation underlays render before all coloured ink so crossings retain earlier strokes. Hidden Quiz guides do not add separation. Preserve existing stroke-order cues. Option B (the stronger guide without separation) is the recorded fallback if native review rejects C; no automatic fallback or new settings control is needed. See [the comparison and decision](../reviews/issue-149-options.md).
+
+## Rendered native layout regression checks
+
+#127 adds an opt-in development checker over the actual workspace. Existing native nodes register only while it is enabled; it captures window bounds and text-line layout, checks safe-area/clip/overlap/canvas constraints, and compares pre/post-Reveal bounds. Test-support owns reporting and assertions. It does not replace native layout with mock dimensions or move sizing into routes. Keep ordinary/release builds uninstrumented. Repeatable Maestro flows are optional drivers of these assertions; authored YAML is not execution evidence. See [the run guide](../agents/native-layout-tests.md) for commands, thresholds and evidence distinctions. Device coverage remains the native matrix above; screen-reader work remains deferred.

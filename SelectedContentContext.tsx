@@ -1,3 +1,4 @@
+import { useNativeLayoutTarget } from './test-support/native-layout/NativeLayoutChecks';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { CHARACTER_SOURCES, type resolveTemplateSelection } from './characterCatalog';
 import { getThemeColors } from './themeStyles';
@@ -7,25 +8,30 @@ export function SelectedContentContext({ selection, isDarkMode, onChoose }: {
   isDarkMode: boolean;
   onChoose: () => void;
 }) {
-  const { fontScale } = useWindowDimensions();
+  const { fontScale, width, height } = useWindowDimensions();
+  const clip = width > height ? 'controls' : undefined;
+  const contextTarget = useNativeLayoutTarget('selected-content', { clip });
+  const nameTarget = useNativeLayoutTarget('selected-name', { parent: 'selected-content', clip, text: true });
+  const chooseTarget = useNativeLayoutTarget('choose-template', { parent: 'selected-content', clip });
+  const choiceText = useNativeLayoutTarget('choose-template-text', { parent: 'choose-template', clip, text: true });
   const colors = getThemeColors(isDarkMode);
   const template = selection?.template;
   const isWord = selection?.source === 'words';
   const label = isWord ? 'Choose word' : 'Choose character';
   const stackChoice = fontScale >= 1.3;
   return (
-    <View testID="selected-content-context" style={styles.context}>
+    <View {...contextTarget} testID="selected-content-context" style={styles.context}>
       <Text style={[styles.group, { color: colors.secondaryText }]}>{CHARACTER_SOURCES[selection?.source ?? 'alphabet'].title}</Text>
       <View testID="selected-content-choice-row" style={[styles.row, stackChoice && styles.stackedRow]}>
         {template && (
           <View style={[styles.pair, { flexBasis: stackChoice ? 'auto' : 160 * fontScale }]}>
-            <Text accessibilityLabel={`Selected ${isWord ? 'word' : 'character'}: ${template.transliteration}, ${template.letter}`}
+            <Text {...nameTarget} accessibilityLabel={`Selected ${isWord ? 'word' : 'character'}: ${template.transliteration}, ${template.letter}`}
               style={[styles.name, { color: colors.primaryText }]}>{template.transliteration}</Text>
           </View>
         )}
-        <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityHint="Opens the template picker."
+        <Pressable {...chooseTarget} accessibilityRole="button" accessibilityLabel={label} accessibilityHint="Opens the template picker."
           onPress={onChoose} style={({ pressed }) => [styles.choose, { backgroundColor: pressed ? colors.pressed : colors.selected }]}>
-          <Text style={[styles.chooseText, { color: colors.selectedText }]}>{label}</Text>
+          <Text {...choiceText} style={[styles.chooseText, { color: colors.selectedText }]}>{label}</Text>
         </Pressable>
       </View>
     </View>

@@ -1,3 +1,4 @@
+import { useNativeLayoutTarget } from '../test-support/native-layout/NativeLayoutChecks';
 import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { StrokeOrderControl } from '../StrokeOrderControl';
@@ -23,6 +24,8 @@ type WorkspaceLayoutProps = {
 };
 
 export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, selectedContent, drawingOptions, children }: WorkspaceLayoutProps) {
+  const controlsTarget = useNativeLayoutTarget('controls');
+  const workspaceTarget = useNativeLayoutTarget('workspace');
   const boundedPortraitControls = hasWritingTools && !isLandscape;
   const scrollControls = isLandscape || boundedPortraitControls;
 
@@ -30,6 +33,7 @@ export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, select
     <View style={[styles.content, isLandscape && styles.landscapeContent]}>
       <View style={[styles.layout, isLandscape && styles.landscapeLayout]}>
         <ScrollView
+          {...controlsTarget}
           testID="workspace-controls"
           style={[
             styles.controls,
@@ -47,7 +51,7 @@ export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, select
           <View testID="workspace-selected-content" style={styles.selectedContent}>{selectedContent}</View>
         )}
 
-        <View testID="mode-workspace" style={styles.workspace}>
+        <View {...workspaceTarget} testID="mode-workspace" style={styles.workspace}>
           {children}
         </View>
       </View>
@@ -58,6 +62,8 @@ export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, select
 export function WritingWorkspace({ prompt }: { prompt?: ReactNode }) {
   const { writing, viewport, isLandscape, isDarkMode, inkColor, penWidth, tool, setTool, strokeOrderPreference } = useWorkspace();
 
+  const promptTarget = useNativeLayoutTarget('writing-prompt', { parent: 'workspace' });
+  const toolsTarget = useNativeLayoutTarget('tools', { parent: 'workspace' });
   const { fontScale } = useWindowDimensions();
   const [availableSurface, setAvailableSurface] = useState<CanvasSize | null>(null);
   const canvasSize = availableSurface && getWritingCanvasSize(availableSurface, writing.canvasKind);
@@ -77,7 +83,7 @@ export function WritingWorkspace({ prompt }: { prompt?: ReactNode }) {
       renderLayout={({ canvas, tools, cue }) => (
         <>
           {prompt && (
-            <View testID="writing-prompt" style={[styles.prompt, isLandscape && styles.landscapePrompt]}>
+            <View {...promptTarget} testID="writing-prompt" style={[styles.prompt, isLandscape && styles.landscapePrompt]}>
               {prompt}
             </View>
           )}
@@ -93,7 +99,7 @@ export function WritingWorkspace({ prompt }: { prompt?: ReactNode }) {
               {canvas}
             </View>
           </View>
-          <View testID="tracer-tools" style={styles.tools}>
+          <View {...toolsTarget} testID="tracer-tools" style={styles.tools}>
             <View testID="tracer-tool-cue" style={{ minHeight: 16 * fontScale }}>{cue}</View>
             <View style={styles.toolRow}>{tools}</View>
             {writing.strokeOrder && !isLandscape && (

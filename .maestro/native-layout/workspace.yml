@@ -1,0 +1,51 @@
+# Run separately at default and enlarged SYSTEM text size; FONT_SCALE is checked
+# against the real useWindowDimensions value, never injected into the app.
+appId: ${APP_ID}
+---
+- assertVisible: Open native layout checks
+- setOrientation: PORTRAIT
+- tapOn: Practice mode
+- tapOn: 'Choose (character|word)'
+- tapOn: Alphabet
+- tapOn: Choose character
+- tapOn: 'a, अ'
+- runFlow:
+    file: capture.yml
+    env:
+      RUN_LABEL: ${RUN_LABEL}-portrait-alphabet
+- runFlow:
+    file: quiz-reveal.yml
+    env:
+      RUN_LABEL: ${RUN_LABEL}-portrait
+- setOrientation: LANDSCAPE_LEFT
+- runFlow:
+    file: quiz-reveal.yml
+    env:
+      RUN_LABEL: ${RUN_LABEL}-landscape
+# Reveal, rotate with the answer visible, and check the resulting layout.
+- tapOn: Reveal answer
+- setOrientation: PORTRAIT
+- assertVisible: Retry quiz question
+- assertVisible:
+    id: quiz-answer-slot
+- runFlow:
+    file: capture.yml
+    env:
+      RUN_LABEL: ${RUN_LABEL}-rotated-revealed
+- tapOn: Practice mode
+- tapOn: Choose character
+- tapOn: Words
+- tapOn: Choose word
+- tapOn: 'Lesson 1,.*'
+- tapOn: Choose word
+- tapOn: 'devanāgarī, देवनागरी'
+- runFlow:
+    file: capture.yml
+    env:
+      RUN_LABEL: ${RUN_LABEL}-portrait-word
+- setOrientation: LANDSCAPE_LEFT
+- runFlow:
+    file: capture.yml
+    env:
+      RUN_LABEL: ${RUN_LABEL}-landscape-word
+- setOrientation: PORTRAIT

@@ -38,6 +38,8 @@ Every bug fix must have a regression test that reproduces the reported failure t
 - When changing workspace sizing or control placement, verify the rendered Guided Tracing and Quiz layouts in compact portrait and landscape at default and enlarged text sizes. Check rotation after Quiz Reveal. Confirm the canvas remains usable and Pen, Eraser, and Clear are visible and operable inside the safe area. Report native layout checks, browser checks, and tests with simulated dimensions separately. Follow [ADR 0001](docs/adr/0001-share-the-tracer-across-writing-experiences.md#native-layout-and-rotation) for device coverage.
 - Give the shared workspace ownership of space allocation and control placement. Keep available space, orientation, and presentation explicit in layout decisions. Use orientation directly for orientation-dependent behavior. Treat sheet, docked, and inline as presentation choices.
 
+Use the opt-in [rendered native layout checks](docs/agents/native-layout-tests.md) for repeatable native bounds/text measurements and pre/post-Quiz-Reveal comparisons. Keep detector/Jest results, actual native captures and Maestro execution evidence distinct; adding a flow does not mean it ran.
+
 ## Deferred screen-reader work
 
 TalkBack, VoiceOver and other screen-reader support remain important, but are deferred and are not a current implementation priority (user decision, 2026-12-21).

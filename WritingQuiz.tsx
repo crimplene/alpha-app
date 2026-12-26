@@ -1,3 +1,4 @@
+import { useNativeLayoutTarget } from './test-support/native-layout/NativeLayoutChecks';
 import { CharacterPreview } from './CharacterPreview';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
@@ -68,6 +69,19 @@ export function WritingQuizPrompt({
   isLandscape,
   isDarkMode,
 }: WritingQuizPromptProps) {
+  const layerTarget = useNativeLayoutTarget('quiz-layer', { parent: 'writing-prompt' });
+  const copyTarget = useNativeLayoutTarget('quiz-copy', { parent: 'quiz-layer' });
+  const pairTarget = useNativeLayoutTarget('quiz-pair', { parent: 'quiz-copy' });
+  const promptTarget = useNativeLayoutTarget('quiz-prompt', { parent: 'quiz-pair', text: true });
+  const hintTarget = useNativeLayoutTarget('quiz-hint', { parent: 'quiz-copy', text: true });
+  const actionsTarget = useNativeLayoutTarget('quiz-actions', { parent: 'quiz-layer' });
+  const previousTarget = useNativeLayoutTarget('quiz-previous', { parent: 'quiz-actions' });
+  const revealTarget = useNativeLayoutTarget('quiz-reveal', { parent: 'quiz-actions' });
+  const nextTarget = useNativeLayoutTarget('quiz-next', { parent: 'quiz-actions' });
+  const previousText = useNativeLayoutTarget('quiz-previous-text', { parent: 'quiz-previous', text: true });
+  const revealText = useNativeLayoutTarget('quiz-reveal-text', { parent: 'quiz-reveal', text: true });
+  const retryText = useNativeLayoutTarget('quiz-retry-text', { parent: 'quiz-reveal', text: true });
+  const nextText = useNativeLayoutTarget('quiz-next-text', { parent: 'quiz-next', text: true });
   const { fontScale } = useWindowDimensions();
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const promptAction = answerVisible
@@ -76,15 +90,17 @@ export function WritingQuizPrompt({
 
   return (
     <View
+      {...layerTarget}
       testID="quiz-prompt-layer"
       style={[
         styles.quizPromptStrip,
         isLandscape && styles.landscapeQuizPromptStrip,
       ]}
     >
-      <View style={styles.quizPromptCopy}>
-        <View testID="quiz-character-pair" style={styles.quizCharacterPair}>
+      <View {...copyTarget} style={styles.quizPromptCopy}>
+        <View {...pairTarget} testID="quiz-character-pair" style={styles.quizCharacterPair}>
           <Text
+            {...promptTarget}
             accessibilityLabel={`Quiz prompt: ${character.transliteration}`}
             testID="quiz-prompt"
             style={[styles.quizPrompt, isLandscape && styles.landscapeQuizPrompt]}
@@ -96,6 +112,7 @@ export function WritingQuizPrompt({
             accessibilityLabel={`Devanāgarī answer: ${character.letter}, ${character.transliteration}`} testID="quiz-answer-slot" />
         </View>
         <Text
+          {...hintTarget}
           style={[
             styles.quizPromptHint,
             isLandscape && styles.landscapeQuizPromptHint,
@@ -104,8 +121,9 @@ export function WritingQuizPrompt({
           Write in Devanāgarī
         </Text>
       </View>
-      <View style={styles.quizActions} accessibilityLabel="Quiz actions">
+      <View {...actionsTarget} style={styles.quizActions} accessibilityLabel="Quiz actions">
         <Pressable
+          {...previousTarget}
           accessibilityRole="button"
           accessibilityLabel="Previous quiz question"
           accessibilityState={{ disabled: !canGoBack }}
@@ -113,9 +131,10 @@ export function WritingQuizPrompt({
           onPress={onPrevious}
           style={({ pressed }) => [styles.quizActionButton, pressed && styles.vowelButtonPressed]}
         >
-          <Text style={styles.quizActionText}>Previous</Text>
+          <Text {...previousText} style={styles.quizActionText}>Previous</Text>
         </Pressable>
         <Pressable
+          {...revealTarget}
           accessibilityRole="button"
           accessibilityLabel={promptAction.accessibilityLabel}
           onPress={promptAction.onPress}
@@ -125,11 +144,12 @@ export function WritingQuizPrompt({
           ]}
         >
           <View>
-            <Text style={[styles.quizActionText, { opacity: answerVisible ? 0 : 1 }]}>Reveal</Text>
-            {answerVisible && <Text style={[styles.quizActionText, styles.retryLabel]}>Retry</Text>}
+            <Text {...revealText} style={[styles.quizActionText, { opacity: answerVisible ? 0 : 1 }]}>Reveal</Text>
+            {answerVisible && <Text {...retryText} style={[styles.quizActionText, styles.retryLabel]}>Retry</Text>}
           </View>
         </Pressable>
         <Pressable
+          {...nextTarget}
           accessibilityRole="button"
           accessibilityLabel="Next quiz question"
           onPress={onNext}
@@ -138,7 +158,7 @@ export function WritingQuizPrompt({
             pressed && styles.vowelButtonPressed,
           ]}
         >
-          <Text style={styles.quizActionText}>Next</Text>
+          <Text {...nextText} style={styles.quizActionText}>Next</Text>
         </Pressable>
       </View>
     </View>
@@ -183,7 +203,7 @@ const baseStyles = StyleSheet.create({
     borderRadius: 14,
   },
   quizPromptCopy: {
-    flexBasis: 100,
+    flexBasis: 'auto',
     flexGrow: 1,
     flexShrink: 1,
     flexDirection: 'column',
