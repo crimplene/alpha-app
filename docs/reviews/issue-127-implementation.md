@@ -1,6 +1,6 @@
 # Issue 127: rendered native layout regressions
 
-Implemented 2026-12-26. Ready for user review; keep open until sign-off. GitHub API reads failed with connection/DNS errors during this work, so implementation followed the recorded #106/#127 requirements in the UX backlog, layout decisions and ADR 0001. No GitHub status change is claimed.
+Implemented and verified by the user on 2026-12-26. User sign-off recorded. GitHub API reads failed with connection/DNS errors during this work, so implementation followed the recorded #106/#127 requirements in the UX backlog, layout decisions and ADR 0001. No GitHub status change is claimed.
 
 ## Change and architecture
 
@@ -35,3 +35,7 @@ Run the native flows on Android and compact phones, plus iPad/Android tablet cov
 The 1dp rounding allowance, 44dp control floor and 120dp shorter canvas edge are explicit detector policies, not conformance or learning-effectiveness certification. Registered bounds cannot prove all visible glyph pixels, arbitrary overlay occlusion, touch delivery or handwriting performance; keep screenshots and interaction checks alongside them.
 
 See [the run guide](../agents/native-layout-tests.md) for repeatable commands, report interpretation and Maestro parameters. Do not close #127 from simulated tests or YAML alone.
+
+## User sign-off
+
+The user confirmed “verified” on 2026-12-26. This records acceptance of the implementation without inventing additional device/OS coverage or Maestro execution.
