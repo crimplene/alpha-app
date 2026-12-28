@@ -1,0 +1,19 @@
+Showing local devices. Use 'maestro list-cloud-devices' to list devices available on Maestro Cloud.
+
+Local Devices
+─────────────────────────────────────────────────────
+iOS
+  iPhone-17-Pro              iOS-26-1
+  iPhone-17-Pro-Max          iOS-26-1
+  iPhone-Air                 iOS-26-1
+  iPhone-17                  iOS-26-1
+  iPhone-16e                 iOS-26-1
+  iPad-Pro-13-inch-M5-12GB   iOS-26-1
+  iPad-Pro-11-inch-M5-12GB   iOS-26-1
+  iPad-mini-A17-Pro          iOS-26-1
+  iPad-A16                   iOS-26-1
+  iPad-Air-13-inch-M3        iOS-26-1
+  iPad-Air-11-inch-M3        iOS-26-1
+
+Web
+  chromium   default

@@ -32,6 +32,24 @@ A temporary local tracer mutation replaced resize reprojection with Clear. The s
 
 Artifacts: [negative captures](evidence/issue-154/ios-negative-captures.json), [runner log](evidence/issue-154/ios-negative-maestro.log). The temporary mutation was immediately removed; the restored tracer SHA-256 is `e5f19f4557a84e876ef09e5114064e2d4c8c0a0b1b6a08bb038ec74a2ac03bbc`. No fault flag or negative-flow file remains in the implementation.
 
-### Coverage still to record
+### Enlarged text — passed
 
-The enlarged iPhone run is recorded below after completion. `maestro list-devices` lists iOS simulators and Chromium, with no available Android device/emulator. Android default/enlarged native execution is unavailable in this environment and is not replaced with Android Jest preset results. iPad and the wider phone/tablet matrix remain #155; web and screen-reader work remain outside this task.
+On the same iPhone 16e / iOS 26.1 / Expo Go 58.0.9 / Maestro 2.14.0, actual system text `extra-extra-extra-large` produced RN font scale 1.353. The complete native flow exited 0, with all eight captures passing and stroke counts `[0, 2, 2, 2, 2, 1, 2, 0]`. Portrait was 390×844 and landscape 844×390. Reveal and both rotation directions retained prompt, attempt and ink; erase, continued drawing and Clear passed. The simulator text setting was subsequently restored to `large` and independently read back.
+
+Artifacts: [native captures](evidence/issue-154/ios-enlarged-captures.json), [runner log](evidence/issue-154/ios-enlarged-maestro.log), [hidden ink](evidence/issue-154/issue154-enlarged-hidden-ink.png), [landscape ink](evidence/issue-154/issue154-enlarged-landscape-ink.png).
+
+### Native execution coverage
+
+| Target | Default text | Enlarged text |
+| --- | --- | --- |
+| iPhone 16e, iOS 26.1 | Passed, scale 1 | Passed, scale 1.353 |
+| Android | Unavailable: no device/emulator | Unavailable: no device/emulator |
+| iPad / wider phone and tablet matrix | Follow-up #155 | Follow-up #155 |
+
+[Available-device output](evidence/issue-154/available-devices.log) lists iOS simulators and Chromium, with no available Android device/emulator. Android Jest presets do not replace Android native execution. No browser or screen-reader execution is claimed.
+
+### Final automated validation
+
+`NativeInkRecorded.native.test.ts` replays the actual default and enlarged native captures through layout, Reveal, preservation and edit assertions. It also confirms ordinary layout passes on the native negative-control capture while ink preservation rejects the dropped strokes. This is recorded-data replay, not another native run or simulated-dimension native evidence.
+
+`npx jest --selectProjects iOS Android --runInBand --watch=false`: **54 suites / 1,008 tests passed** against the final source, including the recorded-data replay. `npm run lint`, `npx tsc --noEmit` and `git diff --check` passed without warnings or errors. No coverage percentage was measured. The earlier detector red/green and actual native negative-control evidence remain distinct from this final passing run.
