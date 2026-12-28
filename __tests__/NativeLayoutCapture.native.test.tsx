@@ -4,6 +4,7 @@ import { useLayoutEffect } from 'react';
 import { Text, type TextLayoutEvent } from 'react-native';
 import { SafeAreaFrameContext, SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import recordings from '../docs/reviews/evidence/issue-153/android-user-captures.json';
+import verifiedRecordings from '../docs/reviews/evidence/issue-153/android-user-verified-captures.json';
 import { NativeLayoutChecks, useNativeLayoutTarget } from '../test-support/native-layout/NativeLayoutChecks';
 import { type LayoutCapture, type Rect, type Target } from '../test-support/native-layout/assertions';
 
@@ -24,14 +25,14 @@ function RecordedTarget({ id, value }: { id: string; value: Target }) {
 const captures = recordings as unknown as { capture: LayoutCapture }[];
 const windowBounds: Rect = { x: 0, y: 0, width: 360, height: 700.3333333333334 };
 const noInsets = { top: 0, left: 0, right: 0, bottom: 0 };
-async function renderRecorded(capture: LayoutCapture, bounds: Rect | null = windowBounds, insets = noInsets) {
+async function renderRecorded(capture: LayoutCapture, bounds: Rect | null = windowBounds, insets = noInsets, frame = { ...windowBounds, y: 31.66666603088379 }) {
   const log = jest.spyOn(console, 'info').mockImplementation(() => {});
   const measureProvider = jest.fn((done: (x: number, y: number, width: number, height: number) => void) => {
     if (bounds) done(bounds.x, bounds.y, bounds.width, bounds.height);
   });
   const providerRef = { current: bounds ? { measureInWindow: measureProvider } : null };
   const app = await render(
-    <SafeAreaFrameContext.Provider value={{ ...windowBounds, y: 31.66666603088379 }}>
+    <SafeAreaFrameContext.Provider value={frame}>
       <SafeAreaInsetsContext.Provider value={insets}>
         <NativeLayoutChecks providerRef={providerRef} enabled mode={capture.mode} revealed={capture.revealed} content={capture.content}>
           <Text>Recorded workspace</Text>
@@ -96,3 +97,21 @@ it('fails visibly without a measured provider rather than falling back to mixed 
   expect(log).not.toHaveBeenCalled();
   expect(app.queryByText(/^Native layout passed/)).toBeNull();
 });
+
+
+// These provider bounds/insets were measured by the user after the fix. Unlike
+// the original reproduction harness, no coordinate-source inputs are invented.
+const verified = verifiedRecordings as unknown as {
+  capture: LayoutCapture;
+  safeAreaSource: { providerBounds: Rect; providerFrame: Rect; insets: typeof noInsets };
+}[];
+it.each(verified.map((row, index) => [index, row] as const))(
+  'replays verified Android capture %s with its measured provider bounds and insets', async (_index, row) => {
+    const { providerBounds, insets, providerFrame } = row.safeAreaSource;
+    const { log } = await renderRecorded(row.capture, providerBounds, insets, providerFrame);
+    const result = await readResult(log);
+    expect(result.errors).toEqual([]);
+    expect(result.capture.safeArea).toEqual(row.capture.safeArea);
+    expect(result.safeAreaSource).toEqual(row.safeAreaSource);
+  },
+);

@@ -1,0 +1,2017 @@
+[
+  {
+    "capture": {
+      "platform": "android",
+      "viewport": {
+        "width": 360,
+        "height": 700.3333333333334,
+        "fontScale": 1
+      },
+      "safeArea": {
+        "x": 0,
+        "y": 9.5367431640625e-06,
+        "width": 360,
+        "height": 700.3333339691162
+      },
+      "mode": "practice",
+      "revealed": false,
+      "content": {
+        "selectedContent": "character",
+        "strokeOrderAvailable": true
+      },
+      "targets": {
+        "activity-practice-text": {
+          "rect": {
+            "x": 54.666664123535156,
+            "y": 92.66665649414062,
+            "width": 44.66667175292969,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-practice",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 44.66666793823242,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-practice": {
+          "rect": {
+            "x": 27,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-quiz-text": {
+          "rect": {
+            "x": 167.6666717529297,
+            "y": 92.66665649414062,
+            "width": 24.333328247070312,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-quiz",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 24.33333396911621,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-quiz": {
+          "rect": {
+            "x": 130,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-flashcards-text": {
+          "rect": {
+            "x": 253.3333282470703,
+            "y": 92.66665649414062,
+            "width": 58.99998474121094,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-flashcards",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 59,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-flashcards": {
+          "rect": {
+            "x": 233,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "controls": {
+          "rect": {
+            "x": 24,
+            "y": 16,
+            "width": 312,
+            "height": 123.99998474121094
+          }
+        },
+        "choose-template-text": {
+          "rect": {
+            "x": 215.3333282470703,
+            "y": 178.6666717529297,
+            "width": 110.66667175292969,
+            "height": 19
+          },
+          "parent": "choose-template",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 110.66666412353516,
+              "height": 19
+            }
+          ]
+        },
+        "choose-template": {
+          "rect": {
+            "x": 205.3333282470703,
+            "y": 164.3333282470703,
+            "width": 130.6666717529297,
+            "height": 48
+          },
+          "parent": "selected-content"
+        },
+        "selected-content": {
+          "rect": {
+            "x": 24,
+            "y": 140,
+            "width": 312,
+            "height": 72.33334350585938
+          }
+        },
+        "canvas": {
+          "rect": {
+            "x": 24,
+            "y": 233.66664123535156,
+            "width": 312,
+            "height": 311.99993896484375
+          },
+          "parent": "workspace"
+        },
+        "pen-text": {
+          "rect": {
+            "x": 60,
+            "y": 612.6666870117188,
+            "width": 22.666664123535156,
+            "height": 17.66668701171875
+          },
+          "parent": "tool-pen",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 22.66666603088379,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "tool-pen": {
+          "rect": {
+            "x": 24,
+            "y": 584.6666870117188,
+            "width": 94.66666412353516,
+            "height": 51.66668701171875
+          },
+          "parent": "tools"
+        },
+        "eraser-text": {
+          "rect": {
+            "x": 153.3333282470703,
+            "y": 612.6666870117188,
+            "width": 37.33332824707031,
+            "height": 17.66668701171875
+          },
+          "parent": "tool-eraser",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 37.33333206176758,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "tool-eraser": {
+          "rect": {
+            "x": 124.66666412353516,
+            "y": 584.6666870117188,
+            "width": 94.66666412353516,
+            "height": 51.66668701171875
+          },
+          "parent": "tools"
+        },
+        "clear-text": {
+          "rect": {
+            "x": 265.33331298828125,
+            "y": 612.6666870117188,
+            "width": 30.66668701171875,
+            "height": 17.66668701171875
+          },
+          "parent": "tool-clear",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 30.66666603088379,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "tool-clear": {
+          "rect": {
+            "x": 225.3333282470703,
+            "y": 584.6666870117188,
+            "width": 110.66667175292969,
+            "height": 51.66668701171875
+          },
+          "parent": "tools"
+        },
+        "tools": {
+          "rect": {
+            "x": 24,
+            "y": 558.6666870117188,
+            "width": 312,
+            "height": 129.66668701171875
+          },
+          "parent": "workspace"
+        },
+        "workspace": {
+          "rect": {
+            "x": 24,
+            "y": 220.3333282470703,
+            "width": 312,
+            "height": 468.00006103515625
+          }
+        },
+        "selected-name": {
+          "rect": {
+            "x": 24,
+            "y": 175,
+            "width": 11,
+            "height": 27
+          },
+          "parent": "selected-content",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 11,
+              "height": 27
+            }
+          ]
+        },
+        "stroke-control-text": {
+          "rect": {
+            "x": 28,
+            "y": 656,
+            "width": 66.66666412353516,
+            "height": 16.3333740234375
+          },
+          "parent": "stroke-control",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 66.66666412353516,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "stroke-control": {
+          "rect": {
+            "x": 24,
+            "y": 640.3333129882812,
+            "width": 312,
+            "height": 48.00006103515625
+          }
+        }
+      }
+    },
+    "safeAreaSource": {
+      "providerFrame": {
+        "width": 360,
+        "y": 0,
+        "height": 780,
+        "x": 0
+      },
+      "providerBounds": {
+        "x": 0,
+        "y": -31.666656494140625,
+        "width": 360,
+        "height": 780
+      },
+      "insets": {
+        "left": 0,
+        "bottom": 48,
+        "right": 0,
+        "top": 31.66666603088379
+      }
+    },
+    "errors": [],
+    "revealCompared": false,
+    "checkpointSaved": false
+  },
+  {
+    "capture": {
+      "platform": "android",
+      "viewport": {
+        "width": 360,
+        "height": 700.3333333333334,
+        "fontScale": 1
+      },
+      "safeArea": {
+        "x": 0,
+        "y": 9.5367431640625e-06,
+        "width": 360,
+        "height": 700.3333339691162
+      },
+      "mode": "practice",
+      "revealed": false,
+      "content": {
+        "selectedContent": "character",
+        "strokeOrderAvailable": false
+      },
+      "targets": {
+        "activity-practice-text": {
+          "rect": {
+            "x": 54.666664123535156,
+            "y": 92.66665649414062,
+            "width": 44.66667175292969,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-practice",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 44.66666793823242,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-practice": {
+          "rect": {
+            "x": 27,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-quiz-text": {
+          "rect": {
+            "x": 167.6666717529297,
+            "y": 92.66665649414062,
+            "width": 24.333328247070312,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-quiz",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 24.33333396911621,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-quiz": {
+          "rect": {
+            "x": 130,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-flashcards-text": {
+          "rect": {
+            "x": 253.3333282470703,
+            "y": 92.66665649414062,
+            "width": 58.99998474121094,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-flashcards",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 59,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-flashcards": {
+          "rect": {
+            "x": 233,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "controls": {
+          "rect": {
+            "x": 24,
+            "y": 16,
+            "width": 312,
+            "height": 123.99998474121094
+          }
+        },
+        "choose-template-text": {
+          "rect": {
+            "x": 215.3333282470703,
+            "y": 178.6666717529297,
+            "width": 110.66667175292969,
+            "height": 19
+          },
+          "parent": "choose-template",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 110.66666412353516,
+              "height": 19
+            }
+          ]
+        },
+        "choose-template": {
+          "rect": {
+            "x": 205.3333282470703,
+            "y": 164.3333282470703,
+            "width": 130.6666717529297,
+            "height": 48
+          },
+          "parent": "selected-content"
+        },
+        "selected-content": {
+          "rect": {
+            "x": 24,
+            "y": 140,
+            "width": 312,
+            "height": 72.33334350585938
+          }
+        },
+        "canvas": {
+          "rect": {
+            "x": 24,
+            "y": 259.6666259765625,
+            "width": 312,
+            "height": 311.99993896484375
+          },
+          "parent": "workspace"
+        },
+        "pen-text": {
+          "rect": {
+            "x": 60,
+            "y": 664.666748046875,
+            "width": 22.666664123535156,
+            "height": 17.6666259765625
+          },
+          "parent": "tool-pen",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 22.66666603088379,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "tool-pen": {
+          "rect": {
+            "x": 24,
+            "y": 636.6666870117188,
+            "width": 94.66666412353516,
+            "height": 51.66668701171875
+          },
+          "parent": "tools"
+        },
+        "eraser-text": {
+          "rect": {
+            "x": 153.3333282470703,
+            "y": 664.666748046875,
+            "width": 37.33332824707031,
+            "height": 17.6666259765625
+          },
+          "parent": "tool-eraser",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 37.33333206176758,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "tool-eraser": {
+          "rect": {
+            "x": 124.66666412353516,
+            "y": 636.6666870117188,
+            "width": 94.66666412353516,
+            "height": 51.66668701171875
+          },
+          "parent": "tools"
+        },
+        "clear-text": {
+          "rect": {
+            "x": 265.33331298828125,
+            "y": 664.666748046875,
+            "width": 30.66668701171875,
+            "height": 17.6666259765625
+          },
+          "parent": "tool-clear",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 30.66666603088379,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "tool-clear": {
+          "rect": {
+            "x": 225.3333282470703,
+            "y": 636.6666870117188,
+            "width": 110.66667175292969,
+            "height": 51.66668701171875
+          },
+          "parent": "tools"
+        },
+        "tools": {
+          "rect": {
+            "x": 24,
+            "y": 610.6666870117188,
+            "width": 312,
+            "height": 77.66668701171875
+          },
+          "parent": "workspace"
+        },
+        "workspace": {
+          "rect": {
+            "x": 24,
+            "y": 220.3333282470703,
+            "width": 312,
+            "height": 468.00006103515625
+          }
+        },
+        "selected-name": {
+          "rect": {
+            "x": 24,
+            "y": 175,
+            "width": 11.333343505859375,
+            "height": 27
+          },
+          "parent": "selected-content",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 11.333333015441895,
+              "height": 27
+            }
+          ]
+        }
+      }
+    },
+    "safeAreaSource": {
+      "providerFrame": {
+        "width": 360,
+        "y": 0,
+        "height": 780,
+        "x": 0
+      },
+      "providerBounds": {
+        "x": 0,
+        "y": -31.666656494140625,
+        "width": 360,
+        "height": 780
+      },
+      "insets": {
+        "left": 0,
+        "bottom": 48,
+        "right": 0,
+        "top": 31.66666603088379
+      }
+    },
+    "errors": [],
+    "revealCompared": false,
+    "checkpointSaved": false
+  },
+  {
+    "capture": {
+      "platform": "android",
+      "viewport": {
+        "width": 360,
+        "height": 700.3333333333334,
+        "fontScale": 1
+      },
+      "safeArea": {
+        "x": 0,
+        "y": 9.5367431640625e-06,
+        "width": 360,
+        "height": 700.3333339691162
+      },
+      "mode": "practice",
+      "revealed": false,
+      "content": {
+        "selectedContent": "word",
+        "strokeOrderAvailable": false
+      },
+      "targets": {
+        "activity-practice-text": {
+          "rect": {
+            "x": 54.666664123535156,
+            "y": 92.66665649414062,
+            "width": 44.66667175292969,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-practice",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 44.66666793823242,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-practice": {
+          "rect": {
+            "x": 27,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-quiz-text": {
+          "rect": {
+            "x": 167.6666717529297,
+            "y": 92.66665649414062,
+            "width": 24.333328247070312,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-quiz",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 24.33333396911621,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-quiz": {
+          "rect": {
+            "x": 130,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-flashcards-text": {
+          "rect": {
+            "x": 253.3333282470703,
+            "y": 92.66665649414062,
+            "width": 58.99998474121094,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-flashcards",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 59,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-flashcards": {
+          "rect": {
+            "x": 233,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "controls": {
+          "rect": {
+            "x": 24,
+            "y": 16,
+            "width": 312,
+            "height": 123.99998474121094
+          }
+        },
+        "choose-template-text": {
+          "rect": {
+            "x": 243.6666717529297,
+            "y": 178.6666717529297,
+            "width": 82.33332824707031,
+            "height": 19
+          },
+          "parent": "choose-template",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 82.33333587646484,
+              "height": 19
+            }
+          ]
+        },
+        "choose-template": {
+          "rect": {
+            "x": 233.6666717529297,
+            "y": 164.3333282470703,
+            "width": 102.33332824707031,
+            "height": 48
+          },
+          "parent": "selected-content"
+        },
+        "selected-content": {
+          "rect": {
+            "x": 24,
+            "y": 140,
+            "width": 312,
+            "height": 72.33334350585938
+          }
+        },
+        "canvas": {
+          "rect": {
+            "x": 24,
+            "y": 220.3333282470703,
+            "width": 312,
+            "height": 390.3333740234375
+          },
+          "parent": "workspace"
+        },
+        "pen-text": {
+          "rect": {
+            "x": 60,
+            "y": 664.666748046875,
+            "width": 22.666664123535156,
+            "height": 17.6666259765625
+          },
+          "parent": "tool-pen",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 22.66666603088379,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "tool-pen": {
+          "rect": {
+            "x": 24,
+            "y": 636.6666870117188,
+            "width": 94.66666412353516,
+            "height": 51.66668701171875
+          },
+          "parent": "tools"
+        },
+        "eraser-text": {
+          "rect": {
+            "x": 153.3333282470703,
+            "y": 664.666748046875,
+            "width": 37.33332824707031,
+            "height": 17.6666259765625
+          },
+          "parent": "tool-eraser",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 37.33333206176758,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "tool-eraser": {
+          "rect": {
+            "x": 124.66666412353516,
+            "y": 636.6666870117188,
+            "width": 94.66666412353516,
+            "height": 51.66668701171875
+          },
+          "parent": "tools"
+        },
+        "clear-text": {
+          "rect": {
+            "x": 265.33331298828125,
+            "y": 664.666748046875,
+            "width": 30.66668701171875,
+            "height": 17.6666259765625
+          },
+          "parent": "tool-clear",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 30.66666603088379,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "tool-clear": {
+          "rect": {
+            "x": 225.3333282470703,
+            "y": 636.6666870117188,
+            "width": 110.66667175292969,
+            "height": 51.66668701171875
+          },
+          "parent": "tools"
+        },
+        "tools": {
+          "rect": {
+            "x": 24,
+            "y": 610.6666870117188,
+            "width": 312,
+            "height": 77.66668701171875
+          },
+          "parent": "workspace"
+        },
+        "workspace": {
+          "rect": {
+            "x": 24,
+            "y": 220.3333282470703,
+            "width": 312,
+            "height": 468.00006103515625
+          }
+        },
+        "selected-name": {
+          "rect": {
+            "x": 24,
+            "y": 175,
+            "width": 65.66666412353516,
+            "height": 27
+          },
+          "parent": "selected-content",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 65.66666412353516,
+              "height": 27
+            }
+          ]
+        }
+      }
+    },
+    "safeAreaSource": {
+      "providerFrame": {
+        "width": 360,
+        "y": 0,
+        "height": 780,
+        "x": 0
+      },
+      "providerBounds": {
+        "x": 0,
+        "y": -31.666656494140625,
+        "width": 360,
+        "height": 780
+      },
+      "insets": {
+        "left": 0,
+        "bottom": 48,
+        "right": 0,
+        "top": 31.66666603088379
+      }
+    },
+    "errors": [],
+    "revealCompared": false,
+    "checkpointSaved": false
+  },
+  {
+    "capture": {
+      "platform": "android",
+      "viewport": {
+        "width": 360,
+        "height": 700.3333333333334,
+        "fontScale": 1
+      },
+      "safeArea": {
+        "x": 0,
+        "y": 9.5367431640625e-06,
+        "width": 360,
+        "height": 700.3333339691162
+      },
+      "mode": "quiz",
+      "revealed": false,
+      "content": {
+        "selectedContent": "word",
+        "strokeOrderAvailable": false
+      },
+      "targets": {
+        "activity-practice-text": {
+          "rect": {
+            "x": 54.666664123535156,
+            "y": 92.66665649414062,
+            "width": 44.66667175292969,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-practice",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 44.66666793823242,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-practice": {
+          "rect": {
+            "x": 27,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-quiz-text": {
+          "rect": {
+            "x": 167.6666717529297,
+            "y": 92.66665649414062,
+            "width": 24.333328247070312,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-quiz",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 24.33333396911621,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-quiz": {
+          "rect": {
+            "x": 130,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-flashcards-text": {
+          "rect": {
+            "x": 253.3333282470703,
+            "y": 92.66665649414062,
+            "width": 58.99998474121094,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-flashcards",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 59,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-flashcards": {
+          "rect": {
+            "x": 233,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "controls": {
+          "rect": {
+            "x": 24,
+            "y": 16,
+            "width": 312,
+            "height": 123.99998474121094
+          }
+        },
+        "workspace": {
+          "rect": {
+            "x": 24,
+            "y": 140,
+            "width": 312,
+            "height": 548.3333740234375
+          }
+        },
+        "canvas": {
+          "rect": {
+            "x": 24,
+            "y": 295.3333435058594,
+            "width": 312,
+            "height": 311.9999694824219
+          },
+          "parent": "workspace"
+        },
+        "pen-text": {
+          "rect": {
+            "x": 60,
+            "y": 664.6666259765625,
+            "width": 22.666664123535156,
+            "height": 17.666748046875
+          },
+          "parent": "tool-pen",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 22.66666603088379,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "tool-pen": {
+          "rect": {
+            "x": 24,
+            "y": 636.6666259765625,
+            "width": 94.66666412353516,
+            "height": 51.6666259765625
+          },
+          "parent": "tools"
+        },
+        "eraser-text": {
+          "rect": {
+            "x": 153.3333282470703,
+            "y": 664.6666259765625,
+            "width": 37.33332824707031,
+            "height": 17.666748046875
+          },
+          "parent": "tool-eraser",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 37.33333206176758,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "tool-eraser": {
+          "rect": {
+            "x": 124.66666412353516,
+            "y": 636.6666259765625,
+            "width": 94.66666412353516,
+            "height": 51.6666259765625
+          },
+          "parent": "tools"
+        },
+        "clear-text": {
+          "rect": {
+            "x": 265.33331298828125,
+            "y": 664.6666259765625,
+            "width": 30.66668701171875,
+            "height": 17.666748046875
+          },
+          "parent": "tool-clear",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 30.66666603088379,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "tool-clear": {
+          "rect": {
+            "x": 225.3333282470703,
+            "y": 636.6666259765625,
+            "width": 110.66667175292969,
+            "height": 51.6666259765625
+          },
+          "parent": "tools"
+        },
+        "tools": {
+          "rect": {
+            "x": 24,
+            "y": 610.6666259765625,
+            "width": 312,
+            "height": 77.6666259765625
+          },
+          "parent": "workspace"
+        },
+        "quiz-prompt": {
+          "rect": {
+            "x": 38,
+            "y": 148,
+            "width": 30,
+            "height": 44
+          },
+          "parent": "quiz-pair",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 29.69921875,
+              "height": 44
+            }
+          ]
+        },
+        "quiz-answer": {
+          "rect": {
+            "x": 80,
+            "y": 148,
+            "width": 28.333335876464844,
+            "height": 44
+          },
+          "parent": "quiz-pair"
+        },
+        "quiz-pair": {
+          "rect": {
+            "x": 38,
+            "y": 148,
+            "width": 70.33333587646484,
+            "height": 44
+          },
+          "parent": "quiz-copy"
+        },
+        "quiz-hint": {
+          "rect": {
+            "x": 38,
+            "y": 196,
+            "width": 113.66665649414062,
+            "height": 17.666656494140625
+          },
+          "parent": "quiz-copy",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 113.66666412353516,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "quiz-copy": {
+          "rect": {
+            "x": 38,
+            "y": 148,
+            "width": 284,
+            "height": 65.66665649414062
+          },
+          "parent": "quiz-layer"
+        },
+        "quiz-previous-text": {
+          "rect": {
+            "x": 48,
+            "y": 240.66664123535156,
+            "width": 51,
+            "height": 17.666671752929688
+          },
+          "parent": "quiz-previous",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 51,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "quiz-previous": {
+          "rect": {
+            "x": 38,
+            "y": 225.66664123535156,
+            "width": 71,
+            "height": 48.00001525878906
+          },
+          "parent": "quiz-actions"
+        },
+        "quiz-reveal-text": {
+          "rect": {
+            "x": 127,
+            "y": 240.99998474121094,
+            "width": 39,
+            "height": 17.666702270507812
+          },
+          "parent": "quiz-reveal",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 39,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "quiz-reveal": {
+          "rect": {
+            "x": 117,
+            "y": 225.66664123535156,
+            "width": 59,
+            "height": 48.00001525878906
+          },
+          "parent": "quiz-actions"
+        },
+        "quiz-next-text": {
+          "rect": {
+            "x": 194.3333282470703,
+            "y": 240.66664123535156,
+            "width": 27.333328247070312,
+            "height": 17.666671752929688
+          },
+          "parent": "quiz-next",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 27.33333396911621,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "quiz-next": {
+          "rect": {
+            "x": 184,
+            "y": 225.66664123535156,
+            "width": 48,
+            "height": 48.00001525878906
+          },
+          "parent": "quiz-actions"
+        },
+        "quiz-actions": {
+          "rect": {
+            "x": 38,
+            "y": 225.66664123535156,
+            "width": 194,
+            "height": 48.00001525878906
+          },
+          "parent": "quiz-layer"
+        },
+        "quiz-layer": {
+          "rect": {
+            "x": 24,
+            "y": 140,
+            "width": 312,
+            "height": 141.66671752929688
+          },
+          "parent": "writing-prompt"
+        },
+        "writing-prompt": {
+          "rect": {
+            "x": 24,
+            "y": 140,
+            "width": 312,
+            "height": 141.66671752929688
+          },
+          "parent": "workspace"
+        }
+      }
+    },
+    "safeAreaSource": {
+      "providerFrame": {
+        "width": 360,
+        "y": 0,
+        "height": 780,
+        "x": 0
+      },
+      "providerBounds": {
+        "x": 0,
+        "y": -31.666656494140625,
+        "width": 360,
+        "height": 780
+      },
+      "insets": {
+        "left": 0,
+        "bottom": 48,
+        "right": 0,
+        "top": 31.66666603088379
+      }
+    },
+    "errors": [],
+    "revealCompared": false,
+    "checkpointSaved": false
+  },
+  {
+    "capture": {
+      "platform": "android",
+      "viewport": {
+        "width": 360,
+        "height": 700.3333333333334,
+        "fontScale": 1
+      },
+      "safeArea": {
+        "x": 0,
+        "y": 9.5367431640625e-06,
+        "width": 360,
+        "height": 700.3333339691162
+      },
+      "mode": "quiz",
+      "revealed": true,
+      "content": {
+        "selectedContent": "word",
+        "strokeOrderAvailable": false
+      },
+      "targets": {
+        "activity-practice-text": {
+          "rect": {
+            "x": 54.666664123535156,
+            "y": 92.66665649414062,
+            "width": 44.66667175292969,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-practice",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 44.66666793823242,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-practice": {
+          "rect": {
+            "x": 27,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-quiz-text": {
+          "rect": {
+            "x": 167.6666717529297,
+            "y": 92.66665649414062,
+            "width": 24.333328247070312,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-quiz",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 24.33333396911621,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-quiz": {
+          "rect": {
+            "x": 130,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-flashcards-text": {
+          "rect": {
+            "x": 253.3333282470703,
+            "y": 92.66665649414062,
+            "width": 58.99998474121094,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-flashcards",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 59,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-flashcards": {
+          "rect": {
+            "x": 233,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "controls": {
+          "rect": {
+            "x": 24,
+            "y": 16,
+            "width": 312,
+            "height": 123.99998474121094
+          }
+        },
+        "workspace": {
+          "rect": {
+            "x": 24,
+            "y": 140,
+            "width": 312,
+            "height": 548.3333740234375
+          }
+        },
+        "canvas": {
+          "rect": {
+            "x": 24,
+            "y": 295.3333435058594,
+            "width": 312,
+            "height": 311.9999694824219
+          },
+          "parent": "workspace"
+        },
+        "pen-text": {
+          "rect": {
+            "x": 60,
+            "y": 664.6666259765625,
+            "width": 22.666664123535156,
+            "height": 17.666748046875
+          },
+          "parent": "tool-pen",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 22.66666603088379,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "tool-pen": {
+          "rect": {
+            "x": 24,
+            "y": 636.6666259765625,
+            "width": 94.66666412353516,
+            "height": 51.6666259765625
+          },
+          "parent": "tools"
+        },
+        "eraser-text": {
+          "rect": {
+            "x": 153.3333282470703,
+            "y": 664.6666259765625,
+            "width": 37.33332824707031,
+            "height": 17.666748046875
+          },
+          "parent": "tool-eraser",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 37.33333206176758,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "tool-eraser": {
+          "rect": {
+            "x": 124.66666412353516,
+            "y": 636.6666259765625,
+            "width": 94.66666412353516,
+            "height": 51.6666259765625
+          },
+          "parent": "tools"
+        },
+        "clear-text": {
+          "rect": {
+            "x": 265.33331298828125,
+            "y": 664.6666259765625,
+            "width": 30.66668701171875,
+            "height": 17.666748046875
+          },
+          "parent": "tool-clear",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 30.66666603088379,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "tool-clear": {
+          "rect": {
+            "x": 225.3333282470703,
+            "y": 636.6666259765625,
+            "width": 110.66667175292969,
+            "height": 51.6666259765625
+          },
+          "parent": "tools"
+        },
+        "tools": {
+          "rect": {
+            "x": 24,
+            "y": 610.6666259765625,
+            "width": 312,
+            "height": 77.6666259765625
+          },
+          "parent": "workspace"
+        },
+        "quiz-prompt": {
+          "rect": {
+            "x": 38,
+            "y": 148,
+            "width": 30,
+            "height": 44
+          },
+          "parent": "quiz-pair",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 29.69921875,
+              "height": 44
+            }
+          ]
+        },
+        "quiz-answer": {
+          "rect": {
+            "x": 80,
+            "y": 148,
+            "width": 28.333335876464844,
+            "height": 44
+          },
+          "parent": "quiz-pair"
+        },
+        "quiz-pair": {
+          "rect": {
+            "x": 38,
+            "y": 148,
+            "width": 70.33333587646484,
+            "height": 44
+          },
+          "parent": "quiz-copy"
+        },
+        "quiz-hint": {
+          "rect": {
+            "x": 38,
+            "y": 196,
+            "width": 113.66665649414062,
+            "height": 17.666656494140625
+          },
+          "parent": "quiz-copy",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 113.66666412353516,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "quiz-copy": {
+          "rect": {
+            "x": 38,
+            "y": 148,
+            "width": 284,
+            "height": 65.66665649414062
+          },
+          "parent": "quiz-layer"
+        },
+        "quiz-previous-text": {
+          "rect": {
+            "x": 48,
+            "y": 240.66664123535156,
+            "width": 51,
+            "height": 17.666671752929688
+          },
+          "parent": "quiz-previous",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 51,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "quiz-previous": {
+          "rect": {
+            "x": 38,
+            "y": 225.66664123535156,
+            "width": 71,
+            "height": 48.00001525878906
+          },
+          "parent": "quiz-actions"
+        },
+        "quiz-reveal-text": {
+          "rect": {
+            "x": 127,
+            "y": 240.99998474121094,
+            "width": 39,
+            "height": 17.666702270507812
+          },
+          "parent": "quiz-reveal",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 39,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "quiz-reveal": {
+          "rect": {
+            "x": 117,
+            "y": 225.66664123535156,
+            "width": 59,
+            "height": 48.00001525878906
+          },
+          "parent": "quiz-actions"
+        },
+        "quiz-next-text": {
+          "rect": {
+            "x": 194.3333282470703,
+            "y": 240.66664123535156,
+            "width": 27.333328247070312,
+            "height": 17.666671752929688
+          },
+          "parent": "quiz-next",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 27.33333396911621,
+              "height": 17.66666603088379
+            }
+          ]
+        },
+        "quiz-next": {
+          "rect": {
+            "x": 184,
+            "y": 225.66664123535156,
+            "width": 48,
+            "height": 48.00001525878906
+          },
+          "parent": "quiz-actions"
+        },
+        "quiz-actions": {
+          "rect": {
+            "x": 38,
+            "y": 225.66664123535156,
+            "width": 194,
+            "height": 48.00001525878906
+          },
+          "parent": "quiz-layer"
+        },
+        "quiz-layer": {
+          "rect": {
+            "x": 24,
+            "y": 140,
+            "width": 312,
+            "height": 141.66671752929688
+          },
+          "parent": "writing-prompt"
+        },
+        "writing-prompt": {
+          "rect": {
+            "x": 24,
+            "y": 140,
+            "width": 312,
+            "height": 141.66671752929688
+          },
+          "parent": "workspace"
+        },
+        "quiz-retry-text": {
+          "rect": {
+            "x": 131,
+            "y": 240.99998474121094,
+            "width": 31,
+            "height": 17.666702270507812
+          },
+          "parent": "quiz-reveal",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 31,
+              "height": 17.66666603088379
+            }
+          ]
+        }
+      }
+    },
+    "safeAreaSource": {
+      "providerFrame": {
+        "width": 360,
+        "y": 0,
+        "height": 780,
+        "x": 0
+      },
+      "providerBounds": {
+        "x": 0,
+        "y": -31.666656494140625,
+        "width": 360,
+        "height": 780
+      },
+      "insets": {
+        "left": 0,
+        "bottom": 48,
+        "right": 0,
+        "top": 31.66666603088379
+      }
+    },
+    "errors": [],
+    "revealCompared": false,
+    "checkpointSaved": false
+  },
+  {
+    "capture": {
+      "platform": "android",
+      "viewport": {
+        "width": 360,
+        "height": 700.3333333333334,
+        "fontScale": 1
+      },
+      "safeArea": {
+        "x": 0,
+        "y": 9.5367431640625e-06,
+        "width": 360,
+        "height": 700.3333339691162
+      },
+      "mode": "flashcards",
+      "revealed": false,
+      "content": {
+        "selectedContent": "word",
+        "strokeOrderAvailable": false
+      },
+      "targets": {
+        "activity-practice-text": {
+          "rect": {
+            "x": 54.666664123535156,
+            "y": 92.66665649414062,
+            "width": 44.66667175292969,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-practice",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 44.66666793823242,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-practice": {
+          "rect": {
+            "x": 27,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-quiz-text": {
+          "rect": {
+            "x": 167.6666717529297,
+            "y": 92.66665649414062,
+            "width": 24.333328247070312,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-quiz",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 24.33333396911621,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-quiz": {
+          "rect": {
+            "x": 130,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-flashcards-text": {
+          "rect": {
+            "x": 253.3333282470703,
+            "y": 92.66665649414062,
+            "width": 58.99998474121094,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-flashcards",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 59,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-flashcards": {
+          "rect": {
+            "x": 233,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "controls": {
+          "rect": {
+            "x": 24,
+            "y": 16,
+            "width": 312,
+            "height": 123.99998474121094
+          }
+        },
+        "workspace": {
+          "rect": {
+            "x": 24,
+            "y": 140,
+            "width": 312,
+            "height": 548.3333740234375
+          }
+        }
+      }
+    },
+    "safeAreaSource": {
+      "providerFrame": {
+        "width": 360,
+        "y": 0,
+        "height": 780,
+        "x": 0
+      },
+      "providerBounds": {
+        "x": 0,
+        "y": -31.666656494140625,
+        "width": 360,
+        "height": 780
+      },
+      "insets": {
+        "left": 0,
+        "bottom": 48,
+        "right": 0,
+        "top": 31.66666603088379
+      }
+    },
+    "errors": [],
+    "revealCompared": false,
+    "checkpointSaved": false
+  },
+  {
+    "capture": {
+      "platform": "android",
+      "viewport": {
+        "width": 360,
+        "height": 700.3333333333334,
+        "fontScale": 1
+      },
+      "safeArea": {
+        "x": 0,
+        "y": 9.5367431640625e-06,
+        "width": 360,
+        "height": 700.3333339691162
+      },
+      "mode": "flashcards",
+      "revealed": false,
+      "content": {
+        "selectedContent": "word",
+        "strokeOrderAvailable": false
+      },
+      "targets": {
+        "activity-practice-text": {
+          "rect": {
+            "x": 54.666664123535156,
+            "y": 92.66665649414062,
+            "width": 44.66667175292969,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-practice",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 44.66666793823242,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-practice": {
+          "rect": {
+            "x": 27,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-quiz-text": {
+          "rect": {
+            "x": 167.6666717529297,
+            "y": 92.66665649414062,
+            "width": 24.333328247070312,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-quiz",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 24.33333396911621,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-quiz": {
+          "rect": {
+            "x": 130,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-flashcards-text": {
+          "rect": {
+            "x": 253.3333282470703,
+            "y": 92.66665649414062,
+            "width": 58.99998474121094,
+            "height": 16.333343505859375
+          },
+          "parent": "activity-flashcards",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 59,
+              "height": 16.33333396911621
+            }
+          ]
+        },
+        "activity-flashcards": {
+          "rect": {
+            "x": 233,
+            "y": 77,
+            "width": 100,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "controls": {
+          "rect": {
+            "x": 24,
+            "y": 16,
+            "width": 312,
+            "height": 123.99998474121094
+          }
+        },
+        "workspace": {
+          "rect": {
+            "x": 24,
+            "y": 140,
+            "width": 312,
+            "height": 548.3333740234375
+          }
+        }
+      }
+    },
+    "safeAreaSource": {
+      "providerFrame": {
+        "width": 360,
+        "y": 0,
+        "height": 780,
+        "x": 0
+      },
+      "providerBounds": {
+        "x": 0,
+        "y": -31.666656494140625,
+        "width": 360,
+        "height": 780
+      },
+      "insets": {
+        "left": 0,
+        "bottom": 48,
+        "right": 0,
+        "top": 31.66666603088379
+      }
+    },
+    "errors": [],
+    "revealCompared": false,
+    "checkpointSaved": false
+  }
+]
