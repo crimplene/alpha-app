@@ -1,4 +1,5 @@
 import io
+import socket
 import subprocess
 import unittest
 from unittest.mock import patch
@@ -36,9 +37,35 @@ class GitHubCredentialTests(unittest.TestCase):
                 github.credential_environment({})
 
     def test_dispatch_preserves_arguments_without_token_in_argv(self):
-        with patch.object(github.shutil, 'which', return_value='/tools/gh'), patch.object(github, 'credential_environment', return_value={'GH_TOKEN': 'private-value'}), patch.object(github.os, 'execve') as execute:
+        with patch.object(github.shutil, 'which', return_value='/tools/gh'), patch('socket.getaddrinfo', return_value=[]), patch.object(github, 'credential_environment', return_value={'GH_TOKEN': 'private-value'}), patch.object(github.os, 'execve') as execute:
             github.main(['issue', 'view', '147'])
         execute.assert_called_once_with('/tools/gh', ['/tools/gh', 'issue', 'view', '147'], {'GH_TOKEN': 'private-value'})
+
+    def test_dns_failure_stops_before_credentials_or_dispatch(self):
+        with patch.object(github.shutil, 'which', return_value='/tools/gh'), patch('socket.getaddrinfo', side_effect=socket.gaierror('lookup failed')), patch.object(github, 'credential_environment', return_value={}) as credential, patch.object(github.os, 'execve') as execute, patch('sys.stderr', new_callable=io.StringIO) as error:
+            result = github.main(['issue', 'view', '127'])
+        self.assertEqual(result, 2)
+        credential.assert_not_called()
+        execute.assert_not_called()
+        self.assertIn('normal-network', error.getvalue())
+
+    def test_offline_cli_arguments_do_not_require_dns(self):
+        for arguments in [['--version'], ['help'], ['issue', '--help']]:
+            with self.subTest(arguments=arguments), patch.object(github.shutil, 'which', return_value='/tools/gh'), patch('socket.getaddrinfo') as dns, patch.object(github, 'credential_environment', return_value={}), patch.object(github.os, 'execve'):
+                github.main(arguments)
+                dns.assert_not_called()
+
+    def test_explicit_hosts_remain_owned_by_gh(self):
+        for arguments, environ in [(['api', '--hostname', 'example.test', '/meta'], {}), (['api', '--hostname=example.test', '/meta'], {}), (['issue', 'view', '1'], {'GH_HOST': 'example.test'})]:
+            with self.subTest(arguments=arguments, environ=environ), patch('socket.getaddrinfo') as dns:
+                github.check_api_dns(arguments, environ)
+                dns.assert_not_called()
+
+    def test_configured_proxy_can_resolve_github_remotely(self):
+        for key in ['HTTPS_PROXY', 'https_proxy', 'ALL_PROXY', 'all_proxy', 'HTTP_PROXY', 'http_proxy']:
+            with self.subTest(key=key), patch('socket.getaddrinfo') as dns:
+                github.check_api_dns(['issue', 'view', '127'], {key: 'http://proxy.test:8080'})
+                dns.assert_not_called()
 
     def test_missing_cli_has_an_install_instruction(self):
         with patch.object(github.shutil, 'which', return_value=None), patch('sys.stderr', new_callable=io.StringIO) as error:

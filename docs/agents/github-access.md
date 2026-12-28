@@ -34,3 +34,17 @@ Normal-network timeouts were also observed before the permanent setup was instal
 ## Verified recovery
 
 On 2026-12-20 the new launcher passed repeated fresh-process REST and GraphQL reads in roughly 0.4–0.6 seconds. #146 and #148 were closed and independently confirmed CLOSED. Six launcher tests cover credential reuse, failure/timeout redaction and argument/environment forwarding. See [the recovery report](../reviews/github-recovery-2026-12-20.md).
+
+## Recovery confirmed 28 December 2026
+
+Use `scripts/github.py` with an explicitly approved **normal-network/Keychain** execution context for GitHub API operations. In Codex `exec_command`, request `sandbox_permissions: "require_escalated"`; an approval prefix is only approval metadata, not proof that a particular process has working DNS. Run the connection probe in the same execution context as the actual issue operation. A new approval may be required for a write even after reads worked.
+
+The restricted context could not resolve `api.github.com` or `example.com`. Fresh normal-network execution could see the system DNS resolver, resolve both hosts, negotiate verified HTTPS and run authenticated REST/GraphQL calls with the existing credential. Repeated authenticated probes passed on 26 and 28 December; issue creation also succeeded on 28 December. This identifies a working execution path and reproduces the restricted-context limitation. It does not prove a particular cached approval or the CLI binary caused every earlier intermittent timeout.
+
+The launcher now checks DNS before credential lookup/dispatch for this project's API commands (`api`, `issue`, `pr`, `repo`, `label`). When unavailable, it stops with a normal-network instruction instead of hanging in gh. Offline/help commands, explicitly selected custom hosts and configured proxy environments are not gated by the github.com probe; a proxy may resolve the destination remotely. Regression tests cover failure before credential access or dispatch, existing credential safety, offline/custom-host behavior and argument forwarding.
+
+If automatic approval review says its usage limit was reached, the action was **not executed**. Do not call that a credential/network failure, bypass the review, or retry the mutation by an unapproved route. Resolve the review-service limit or request guidance, then check issue state/search for duplicates before retrying. On 26 December this blocked creation of the review follow-ups; the user's retry on 28 December succeeded.
+
+No DNS/proxy/firewall/TLS settings, token scopes or stored credentials were changed. No re-login or plaintext token was needed. Never promise that a sandbox can repair its own network permissions; request the approved execution context.
+
+See [the recovery record](../reviews/github-recovery-2026-12-28.md) for tests, published issues and completed closures.

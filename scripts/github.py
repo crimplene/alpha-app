@@ -2,6 +2,7 @@
 """Run installed gh with the existing GitHub credential, kept only in memory."""
 import os
 import shutil
+import socket
 import subprocess
 import sys
 
@@ -26,15 +27,41 @@ def credential_environment(environ):
     return env
 
 
+def check_api_dns(arguments, environ):
+    """Fail fast for this project's API commands in a DNS-restricted context."""
+    if not arguments or arguments[0] not in {'api', 'issue', 'pr', 'repo', 'label'}:
+        return
+    if any(argument in {'--help', '-h'} for argument in arguments):
+        return
+    # A configured proxy may resolve the API host remotely. Preserve gh's behavior.
+    if any(environ.get(key) for key in ('HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy')):
+        return
+    # Let gh resolve explicitly selected enterprise/custom hosts itself.
+    if environ.get('GH_HOST', 'github.com') != 'github.com' or any(
+        argument == '--hostname' or argument.startswith('--hostname=') for argument in arguments
+    ):
+        return
+    try:
+        socket.getaddrinfo('api.github.com', 443, type=socket.SOCK_STREAM)
+    except OSError:
+        raise RuntimeError(
+            'GitHub DNS is unavailable in this execution context. Retry through '
+            'approved normal-network/Keychain execution; do not reset credentials '
+            'or repeat an uncertain mutation without checking its state.'
+        ) from None
+
+
 def main(args=None):
     try:
         binary = shutil.which('gh')
         if not binary:
             raise RuntimeError('GitHub CLI is not installed on PATH. Install it with brew install gh.')
+        arguments = sys.argv[1:] if args is None else args
+        check_api_dns(arguments, os.environ)
         env = credential_environment(os.environ)
         # exec preserves gh's stdin, output and exit status. Never put a token in
         # arguments, persist it to a file, or automatically retry a mutation.
-        os.execve(binary, [binary, *(sys.argv[1:] if args is None else args)], env)
+        os.execve(binary, [binary, *arguments], env)
     except RuntimeError as error:
         print(str(error), file=sys.stderr)
         return 2
