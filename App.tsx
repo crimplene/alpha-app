@@ -2,14 +2,16 @@ import { NativeLayoutChecks, useNativeLayoutTarget } from './test-support/native
 import { StrokeOrderControl } from './StrokeOrderControl';
 import { SelectedContentContext } from './SelectedContentContext';
 import { StatusBar } from 'expo-status-bar';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
+  Platform,
   Pressable,
   StyleSheet,
   Text,
   View,
   Image,
   useWindowDimensions,
+  type ViewInstance,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { usePreferences } from './usePreferences';
@@ -38,6 +40,13 @@ export default function App({ mode, onModeChange, children }: AppProps) {
   const { width, height, fontScale } = useWindowDimensions();
   const viewport = { width, height };
   const isLandscape = width > height;
+  const nativeLayoutChecksEnabled = __DEV__ && Platform.OS !== 'web' && process.env.EXPO_PUBLIC_NATIVE_LAYOUT_CHECKS === '1';
+  const nativeLayoutProviderRef = useRef<ViewInstance | null>(null);
+  const setNativeLayoutProvider = useCallback((node: unknown) => {
+    // safe-area-context's ref declaration still uses pre-0.88 View types;
+    // its native host supplies the current ViewInstance at runtime.
+    nativeLayoutProviderRef.current = node as ViewInstance | null;
+  }, []);
   const {
     inkColor, penWidth, showStrokeOrder, appTheme, preferencesError, appThemeError,
     updateInkColor, updatePenWidth, updateStrokeOrder, updateAppTheme,
@@ -63,8 +72,9 @@ export default function App({ mode, onModeChange, children }: AppProps) {
   };
 
   return (
-    <SafeAreaProvider>
-      <NativeLayoutChecks enabled={process.env.EXPO_PUBLIC_NATIVE_LAYOUT_CHECKS === '1'} mode={mode} revealed={isQuizMode && writing.quiz.answerVisible}>
+    <SafeAreaProvider ref={nativeLayoutChecksEnabled ? setNativeLayoutProvider : undefined}>
+      <NativeLayoutChecks providerRef={nativeLayoutProviderRef} enabled={nativeLayoutChecksEnabled} mode={mode} revealed={isQuizMode && writing.quiz.answerVisible}
+        content={{ selectedContent: !selectedTemplate ? 'none' : selection?.source === 'words' ? 'word' : 'character', strokeOrderAvailable: Boolean(writing.strokeOrder) }}>
       <SafeAreaView style={styles.screen}>
         <StatusBar style={isDarkMode ? 'light' : 'dark'} />
         <WorkspaceLayout

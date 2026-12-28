@@ -6,12 +6,18 @@ export type Target = {
   clip?: string;
   lines?: readonly Rect[];
 };
+/** Supplied by workspace state, never inferred from the measurement registry. */
+export type WorkspaceContent = {
+  selectedContent: 'none' | 'character' | 'word';
+  strokeOrderAvailable: boolean;
+};
 export type LayoutCapture = {
   platform: string;
   viewport: { width: number; height: number; fontScale: number };
   safeArea: Rect;
   mode: 'practice' | 'quiz' | 'flashcards';
   revealed: boolean;
+  content: WorkspaceContent;
   targets: Record<string, Target>;
 };
 
@@ -26,9 +32,28 @@ export function checkNativeLayout(capture: LayoutCapture, beforeReveal?: LayoutC
   const errors: string[] = [];
   const { targets, mode } = capture;
   const required = ['activity-practice', 'activity-quiz', 'activity-flashcards'];
-  if (mode !== 'flashcards') required.push('canvas', 'tool-pen', 'tool-eraser', 'tool-clear');
-  if (mode === 'practice') required.push('choose-template');
-  if (mode === 'quiz') required.push('quiz-prompt', 'quiz-answer', 'quiz-actions', 'quiz-previous', 'quiz-reveal', 'quiz-next');
+  const requiredText = ['activity-practice-text', 'activity-quiz-text', 'activity-flashcards-text'];
+  if (mode !== 'flashcards') {
+    required.push('canvas', 'tool-pen', 'tool-eraser', 'tool-clear');
+    requiredText.push('pen-text', 'eraser-text', 'clear-text');
+  }
+  if (!capture.content) errors.push('Missing workspace content applicability');
+  if (mode === 'practice') {
+    required.push('selected-content', 'choose-template');
+    requiredText.push('choose-template-text');
+    if (capture.content && capture.content.selectedContent !== 'none') requiredText.push('selected-name');
+    if (capture.content?.selectedContent === 'character' && capture.content.strokeOrderAvailable) {
+      required.push('stroke-control');
+      requiredText.push('stroke-control-text');
+    }
+  }
+  if (mode === 'quiz') {
+    // The vector answer slot remains mounted while hidden; it is not native text.
+    required.push('quiz-prompt', 'quiz-answer', 'quiz-actions', 'quiz-previous', 'quiz-reveal', 'quiz-next');
+    requiredText.push('quiz-prompt', 'quiz-hint', 'quiz-previous-text', 'quiz-reveal-text', 'quiz-next-text');
+    if (capture.revealed) requiredText.push('quiz-retry-text');
+  }
+  required.push(...requiredText);
   if (!valid(capture.safeArea)) errors.push('Missing or invalid native safe-area bounds');
   for (const id of required) if (!targets[id]) errors.push(`Missing native target: ${id}`);
 
@@ -41,13 +66,13 @@ export function checkNativeLayout(capture: LayoutCapture, beforeReveal?: LayoutC
       if (!bounds) errors.push(`${id}: missing containing target ${ancestor}`);
       else if (!contains(bounds, target.rect)) errors.push(`${id}: clipped by ${ancestor}`);
     }
-    if (target.lines) {
-      if (!target.lines.length) errors.push(`${id}: native text has no measured lines`);
+    if (requiredText.includes(id) || target.lines) {
+      if (!target.lines?.length) errors.push(`${id}: native text has no measured lines`);
       const local = { x: 0, y: 0, width: target.rect.width, height: target.rect.height };
-      for (const line of target.lines) if (!contains(local, line)) errors.push(`${id}: text exceeds its rendered bounds`);
+      for (const line of target.lines ?? []) if (!contains(local, line)) errors.push(`${id}: text exceeds its rendered bounds`);
     }
   }
-  const controls = Object.keys(targets).filter((id) => /^(activity-(practice|quiz|flashcards)|tool-(pen|eraser|clear)|quiz-(previous|reveal|next)|choose-template)$/.test(id));
+  const controls = Object.keys(targets).filter((id) => /^(activity-(practice|quiz|flashcards)|tool-(pen|eraser|clear)|quiz-(previous|reveal|next)|choose-template|stroke-control)$/.test(id));
   controls.forEach((id, index) => {
     const rect = targets[id].rect;
     if (rect.width < 44 - EPSILON || rect.height < 44 - EPSILON) errors.push(`${id}: target smaller than 44dp`);

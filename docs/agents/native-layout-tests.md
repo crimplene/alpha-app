@@ -51,3 +51,17 @@ The #127 implementation report records the initial iPhone evidence. Follow ADR 0
 `test-support/native-layout` owns capture/validation/reporting. The workspace, tracer and content/prompt components only register existing native nodes through a no-op-by-default hook. No alternate workspace, test sizing algorithm, hidden answer, or ink state is introduced. WorkspaceLayout remains the owner of space allocation; the tracer remains the owner of guide/ink geometry.
 
 Documentation: [React Native measurements](https://reactnative.dev/docs/0.88/the-new-architecture/layout-measurements), [Text](https://reactnative.dev/docs/0.88/text), [Modal orientations](https://reactnative.dev/docs/0.88/modal), [Expo SDK58 safe areas](https://docs.expo.dev/versions/v58.0.0/sdk/safe-area-context/), [Expo/Maestro](https://docs.expo.dev/eas/workflows/examples/e2e-tests/), [Maestro orientation](https://docs.maestro.dev/reference/commands-available/setorientation).
+
+## Required measurements (#153)
+
+Captures include `content.selectedContent` (`none`, `character` or `word`) and `content.strokeOrderAvailable`, supplied explicitly by application state. Required targets are determined from that state and the active mode, never from whichever registrations happen to exist. Missing applicability is a failure.
+
+Activity labels are always required. Writing modes require Pen/Eraser/Clear labels. Practice requires the chooser label and, when selected, the selected name; an eligible Character Template also requires the Stroke order row and label, even when its saved toggle is off. Words never require Stroke order. Quiz requires prompt, hint and action labels, including Retry only after Reveal; its reserved vector answer slot is required in both states but has no native text lines. Flashcards does not require writing controls. Every required native text target must have non-empty line measurements, not merely a bounding rectangle.
+
+Older recordings remain historical evidence. When replaying pre-schema captures, annotate known scenario applicability separately and do not invent missing native bounds/lines. Some captures that passed older checks now correctly fail because later-required label registrations were absent. Recorded-data replay and synthetic applicability mutations are detector tests, not new device execution.
+
+### Native safe-area coordinate source
+
+The opt-in checker measures the enclosing `SafeAreaProvider` with `measureInWindow`, in the same two stable reads as target bounds, then applies the provider-local insets. `useSafeAreaFrame` may use a different root-view origin on Android; it is retained only as diagnostic context, never used as a window-coordinate boundary. Do not compensate with a hard-coded status-bar height or disable safe-area assertions. A missing provider ref fails visibly. The provider ref is attached only in enabled native development runs.
+
+Each new report includes `safeAreaSource` with the context `providerFrame`, measured `providerBounds`, and local `insets`. If a safe-area failure recurs, retain this field as well as the capture. The original Android #153 captures predate it, so replay tests explicitly simulate provider measurements rather than claiming those measurements were present in the original logs.
