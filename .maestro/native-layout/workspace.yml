@@ -14,24 +14,9 @@ appId: ${APP_ID}
     env:
       RUN_LABEL: ${RUN_LABEL}-portrait-alphabet
 - runFlow:
-    file: quiz-reveal.yml
+    file: quiz-ink.yml
     env:
-      RUN_LABEL: ${RUN_LABEL}-portrait
-- setOrientation: LANDSCAPE_LEFT
-- runFlow:
-    file: quiz-reveal.yml
-    env:
-      RUN_LABEL: ${RUN_LABEL}-landscape
-# Reveal, rotate with the answer visible, and check the resulting layout.
-- tapOn: Reveal answer
-- setOrientation: PORTRAIT
-- assertVisible: Retry quiz question
-- assertVisible:
-    id: quiz-answer-slot
-- runFlow:
-    file: capture.yml
-    env:
-      RUN_LABEL: ${RUN_LABEL}-rotated-revealed
+      RUN_LABEL: ${RUN_LABEL}-quiz-ink
 - tapOn: Practice mode
 - tapOn: Choose character
 - tapOn: Words

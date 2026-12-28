@@ -1,11 +1,12 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type TextLayoutEvent } from 'react-native';
+import { createContext, useCallback, useContext, useMemo, useRef, useLayoutEffect, useState, type ReactNode, type RefObject } from 'react';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type TextLayoutEvent } from 'react-native';
 import { useSafeAreaFrame, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { checkInkCheckpoint, checkInkPreservation, checkInkEdit, type NativeDrawing } from './inkAssertions';
 import { checkNativeLayout, type LayoutCapture, type Rect, type Target, type WorkspaceContent } from './assertions';
 
 type NativeNode = { measureInWindow: (callback: (x: number, y: number, width: number, height: number) => void) => void };
 type Entry = Omit<Target, 'rect'> & { node: NativeNode };
-type Registry = { entries: Map<string, Entry>; revision: number };
+type Registry = { entries: Map<string, Entry>; revision: number; drawing?: NativeDrawing };
 const RegistryContext = createContext<Registry | null>(null);
 
 type TargetProps = { ref?: (node: NativeNode | null) => void; collapsable?: false; onTextLayout?: (event: TextLayoutEvent) => void };
@@ -29,6 +30,17 @@ export function useNativeLayoutTarget(id: string, options: { parent?: string; cl
     registry.revision++;
   }, [registry, id]);
   return registry ? { ref, collapsable: false as const, ...(text ? { onTextLayout } : {}) } : {};
+}
+
+/** Register only the geometry supplied to the renderer, without changing ink ownership. */
+export function useNativeDrawing(value: NativeDrawing) {
+  const registry = useContext(RegistryContext);
+  useLayoutEffect(() => {
+    if (!registry) return;
+    registry.drawing = value;
+    registry.revision++;
+    return () => { delete registry.drawing; registry.revision++; };
+  }, [registry, value]);
 }
 
 function measure(entry: Entry): Promise<Rect> {
@@ -58,7 +70,7 @@ async function collect(registry: Registry, providerRef: RefObject<NativeNode | n
           ...(entry.lines ? { lines: entry.lines } : {}),
         }])),
       ]);
-      return { providerBounds, targets: Object.fromEntries(targets) as Record<string, Target> };
+      return { providerBounds, targets: Object.fromEntries(targets) as Record<string, Target>, drawing: registry.drawing };
     };
     const first = await read();
     await nextFrame();
@@ -68,29 +80,31 @@ async function collect(registry: Registry, providerRef: RefObject<NativeNode | n
   throw new Error('Native layout is still changing; wait for the screen to settle and capture again');
 }
 
-type Props = { providerRef: RefObject<NativeNode | null>; enabled: boolean; mode: LayoutCapture['mode']; revealed: boolean; content: WorkspaceContent; children: ReactNode };
+type Props = { providerRef: RefObject<NativeNode | null>; enabled: boolean; quizPromptId?: string; mode: LayoutCapture['mode']; revealed: boolean; content: WorkspaceContent; children: ReactNode };
 export function NativeLayoutChecks({ enabled, children, ...state }: Props) {
   // Release builds cannot enable the checker, even if an environment flag is set.
   if (!__DEV__ || !enabled || Platform.OS === 'web') return children;
   return <EnabledChecks {...state}>{children}</EnabledChecks>;
 }
 
-function EnabledChecks({ mode, revealed, content, children, providerRef }: Omit<Props, 'enabled'>) {
+function EnabledChecks({ mode, revealed, content, children, providerRef, quizPromptId }: Omit<Props, 'enabled'>) {
   const registry = useMemo<Registry>(() => ({ entries: new Map(), revision: 0 }), []);
   const viewport = useWindowDimensions();
   const frame = useSafeAreaFrame();
   const insets = useSafeAreaInsets();
   const checkpoint = useRef<LayoutCapture | undefined>(undefined);
+  const inkCheckpoint = useRef<LayoutCapture | undefined>(undefined);
+  const editedCheckpoint = useRef<LayoutCapture | undefined>(undefined);
   const [open, setOpen] = useState(false);
   const [report, setReport] = useState('Capture this screen to inspect its native bounds.');
   const [busy, setBusy] = useState(false);
-  const capture = async (saveCheckpoint: boolean, compareReveal = false) => {
+  const capture = async (saveCheckpoint: boolean, compareReveal = false, inkAction?: 'save' | 'preserve' | 'erase' | 'continue' | 'clear') => {
     setBusy(true);
     setReport('Measuring native layout…');
     try {
       if (compareReveal && !checkpoint.current) throw new Error('No pre-Reveal checkpoint: save one before Reveal to check stability');
       if (saveCheckpoint && (mode !== 'quiz' || revealed)) throw new Error('Save a checkpoint in Quiz before Reveal');
-      const { providerBounds, targets } = await collect(registry, providerRef);
+      const { providerBounds, targets, drawing } = await collect(registry, providerRef);
       const value: LayoutCapture = {
         platform: Platform.OS,
         viewport: { width: viewport.width, height: viewport.height, fontScale: viewport.fontScale },
@@ -98,18 +112,31 @@ function EnabledChecks({ mode, revealed, content, children, providerRef }: Omit<
         // use measureInWindow. Measure the provider with that same API before
         // applying its local insets; never subtract a guessed status-bar size.
         safeArea: { x: providerBounds.x + insets.left, y: providerBounds.y + insets.top, width: providerBounds.width - insets.left - insets.right, height: providerBounds.height - insets.top - insets.bottom },
-        mode, revealed, content, targets,
+        mode, revealed, content, targets, drawing, quizPromptId,
       };
       const errors = checkNativeLayout(value, compareReveal ? checkpoint.current : undefined);
+      if (inkAction === 'save') errors.push(...checkInkCheckpoint(value));
+      else if (inkAction) {
+        const baseline = inkAction === 'continue' ? editedCheckpoint.current : inkCheckpoint.current;
+        if (!baseline) errors.push('drawing: save a non-empty ink checkpoint first');
+        else errors.push(...(inkAction === 'preserve' ? checkInkPreservation(baseline, value) : checkInkEdit(baseline, value, inkAction)));
+      }
+      if (inkAction === 'save') {
+        inkCheckpoint.current = errors.length ? undefined : value;
+        editedCheckpoint.current = undefined;
+        checkpoint.current = errors.length ? undefined : value;
+      }
+      if (inkAction === 'erase' && !errors.length) editedCheckpoint.current = value;
       if (saveCheckpoint) {
         checkpoint.current = errors.length ? undefined : value;
       }
-      const result = { capture: value, safeAreaSource: { providerFrame: frame, providerBounds, insets }, errors, revealCompared: compareReveal, checkpointSaved: saveCheckpoint && !errors.length };
+      const result = { capture: value, safeAreaSource: { providerFrame: frame, providerBounds, insets }, errors, inkAction, inkCheckpoint: inkAction ? inkCheckpoint.current : undefined, revealCompared: compareReveal, checkpointSaved: saveCheckpoint && !errors.length };
       console.info(`NATIVE_LAYOUT_CAPTURE ${JSON.stringify(result)}`);
       setReport([
-        errors.length ? 'Native layout failed' : saveCheckpoint ? 'Reveal checkpoint saved' : compareReveal ? 'Reveal stability passed' : 'Native layout passed',
+        errors.length ? 'Native layout failed' : inkAction ? (inkAction === 'save' ? 'Ink checkpoint saved' : `Ink ${inkAction} passed`) : saveCheckpoint ? 'Reveal checkpoint saved' : compareReveal ? 'Reveal stability passed' : 'Native layout passed',
         `${Platform.OS} · ${viewport.width}×${viewport.height} · font scale ${viewport.fontScale} · ${mode}${revealed ? ' revealed' : ''}`,
         `${Object.keys(value.targets).length} measured targets`,
+        `Strokes: ${drawing?.marks.length ?? 0}` ,
         ...errors,
         !saveCheckpoint && !compareReveal && mode === 'quiz' && revealed ? 'Layout only: Reveal stability was not checked.' : '',
       ].filter(Boolean).join('\n'));
@@ -118,6 +145,11 @@ function EnabledChecks({ mode, revealed, content, children, providerRef }: Omit<
     } finally { setBusy(false); }
   };
   const actions: [string, () => void][] = [
+    ['Save ink checkpoint', () => { void capture(false, false, 'save'); }],
+    ['Check ink preservation', () => { void capture(false, false, 'preserve'); }],
+    ['Check erased ink', () => { void capture(false, false, 'erase'); }],
+    ['Check continued ink', () => { void capture(false, false, 'continue'); }],
+    ['Check cleared ink', () => { void capture(false, false, 'clear'); }],
     ['Capture native layout', () => { void capture(false); }],
     ['Save pre-Reveal checkpoint', () => { void capture(true); }],
     ['Check Reveal stability', () => { void capture(false, true); }],
@@ -130,25 +162,26 @@ function EnabledChecks({ mode, revealed, content, children, providerRef }: Omit<
         style={[styles.launcher, { top: insets.top + 2, left: insets.left + 2 }]} onPress={() => { setReport('Capture this screen to inspect its native bounds.'); setOpen(true); }}>
         <Text style={styles.text}>Layout checks</Text>
       </Pressable>
-      <Modal visible={open} supportedOrientations={['portrait', 'landscape-left', 'landscape-right']} transparent animationType="none" onRequestClose={() => setOpen(false)}>
+      {open && <View style={styles.overlay}>
         <View style={[styles.backdrop, { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 12, paddingLeft: insets.left + 12, paddingRight: insets.right + 12 }]}>
           <Pressable accessibilityRole="button" accessibilityLabel="Dismiss layout checks" style={[styles.button, { backgroundColor: '#FFFFFF' }]} onPress={() => setOpen(false)}>
             <Text style={styles.text}>Dismiss layout checks</Text>
           </Pressable>
           <ScrollView style={styles.panel} contentContainerStyle={styles.panelContent}>
             <Text style={styles.title}>Native layout test tools</Text>
-            <Text style={styles.text}>{report}</Text>
+            <Text testID="native-layout-report" style={styles.text}>{report}</Text>
             {actions.map(([label, action]) => (
               <Pressable key={label} accessibilityRole="button" accessibilityLabel={label} disabled={busy}
                 style={styles.button} onPress={action}><Text style={styles.text}>{label}</Text></Pressable>
             ))}
           </ScrollView>
         </View>
-      </Modal>
+      </View>}
     </RegistryContext.Provider>
   );
 }
 const styles = StyleSheet.create({
+  overlay: { ...StyleSheet.absoluteFill, zIndex: 200 },
   launcher: { position: 'absolute', zIndex: 100, padding: 3, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#111111' },
   text: { color: '#111111', fontSize: 12 },
   title: { color: '#111111', fontSize: 18, fontWeight: '700' },

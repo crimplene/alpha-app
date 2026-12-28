@@ -1,0 +1,101 @@
+# Start a fresh Quiz before drawing. After Save ink checkpoint, never Retry/Next.
+appId: ${APP_ID}
+---
+- setOrientation: PORTRAIT
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn: Practice mode
+- tapOn: Quiz mode
+- tapOn: Pen
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Capture native layout
+      EXPECTED: Native layout passed
+      RUN_LABEL: ${RUN_LABEL}-initial
+- swipe:
+    from:
+      text: Drawing canvas
+      point: "25%, 35%"
+    direction: RIGHT
+    duration: 800
+- swipe:
+    from:
+      text: Drawing canvas
+      point: "25%, 65%"
+    direction: RIGHT
+    duration: 800
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Save ink checkpoint
+      EXPECTED: Ink checkpoint saved
+      RUN_LABEL: ${RUN_LABEL}-two-strokes
+- takeScreenshot: ${RUN_LABEL}-hidden-ink
+- tapOn: Reveal answer
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Check Reveal stability
+      EXPECTED: Reveal stability passed
+      RUN_LABEL: ${RUN_LABEL}-reveal
+- assertVisible: Retry quiz question
+- setOrientation: LANDSCAPE_LEFT
+- waitForAnimationToEnd:
+    timeout: 5000
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Check ink preservation
+      EXPECTED: Ink preserve passed
+      RUN_LABEL: ${RUN_LABEL}-landscape
+- takeScreenshot: ${RUN_LABEL}-landscape-ink
+# Open while the landscape coordinates are settled; keep the test panel open
+# across the return so the runner cannot deliver a stale tap into the canvas.
+- tapOn:
+    text: Open native layout checks
+    retryTapIfNoChange: true
+- assertVisible: Dismiss layout checks
+- setOrientation: PORTRAIT
+- waitForAnimationToEnd:
+    timeout: 5000
+- runFlow:
+    file: check-open.yml
+    env:
+      ACTION: Check ink preservation
+      EXPECTED: Ink preserve passed
+      RUN_LABEL: ${RUN_LABEL}-portrait-return
+- tapOn: Dismiss layout checks
+- tapOn: Eraser
+- swipe:
+    from:
+      text: Drawing canvas
+      point: "25%, 35%"
+    direction: RIGHT
+    duration: 800
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Check erased ink
+      EXPECTED: Ink erase passed
+      RUN_LABEL: ${RUN_LABEL}-erase
+- tapOn: Pen
+- swipe:
+    from:
+      text: Drawing canvas
+      point: "25%, 80%"
+    direction: RIGHT
+    duration: 800
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Check continued ink
+      EXPECTED: Ink continue passed
+      RUN_LABEL: ${RUN_LABEL}-continue
+- tapOn: Clear drawing
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Check cleared ink
+      EXPECTED: Ink clear passed
+      RUN_LABEL: ${RUN_LABEL}-clear

@@ -1,4 +1,4 @@
-import { useNativeLayoutTarget } from './test-support/native-layout/NativeLayoutChecks';
+import { useNativeLayoutTarget, useNativeDrawing } from './test-support/native-layout/NativeLayoutChecks';
 import { INK_COLORS, PEN_THICKNESSES } from './drawingPreferences';
 import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
@@ -41,6 +41,8 @@ export function TracerCanvas({
     penCueText: 'selectedText',
     hintText: 'secondaryText',
   }), [isDarkMode]);
+  const guideTarget = useNativeLayoutTarget('canvas-guide', { parent: 'canvas' });
+  const inkTarget = useNativeLayoutTarget('canvas-ink', { parent: 'canvas' });
   const canvasTarget = useNativeLayoutTarget('canvas', { parent: 'workspace' });
   const penTarget = useNativeLayoutTarget('tool-pen', { parent: 'tools' });
   const eraserTarget = useNativeLayoutTarget('tool-eraser', { parent: 'tools' });
@@ -66,7 +68,9 @@ export function TracerCanvas({
 
   const artwork = guide?.artwork ?? null;
   const vectorGuideTemplate = artwork?.kind === 'vector' ? artwork.outline : null;
-  const { vectorBounds: vectorGuideBounds, fontSize: guideFontSize } = getCanvasFrame(canvasSize, artwork);
+  const frame = getCanvasFrame(canvasSize, artwork);
+  const { vectorBounds: vectorGuideBounds, fontSize: guideFontSize } = frame;
+  useNativeDrawing({ attemptId, frame, marks: ink.marks, guideVisible: Boolean(guide?.visible) });
 
   const resizeCanvas = ({ nativeEvent: { layout } }: LayoutChangeEvent) => {
     const nextSize = { width: layout.width, height: layout.height };
@@ -157,6 +161,7 @@ export function TracerCanvas({
     >
       {guide?.visible && vectorGuideTemplate && vectorGuideBounds && (
         <Svg
+          {...guideTarget}
           pointerEvents="none"
           testID="vector-template-guide"
           width={vectorGuideBounds.width}
@@ -203,7 +208,7 @@ export function TracerCanvas({
 
           </View>
         )}
-      <Svg testID="learner-ink" pointerEvents="none" style={StyleSheet.absoluteFill}>
+      <Svg {...inkTarget} testID="learner-ink" pointerEvents="none" style={StyleSheet.absoluteFill}>
         {/* Complete every boundary before coloured ink so crossings retain both strokes. */}
         {separation > 0 && ink.marks.map((mark) => (
           <InkMark

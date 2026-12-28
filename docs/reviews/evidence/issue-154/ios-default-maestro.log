@@ -1,0 +1,132 @@
+Running on iPhone 16e - iOS 26.1 - D67F4DEA-8264-4B2E-816E-0F000A84EB65
+ > Flow quiz-ink
+Set orientation PORTRAIT... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Tap on "Practice mode"... COMPLETED
+Tap on "Quiz mode"... COMPLETED
+Tap on "Pen"... COMPLETED
+Run check.yml...
+  Tap on "Open native layout checks"... COMPLETED
+  Assert that "Dismiss layout checks" is visible... COMPLETED
+  Run check-open.yml...
+    Scrolling UP until "Save ink checkpoint" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+    Scrolling DOWN until "${ACTION}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+    Tap on "${ACTION}"... COMPLETED
+    Scrolling UP until id: native-layout-report is visible with speed 40, visibility percentage 10%, timeout 20000 ms, with centering disabled... COMPLETED
+    Assert that "${EXPECTED}.*" is visible... COMPLETED
+    Assert that ".*font scale ${FONT_SCALE}.*" is visible... COMPLETED
+    Take screenshot ${RUN_LABEL}-report... COMPLETED
+  Run check-open.yml... COMPLETED
+  Tap on "Dismiss layout checks"... COMPLETED
+Run check.yml... COMPLETED
+Swiping in RIGHT direction on "Drawing canvas" at 25%, 35%... COMPLETED
+Swiping in RIGHT direction on "Drawing canvas" at 25%, 65%... COMPLETED
+Run check.yml...
+  Tap on "Open native layout checks"... COMPLETED
+  Assert that "Dismiss layout checks" is visible... COMPLETED
+  Run check-open.yml...
+    Scrolling UP until "Save ink checkpoint" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+    Scrolling DOWN until "${ACTION}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+    Tap on "${ACTION}"... COMPLETED
+    Scrolling UP until id: native-layout-report is visible with speed 40, visibility percentage 10%, timeout 20000 ms, with centering disabled... COMPLETED
+    Assert that "${EXPECTED}.*" is visible... COMPLETED
+    Assert that ".*font scale ${FONT_SCALE}.*" is visible... COMPLETED
+    Take screenshot ${RUN_LABEL}-report... COMPLETED
+  Run check-open.yml... COMPLETED
+  Tap on "Dismiss layout checks"... COMPLETED
+Run check.yml... COMPLETED
+Take screenshot ${RUN_LABEL}-hidden-ink... COMPLETED
+Tap on "Reveal answer"... COMPLETED
+Run check.yml...
+  Tap on "Open native layout checks"... COMPLETED
+  Assert that "Dismiss layout checks" is visible... COMPLETED
+  Run check-open.yml...
+    Scrolling UP until "Save ink checkpoint" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+    Scrolling DOWN until "${ACTION}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+    Tap on "${ACTION}"... COMPLETED
+    Scrolling UP until id: native-layout-report is visible with speed 40, visibility percentage 10%, timeout 20000 ms, with centering disabled... COMPLETED
+    Assert that "${EXPECTED}.*" is visible... COMPLETED
+    Assert that ".*font scale ${FONT_SCALE}.*" is visible... COMPLETED
+    Take screenshot ${RUN_LABEL}-report... COMPLETED
+  Run check-open.yml... COMPLETED
+  Tap on "Dismiss layout checks"... COMPLETED
+Run check.yml... COMPLETED
+Assert that "Retry quiz question" is visible... COMPLETED
+Set orientation LANDSCAPE_LEFT... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Run check.yml...
+  Tap on "Open native layout checks"... COMPLETED
+  Assert that "Dismiss layout checks" is visible... COMPLETED
+  Run check-open.yml...
+    Scrolling UP until "Save ink checkpoint" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+    Scrolling DOWN until "${ACTION}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+    Tap on "${ACTION}"... COMPLETED
+    Scrolling UP until id: native-layout-report is visible with speed 40, visibility percentage 10%, timeout 20000 ms, with centering disabled... COMPLETED
+    Assert that "${EXPECTED}.*" is visible... COMPLETED
+    Assert that ".*font scale ${FONT_SCALE}.*" is visible... COMPLETED
+    Take screenshot ${RUN_LABEL}-report... COMPLETED
+  Run check-open.yml... COMPLETED
+  Tap on "Dismiss layout checks"... COMPLETED
+Run check.yml... COMPLETED
+Take screenshot ${RUN_LABEL}-landscape-ink... COMPLETED
+Tap on "Open native layout checks"... COMPLETED
+Assert that "Dismiss layout checks" is visible... COMPLETED
+Set orientation PORTRAIT... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Run check-open.yml...
+  Scrolling UP until "Save ink checkpoint" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+  Scrolling DOWN until "${ACTION}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+  Tap on "${ACTION}"... COMPLETED
+  Scrolling UP until id: native-layout-report is visible with speed 40, visibility percentage 10%, timeout 20000 ms, with centering disabled... COMPLETED
+  Assert that "${EXPECTED}.*" is visible... COMPLETED
+  Assert that ".*font scale ${FONT_SCALE}.*" is visible... COMPLETED
+  Take screenshot ${RUN_LABEL}-report... COMPLETED
+Run check-open.yml... COMPLETED
+Tap on "Dismiss layout checks"... COMPLETED
+Tap on "Eraser"... COMPLETED
+Swiping in RIGHT direction on "Drawing canvas" at 25%, 35%... COMPLETED
+Run check.yml...
+  Tap on "Open native layout checks"... COMPLETED
+  Assert that "Dismiss layout checks" is visible... COMPLETED
+  Run check-open.yml...
+    Scrolling UP until "Save ink checkpoint" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+    Scrolling DOWN until "${ACTION}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+    Tap on "${ACTION}"... COMPLETED
+    Scrolling UP until id: native-layout-report is visible with speed 40, visibility percentage 10%, timeout 20000 ms, with centering disabled... COMPLETED
+    Assert that "${EXPECTED}.*" is visible... COMPLETED
+    Assert that ".*font scale ${FONT_SCALE}.*" is visible... COMPLETED
+    Take screenshot ${RUN_LABEL}-report... COMPLETED
+  Run check-open.yml... COMPLETED
+  Tap on "Dismiss layout checks"... COMPLETED
+Run check.yml... COMPLETED
+Tap on "Pen"... COMPLETED
+Swiping in RIGHT direction on "Drawing canvas" at 25%, 80%... COMPLETED
+Run check.yml...
+  Tap on "Open native layout checks"... COMPLETED
+  Assert that "Dismiss layout checks" is visible... COMPLETED
+  Run check-open.yml...
+    Scrolling UP until "Save ink checkpoint" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+    Scrolling DOWN until "${ACTION}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+    Tap on "${ACTION}"... COMPLETED
+    Scrolling UP until id: native-layout-report is visible with speed 40, visibility percentage 10%, timeout 20000 ms, with centering disabled... COMPLETED
+    Assert that "${EXPECTED}.*" is visible... COMPLETED
+    Assert that ".*font scale ${FONT_SCALE}.*" is visible... COMPLETED
+    Take screenshot ${RUN_LABEL}-report... COMPLETED
+  Run check-open.yml... COMPLETED
+  Tap on "Dismiss layout checks"... COMPLETED
+Run check.yml... COMPLETED
+Tap on "Clear drawing"... COMPLETED
+Run check.yml...
+  Tap on "Open native layout checks"... COMPLETED
+  Assert that "Dismiss layout checks" is visible... COMPLETED
+  Run check-open.yml...
+    Scrolling UP until "Save ink checkpoint" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+    Scrolling DOWN until "${ACTION}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+    Tap on "${ACTION}"... COMPLETED
+    Scrolling UP until id: native-layout-report is visible with speed 40, visibility percentage 10%, timeout 20000 ms, with centering disabled... COMPLETED
+    Assert that "${EXPECTED}.*" is visible... COMPLETED
+    Assert that ".*font scale ${FONT_SCALE}.*" is visible... COMPLETED
+    Take screenshot ${RUN_LABEL}-report... COMPLETED
+  Run check-open.yml... COMPLETED
+  Tap on "Dismiss layout checks"... COMPLETED
+Run check.yml... COMPLETED

@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+---
+- scrollUntilVisible:
+    element: Save ink checkpoint
+    direction: UP
+- scrollUntilVisible:
+    element: ${ACTION}
+    direction: DOWN
+- tapOn: ${ACTION}
+- scrollUntilVisible:
+    element:
+      id: native-layout-report
+    direction: UP
+    visibilityPercentage: 10
+- assertVisible: '${EXPECTED}.*'
+- assertVisible: '.*font scale ${FONT_SCALE}.*'
+- takeScreenshot: ${RUN_LABEL}-report

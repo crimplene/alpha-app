@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+---
+- tapOn:
+    text: Open native layout checks
+    retryTapIfNoChange: true
+- assertVisible: Dismiss layout checks
+- runFlow:
+    file: check-open.yml
+- tapOn: Dismiss layout checks

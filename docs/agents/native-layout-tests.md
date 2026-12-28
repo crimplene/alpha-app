@@ -5,10 +5,18 @@ Use this layer alongside Jest when changing workspace allocation, selected conte
 ## Start
 
 ```sh
-npm run start:native-layout -- --port 8090 --localhost
+EXPO_NO_DEV_MENU=1 npm run start:native-layout -- --port 8090 --localhost
 ```
 
-Open the displayed project URL in Expo Go on the simulator. For a physical device, use an accessible LAN URL instead of localhost. Leave any ordinary Metro server on its own port. `EXPO_PUBLIC_NATIVE_LAYOUT_CHECKS=1` opts into the checker. Normal development runs omit the launcher and all measurement refs/handlers; release builds cannot enable it, even with that flag. No new dependency, route, persisted preference, native project or screen-reader feature is added.
+Open the displayed project URL in Expo Go on the simulator. For automation on SDK 58, retain the launch-only parameters `__expo_disable_fab=1`, `__expo_disable_auto_launch=1` and `__expo_disable_onboarding=1`. A bare manually reconstructed `exp://` URL drops these options; the floating Expo Go Tools button can then intercept taps after rotation. For example:
+
+```sh
+xcrun simctl openurl booted 'exp://127.0.0.1:8090?__expo_disable_fab=1&__expo_disable_auto_launch=1&__expo_disable_onboarding=1'
+```
+
+These reserved parameters are removed before app routing and do not change saved menu settings. See [Expo's automation launch contract](https://docs.expo.dev/develop/development-builds/development-workflows/#using-launch-urls-in-automation-scenarios).
+
+ For a physical device, use an accessible LAN URL instead of localhost. Leave any ordinary Metro server on its own port. `EXPO_PUBLIC_NATIVE_LAYOUT_CHECKS=1` opts into the checker. Normal development runs omit the launcher and all measurement refs/handlers; release builds cannot enable it, even with that flag. No new dependency, route, persisted preference, native project or screen-reader feature is added.
 
 The small **Layout checks** launcher opens test tools without occupying layout space. It is only in this opt-in development run. The tools themselves support landscape and keep Dismiss reachable at enlarged text. Dismiss the report to inspect/touch the workspace or take an unobscured screenshot.
 
@@ -65,3 +73,19 @@ Older recordings remain historical evidence. When replaying pre-schema captures,
 The opt-in checker measures the enclosing `SafeAreaProvider` with `measureInWindow`, in the same two stable reads as target bounds, then applies the provider-local insets. `useSafeAreaFrame` may use a different root-view origin on Android; it is retained only as diagnostic context, never used as a window-coordinate boundary. Do not compensate with a hard-coded status-bar height or disable safe-area assertions. A missing provider ref fails visibly. The provider ref is attached only in enabled native development runs.
 
 Each new report includes `safeAreaSource` with the context `providerFrame`, measured `providerBounds`, and local `insets`. If a safe-area failure recurs, retain this field as well as the capture. The original Android #153 captures predate it, so replay tests explicitly simulate provider measurements rather than claiming those measurements were present in the original logs.
+
+## Non-empty Quiz ink and rotation (#154)
+
+Use `.maestro/native-layout/quiz-ink.yml` for the focused ink journey (also called by `workspace.yml`). It starts a fresh Quiz, selects Pen, draws two separate native strokes from different positions inside the measured canvas, then saves an ink checkpoint. No Retry, Next, mode or template change occurs between that checkpoint and rotation. The flow checks Reveal, portrait → landscape → portrait preservation, erases exactly one stroke, draws another, and clears the canvas. Default and enlarged system font settings must be separate runs; `FONT_SCALE` is asserted against the actual capture.
+
+```sh
+maestro --device <device-id> test -e APP_ID=<installed-host-app-id> -e FONT_SCALE=1 -e RUN_LABEL=quiz-ink-default --debug-output <artifact-directory> .maestro/native-layout/quiz-ink.yml
+```
+
+The app's test tools provide **Save ink checkpoint**, **Check ink preservation**, **Check erased ink**, **Check continued ink** and **Check cleared ink**. Saving requires at least two distinguishable strokes, not an empty canvas. It also saves the pre-Reveal bounds for **Check Reveal stability**. The latter compares both layout and non-empty ink. After rotation use **Check ink preservation**, which compares guide-relative geometry without incorrectly requiring the old orientation's window bounds.
+
+The opt-in tracer observation reads the exact M/L path strings supplied to the SVG renderer and the existing tracer frame; the ink hook still owns marks and reprojection. Assertions compare stroke IDs, style, every path point normalized by the guide's center/scale, Quiz prompt ID and attempt ID, revealed state, and native SVG guide/ink viewport measurements. A 1dp normalized rounding allowance accommodates native rounding; the ink SVG occupies the canvas inside its existing 1dp border. This detects dropped or shifted marks rather than only checking that an ink view exists. Screenshots complement these checks; they are not automatic pixel-equivalence goldens and the report does not claim GPU raster validation.
+
+The shared `check.yml` / `check-open.yml` helpers handle the report panel's retained scroll position. The former empty-canvas `quiz-reveal.yml` is retired. Ordinary and release builds attach no additional measurement refs or test controls. No stored settings, navigation IDs, gesture semantics, scoring, or screen-reader work changes.
+
+The checker panel is an in-window development overlay, so it stays in the same window during rotation and allocates no workspace space. The focused flow keeps it open across the return rotation, verifies the background workspace, then dismisses it before further drawing. Every helper asserts that the panel is open before scrolling; a missed launcher tap therefore cannot turn a diagnostic scroll into a canvas stroke. The process-only Expo launch flags are part of the native run preconditions, not a change to application settings.

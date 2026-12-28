@@ -1,3 +1,4 @@
+import { checkInkPreservation, type NativeDrawing } from './inkAssertions';
 /** Bounds in native window coordinates, in logical points/dp (not screenshot pixels). */
 export type Rect = { x: number; y: number; width: number; height: number };
 export type Target = {
@@ -19,6 +20,8 @@ export type LayoutCapture = {
   revealed: boolean;
   content: WorkspaceContent;
   targets: Record<string, Target>;
+  drawing?: NativeDrawing;
+  quizPromptId?: string;
 };
 
 const EPSILON = 1; // Native pixel rounding can differ by a fraction of a dp.
@@ -83,6 +86,7 @@ export function checkNativeLayout(capture: LayoutCapture, beforeReveal?: LayoutC
   if (targets['selected-name'] && targets.canvas && overlaps(targets['selected-name'].rect, targets.canvas.rect)) errors.push('selected-name: overlaps canvas');
   if (targets['quiz-pair'] && targets['quiz-actions'] && overlaps(targets['quiz-pair'].rect, targets['quiz-actions'].rect)) errors.push('quiz-pair: overlaps quiz actions');
   if (mode === 'quiz' && targets['quiz-prompt'] && targets['quiz-answer'] && overlaps(targets['quiz-prompt'].rect, targets['quiz-answer'].rect)) errors.push('quiz-prompt: overlaps answer');
+  if (beforeReveal?.drawing?.marks.length) errors.push(...checkInkPreservation(beforeReveal, capture));
   if (beforeReveal) {
     if (beforeReveal.mode !== 'quiz' || beforeReveal.revealed || mode !== 'quiz' || !capture.revealed) errors.push('Reveal checkpoint must compare hidden and revealed Quiz states');
     if (JSON.stringify(beforeReveal.viewport) !== JSON.stringify(capture.viewport)) errors.push('Reveal checkpoint viewport/font scale changed; save a new checkpoint');
