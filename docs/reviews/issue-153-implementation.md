@@ -34,3 +34,13 @@ The new Capture-button integration regression feeds recorded target callbacks th
 Reference: [RN 0.88 window measurements](https://reactnative.dev/docs/0.88/the-new-architecture/layout-measurements), [Expo SDK 58 safe-area context](https://docs.expo.dev/versions/v58.0.0/sdk/safe-area-context/). Source confirmation: installed safe-area-context `SafeAreaProvider.kt` calls `getFrame(rootView, this)`, while its frame context is forwarded unchanged.
 
 Follow-up validation: full iOS/Android Jest presets passed (50 suites, 974 tests); lint and TypeScript passed without warnings, and diff checks passed. No new simulator/device, Maestro or browser execution was performed by the agent. The original user Android run remains recorded as failing; sign-off awaits a fresh run with the corrected coordinate source.
+
+## Passing Android verification supplied by the user
+
+The subsequent [seven Android captures](evidence/issue-153/android-user-verified-captures.json) all report `errors: []`: Practice with authored Stroke order, Practice without authored Stroke order, Words, hidden Quiz, revealed Quiz and two Flashcards captures. These are native portrait captures at 360 × 700.33dp and font scale 1; device model and Android version were not supplied.
+
+The raw source confirms the origin mismatch: `providerFrame.y = 0`, `providerBounds.y = -31.666656494140625`, and local `insets.top = 31.66666603088379`. Applying the inset to the measured window origin yields safe-area y ≈ 0.0000095dp (rounding), height ≈ 700.33dp. Thus actual nonzero system insets are retained while the incorrect origin offset is removed. This is stronger evidence than the initial simulated reproduction, and a new Capture-button replay uses these exact measured bounds, frame and insets.
+
+The supplied hidden/revealed Quiz prompt, answer, actions, canvas and drawing-tool bounds match exactly. Every row has `revealCompared: false`, so these captures do not claim execution of Save pre-Reveal checkpoint / Check Reveal stability. No rotation or enlarged-text evidence is present in this batch. Those wider native checks remain #155. The Android safe-area failure in #153 is verified resolved by this batch; issue closure remains subject to the user's instruction.
+
+The expanded native Capture replay suites pass (34 tests across iOS/Android presets). Lint and TypeScript checks pass without warnings. Production code is unchanged since the preceding 974-test full native preset run; this verification adds measured-evidence replay tests only.
