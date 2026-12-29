@@ -1,0 +1,41 @@
+Running on Issue 155 compact iPhone SE - iOS 26.1 - 425E9CBC-4C74-4C2E-ADD3-772051B3B7E2
+ > Flow expo-quiz-ink
+Run open-expo.yml...
+  Stop ${APP_ID}... COMPLETED
+  Open ${EXPO_URL}... COMPLETED
+  Run flow when "Open in.*Expo Go.*" is visible...
+  Run flow when "Open in.*Expo Go.*" is visible... SKIPPED
+  Assert that "Open native layout checks" is visible... COMPLETED
+Run open-expo.yml... COMPLETED
+Run native-layout/quiz-ink.yml...
+  Set orientation PORTRAIT... COMPLETED
+  Run wait-orientation.yml...
+    Assert that id: native-layout-${ORIENTATION} is visible... COMPLETED
+    Wait for animation to end within 5000 ms... COMPLETED
+  Run wait-orientation.yml... COMPLETED
+  Run show-activities.yml...
+    Assert that "Dismiss layout checks" is not visible... COMPLETED
+    Run flow when ${Number(FONT_SCALE) >= 1.3} is true...
+      Repeat 5 times...
+        Swiping in UP direction on id: workspace-controls at 50%, 80%... COMPLETED
+      Repeat 5 times... COMPLETED
+      Wait for animation to end within 5000 ms... COMPLETED
+    Run flow when true is true... COMPLETED
+  Run show-activities.yml... COMPLETED
+  Tap on "Practice mode"... COMPLETED
+  Tap on "Quiz mode"... COMPLETED
+  Assert that "Reveal answer" is visible... FAILED
+Run native-layout/quiz-ink.yml... FAILED
+
+Assertion is false: "Reveal answer" is visible
+
+Assertion '"Reveal answer" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state
+- This could be a real regression that needs to be addressed
+
+==== Debug output (logs & screenshots) ====
+
+/tmp/156-compact-enlarged3/.maestro/tests/2026-12-29_224134

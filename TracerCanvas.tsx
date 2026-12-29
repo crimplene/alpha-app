@@ -29,13 +29,14 @@ type TracerCanvasProps = {
   isLandscape: boolean;
   isDarkMode: boolean;
   tool: TracerTool;
+  toolPresentation?: 'row' | 'stacked';
   onToolChange: (tool: TracerTool) => void;
   onSwipe?: (direction: 1 | -1) => void;
   renderLayout: (parts: { canvas: ReactNode; tools: ReactNode; cue: ReactNode }) => ReactNode;
 };
 
 export function TracerCanvas({
-  attemptId, guide, inkColor, penWidth, viewport, isLandscape, isDarkMode, tool, onToolChange, onSwipe, renderLayout,
+  attemptId, guide, inkColor, penWidth, viewport, isLandscape, isDarkMode, tool, toolPresentation = 'row', onToolChange, onSwipe, renderLayout,
 }: TracerCanvasProps) {
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode, {
     penCueText: 'selectedText',
@@ -249,7 +250,7 @@ export function TracerCanvas({
       {(['pen', 'eraser'] as const).map((option) => {
         const isPen = option === 'pen';
         return (
-          <View key={option} style={styles.toolSlot}>
+          <View key={option} style={[styles.toolSlot, { flex: isPen ? 3 : 4 }, toolPresentation === 'stacked' && styles.stackedTool]}>
             <Pressable
               {...(isPen ? penTarget : eraserTarget)}
               accessibilityRole="button"
@@ -260,7 +261,7 @@ export function TracerCanvas({
                 if (isPen) setShowPenCue(false);
                 onToolChange(option);
               }}
-              style={({ pressed }) => [styles.clearButton, isLandscape && styles.landscapeTool, tool === option && styles.selectedTool, pressed && styles.clearButtonPressed]}
+              style={({ pressed }) => [styles.clearButton, toolPresentation === 'stacked' && styles.stackedTool, isLandscape && styles.landscapeTool, tool === option && styles.selectedTool, pressed && styles.clearButtonPressed]}
             >
               <DrawingToolIcon name={option} isDarkMode={isDarkMode} />
               <Text {...(isPen ? penText : eraserText)} style={styles.clearText}>{isPen ? 'Pen' : 'Eraser'}</Text>
@@ -285,6 +286,7 @@ export function TracerCanvas({
           styles.clearButton,
           isLandscape && styles.landscapeTool,
           styles.clearAction,
+          toolPresentation === 'stacked' && styles.stackedTool,
           ink.marks.length === 0 && styles.clearButtonDisabled,
           pressed && ink.marks.length > 0 && styles.clearButtonPressed,
         ]}
@@ -408,8 +410,11 @@ const baseStyles = StyleSheet.create({
     gap: 2,
   },
   clearAction: {
-    flex: 1,
+    flexBasis: 0,
+    flexGrow: 3,
   },
+  // Clear the positive shorthand basis as well as growth in a vertical stack.
+  stackedTool: { flex: 0, flexBasis: 'auto', flexGrow: 0, flexShrink: 0 },
   landscapeTool: { flexDirection: 'row', gap: 6 },
   selectedTool: {
     backgroundColor: THEME_COLORS.light.selected,

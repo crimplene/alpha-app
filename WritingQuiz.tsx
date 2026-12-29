@@ -1,6 +1,7 @@
 import { useNativeLayoutTarget } from './test-support/native-layout/NativeLayoutChecks';
+import { WritingPresentationContext } from './src/WorkspaceContext';
 import { CharacterPreview } from './CharacterPreview';
-import { useMemo, useState } from 'react';
+import { useContext, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { ALPHABET_CHARACTERS, type CharacterTemplate } from './characterCatalog';
 import { chooseDifferentCharacter } from './characterQuestions';
@@ -83,18 +84,22 @@ export function WritingQuizPrompt({
   const retryText = useNativeLayoutTarget('quiz-retry-text', { parent: 'quiz-reveal', text: true });
   const nextText = useNativeLayoutTarget('quiz-next-text', { parent: 'quiz-next', text: true });
   const { fontScale } = useWindowDimensions();
+  const { compact } = useContext(WritingPresentationContext);
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode), [isDarkMode]);
   const promptAction = answerVisible
     ? { label: 'Retry', accessibilityLabel: 'Retry quiz question', onPress: onRetry }
     : { label: 'Reveal', accessibilityLabel: 'Reveal answer', onPress: onReveal };
 
+  // Recreate native text after reflow so hidden Reveal text also reports fresh lines.
   return (
     <View
+      key={isLandscape ? 'landscape' : 'portrait'}
       {...layerTarget}
       testID="quiz-prompt-layer"
       style={[
         styles.quizPromptStrip,
         isLandscape && styles.landscapeQuizPromptStrip,
+        compact && styles.compactQuizPromptStrip,
       ]}
     >
       <View {...copyTarget} style={styles.quizPromptCopy}>
@@ -121,7 +126,7 @@ export function WritingQuizPrompt({
           Write in Devanāgarī
         </Text>
       </View>
-      <View {...actionsTarget} style={styles.quizActions} accessibilityLabel="Quiz actions">
+      <View {...actionsTarget} style={[styles.quizActions, compact && styles.compactQuizActions]} accessibilityLabel="Quiz actions">
         <Pressable
           {...previousTarget}
           accessibilityRole="button"
@@ -129,7 +134,7 @@ export function WritingQuizPrompt({
           accessibilityState={{ disabled: !canGoBack }}
           disabled={!canGoBack}
           onPress={onPrevious}
-          style={({ pressed }) => [styles.quizActionButton, pressed && styles.vowelButtonPressed]}
+          style={({ pressed }) => [styles.quizActionButton, compact && styles.compactQuizActionButton, pressed && styles.vowelButtonPressed]}
         >
           <Text {...previousText} style={styles.quizActionText}>Previous</Text>
         </Pressable>
@@ -140,6 +145,7 @@ export function WritingQuizPrompt({
           onPress={promptAction.onPress}
           style={({ pressed }) => [
             styles.quizActionButton,
+            compact && styles.compactQuizActionButton,
             pressed && styles.vowelButtonPressed,
           ]}
         >
@@ -155,6 +161,7 @@ export function WritingQuizPrompt({
           onPress={onNext}
           style={({ pressed }) => [
             styles.quizActionButton,
+            compact && styles.compactQuizActionButton,
             pressed && styles.vowelButtonPressed,
           ]}
         >
@@ -197,6 +204,9 @@ const baseStyles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 12,
   },
+  compactQuizPromptStrip: { paddingHorizontal: 4, paddingVertical: 4 },
+  compactQuizActionButton: { paddingHorizontal: 3 },
+  compactQuizActions: { gap: 4 },
   landscapeQuizPromptStrip: {
     paddingHorizontal: 10,
     paddingVertical: 5,

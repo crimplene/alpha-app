@@ -1,0 +1,16 @@
+# For an already loaded opt-in project. Foreground it after driver startup;
+# preserve the running session and avoid queueing another Expo launch link.
+appId: ${APP_ID}
+name: loaded-quiz
+---
+- launchApp:
+    stopApp: false
+- runFlow:
+    when:
+      visible: Dismiss layout checks
+    commands:
+      - tapOn: Dismiss layout checks
+- extendedWaitUntil:
+    visible: Open native layout checks
+    timeout: 60000
+- runFlow: native-layout/quiz-ink.yml

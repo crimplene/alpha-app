@@ -80,7 +80,7 @@ describe('shared writing canvas allocation', () => {
       expect(app.getByLabelText('Clear drawing')).toBeTruthy();
     } finally { await act(() => Dimensions.set({ window, screen })); }
   });
-  it.each([1, 2])('preserves multiple strokes through allocated Quiz resize, erase and continued drawing at scale %s', async (fontScale) => {
+  it.each([1, 2, 2.643])('preserves multiple strokes through allocated Quiz resize, erase and continued drawing at scale %s', async (fontScale) => {
     const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
     const setViewport = (width: number, height: number) => act(() => Dimensions.set({ window: { ...window, width, height, fontScale }, screen: { ...screen, width, height, fontScale } }));
     await setViewport(390, 844);
@@ -271,6 +271,32 @@ describe('Eraser recovery with existing ink', () => {
         expect(app.getByText('Tap Pen to draw')).toBeTruthy();
         await fireEvent.press(app.getByRole('button', { name: 'Pen' }));
       }
+    } finally { await act(() => Dimensions.set({ window, screen })); }
+  });
+});
+
+
+describe('enlarged Quiz workspace presentation (#156)', () => {
+  it.each([{ width: 375, height: 667 }, { width: 844, height: 390 }])('reserves writing space at $width × $height', async ({ width, height }) => {
+    const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
+    await act(() => Dimensions.set({ window: { ...window, width, height, fontScale: 2.643 }, screen: { ...screen, width, height, fontScale: 2.643 } }));
+    try {
+      const app = await render(<App />);
+      if (width > height) expect(StyleSheet.flatten(app.getByTestId('workspace-controls').props.style).width).toBe('50%');
+      await fireEvent.press(app.getByLabelText('Quiz mode'));
+      expect(app.getByTestId('workspace-activities-first')).toBeTruthy();
+      const prompt = app.getByTestId('quiz-prompt').props.accessibilityLabel;
+      const body = app.getByTestId('writing-body');
+      expect(StyleSheet.flatten(body.props.style).flexDirection).toBe(width > height ? 'row' : 'column');
+      expect(StyleSheet.flatten(app.getByTestId('tracer-tool-row').props.style).flexDirection).toBe(width > height ? 'column' : 'row');
+      const header = StyleSheet.flatten(app.getByTestId('workspace-controls').props.style);
+      if (width < height) expect(header.maxHeight).toBe('16%');
+      expect(app.getByRole('button', { name: 'Pen' }).props.accessibilityState.selected).toBe(true);
+      await fireEvent.press(app.getByLabelText('Reveal answer'));
+      expect(app.getByLabelText('Retry quiz question')).toBeTruthy();
+      expect(app.getByTestId('quiz-prompt').props.accessibilityLabel).toBe(prompt);
+      expect(StyleSheet.flatten(app.getByLabelText('Retry quiz question').props.style).minHeight).toBeGreaterThanOrEqual(48);
+      expect(app.getByTestId('writing-body')).toBeTruthy();
     } finally { await act(() => Dimensions.set({ window, screen })); }
   });
 });

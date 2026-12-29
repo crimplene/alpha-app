@@ -1,0 +1,50 @@
+{
+  "devices": [
+    {
+      "device": {
+        "name": "iPhone 16e",
+        "udid": "D67F4DEA-8264-4B2E-816E-0F000A84EB65",
+        "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-16e",
+        "state": "Shutdown"
+      },
+      "runtime": {
+        "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-26-1",
+        "version": "26.1",
+        "buildversion": "23B86"
+      },
+      "kind": "simulator"
+    },
+    {
+      "device": {
+        "name": "Issue 155 compact iPhone SE",
+        "udid": "425E9CBC-4C74-4C2E-ADD3-772051B3B7E2",
+        "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation",
+        "state": "Booted"
+      },
+      "runtime": {
+        "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-26-1",
+        "version": "26.1",
+        "buildversion": "23B86"
+      },
+      "kind": "simulator"
+    },
+    {
+      "device": {
+        "name": "iPad mini (A17 Pro)",
+        "udid": "E06E9C19-782A-49FF-A849-D4DC71FD98D2",
+        "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPad-mini-A17-Pro",
+        "state": "Shutdown"
+      },
+      "runtime": {
+        "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-26-1",
+        "version": "26.1",
+        "buildversion": "23B86"
+      },
+      "kind": "simulator"
+    }
+  ],
+  "hostApp": "Expo Go 58.0.9",
+  "runner": "Maestro 2.14.0",
+  "runnerArchiveSha256": "8ec4d45b57d8fe1cabac5063fba93fe8badd1b0768a01918be2c192b28b96500",
+  "runnerPath": ".expo/test-tools/maestro/bin/maestro"
+}

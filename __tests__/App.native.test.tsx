@@ -727,7 +727,7 @@ describe('drawing canvas', () => {
       const { getByLabelText, getByTestId } = await render(<App />);
       const controls = getByTestId('workspace-controls');
       expect(controls.props.scrollEnabled).toBe(true);
-      expect(StyleSheet.flatten(controls.props.style).maxHeight).toBe('24%');
+      expect(StyleSheet.flatten(controls.props.style).maxHeight).toBe(fontScale === 1 ? '24%' : '16%');
       await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
       await fireEvent.press(getByLabelText('a, अ'));
 
@@ -1407,7 +1407,8 @@ describe('template picker', () => {
       await setViewport(height, width);
       await resize(height, width);
       expect(getByRole('button', { name: 'Eraser' }).props.accessibilityState.selected).toBe(true);
-      expect(StyleSheet.flatten(getByTestId('writing-prompt').props.style).minHeight).toBe(58);
+      const besideCanvas = StyleSheet.flatten(getByTestId('writing-body').props.style).flexDirection === 'row';
+      expect(StyleSheet.flatten(getByTestId('writing-prompt').props.style).minHeight).toBe(besideCanvas ? 0 : 58);
       expect(getByLabelText(/^Quiz prompt:/).props.accessibilityLabel).toBe(prompt);
       expect(getByLabelText('Retry quiz question')).toBeTruthy();
       expect(ink().cx).toBeCloseTo(hiddenLandscapeInk.cx);
@@ -1745,7 +1746,7 @@ describe('shared workspace control groups', () => {
     { width: 320, height: 568, fontScale: 2 },
     { width: 844, height: 390, fontScale: 1 },
     { width: 844, height: 390, fontScale: 2 },
-  ])('keeps compact drawing buttons equal without a Pen summary at $width / $fontScale', async (size) => {
+  ])('keeps compact drawing buttons readable without a Pen summary at $width / $fontScale', async (size) => {
     const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
     await act(() => Dimensions.set({ window: { ...window, ...size }, screen: { ...screen, ...size } }));
     try {
@@ -1757,11 +1758,13 @@ describe('shared workspace control groups', () => {
         const pen = tools.getByRole('button', { name: 'Pen' });
         const eraser = tools.getByRole('button', { name: 'Eraser' });
         const clear = tools.getByLabelText('Clear drawing');
-        // Stretch the common row to its tallest content, then fill each tool slot.
-        const row = pen.parent?.parent;
-        expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+        const row = StyleSheet.flatten(app.getByTestId('tracer-tool-row').props.style);
+        expect(row.alignItems).toBe('stretch');
         for (const button of [pen, eraser, clear]) {
-          expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+          const grow = StyleSheet.flatten(button.props.style).flexGrow;
+          // Rows fill their weighted slots; stacked tools retain intrinsic height.
+          if (row.flexDirection === 'column') expect(grow).toBe(0);
+          else expect(grow).toBeGreaterThan(0);
           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
         }
         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();

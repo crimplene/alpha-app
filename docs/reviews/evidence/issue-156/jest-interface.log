@@ -1,0 +1,9 @@
+Running 2 projects:
+- Android
+- iOS
+
+Test Suites: 4 passed, 4 total
+Tests:       228 passed, 228 total
+Snapshots:   0 total
+Time:        12.541 s
+Ran all test suites within paths "__tests__/App.native.test.tsx", "__tests__/WorkspaceLayout.native.test.tsx" in 2 projects.

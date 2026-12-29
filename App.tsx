@@ -88,8 +88,7 @@ export default function App({ mode, onModeChange, children }: AppProps) {
           drawingOptions={writing.strokeOrder && !isQuizMode && !isFlashcardMode ? (
             <StrokeOrderControl enabled={showStrokeOrder} isDarkMode={isDarkMode} onChange={updateStrokeOrder} />
           ) : undefined}
-          controls={
-            <>
+          identity={
               <View style={[styles.header, isLandscape && styles.landscapeHeader]}>
                 <Image
                   source={require('./assets/icon.png')}
@@ -114,6 +113,10 @@ export default function App({ mode, onModeChange, children }: AppProps) {
                   onAppThemeChange={updateAppTheme}
                 />
               </View>
+          }
+          controls={
+            <>
+
 
               <View
                 style={[
@@ -165,7 +168,7 @@ function ActivityButton({ option: { id, label, accessibilityLabel }, selected, o
   return (
     <Pressable {...target} accessibilityRole="tab" accessibilityLabel={accessibilityLabel}
       accessibilityState={{ selected }} onPress={onPress}
-      style={({ pressed }) => [styles.modeButton, { minWidth: 70 * fontScale }, selected && styles.activeModeButton, pressed && styles.vowelButtonPressed]}>
+      style={({ pressed }) => [styles.modeButton, { minWidth: 70 * Math.min(fontScale, 1.3) }, selected && styles.activeModeButton, pressed && styles.vowelButtonPressed]}>
       <Text {...text} style={[styles.modeText, selected && styles.activeModeText]}>{label}</Text>
     </Pressable>
   );

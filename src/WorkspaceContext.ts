@@ -17,6 +17,9 @@ type Workspace = {
   strokeOrderPreference: { enabled: boolean; onChange: (enabled: boolean) => void };
 };
 
+// The shared workspace selects prompt presentation; experiences supply content.
+export const WritingPresentationContext = createContext({ compact: false });
+
 export const WorkspaceContext = createContext<Workspace | null>(null);
 
 export function useWorkspace() {

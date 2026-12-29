@@ -7,7 +7,8 @@ appId: ${APP_ID}
 - assertNotVisible: Dismiss layout checks
 - runFlow:
     when:
-      true: ${Number(FONT_SCALE) >= 1.3}
+      visible:
+        id: workspace-activities-first
     commands:
       - repeat:
           times: 5
@@ -15,8 +16,32 @@ appId: ${APP_ID}
             - swipe:
                 from:
                   id: workspace-controls
-                  point: '50%, 80%'
-                direction: UP
+                  point: '90%, 60%'
+                direction: DOWN
                 duration: 400
       - waitForAnimationToEnd:
           timeout: 5000
+- runFlow:
+    when:
+      visible:
+        id: workspace-identity-first
+    commands:
+      - runFlow:
+          when:
+            true: ${Number(FONT_SCALE) >= 1.3}
+          commands:
+            - repeat:
+                times: 5
+                commands:
+                  - swipe:
+                      from:
+                        id: workspace-controls
+                        point: '50%, 80%'
+                      direction: UP
+                      duration: 400
+            - waitForAnimationToEnd:
+                timeout: 5000
+
+- assertVisible: Practice mode
+- assertVisible: Quiz mode
+- assertVisible: Flashcards mode

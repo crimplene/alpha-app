@@ -1,9 +1,9 @@
 import { useNativeLayoutTarget } from '../test-support/native-layout/NativeLayoutChecks';
-import { useState, type ReactNode } from 'react';
+import { Fragment, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { StrokeOrderControl } from '../StrokeOrderControl';
 import { TracerCanvas } from '../TracerCanvas';
-import { useWorkspace } from './WorkspaceContext';
+import { WritingPresentationContext, useWorkspace } from './WorkspaceContext';
 import { type CanvasSize } from '../tracerGeometry';
 
 // Canvas allocation is separate from the outline's aspect ratio. Word artwork
@@ -18,34 +18,49 @@ type WorkspaceLayoutProps = {
   isLandscape: boolean;
   hasWritingTools: boolean;
   controls: ReactNode;
+  identity?: ReactNode;
   selectedContent?: ReactNode;
   drawingOptions?: ReactNode;
   children: ReactNode;
 };
 
-export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, selectedContent, drawingOptions, children }: WorkspaceLayoutProps) {
+export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, identity, selectedContent, drawingOptions, children }: WorkspaceLayoutProps) {
+  const { width, height, fontScale } = useWindowDimensions();
+  // Select presentation from available space relative to text, not a device name.
+  const compact = Math.min(width, height) / fontScale < 240;
+  const controlsRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const controlsTarget = useNativeLayoutTarget('controls');
   const workspaceTarget = useNativeLayoutTarget('workspace');
   const boundedPortraitControls = hasWritingTools && !isLandscape;
   const scrollControls = isLandscape || boundedPortraitControls;
+  // Moving the identity must preserve Settings' local modal state.
+  const identitySection = <Fragment key="identity">{identity}</Fragment>;
+  const learningSection = <Fragment key="learning-controls">
+    {controls}
+    {isLandscape && selectedContent}
+    {isLandscape && drawingOptions}
+  </Fragment>;
 
   return (
-    <View style={[styles.content, isLandscape && styles.landscapeContent]}>
+    <View testID={compact ? 'workspace-activities-first' : 'workspace-identity-first'} style={[styles.content, compact && styles.compactContent, isLandscape && styles.landscapeContent]}>
       <View style={[styles.layout, isLandscape && styles.landscapeLayout]}>
         <ScrollView
           {...controlsTarget}
+          ref={(node) => { controlsRef.current = node; controlsTarget.ref?.(node); }}
+          onLayout={() => { if (compact) controlsRef.current?.scrollTo({ y: 0, animated: false }); }}
           testID="workspace-controls"
           style={[
             styles.controls,
             isLandscape && styles.landscapeControls,
             boundedPortraitControls && styles.portraitWritingControls,
+            boundedPortraitControls && compact && styles.compactPortraitControls,
+            isLandscape && compact && styles.compactLandscapeControls,
+            isLandscape && compact && selectedContent && styles.selectedLandscapeControls,
           ]}
           scrollEnabled={scrollControls}
           showsVerticalScrollIndicator={scrollControls}
         >
-          {controls}
-          {isLandscape && selectedContent}
-          {isLandscape && drawingOptions}
+          {compact ? [learningSection, identitySection] : [identitySection, learningSection]}
         </ScrollView>
         {!isLandscape && selectedContent && (
           <View testID="workspace-selected-content" style={styles.selectedContent}>{selectedContent}</View>
@@ -64,7 +79,9 @@ export function WritingWorkspace({ prompt }: { prompt?: ReactNode }) {
 
   const promptTarget = useNativeLayoutTarget('writing-prompt', { parent: 'workspace' });
   const toolsTarget = useNativeLayoutTarget('tools', { parent: 'workspace' });
-  const { fontScale } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
+  const compact = Math.min(width, height) / fontScale < 240;
+  const sidePrompt = Boolean(prompt) && isLandscape && compact;
   const [availableSurface, setAvailableSurface] = useState<CanvasSize | null>(null);
   const canvasSize = availableSurface && getWritingCanvasSize(availableSurface, writing.canvasKind);
 
@@ -78,41 +95,46 @@ export function WritingWorkspace({ prompt }: { prompt?: ReactNode }) {
       isLandscape={isLandscape}
       isDarkMode={isDarkMode}
       tool={tool}
+      toolPresentation={sidePrompt ? 'stacked' : 'row'}
       onToolChange={setTool}
       onSwipe={writing.onSwipe}
       renderLayout={({ canvas, tools, cue }) => (
-        <>
-          {prompt && (
-            <View {...promptTarget} testID="writing-prompt" style={[styles.prompt, isLandscape && styles.landscapePrompt]}>
-              {prompt}
-            </View>
-          )}
-          <View
-            testID="writing-surface"
-            style={styles.writingSurface}
-            onLayout={({ nativeEvent: { layout: { width, height } } }) => {
-              if (width <= 0 || height <= 0) return;
-              setAvailableSurface((current) => current?.width === width && current.height === height ? current : { width, height });
-            }}
-          >
-            <View testID="writing-canvas-frame" style={[styles.canvasFrame, canvasSize ?? styles.unmeasuredFrame]}>
-              {canvas}
-            </View>
-          </View>
-          <View {...toolsTarget} testID="tracer-tools" style={styles.tools}>
-            <View testID="tracer-tool-cue" style={{ minHeight: 16 * fontScale }}>{cue}</View>
-            <View style={styles.toolRow}>{tools}</View>
-            {writing.strokeOrder && !isLandscape && (
-              <View style={styles.strokeControl}>
-                <StrokeOrderControl
-                  enabled={strokeOrderPreference.enabled}
-                  isDarkMode={isDarkMode}
-                  onChange={strokeOrderPreference.onChange}
-                />
+        <WritingPresentationContext.Provider value={{ compact }}>
+          <View testID="writing-body" style={[styles.writingBody, sidePrompt && styles.sidePromptBody]}>
+            {prompt && (
+              <View {...promptTarget} testID="writing-prompt" style={[styles.prompt, isLandscape && styles.landscapePrompt, sidePrompt && styles.sidePrompt]}>
+                {prompt}
               </View>
             )}
+            <View testID="writing-area" style={styles.writingArea}>
+              <View
+                testID="writing-surface"
+                style={styles.writingSurface}
+                onLayout={({ nativeEvent: { layout: { width, height } } }) => {
+                  if (width <= 0 || height <= 0) return;
+                  setAvailableSurface((current) => current?.width === width && current.height === height ? current : { width, height });
+                }}
+              >
+                <View testID="writing-canvas-frame" style={[styles.canvasFrame, canvasSize ?? styles.unmeasuredFrame]}>
+                  {canvas}
+                </View>
+              </View>
+              <View {...toolsTarget} testID="tracer-tools" style={styles.tools}>
+                <View testID="tracer-tool-cue" style={{ minHeight: 16 * fontScale }}>{cue}</View>
+                <View testID="tracer-tool-row" style={[styles.toolRow, sidePrompt && styles.stackedToolRow]}>{tools}</View>
+                {writing.strokeOrder && !isLandscape && (
+                  <View style={styles.strokeControl}>
+                    <StrokeOrderControl
+                      enabled={strokeOrderPreference.enabled}
+                      isDarkMode={isDarkMode}
+                      onChange={strokeOrderPreference.onChange}
+                    />
+                  </View>
+                )}
+              </View>
+            </View>
           </View>
-        </>
+        </WritingPresentationContext.Provider>
       )}
     />
   );
@@ -125,6 +147,14 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     paddingBottom: 12,
   },
+  compactContent: { paddingHorizontal: 12, paddingTop: 8, paddingBottom: 8 },
+  compactPortraitControls: { maxHeight: '16%' },
+  compactLandscapeControls: { width: '26%' },
+  selectedLandscapeControls: { width: '50%' },
+  writingBody: { flex: 1, minHeight: 0, flexDirection: 'column' },
+  sidePromptBody: { flexDirection: 'row', gap: 8 },
+  sidePrompt: { width: '60%', minHeight: 0, marginBottom: 0 },
+  writingArea: { flex: 1, minHeight: 0, minWidth: 0 },
   landscapeContent: {
     paddingHorizontal: 12,
     paddingTop: 8,
@@ -185,6 +215,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     minWidth: 0,
   },
+  stackedToolRow: { flexDirection: 'column', flexGrow: 0, flexShrink: 0 },
   strokeControl: {
     flexShrink: 0,
   },

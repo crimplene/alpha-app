@@ -67,6 +67,9 @@ appId: ${APP_ID}
     file: wait-orientation.yml
     env:
       ORIENTATION: portrait
+# Keep the same diagnostic panel across rotation. Reopening it here leaves
+# stale action coordinates in the iOS driver at large text. The shared header
+# resets its own constrained scroll position; every native bounds check remains.
 - runFlow:
     file: check-open.yml
     env:

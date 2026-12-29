@@ -1,0 +1,48 @@
+Running 2 projects:
+- Android
+- iOS
+FAIL Android __tests__/WorkspaceLayout.native.test.tsx
+  ● enlarged Quiz workspace presentation (#156) › reserves writing space at 844 × 390
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "50%"
+    Received: "26%"
+
+      283 |     try {
+      284 |       const app = await render(<App />);
+    > 285 |       if (width > height) expect(StyleSheet.flatten(app.getByTestId('workspace-controls').props.style).width).toBe('50%');
+          |                                                                                                               ^
+      286 |       await fireEvent.press(app.getByLabelText('Quiz mode'));
+      287 |       expect(app.getByTestId('workspace-activities-first')).toBeTruthy();
+      288 |       const prompt = app.getByTestId('quiz-prompt').props.accessibilityLabel;
+
+      at toBe (__tests__/WorkspaceLayout.native.test.tsx:285:111)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+FAIL iOS __tests__/WorkspaceLayout.native.test.tsx
+  ● enlarged Quiz workspace presentation (#156) › reserves writing space at 844 × 390
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "50%"
+    Received: "26%"
+
+      283 |     try {
+      284 |       const app = await render(<App />);
+    > 285 |       if (width > height) expect(StyleSheet.flatten(app.getByTestId('workspace-controls').props.style).width).toBe('50%');
+          |                                                                                                               ^
+      286 |       await fireEvent.press(app.getByLabelText('Quiz mode'));
+      287 |       expect(app.getByTestId('workspace-activities-first')).toBeTruthy();
+      288 |       const prompt = app.getByTestId('quiz-prompt').props.accessibilityLabel;
+
+      at toBe (__tests__/WorkspaceLayout.native.test.tsx:285:111)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 42 passed, 44 total
+Snapshots:   0 total
+Time:        5.937 s
+Ran all test suites within paths "__tests__/WorkspaceLayout.native.test.tsx" in 2 projects.

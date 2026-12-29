@@ -1,0 +1,76 @@
+Running on Issue 155 compact iPhone SE - iOS 26.1 - 425E9CBC-4C74-4C2E-ADD3-772051B3B7E2
+ > Flow loaded-quiz
+Launch app "${APP_ID}" without stopping app... COMPLETED
+Run flow when "Dismiss layout checks" is visible...
+  Tap on "Dismiss layout checks"... COMPLETED
+Run flow when "Dismiss layout checks" is visible... COMPLETED
+Assert that "Open native layout checks" is visible... COMPLETED
+Run /Users/dave/alpha-app/.maestro/native-layout/quiz-landscape.yml...
+  Set orientation PORTRAIT... COMPLETED
+  Run wait-orientation.yml...
+    Assert that id: native-layout-${ORIENTATION} is visible... COMPLETED
+    Wait for animation to end within 5000 ms... COMPLETED
+  Run wait-orientation.yml... COMPLETED
+  Run show-activities.yml...
+    Assert that "Dismiss layout checks" is not visible... COMPLETED
+    Run flow when id: workspace-activities-first is visible...
+      Repeat 5 times...
+        Swiping in DOWN direction on id: workspace-controls at 90%, 60%... COMPLETED
+      Repeat 5 times... COMPLETED
+      Wait for animation to end within 5000 ms... COMPLETED
+    Run flow when id: workspace-activities-first is visible... COMPLETED
+    Run flow when id: workspace-identity-first is visible...
+    Run flow when id: workspace-identity-first is visible... SKIPPED
+    Assert that "Practice mode" is visible... COMPLETED
+    Assert that "Quiz mode" is visible... COMPLETED
+    Assert that "Flashcards mode" is visible... COMPLETED
+  Run show-activities.yml... COMPLETED
+  Tap on "Practice mode"... COMPLETED
+  Tap on "Quiz mode"... COMPLETED
+  Assert that "Reveal answer" is visible... COMPLETED
+  Set orientation LANDSCAPE_LEFT... COMPLETED
+  Run wait-orientation.yml...
+    Assert that id: native-layout-${ORIENTATION} is visible... COMPLETED
+    Wait for animation to end within 5000 ms... COMPLETED
+  Run wait-orientation.yml... COMPLETED
+  Assert that "Reveal answer" is visible... COMPLETED
+  Run check.yml...
+    Run show-activities.yml...
+      Assert that "Dismiss layout checks" is not visible... COMPLETED
+      Run flow when id: workspace-activities-first is visible...
+        Repeat 5 times...
+          Swiping in DOWN direction on id: workspace-controls at 90%, 60%... COMPLETED
+        Repeat 5 times... COMPLETED
+        Wait for animation to end within 5000 ms... COMPLETED
+      Run flow when id: workspace-activities-first is visible... COMPLETED
+      Run flow when id: workspace-identity-first is visible...
+      Run flow when id: workspace-identity-first is visible... SKIPPED
+      Assert that "Practice mode" is visible... COMPLETED
+      Assert that "Quiz mode" is visible... COMPLETED
+      Assert that "Flashcards mode" is visible... COMPLETED
+    Run show-activities.yml... COMPLETED
+    Take screenshot ${RUN_LABEL}-workspace... COMPLETED
+    Tap on "Open native layout checks"... COMPLETED
+    Assert that "Dismiss layout checks" is visible... COMPLETED
+    Run check-open.yml...
+      Scrolling UP until "Save ink checkpoint" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+      Scrolling DOWN until "${ACTION}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+      Tap on "${ACTION}"... COMPLETED
+      Scrolling UP until id: native-layout-report is visible with speed 40, visibility percentage 10%, timeout 20000 ms, with centering disabled... COMPLETED
+      Assert that "${EXPECTED}.*" is visible... FAILED
+    Run check-open.yml... FAILED
+  Run check.yml... FAILED
+Run /Users/dave/alpha-app/.maestro/native-layout/quiz-landscape.yml... FAILED
+
+Assertion is false: "Reveal checkpoint saved.*" is visible
+
+Assertion '"Reveal checkpoint saved.*" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state
+- This could be a real regression that needs to be addressed
+
+==== Debug output (logs & screenshots) ====
+
+/tmp/156-compact-landscape/.maestro/tests/2026-12-29_225001

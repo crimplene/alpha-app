@@ -1,5 +1,8 @@
 appId: ${APP_ID}
 ---
+- assertVisible: Dismiss layout checks
+- waitForAnimationToEnd:
+    timeout: 5000
 - scrollUntilVisible:
     element: Save ink checkpoint
     direction: UP
@@ -7,9 +10,11 @@ appId: ${APP_ID}
     element: ${ACTION}
     direction: DOWN
     centerElement: true
-- tapOn:
-    text: ${ACTION}
-    retryTapIfNoChange: true
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible: Dismiss layout checks
+- tapOn: ${ACTION}
+- assertVisible: Dismiss layout checks
 - scrollUntilVisible:
     element:
       id: native-layout-report

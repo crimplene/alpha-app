@@ -1,0 +1,1781 @@
+
+> alpha-app@1.0.0 test
+> jest --coverage --runInBand --selectProjects iOS Android
+
+Running 2 projects:
+- Android
+- iOS
+FAIL Android __tests__/App.native.test.tsx (7.01 s)
+  ● template picker › Devanāgarī quiz › keeps open Quiz Settings available across portrait and narrow/wide landscape layouts
+
+    Unable to find an element with testID: app-settings-modal
+
+    [36m<safe-area-view[39m
+      [33mtestID[39m=[32m"safe-area-view"[39m
+    [36m>[39m
+      [36m<View[39m
+        [33mtestID[39m=[32m"workspace-identity-first"[39m
+      [36m>[39m
+        [36m<View>[39m
+          [36m<RCTScrollView[39m
+            [33mtestID[39m=[32m"workspace-controls"[39m
+          [36m>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<Image[39m
+                  [33maccessibilityLabel[39m=[32m"Akshara app icon"[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m/>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mAlphappa[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0mDevanāgarī practice[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33maccessibilityHint[39m=[32m"Change appearance, ink colour and pen thickness."[39m
+                  [33maccessibilityLabel[39m=[32m"Settings"[39m
+                  [33maccessibilityRole[39m=[32m"button"[39m
+                  [33maccessibilityState[39m=[32m{
+                    {
+                      "expanded": false,
+                    }
+                  }[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mSettings[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View[39m
+                  [33maccessibilityLabel[39m=[32m"Activity"[39m
+                  [33maccessibilityRole[39m=[32m"tablist"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Practice mode"[39m
+                    [33maccessibilityRole[39m=[32m"tab"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mPractice[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Quiz mode"[39m
+                    [33maccessibilityRole[39m=[32m"tab"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": true,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mQuiz[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Flashcards mode"[39m
+                    [33maccessibilityRole[39m=[32m"tab"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mFlashcards[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+          [36m<View[39m
+            [33mtestID[39m=[32m"mode-workspace"[39m
+          [36m>[39m
+            [36m<View[39m
+              [33mtestID[39m=[32m"writing-body"[39m
+            [36m>[39m
+              [36m<View[39m
+                [33mtestID[39m=[32m"writing-prompt"[39m
+              [36m>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"quiz-prompt-layer"[39m
+                [36m>[39m
+                  [36m<View>[39m
+                    [36m<View[39m
+                      [33mtestID[39m=[32m"quiz-character-pair"[39m
+                    [36m>[39m
+                      [36m<Text[39m
+                        [33maccessibilityLabel[39m=[32m"Quiz prompt: ba"[39m
+                        [33mtestID[39m=[32m"quiz-prompt"[39m
+                      [36m>[39m
+                        [0mba[0m
+                      [36m</Text>[39m
+                      [36m<View[39m
+                        [33maccessibilityElementsHidden[39m=[32m{false}[39m
+                        [33maccessibilityLabel[39m=[32m"Devanāgarī answer: ब, ba"[39m
+                        [33maccessibilityRole[39m=[32m"image"[39m
+                        [33maccessible[39m=[32m{true}[39m
+                        [33maria-hidden[39m=[32m{false}[39m
+                        [33mimportantForAccessibility[39m=[32m"auto"[39m
+                        [33mtestID[39m=[32m"quiz-answer-slot"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33maccessible[39m=[32m{false}[39m
+                          [33mtestID[39m=[32m"character-preview-vector"[39m
+                        [36m>[39m
+                          [36m<svg-element[39m
+                            [33mtestID[39m=[32m"character-preview-path"[39m
+                          [36m/>[39m
+                        [36m</svg-element>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<Text>[39m
+                      [0mWrite in Devanāgarī[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Quiz actions"[39m
+                  [36m>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Previous quiz question"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessibilityState[39m=[32m{
+                        {
+                          "disabled": true,
+                        }
+                      }[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<Text>[39m
+                        [0mPrevious[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Retry quiz question"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<View>[39m
+                        [36m<Text[39m
+                          [33mstyle[39m=[32m{
+                            {
+                              "opacity": 0,
+                            }
+                          }[39m
+                        [36m>[39m
+                          [0mReveal[0m
+                        [36m</Text>[39m
+                        [36m<Text>[39m
+                          [0mRetry[0m
+                        [36m</Text>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Next quiz question"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<Text>[39m
+                        [0mNext[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+              [36m<View[39m
+                [33mtestID[39m=[32m"writing-area"[39m
+              [36m>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"writing-surface"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33mtestID[39m=[32m"writing-canvas-frame"[39m
+                  [36m>[39m
+                    [36m<View[39m
+                      [33maccessibilityHint[39m=[32m"Use one finger to draw or erase. Swipe with two fingers to move between characters."[39m
+                      [33maccessibilityLabel[39m=[32m"Drawing canvas"[39m
+                    [36m>[39m
+                      [36m<svg-element[39m
+                        [33mpointerEvents[39m=[32m"none"[39m
+                        [33mtestID[39m=[32m"vector-template-guide"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"svg-root"[39m
+                        [36m/>[39m
+                      [36m</svg-element>[39m
+                      [36m<svg-element[39m
+                        [33mpointerEvents[39m=[32m"none"[39m
+                        [33mtestID[39m=[32m"learner-ink"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"ink-separation-dot"[39m
+                        [36m/>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"svg-shape"[39m
+                        [36m/>[39m
+                      [36m</svg-element>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"tracer-tools"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33mtestID[39m=[32m"tracer-tool-cue"[39m
+                  [36m/>[39m
+                  [36m<View[39m
+                    [33mtestID[39m=[32m"tracer-tool-row"[39m
+                  [36m>[39m
+                    [36m<View>[39m
+                      [36m<View[39m
+                        [33maccessibilityLabel[39m=[32m"Pen"[39m
+                        [33maccessibilityRole[39m=[32m"button"[39m
+                        [33maccessibilityState[39m=[32m{
+                          {
+                            "selected": true,
+                          }
+                        }[39m
+                        [33maccessibilityValue[39m=[32m{
+                          {
+                            "text": "Blue ink, Medium thickness",
+                          }
+                        }[39m
+                        [33maccessible[39m=[32m{true}[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                          [33maccessible[39m=[32m{false}[39m
+                          [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                          [33mtestID[39m=[32m"tool-icon-pen"[39m
+                        [36m>[39m
+                          [36m<svg-element[39m
+                            [33mtestID[39m=[32m"tool-icon-path-pen"[39m
+                          [36m/>[39m
+                        [36m</svg-element>[39m
+                        [36m<Text>[39m
+                          [0mPen[0m
+                        [36m</Text>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<View>[39m
+                      [36m<View[39m
+                        [33maccessibilityLabel[39m=[32m"Eraser"[39m
+                        [33maccessibilityRole[39m=[32m"button"[39m
+                        [33maccessibilityState[39m=[32m{
+                          {
+                            "selected": false,
+                          }
+                        }[39m
+                        [33maccessible[39m=[32m{true}[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                          [33maccessible[39m=[32m{false}[39m
+                          [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                          [33mtestID[39m=[32m"tool-icon-eraser"[39m
+                        [36m>[39m
+                          [36m<svg-element[39m
+                            [33mtestID[39m=[32m"tool-icon-path-eraser"[39m
+                          [36m/>[39m
+                        [36m</svg-element>[39m
+                        [36m<Text>[39m
+                          [0mEraser[0m
+                        [36m</Text>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Clear drawing"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessibilityState[39m=[32m{
+                        {
+                          "disabled": false,
+                        }
+                      }[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<svg-element[39m
+                        [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                        [33maccessible[39m=[32m{false}[39m
+                        [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                        [33mtestID[39m=[32m"tool-icon-clear"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"tool-icon-path-clear"[39m
+                        [36m/>[39m
+                      [36m</svg-element>[39m
+                      [36m<Text>[39m
+                        [0mClear[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+    [36m</safe-area-view>[39m
+
+      1333 |       await setViewport(1100, 760);
+      1334 |       expect(queryByTestId('docked-ink-settings')).toBeNull();
+    > 1335 |       const appearance = within(getByTestId('app-settings-modal'));
+           |                                 ^
+      1336 |       expect(appearance.getByLabelText('Light theme')).toBeTruthy();
+      1337 |       expect(appearance.getByLabelText('Pen thickness')).toBeTruthy();
+      1338 |
+
+      at Object.getByTestId (__tests__/App.native.test.tsx:1335:33)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● template picker › Devanāgarī quiz › preserves a revealed attempt through rotation from 300 × 500
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 58
+    Received: 0
+
+      1408 |       await resize(height, width);
+      1409 |       expect(getByRole('button', { name: 'Eraser' }).props.accessibilityState.selected).toBe(true);
+    > 1410 |       expect(StyleSheet.flatten(getByTestId('writing-prompt').props.style).minHeight).toBe(58);
+           |                                                                                       ^
+      1411 |       expect(getByLabelText(/^Quiz prompt:/).props.accessibilityLabel).toBe(prompt);
+      1412 |       expect(getByLabelText('Retry quiz question')).toBeTruthy();
+      1413 |       expect(ink().cx).toBeCloseTo(hiddenLandscapeInk.cx);
+
+      at toBe (__tests__/App.native.test.tsx:1410:87)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 320 / 1
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 320 / 2
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 844 / 1
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 844 / 2
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+FAIL iOS __tests__/App.native.test.tsx (5.229 s)
+  ● template picker › Devanāgarī quiz › keeps open Quiz Settings available across portrait and narrow/wide landscape layouts
+
+    Unable to find an element with testID: app-settings-modal
+
+    [36m<safe-area-view[39m
+      [33mtestID[39m=[32m"safe-area-view"[39m
+    [36m>[39m
+      [36m<View[39m
+        [33mtestID[39m=[32m"workspace-identity-first"[39m
+      [36m>[39m
+        [36m<View>[39m
+          [36m<RCTScrollView[39m
+            [33mtestID[39m=[32m"workspace-controls"[39m
+          [36m>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<Image[39m
+                  [33maccessibilityLabel[39m=[32m"Akshara app icon"[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m/>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mAlphappa[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0mDevanāgarī practice[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33maccessibilityHint[39m=[32m"Change appearance, ink colour and pen thickness."[39m
+                  [33maccessibilityLabel[39m=[32m"Settings"[39m
+                  [33maccessibilityRole[39m=[32m"button"[39m
+                  [33maccessibilityState[39m=[32m{
+                    {
+                      "expanded": false,
+                    }
+                  }[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mSettings[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View[39m
+                  [33maccessibilityLabel[39m=[32m"Activity"[39m
+                  [33maccessibilityRole[39m=[32m"tablist"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Practice mode"[39m
+                    [33maccessibilityRole[39m=[32m"tab"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mPractice[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Quiz mode"[39m
+                    [33maccessibilityRole[39m=[32m"tab"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": true,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mQuiz[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Flashcards mode"[39m
+                    [33maccessibilityRole[39m=[32m"tab"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mFlashcards[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+          [36m<View[39m
+            [33mtestID[39m=[32m"mode-workspace"[39m
+          [36m>[39m
+            [36m<View[39m
+              [33mtestID[39m=[32m"writing-body"[39m
+            [36m>[39m
+              [36m<View[39m
+                [33mtestID[39m=[32m"writing-prompt"[39m
+              [36m>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"quiz-prompt-layer"[39m
+                [36m>[39m
+                  [36m<View>[39m
+                    [36m<View[39m
+                      [33mtestID[39m=[32m"quiz-character-pair"[39m
+                    [36m>[39m
+                      [36m<Text[39m
+                        [33maccessibilityLabel[39m=[32m"Quiz prompt: ṭha"[39m
+                        [33mtestID[39m=[32m"quiz-prompt"[39m
+                      [36m>[39m
+                        [0mṭha[0m
+                      [36m</Text>[39m
+                      [36m<View[39m
+                        [33maccessibilityElementsHidden[39m=[32m{false}[39m
+                        [33maccessibilityLabel[39m=[32m"Devanāgarī answer: ठ, ṭha"[39m
+                        [33maccessibilityRole[39m=[32m"image"[39m
+                        [33maccessible[39m=[32m{true}[39m
+                        [33maria-hidden[39m=[32m{false}[39m
+                        [33mimportantForAccessibility[39m=[32m"auto"[39m
+                        [33mtestID[39m=[32m"quiz-answer-slot"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33maccessible[39m=[32m{false}[39m
+                          [33mtestID[39m=[32m"character-preview-vector"[39m
+                        [36m>[39m
+                          [36m<svg-element[39m
+                            [33mtestID[39m=[32m"character-preview-path"[39m
+                          [36m/>[39m
+                        [36m</svg-element>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<Text>[39m
+                      [0mWrite in Devanāgarī[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Quiz actions"[39m
+                  [36m>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Previous quiz question"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessibilityState[39m=[32m{
+                        {
+                          "disabled": true,
+                        }
+                      }[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<Text>[39m
+                        [0mPrevious[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Retry quiz question"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<View>[39m
+                        [36m<Text[39m
+                          [33mstyle[39m=[32m{
+                            {
+                              "opacity": 0,
+                            }
+                          }[39m
+                        [36m>[39m
+                          [0mReveal[0m
+                        [36m</Text>[39m
+                        [36m<Text>[39m
+                          [0mRetry[0m
+                        [36m</Text>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Next quiz question"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<Text>[39m
+                        [0mNext[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+              [36m<View[39m
+                [33mtestID[39m=[32m"writing-area"[39m
+              [36m>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"writing-surface"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33mtestID[39m=[32m"writing-canvas-frame"[39m
+                  [36m>[39m
+                    [36m<View[39m
+                      [33maccessibilityHint[39m=[32m"Use one finger to draw or erase. Swipe with two fingers to move between characters."[39m
+                      [33maccessibilityLabel[39m=[32m"Drawing canvas"[39m
+                    [36m>[39m
+                      [36m<svg-element[39m
+                        [33mpointerEvents[39m=[32m"none"[39m
+                        [33mtestID[39m=[32m"vector-template-guide"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"svg-root"[39m
+                        [36m/>[39m
+                      [36m</svg-element>[39m
+                      [36m<svg-element[39m
+                        [33mpointerEvents[39m=[32m"none"[39m
+                        [33mtestID[39m=[32m"learner-ink"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"ink-separation-dot"[39m
+                        [36m/>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"svg-shape"[39m
+                        [36m/>[39m
+                      [36m</svg-element>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"tracer-tools"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33mtestID[39m=[32m"tracer-tool-cue"[39m
+                  [36m/>[39m
+                  [36m<View[39m
+                    [33mtestID[39m=[32m"tracer-tool-row"[39m
+                  [36m>[39m
+                    [36m<View>[39m
+                      [36m<View[39m
+                        [33maccessibilityLabel[39m=[32m"Pen"[39m
+                        [33maccessibilityRole[39m=[32m"button"[39m
+                        [33maccessibilityState[39m=[32m{
+                          {
+                            "selected": true,
+                          }
+                        }[39m
+                        [33maccessibilityValue[39m=[32m{
+                          {
+                            "text": "Blue ink, Medium thickness",
+                          }
+                        }[39m
+                        [33maccessible[39m=[32m{true}[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                          [33maccessible[39m=[32m{false}[39m
+                          [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                          [33mtestID[39m=[32m"tool-icon-pen"[39m
+                        [36m>[39m
+                          [36m<svg-element[39m
+                            [33mtestID[39m=[32m"tool-icon-path-pen"[39m
+                          [36m/>[39m
+                        [36m</svg-element>[39m
+                        [36m<Text>[39m
+                          [0mPen[0m
+                        [36m</Text>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<View>[39m
+                      [36m<View[39m
+                        [33maccessibilityLabel[39m=[32m"Eraser"[39m
+                        [33maccessibilityRole[39m=[32m"button"[39m
+                        [33maccessibilityState[39m=[32m{
+                          {
+                            "selected": false,
+                          }
+                        }[39m
+                        [33maccessible[39m=[32m{true}[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                          [33maccessible[39m=[32m{false}[39m
+                          [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                          [33mtestID[39m=[32m"tool-icon-eraser"[39m
+                        [36m>[39m
+                          [36m<svg-element[39m
+                            [33mtestID[39m=[32m"tool-icon-path-eraser"[39m
+                          [36m/>[39m
+                        [36m</svg-element>[39m
+                        [36m<Text>[39m
+                          [0mEraser[0m
+                        [36m</Text>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Clear drawing"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessibilityState[39m=[32m{
+                        {
+                          "disabled": false,
+                        }
+                      }[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<svg-element[39m
+                        [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                        [33maccessible[39m=[32m{false}[39m
+                        [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                        [33mtestID[39m=[32m"tool-icon-clear"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"tool-icon-path-clear"[39m
+                        [36m/>[39m
+                      [36m</svg-element>[39m
+                      [36m<Text>[39m
+                        [0mClear[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+    [36m</safe-area-view>[39m
+
+      1333 |       await setViewport(1100, 760);
+      1334 |       expect(queryByTestId('docked-ink-settings')).toBeNull();
+    > 1335 |       const appearance = within(getByTestId('app-settings-modal'));
+           |                                 ^
+      1336 |       expect(appearance.getByLabelText('Light theme')).toBeTruthy();
+      1337 |       expect(appearance.getByLabelText('Pen thickness')).toBeTruthy();
+      1338 |
+
+      at Object.getByTestId (__tests__/App.native.test.tsx:1335:33)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● template picker › Devanāgarī quiz › preserves a revealed attempt through rotation from 300 × 500
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 58
+    Received: 0
+
+      1408 |       await resize(height, width);
+      1409 |       expect(getByRole('button', { name: 'Eraser' }).props.accessibilityState.selected).toBe(true);
+    > 1410 |       expect(StyleSheet.flatten(getByTestId('writing-prompt').props.style).minHeight).toBe(58);
+           |                                                                                       ^
+      1411 |       expect(getByLabelText(/^Quiz prompt:/).props.accessibilityLabel).toBe(prompt);
+      1412 |       expect(getByLabelText('Retry quiz question')).toBeTruthy();
+      1413 |       expect(ink().cx).toBeCloseTo(hiddenLandscapeInk.cx);
+
+      at toBe (__tests__/App.native.test.tsx:1410:87)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 320 / 1
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 320 / 2
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 844 / 1
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 844 / 2
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+-----------------------------|---------|----------|---------|---------|---------------------------------------------
+File                         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                           
+-----------------------------|---------|----------|---------|---------|---------------------------------------------
+All files                    |   95.66 |     89.3 |   97.85 |   98.02 |                                             
+ alpha-app                   |   95.85 |    88.83 |   98.12 |   98.04 |                                             
+  App.tsx                    |   91.17 |    94.23 |      80 |   93.54 | 48,152                                      
+  AppSettings.tsx            |   89.74 |       80 |   94.11 |   91.17 | 147-149                                     
+  CharacterPicker.tsx        |     100 |    84.88 |     100 |     100 | 39,46-69,71,121,140,150,160,225,294,298,302 
+  CharacterPreview.tsx       |     100 |    68.18 |     100 |     100 | 8-19,30                                     
+  DrawingToolIcon.tsx        |     100 |      100 |     100 |     100 |                                             
+  FlashcardsScreen.tsx       |   96.29 |    89.04 |   91.66 |      96 | 122                                         
+  SelectedContentContext.tsx |     100 |    93.75 |     100 |     100 | 33                                          
+  StrokeOrderControl.tsx     |     100 |      100 |     100 |     100 |                                             
+  StrokeOrderGuide.tsx       |   91.66 |       50 |     100 |     100 | 14                                          
+  TracerCanvas.tsx           |   99.13 |    92.98 |     100 |     100 | 78,189,245-246,264,291                      
+  WritingQuiz.tsx            |   95.34 |    90.19 |     100 |     100 | 35-37,137,149,165                           
+  appearancePreferences.ts   |     100 |      100 |     100 |     100 |                                             
+  characterCatalog.ts        |   97.29 |    84.61 |     100 |     100 | 383,393                                     
+  characterGuideArtwork.ts   |     100 |      100 |     100 |     100 |                                             
+  characterQuestions.ts      |     100 |       80 |     100 |     100 | 6                                           
+  drawingPreferences.ts      |   92.85 |    89.47 |     100 |      96 | 37                                          
+  flashcardProgress.ts       |     100 |      100 |     100 |     100 |                                             
+  flashcardReview.ts         |     100 |       90 |     100 |     100 | 17,24                                       
+  flashcardScheduling.ts     |     100 |    93.33 |     100 |     100 | 20                                          
+  flashcardSession.ts        |   96.77 |    95.65 |     100 |     100 | 98-99                                       
+  flashcardStats.ts          |   90.32 |    91.42 |     100 |   96.29 | 28                                          
+  themeStyles.ts             |     100 |      100 |     100 |     100 |                                             
+  tracerGeometry.ts          |   97.67 |    89.28 |     100 |     100 | 29,34-51                                    
+  tracerGestures.ts          |    86.9 |    84.04 |   94.44 |   87.32 | 100-101,109,114,120-121,125-127             
+  useFlashcardSession.ts     |    92.1 |    82.22 |     100 |     100 | 30-42,63,81-103                             
+  usePreferences.ts          |   96.92 |    81.25 |     100 |     100 | 64-73,84                                    
+  useTracerInk.ts            |   98.57 |    94.59 |     100 |     100 | 111                                         
+  useWritingAttempt.ts       |   97.67 |    94.44 |     100 |     100 | 45-47                                       
+ alpha-app/src               |   89.18 |     94.2 |   88.88 |   96.77 |                                             
+  WorkspaceContext.ts        |   83.33 |       50 |     100 |     100 | 27                                          
+  WorkspaceLayout.tsx        |   90.32 |    95.52 |    87.5 |   96.15 | 43                                          
+ alpha-app/src/app           |     100 |      100 |     100 |     100 |                                             
+  _layout.tsx                |     100 |      100 |     100 |     100 |                                             
+  flashcards.tsx             |     100 |      100 |     100 |     100 |                                             
+  index.tsx                  |     100 |      100 |     100 |     100 |                                             
+  quiz.tsx                   |     100 |      100 |     100 |     100 |                                             
+-----------------------------|---------|----------|---------|---------|---------------------------------------------
+
+Summary of all failing tests
+FAIL __tests__/App.native.test.tsx (7.01 s)
+  ● template picker › Devanāgarī quiz › keeps open Quiz Settings available across portrait and narrow/wide landscape layouts
+
+    Unable to find an element with testID: app-settings-modal
+
+    [36m<safe-area-view[39m
+      [33mtestID[39m=[32m"safe-area-view"[39m
+    [36m>[39m
+      [36m<View[39m
+        [33mtestID[39m=[32m"workspace-identity-first"[39m
+      [36m>[39m
+        [36m<View>[39m
+          [36m<RCTScrollView[39m
+            [33mtestID[39m=[32m"workspace-controls"[39m
+          [36m>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<Image[39m
+                  [33maccessibilityLabel[39m=[32m"Akshara app icon"[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m/>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mAlphappa[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0mDevanāgarī practice[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33maccessibilityHint[39m=[32m"Change appearance, ink colour and pen thickness."[39m
+                  [33maccessibilityLabel[39m=[32m"Settings"[39m
+                  [33maccessibilityRole[39m=[32m"button"[39m
+                  [33maccessibilityState[39m=[32m{
+                    {
+                      "expanded": false,
+                    }
+                  }[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mSettings[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View[39m
+                  [33maccessibilityLabel[39m=[32m"Activity"[39m
+                  [33maccessibilityRole[39m=[32m"tablist"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Practice mode"[39m
+                    [33maccessibilityRole[39m=[32m"tab"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mPractice[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Quiz mode"[39m
+                    [33maccessibilityRole[39m=[32m"tab"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": true,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mQuiz[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Flashcards mode"[39m
+                    [33maccessibilityRole[39m=[32m"tab"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mFlashcards[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+          [36m<View[39m
+            [33mtestID[39m=[32m"mode-workspace"[39m
+          [36m>[39m
+            [36m<View[39m
+              [33mtestID[39m=[32m"writing-body"[39m
+            [36m>[39m
+              [36m<View[39m
+                [33mtestID[39m=[32m"writing-prompt"[39m
+              [36m>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"quiz-prompt-layer"[39m
+                [36m>[39m
+                  [36m<View>[39m
+                    [36m<View[39m
+                      [33mtestID[39m=[32m"quiz-character-pair"[39m
+                    [36m>[39m
+                      [36m<Text[39m
+                        [33maccessibilityLabel[39m=[32m"Quiz prompt: ba"[39m
+                        [33mtestID[39m=[32m"quiz-prompt"[39m
+                      [36m>[39m
+                        [0mba[0m
+                      [36m</Text>[39m
+                      [36m<View[39m
+                        [33maccessibilityElementsHidden[39m=[32m{false}[39m
+                        [33maccessibilityLabel[39m=[32m"Devanāgarī answer: ब, ba"[39m
+                        [33maccessibilityRole[39m=[32m"image"[39m
+                        [33maccessible[39m=[32m{true}[39m
+                        [33maria-hidden[39m=[32m{false}[39m
+                        [33mimportantForAccessibility[39m=[32m"auto"[39m
+                        [33mtestID[39m=[32m"quiz-answer-slot"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33maccessible[39m=[32m{false}[39m
+                          [33mtestID[39m=[32m"character-preview-vector"[39m
+                        [36m>[39m
+                          [36m<svg-element[39m
+                            [33mtestID[39m=[32m"character-preview-path"[39m
+                          [36m/>[39m
+                        [36m</svg-element>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<Text>[39m
+                      [0mWrite in Devanāgarī[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Quiz actions"[39m
+                  [36m>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Previous quiz question"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessibilityState[39m=[32m{
+                        {
+                          "disabled": true,
+                        }
+                      }[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<Text>[39m
+                        [0mPrevious[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Retry quiz question"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<View>[39m
+                        [36m<Text[39m
+                          [33mstyle[39m=[32m{
+                            {
+                              "opacity": 0,
+                            }
+                          }[39m
+                        [36m>[39m
+                          [0mReveal[0m
+                        [36m</Text>[39m
+                        [36m<Text>[39m
+                          [0mRetry[0m
+                        [36m</Text>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Next quiz question"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<Text>[39m
+                        [0mNext[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+              [36m<View[39m
+                [33mtestID[39m=[32m"writing-area"[39m
+              [36m>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"writing-surface"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33mtestID[39m=[32m"writing-canvas-frame"[39m
+                  [36m>[39m
+                    [36m<View[39m
+                      [33maccessibilityHint[39m=[32m"Use one finger to draw or erase. Swipe with two fingers to move between characters."[39m
+                      [33maccessibilityLabel[39m=[32m"Drawing canvas"[39m
+                    [36m>[39m
+                      [36m<svg-element[39m
+                        [33mpointerEvents[39m=[32m"none"[39m
+                        [33mtestID[39m=[32m"vector-template-guide"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"svg-root"[39m
+                        [36m/>[39m
+                      [36m</svg-element>[39m
+                      [36m<svg-element[39m
+                        [33mpointerEvents[39m=[32m"none"[39m
+                        [33mtestID[39m=[32m"learner-ink"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"ink-separation-dot"[39m
+                        [36m/>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"svg-shape"[39m
+                        [36m/>[39m
+                      [36m</svg-element>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"tracer-tools"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33mtestID[39m=[32m"tracer-tool-cue"[39m
+                  [36m/>[39m
+                  [36m<View[39m
+                    [33mtestID[39m=[32m"tracer-tool-row"[39m
+                  [36m>[39m
+                    [36m<View>[39m
+                      [36m<View[39m
+                        [33maccessibilityLabel[39m=[32m"Pen"[39m
+                        [33maccessibilityRole[39m=[32m"button"[39m
+                        [33maccessibilityState[39m=[32m{
+                          {
+                            "selected": true,
+                          }
+                        }[39m
+                        [33maccessibilityValue[39m=[32m{
+                          {
+                            "text": "Blue ink, Medium thickness",
+                          }
+                        }[39m
+                        [33maccessible[39m=[32m{true}[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                          [33maccessible[39m=[32m{false}[39m
+                          [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                          [33mtestID[39m=[32m"tool-icon-pen"[39m
+                        [36m>[39m
+                          [36m<svg-element[39m
+                            [33mtestID[39m=[32m"tool-icon-path-pen"[39m
+                          [36m/>[39m
+                        [36m</svg-element>[39m
+                        [36m<Text>[39m
+                          [0mPen[0m
+                        [36m</Text>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<View>[39m
+                      [36m<View[39m
+                        [33maccessibilityLabel[39m=[32m"Eraser"[39m
+                        [33maccessibilityRole[39m=[32m"button"[39m
+                        [33maccessibilityState[39m=[32m{
+                          {
+                            "selected": false,
+                          }
+                        }[39m
+                        [33maccessible[39m=[32m{true}[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                          [33maccessible[39m=[32m{false}[39m
+                          [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                          [33mtestID[39m=[32m"tool-icon-eraser"[39m
+                        [36m>[39m
+                          [36m<svg-element[39m
+                            [33mtestID[39m=[32m"tool-icon-path-eraser"[39m
+                          [36m/>[39m
+                        [36m</svg-element>[39m
+                        [36m<Text>[39m
+                          [0mEraser[0m
+                        [36m</Text>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Clear drawing"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessibilityState[39m=[32m{
+                        {
+                          "disabled": false,
+                        }
+                      }[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<svg-element[39m
+                        [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                        [33maccessible[39m=[32m{false}[39m
+                        [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                        [33mtestID[39m=[32m"tool-icon-clear"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"tool-icon-path-clear"[39m
+                        [36m/>[39m
+                      [36m</svg-element>[39m
+                      [36m<Text>[39m
+                        [0mClear[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+    [36m</safe-area-view>[39m
+
+      1333 |       await setViewport(1100, 760);
+      1334 |       expect(queryByTestId('docked-ink-settings')).toBeNull();
+    > 1335 |       const appearance = within(getByTestId('app-settings-modal'));
+           |                                 ^
+      1336 |       expect(appearance.getByLabelText('Light theme')).toBeTruthy();
+      1337 |       expect(appearance.getByLabelText('Pen thickness')).toBeTruthy();
+      1338 |
+
+      at Object.getByTestId (__tests__/App.native.test.tsx:1335:33)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● template picker › Devanāgarī quiz › preserves a revealed attempt through rotation from 300 × 500
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 58
+    Received: 0
+
+      1408 |       await resize(height, width);
+      1409 |       expect(getByRole('button', { name: 'Eraser' }).props.accessibilityState.selected).toBe(true);
+    > 1410 |       expect(StyleSheet.flatten(getByTestId('writing-prompt').props.style).minHeight).toBe(58);
+           |                                                                                       ^
+      1411 |       expect(getByLabelText(/^Quiz prompt:/).props.accessibilityLabel).toBe(prompt);
+      1412 |       expect(getByLabelText('Retry quiz question')).toBeTruthy();
+      1413 |       expect(ink().cx).toBeCloseTo(hiddenLandscapeInk.cx);
+
+      at toBe (__tests__/App.native.test.tsx:1410:87)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 320 / 1
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 320 / 2
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 844 / 1
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 844 / 2
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+FAIL __tests__/App.native.test.tsx (5.229 s)
+  ● template picker › Devanāgarī quiz › keeps open Quiz Settings available across portrait and narrow/wide landscape layouts
+
+    Unable to find an element with testID: app-settings-modal
+
+    [36m<safe-area-view[39m
+      [33mtestID[39m=[32m"safe-area-view"[39m
+    [36m>[39m
+      [36m<View[39m
+        [33mtestID[39m=[32m"workspace-identity-first"[39m
+      [36m>[39m
+        [36m<View>[39m
+          [36m<RCTScrollView[39m
+            [33mtestID[39m=[32m"workspace-controls"[39m
+          [36m>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<Image[39m
+                  [33maccessibilityLabel[39m=[32m"Akshara app icon"[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m/>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mAlphappa[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0mDevanāgarī practice[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33maccessibilityHint[39m=[32m"Change appearance, ink colour and pen thickness."[39m
+                  [33maccessibilityLabel[39m=[32m"Settings"[39m
+                  [33maccessibilityRole[39m=[32m"button"[39m
+                  [33maccessibilityState[39m=[32m{
+                    {
+                      "expanded": false,
+                    }
+                  }[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mSettings[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View[39m
+                  [33maccessibilityLabel[39m=[32m"Activity"[39m
+                  [33maccessibilityRole[39m=[32m"tablist"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Practice mode"[39m
+                    [33maccessibilityRole[39m=[32m"tab"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mPractice[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Quiz mode"[39m
+                    [33maccessibilityRole[39m=[32m"tab"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": true,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mQuiz[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Flashcards mode"[39m
+                    [33maccessibilityRole[39m=[32m"tab"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mFlashcards[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+          [36m<View[39m
+            [33mtestID[39m=[32m"mode-workspace"[39m
+          [36m>[39m
+            [36m<View[39m
+              [33mtestID[39m=[32m"writing-body"[39m
+            [36m>[39m
+              [36m<View[39m
+                [33mtestID[39m=[32m"writing-prompt"[39m
+              [36m>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"quiz-prompt-layer"[39m
+                [36m>[39m
+                  [36m<View>[39m
+                    [36m<View[39m
+                      [33mtestID[39m=[32m"quiz-character-pair"[39m
+                    [36m>[39m
+                      [36m<Text[39m
+                        [33maccessibilityLabel[39m=[32m"Quiz prompt: ṭha"[39m
+                        [33mtestID[39m=[32m"quiz-prompt"[39m
+                      [36m>[39m
+                        [0mṭha[0m
+                      [36m</Text>[39m
+                      [36m<View[39m
+                        [33maccessibilityElementsHidden[39m=[32m{false}[39m
+                        [33maccessibilityLabel[39m=[32m"Devanāgarī answer: ठ, ṭha"[39m
+                        [33maccessibilityRole[39m=[32m"image"[39m
+                        [33maccessible[39m=[32m{true}[39m
+                        [33maria-hidden[39m=[32m{false}[39m
+                        [33mimportantForAccessibility[39m=[32m"auto"[39m
+                        [33mtestID[39m=[32m"quiz-answer-slot"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33maccessible[39m=[32m{false}[39m
+                          [33mtestID[39m=[32m"character-preview-vector"[39m
+                        [36m>[39m
+                          [36m<svg-element[39m
+                            [33mtestID[39m=[32m"character-preview-path"[39m
+                          [36m/>[39m
+                        [36m</svg-element>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<Text>[39m
+                      [0mWrite in Devanāgarī[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Quiz actions"[39m
+                  [36m>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Previous quiz question"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessibilityState[39m=[32m{
+                        {
+                          "disabled": true,
+                        }
+                      }[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<Text>[39m
+                        [0mPrevious[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Retry quiz question"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<View>[39m
+                        [36m<Text[39m
+                          [33mstyle[39m=[32m{
+                            {
+                              "opacity": 0,
+                            }
+                          }[39m
+                        [36m>[39m
+                          [0mReveal[0m
+                        [36m</Text>[39m
+                        [36m<Text>[39m
+                          [0mRetry[0m
+                        [36m</Text>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Next quiz question"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<Text>[39m
+                        [0mNext[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+              [36m<View[39m
+                [33mtestID[39m=[32m"writing-area"[39m
+              [36m>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"writing-surface"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33mtestID[39m=[32m"writing-canvas-frame"[39m
+                  [36m>[39m
+                    [36m<View[39m
+                      [33maccessibilityHint[39m=[32m"Use one finger to draw or erase. Swipe with two fingers to move between characters."[39m
+                      [33maccessibilityLabel[39m=[32m"Drawing canvas"[39m
+                    [36m>[39m
+                      [36m<svg-element[39m
+                        [33mpointerEvents[39m=[32m"none"[39m
+                        [33mtestID[39m=[32m"vector-template-guide"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"svg-root"[39m
+                        [36m/>[39m
+                      [36m</svg-element>[39m
+                      [36m<svg-element[39m
+                        [33mpointerEvents[39m=[32m"none"[39m
+                        [33mtestID[39m=[32m"learner-ink"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"ink-separation-dot"[39m
+                        [36m/>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"svg-shape"[39m
+                        [36m/>[39m
+                      [36m</svg-element>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"tracer-tools"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33mtestID[39m=[32m"tracer-tool-cue"[39m
+                  [36m/>[39m
+                  [36m<View[39m
+                    [33mtestID[39m=[32m"tracer-tool-row"[39m
+                  [36m>[39m
+                    [36m<View>[39m
+                      [36m<View[39m
+                        [33maccessibilityLabel[39m=[32m"Pen"[39m
+                        [33maccessibilityRole[39m=[32m"button"[39m
+                        [33maccessibilityState[39m=[32m{
+                          {
+                            "selected": true,
+                          }
+                        }[39m
+                        [33maccessibilityValue[39m=[32m{
+                          {
+                            "text": "Blue ink, Medium thickness",
+                          }
+                        }[39m
+                        [33maccessible[39m=[32m{true}[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                          [33maccessible[39m=[32m{false}[39m
+                          [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                          [33mtestID[39m=[32m"tool-icon-pen"[39m
+                        [36m>[39m
+                          [36m<svg-element[39m
+                            [33mtestID[39m=[32m"tool-icon-path-pen"[39m
+                          [36m/>[39m
+                        [36m</svg-element>[39m
+                        [36m<Text>[39m
+                          [0mPen[0m
+                        [36m</Text>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<View>[39m
+                      [36m<View[39m
+                        [33maccessibilityLabel[39m=[32m"Eraser"[39m
+                        [33maccessibilityRole[39m=[32m"button"[39m
+                        [33maccessibilityState[39m=[32m{
+                          {
+                            "selected": false,
+                          }
+                        }[39m
+                        [33maccessible[39m=[32m{true}[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                          [33maccessible[39m=[32m{false}[39m
+                          [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                          [33mtestID[39m=[32m"tool-icon-eraser"[39m
+                        [36m>[39m
+                          [36m<svg-element[39m
+                            [33mtestID[39m=[32m"tool-icon-path-eraser"[39m
+                          [36m/>[39m
+                        [36m</svg-element>[39m
+                        [36m<Text>[39m
+                          [0mEraser[0m
+                        [36m</Text>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Clear drawing"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessibilityState[39m=[32m{
+                        {
+                          "disabled": false,
+                        }
+                      }[39m
+                      [33maccessible[39m=[32m{true}[39m
+                    [36m>[39m
+                      [36m<svg-element[39m
+                        [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                        [33maccessible[39m=[32m{false}[39m
+                        [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                        [33mtestID[39m=[32m"tool-icon-clear"[39m
+                      [36m>[39m
+                        [36m<svg-element[39m
+                          [33mtestID[39m=[32m"tool-icon-path-clear"[39m
+                        [36m/>[39m
+                      [36m</svg-element>[39m
+                      [36m<Text>[39m
+                        [0mClear[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+    [36m</safe-area-view>[39m
+
+      1333 |       await setViewport(1100, 760);
+      1334 |       expect(queryByTestId('docked-ink-settings')).toBeNull();
+    > 1335 |       const appearance = within(getByTestId('app-settings-modal'));
+           |                                 ^
+      1336 |       expect(appearance.getByLabelText('Light theme')).toBeTruthy();
+      1337 |       expect(appearance.getByLabelText('Pen thickness')).toBeTruthy();
+      1338 |
+
+      at Object.getByTestId (__tests__/App.native.test.tsx:1335:33)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● template picker › Devanāgarī quiz › preserves a revealed attempt through rotation from 300 × 500
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 58
+    Received: 0
+
+      1408 |       await resize(height, width);
+      1409 |       expect(getByRole('button', { name: 'Eraser' }).props.accessibilityState.selected).toBe(true);
+    > 1410 |       expect(StyleSheet.flatten(getByTestId('writing-prompt').props.style).minHeight).toBe(58);
+           |                                                                                       ^
+      1411 |       expect(getByLabelText(/^Quiz prompt:/).props.accessibilityLabel).toBe(prompt);
+      1412 |       expect(getByLabelText('Retry quiz question')).toBeTruthy();
+      1413 |       expect(ink().cx).toBeCloseTo(hiddenLandscapeInk.cx);
+
+      at toBe (__tests__/App.native.test.tsx:1410:87)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 320 / 1
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 320 / 2
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 844 / 1
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● shared workspace control groups › keeps compact drawing buttons equal without a Pen summary at 844 / 2
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1762 |         expect(StyleSheet.flatten(row?.props.style).alignItems).toBe('stretch');
+      1763 |         for (const button of [pen, eraser, clear]) {
+    > 1764 |           expect(StyleSheet.flatten(button.props.style).flexGrow).toBe(1);
+           |                                                                   ^
+      1765 |           expect(StyleSheet.flatten(button.props.style).minHeight).toBeGreaterThanOrEqual(48);
+      1766 |         }
+      1767 |         expect(within(pen).queryByTestId('pen-settings-indicator')).toBeNull();
+
+      at toBe (__tests__/App.native.test.tsx:1764:67)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+
+Test Suites: 2 failed, 54 passed, 56 total
+Tests:       12 failed, 1018 passed, 1030 total
+Snapshots:   0 total
+Time:        40.668 s
+Ran all test suites in 2 projects.

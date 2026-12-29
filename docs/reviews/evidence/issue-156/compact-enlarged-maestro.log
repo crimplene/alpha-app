@@ -1,0 +1,6 @@
+Running on Issue 155 compact iPhone SE - iOS 26.1 - 425E9CBC-4C74-4C2E-ADD3-772051B3B7E2
+ > Flow loaded-workspace
+Launch app "${APP_ID}" without stopping app... COMPLETED
+Run flow when "Dismiss layout checks" is visible...
+Run flow when "Dismiss layout checks" is visible... SKIPPED
+Assert that "Open native layout checks" is visible...

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Issue 155 compact iPhone SE - iOS 26.1 - 425E9CBC-4C74-4C2E-ADD3-772051B3B7E2" tests="1" failures="1" time="167.162" timestamp="2026-12-29T23:23:34">
+    <testcase id="loaded-quiz" name="loaded-quiz" classname="loaded-quiz" file=".maestro/loaded-quiz.yaml" time="167.133" timestamp="2026-12-29T23:23:34" status="ERROR">
+      <failure>No visible element found: id: native-layout-report</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

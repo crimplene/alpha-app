@@ -1,0 +1,3551 @@
+[
+  {
+    "capture": {
+      "platform": "ios",
+      "viewport": {
+        "width": 375,
+        "height": 667,
+        "fontScale": 2.643
+      },
+      "safeArea": {
+        "x": 0,
+        "y": 20,
+        "width": 375,
+        "height": 647
+      },
+      "mode": "practice",
+      "revealed": false,
+      "content": {
+        "selectedContent": "character",
+        "strokeOrderAvailable": true
+      },
+      "targets": {
+        "canvas-ink": {
+          "rect": {
+            "x": 106.5,
+            "y": 316,
+            "width": 162,
+            "height": 162
+          },
+          "parent": "canvas"
+        },
+        "canvas": {
+          "rect": {
+            "x": 105.5,
+            "y": 315,
+            "width": 164,
+            "height": 164
+          },
+          "parent": "workspace"
+        },
+        "pen-text": {
+          "rect": {
+            "x": 30.5,
+            "y": 560,
+            "width": 59,
+            "height": 41.5
+          },
+          "parent": "tool-pen",
+          "lines": [
+            {
+              "x": 0.055159713424515644,
+              "y": 0,
+              "width": 58.88968057315097,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-pen": {
+          "rect": {
+            "x": 12,
+            "y": 532,
+            "width": 97,
+            "height": 75.5
+          },
+          "parent": "tools"
+        },
+        "eraser-text": {
+          "rect": {
+            "x": 130,
+            "y": 560,
+            "width": 99,
+            "height": 41.5
+          },
+          "parent": "tool-eraser",
+          "lines": [
+            {
+              "x": 0.11649860820772062,
+              "y": 0,
+              "width": 98.76700278358456,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-eraser": {
+          "rect": {
+            "x": 115,
+            "y": 532,
+            "width": 129,
+            "height": 75.5
+          },
+          "parent": "tools"
+        },
+        "clear-text": {
+          "rect": {
+            "x": 265,
+            "y": 560,
+            "width": 82.5,
+            "height": 41.5
+          },
+          "parent": "tool-clear",
+          "lines": [
+            {
+              "x": 0.016941221798347783,
+              "y": 0,
+              "width": 82.4661175564033,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-clear": {
+          "rect": {
+            "x": 250,
+            "y": 532,
+            "width": 113,
+            "height": 75.5
+          },
+          "parent": "tools"
+        },
+        "canvas-guide": {
+          "rect": {
+            "x": 122.5,
+            "y": 342,
+            "width": 132,
+            "height": 111
+          },
+          "parent": "canvas"
+        },
+        "activity-practice-text": {
+          "rect": {
+            "x": 21,
+            "y": 31,
+            "width": 101,
+            "height": 76
+          },
+          "parent": "activity-practice",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 100.70029426537587,
+              "height": 37.84858432598412
+            },
+            {
+              "x": 0,
+              "y": 37.84858432598412,
+              "width": 17.505958562779256,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-practice": {
+          "rect": {
+            "x": 15,
+            "y": 31,
+            "width": 113,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "activity-quiz-text": {
+          "rect": {
+            "x": 154.5,
+            "y": 50,
+            "width": 66,
+            "height": 38
+          },
+          "parent": "activity-quiz",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 65.73905554151395,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-quiz": {
+          "rect": {
+            "x": 131,
+            "y": 31,
+            "width": 113,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "activity-flashcards-text": {
+          "rect": {
+            "x": 253,
+            "y": 31,
+            "width": 101,
+            "height": 76
+          },
+          "parent": "activity-flashcards",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 94.1488782917088,
+              "height": 37.84858432598412
+            },
+            {
+              "x": 0,
+              "y": 37.84858432598412,
+              "width": 62.849505708700235,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-flashcards": {
+          "rect": {
+            "x": 247,
+            "y": 31,
+            "width": 113,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "tools": {
+          "rect": {
+            "x": 12,
+            "y": 479.5,
+            "width": 351,
+            "height": 180
+          },
+          "parent": "workspace"
+        },
+        "workspace": {
+          "rect": {
+            "x": 12,
+            "y": 315,
+            "width": 351,
+            "height": 344
+          }
+        },
+        "selected-name": {
+          "rect": {
+            "x": 12,
+            "y": 175,
+            "width": 28.5,
+            "height": 63.5
+          },
+          "parent": "selected-content",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 28.35495769649299,
+              "height": 63.0809738766402
+            }
+          ]
+        },
+        "choose-template-text": {
+          "rect": {
+            "x": 22,
+            "y": 254.5,
+            "width": 296.5,
+            "height": 44.5
+          },
+          "parent": "choose-template",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 296.1512810344311,
+              "height": 44.15668171364814
+            }
+          ]
+        },
+        "choose-template": {
+          "rect": {
+            "x": 12,
+            "y": 246.5,
+            "width": 316.5,
+            "height": 60.5
+          },
+          "parent": "selected-content"
+        },
+        "selected-content": {
+          "rect": {
+            "x": 12,
+            "y": 129,
+            "width": 351,
+            "height": 178
+          }
+        },
+        "stroke-control-text": {
+          "rect": {
+            "x": 16,
+            "y": 616.5,
+            "width": 176.5,
+            "height": 38
+          },
+          "parent": "stroke-control",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 176.45324923613202,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "stroke-control": {
+          "rect": {
+            "x": 12,
+            "y": 611.5,
+            "width": 351,
+            "height": 48
+          }
+        },
+        "controls": {
+          "rect": {
+            "x": 12,
+            "y": 28,
+            "width": 351,
+            "height": 101
+          }
+        }
+      },
+      "drawing": {
+        "attemptId": 3,
+        "frame": {
+          "center": {
+            "x": 82,
+            "y": 82
+          },
+          "scale": 111.52000000000001,
+          "vectorBounds": {
+            "left": 15.829106159999995,
+            "top": 26.239999999999995,
+            "width": 132.34178768,
+            "height": 111.52000000000001
+          },
+          "fontSize": 0
+        },
+        "marks": [],
+        "guideVisible": true
+      },
+      "templateId": "alphabet:a",
+      "theme": "light",
+      "capturedAt": "2026-12-29T23:20:53.240Z"
+    },
+    "safeAreaSource": {
+      "providerFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 667
+      },
+      "providerBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 667
+      },
+      "insets": {
+        "top": 20,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    "errors": [],
+    "revealCompared": false,
+    "checkpointSaved": false
+  },
+  {
+    "capture": {
+      "platform": "ios",
+      "viewport": {
+        "width": 667,
+        "height": 375,
+        "fontScale": 2.643
+      },
+      "safeArea": {
+        "x": 0,
+        "y": 0,
+        "width": 667,
+        "height": 375
+      },
+      "mode": "practice",
+      "revealed": false,
+      "content": {
+        "selectedContent": "character",
+        "strokeOrderAvailable": true
+      },
+      "targets": {
+        "canvas-ink": {
+          "rect": {
+            "x": 394.5,
+            "y": 9,
+            "width": 210,
+            "height": 210
+          },
+          "parent": "canvas"
+        },
+        "canvas": {
+          "rect": {
+            "x": 393.5,
+            "y": 8,
+            "width": 212,
+            "height": 212
+          },
+          "parent": "workspace"
+        },
+        "pen-text": {
+          "rect": {
+            "x": 378,
+            "y": 278.5,
+            "width": 43,
+            "height": 82.5
+          },
+          "parent": "tool-pen",
+          "lines": [
+            {
+              "x": 1.833102643063512,
+              "y": 0,
+              "width": 39.333794713872976,
+              "height": 41.00263301981613
+            },
+            {
+              "x": 11.722057070361004,
+              "y": 41.00263301981613,
+              "width": 19.555885859277993,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-pen": {
+          "rect": {
+            "x": 344,
+            "y": 272.5,
+            "width": 85,
+            "height": 94.5
+          },
+          "parent": "tools"
+        },
+        "eraser-text": {
+          "rect": {
+            "x": 469,
+            "y": 278.5,
+            "width": 72,
+            "height": 82.5
+          },
+          "parent": "tool-eraser",
+          "lines": [
+            {
+              "x": 2.1653723799837223,
+              "y": 0,
+              "width": 67.66925524003256,
+              "height": 41.00263301981613
+            },
+            {
+              "x": 20.451126228224,
+              "y": 41.00263301981613,
+              "width": 31.097747543552003,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-eraser": {
+          "rect": {
+            "x": 435,
+            "y": 272.5,
+            "width": 113,
+            "height": 94.5
+          },
+          "parent": "tools"
+        },
+        "clear-text": {
+          "rect": {
+            "x": 588,
+            "y": 278.5,
+            "width": 59,
+            "height": 82.5
+          },
+          "parent": "tool-clear",
+          "lines": [
+            {
+              "x": 3.6662200067101196,
+              "y": 0,
+              "width": 51.66755998657976,
+              "height": 41.00263301981613
+            },
+            {
+              "x": 14.100721215088228,
+              "y": 41.00263301981613,
+              "width": 30.798557569823544,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-clear": {
+          "rect": {
+            "x": 554,
+            "y": 272.5,
+            "width": 101,
+            "height": 94.5
+          },
+          "parent": "tools"
+        },
+        "canvas-guide": {
+          "rect": {
+            "x": 415,
+            "y": 43,
+            "width": 171,
+            "height": 144
+          },
+          "parent": "canvas"
+        },
+        "activity-practice-text": {
+          "rect": {
+            "x": 21,
+            "y": 11,
+            "width": 91,
+            "height": 76
+          },
+          "parent": "activity-practice",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 83.53090622774062,
+              "height": 37.84858432598412
+            },
+            {
+              "x": 0,
+              "y": 37.84858432598412,
+              "width": 34.675346600414514,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-practice": {
+          "rect": {
+            "x": 15,
+            "y": 11,
+            "width": 102.5,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "activity-quiz-text": {
+          "rect": {
+            "x": 138.5,
+            "y": 30,
+            "width": 66,
+            "height": 38
+          },
+          "parent": "activity-quiz",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 65.73905554151395,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-quiz": {
+          "rect": {
+            "x": 120.5,
+            "y": 11,
+            "width": 103,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "activity-flashcards-text": {
+          "rect": {
+            "x": 232.5,
+            "y": 11,
+            "width": 91,
+            "height": 76
+          },
+          "parent": "activity-flashcards",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 76.97949025407354,
+              "height": 37.84858432598412
+            },
+            {
+              "x": 0,
+              "y": 37.84858432598412,
+              "width": 80.0188937463355,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-flashcards": {
+          "rect": {
+            "x": 226.5,
+            "y": 11,
+            "width": 102.5,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "tools": {
+          "rect": {
+            "x": 344,
+            "y": 220,
+            "width": 311,
+            "height": 147
+          },
+          "parent": "workspace"
+        },
+        "workspace": {
+          "rect": {
+            "x": 344,
+            "y": 8,
+            "width": 311,
+            "height": 359
+          }
+        },
+        "selected-name": {
+          "rect": {
+            "x": 12,
+            "y": 144,
+            "width": 28.5,
+            "height": 63.5
+          },
+          "parent": "selected-content",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 28.35495769649299,
+              "height": 63.0809738766402
+            }
+          ]
+        },
+        "choose-template-text": {
+          "rect": {
+            "x": 22,
+            "y": 223.5,
+            "width": 296.5,
+            "height": 44.5
+          },
+          "parent": "choose-template",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 296.1512810344311,
+              "height": 44.15668171364814
+            }
+          ]
+        },
+        "choose-template": {
+          "rect": {
+            "x": 12,
+            "y": 215.5,
+            "width": 316.5,
+            "height": 60.5
+          },
+          "parent": "selected-content",
+          "clip": "controls"
+        },
+        "selected-content": {
+          "rect": {
+            "x": 12,
+            "y": 98,
+            "width": 320,
+            "height": 178
+          },
+          "clip": "controls"
+        },
+        "stroke-control-text": {
+          "rect": {
+            "x": 16,
+            "y": 281,
+            "width": 176.5,
+            "height": 38
+          },
+          "parent": "stroke-control",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 176.45324923613202,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "stroke-control": {
+          "rect": {
+            "x": 12,
+            "y": 276,
+            "width": 320,
+            "height": 48
+          }
+        },
+        "controls": {
+          "rect": {
+            "x": 12,
+            "y": 8,
+            "width": 320,
+            "height": 359
+          }
+        }
+      },
+      "drawing": {
+        "attemptId": 3,
+        "frame": {
+          "center": {
+            "x": 106,
+            "y": 106
+          },
+          "scale": 144.16,
+          "vectorBounds": {
+            "left": 20.462015280000003,
+            "top": 33.92,
+            "width": 171.07596944,
+            "height": 144.16
+          },
+          "fontSize": 0
+        },
+        "marks": [],
+        "guideVisible": true
+      },
+      "templateId": "alphabet:a",
+      "theme": "light",
+      "capturedAt": "2026-12-29T23:21:16.241Z"
+    },
+    "safeAreaSource": {
+      "providerFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 667,
+        "height": 375
+      },
+      "providerBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 667,
+        "height": 375
+      },
+      "insets": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    "errors": [],
+    "revealCompared": false,
+    "checkpointSaved": false
+  },
+  {
+    "capture": {
+      "platform": "ios",
+      "viewport": {
+        "width": 375,
+        "height": 667,
+        "fontScale": 2.643
+      },
+      "safeArea": {
+        "x": 0,
+        "y": 20,
+        "width": 375,
+        "height": 647
+      },
+      "mode": "practice",
+      "revealed": false,
+      "content": {
+        "selectedContent": "character",
+        "strokeOrderAvailable": true
+      },
+      "targets": {
+        "canvas-ink": {
+          "rect": {
+            "x": 106.5,
+            "y": 316,
+            "width": 162,
+            "height": 162
+          },
+          "parent": "canvas"
+        },
+        "canvas": {
+          "rect": {
+            "x": 105.5,
+            "y": 315,
+            "width": 164,
+            "height": 164
+          },
+          "parent": "workspace"
+        },
+        "pen-text": {
+          "rect": {
+            "x": 30.5,
+            "y": 560,
+            "width": 59,
+            "height": 41.5
+          },
+          "parent": "tool-pen",
+          "lines": [
+            {
+              "x": 0.055159713424515644,
+              "y": 0,
+              "width": 58.88968057315097,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-pen": {
+          "rect": {
+            "x": 12,
+            "y": 532,
+            "width": 97,
+            "height": 75.5
+          },
+          "parent": "tools"
+        },
+        "eraser-text": {
+          "rect": {
+            "x": 130,
+            "y": 560,
+            "width": 99,
+            "height": 41.5
+          },
+          "parent": "tool-eraser",
+          "lines": [
+            {
+              "x": 0.11649860820772062,
+              "y": 0,
+              "width": 98.76700278358456,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-eraser": {
+          "rect": {
+            "x": 115,
+            "y": 532,
+            "width": 129,
+            "height": 75.5
+          },
+          "parent": "tools"
+        },
+        "clear-text": {
+          "rect": {
+            "x": 265,
+            "y": 560,
+            "width": 82.5,
+            "height": 41.5
+          },
+          "parent": "tool-clear",
+          "lines": [
+            {
+              "x": 0.016941221798347783,
+              "y": 0,
+              "width": 82.4661175564033,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-clear": {
+          "rect": {
+            "x": 250,
+            "y": 532,
+            "width": 113,
+            "height": 75.5
+          },
+          "parent": "tools"
+        },
+        "canvas-guide": {
+          "rect": {
+            "x": 122.5,
+            "y": 342,
+            "width": 132,
+            "height": 111
+          },
+          "parent": "canvas"
+        },
+        "activity-practice-text": {
+          "rect": {
+            "x": 21,
+            "y": 31,
+            "width": 101,
+            "height": 76
+          },
+          "parent": "activity-practice",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 100.70029426537587,
+              "height": 37.84858432598412
+            },
+            {
+              "x": 0,
+              "y": 37.84858432598412,
+              "width": 17.505958562779256,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-practice": {
+          "rect": {
+            "x": 15,
+            "y": 31,
+            "width": 113,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "activity-quiz-text": {
+          "rect": {
+            "x": 154.5,
+            "y": 50,
+            "width": 66,
+            "height": 38
+          },
+          "parent": "activity-quiz",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 65.73905554151395,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-quiz": {
+          "rect": {
+            "x": 131,
+            "y": 31,
+            "width": 113,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "activity-flashcards-text": {
+          "rect": {
+            "x": 253,
+            "y": 31,
+            "width": 101,
+            "height": 76
+          },
+          "parent": "activity-flashcards",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 94.1488782917088,
+              "height": 37.84858432598412
+            },
+            {
+              "x": 0,
+              "y": 37.84858432598412,
+              "width": 62.849505708700235,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-flashcards": {
+          "rect": {
+            "x": 247,
+            "y": 31,
+            "width": 113,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "tools": {
+          "rect": {
+            "x": 12,
+            "y": 479.5,
+            "width": 351,
+            "height": 180
+          },
+          "parent": "workspace"
+        },
+        "workspace": {
+          "rect": {
+            "x": 12,
+            "y": 315,
+            "width": 351,
+            "height": 344
+          }
+        },
+        "controls": {
+          "rect": {
+            "x": 12,
+            "y": 28,
+            "width": 351,
+            "height": 101
+          }
+        },
+        "selected-name": {
+          "rect": {
+            "x": 12,
+            "y": 175,
+            "width": 28.5,
+            "height": 63.5
+          },
+          "parent": "selected-content",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 28.35495769649299,
+              "height": 63.0809738766402
+            }
+          ]
+        },
+        "choose-template-text": {
+          "rect": {
+            "x": 22,
+            "y": 254.5,
+            "width": 296.5,
+            "height": 44.5
+          },
+          "parent": "choose-template",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 296.1512810344311,
+              "height": 44.15668171364814
+            }
+          ]
+        },
+        "choose-template": {
+          "rect": {
+            "x": 12,
+            "y": 246.5,
+            "width": 316.5,
+            "height": 60.5
+          },
+          "parent": "selected-content"
+        },
+        "selected-content": {
+          "rect": {
+            "x": 12,
+            "y": 129,
+            "width": 351,
+            "height": 178
+          }
+        },
+        "stroke-control-text": {
+          "rect": {
+            "x": 16,
+            "y": 616.5,
+            "width": 176.5,
+            "height": 38
+          },
+          "parent": "stroke-control",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 176.45324923613202,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "stroke-control": {
+          "rect": {
+            "x": 12,
+            "y": 611.5,
+            "width": 351,
+            "height": 48
+          }
+        }
+      },
+      "drawing": {
+        "attemptId": 3,
+        "frame": {
+          "center": {
+            "x": 82,
+            "y": 82
+          },
+          "scale": 111.52000000000001,
+          "vectorBounds": {
+            "left": 15.829106159999995,
+            "top": 26.239999999999995,
+            "width": 132.34178768,
+            "height": 111.52000000000001
+          },
+          "fontSize": 0
+        },
+        "marks": [
+          {
+            "type": "path",
+            "id": 0,
+            "color": "#27312D",
+            "width": 4,
+            "finished": [],
+            "active": {
+              "points": [
+                {
+                  "x": 40.5,
+                  "y": 57
+                },
+                {
+                  "x": 43.166666666666664,
+                  "y": 57
+                },
+                {
+                  "x": 45.833333333333336,
+                  "y": 57
+                },
+                {
+                  "x": 48.5,
+                  "y": 57
+                },
+                {
+                  "x": 51.5,
+                  "y": 57
+                },
+                {
+                  "x": 53.25,
+                  "y": 57
+                },
+                {
+                  "x": 55,
+                  "y": 57
+                },
+                {
+                  "x": 57.166666666666664,
+                  "y": 57
+                },
+                {
+                  "x": 59.333333333333336,
+                  "y": 57
+                },
+                {
+                  "x": 61.5,
+                  "y": 57
+                },
+                {
+                  "x": 63.25,
+                  "y": 57
+                },
+                {
+                  "x": 65,
+                  "y": 57
+                },
+                {
+                  "x": 66.75,
+                  "y": 57
+                },
+                {
+                  "x": 68.5,
+                  "y": 57
+                },
+                {
+                  "x": 70.5,
+                  "y": 57
+                },
+                {
+                  "x": 72.5,
+                  "y": 57
+                },
+                {
+                  "x": 74.25,
+                  "y": 57
+                },
+                {
+                  "x": 76,
+                  "y": 57
+                },
+                {
+                  "x": 77.75,
+                  "y": 57
+                },
+                {
+                  "x": 79.5,
+                  "y": 57
+                },
+                {
+                  "x": 81.5,
+                  "y": 57
+                },
+                {
+                  "x": 83.5,
+                  "y": 57
+                },
+                {
+                  "x": 85.5,
+                  "y": 57
+                },
+                {
+                  "x": 87.5,
+                  "y": 57
+                },
+                {
+                  "x": 89.25,
+                  "y": 57
+                },
+                {
+                  "x": 91,
+                  "y": 57
+                },
+                {
+                  "x": 93,
+                  "y": 57
+                },
+                {
+                  "x": 95,
+                  "y": 57
+                },
+                {
+                  "x": 97,
+                  "y": 57
+                },
+                {
+                  "x": 99,
+                  "y": 57
+                },
+                {
+                  "x": 101,
+                  "y": 57
+                },
+                {
+                  "x": 103,
+                  "y": 57
+                },
+                {
+                  "x": 105,
+                  "y": 57
+                },
+                {
+                  "x": 107,
+                  "y": 57
+                },
+                {
+                  "x": 109,
+                  "y": 57
+                },
+                {
+                  "x": 111,
+                  "y": 57
+                },
+                {
+                  "x": 113,
+                  "y": 57
+                },
+                {
+                  "x": 115,
+                  "y": 57
+                },
+                {
+                  "x": 117,
+                  "y": 57
+                },
+                {
+                  "x": 119,
+                  "y": 57
+                },
+                {
+                  "x": 121,
+                  "y": 57
+                },
+                {
+                  "x": 123,
+                  "y": 57
+                },
+                {
+                  "x": 125,
+                  "y": 57
+                },
+                {
+                  "x": 127,
+                  "y": 57
+                },
+                {
+                  "x": 129,
+                  "y": 57
+                },
+                {
+                  "x": 131,
+                  "y": 57
+                },
+                {
+                  "x": 133.25,
+                  "y": 57
+                },
+                {
+                  "x": 135.5,
+                  "y": 57
+                },
+                {
+                  "x": 137.5,
+                  "y": 57
+                },
+                {
+                  "x": 139.5,
+                  "y": 57
+                },
+                {
+                  "x": 141.5,
+                  "y": 57
+                },
+                {
+                  "x": 143.5,
+                  "y": 57
+                },
+                {
+                  "x": 145.5,
+                  "y": 57
+                },
+                {
+                  "x": 147.5,
+                  "y": 57
+                },
+                {
+                  "x": 149.5,
+                  "y": 57
+                },
+                {
+                  "x": 151.5,
+                  "y": 57
+                },
+                {
+                  "x": 153.5,
+                  "y": 57
+                },
+                {
+                  "x": 155.5,
+                  "y": 57
+                },
+                {
+                  "x": 157.5,
+                  "y": 57
+                },
+                {
+                  "x": 159.5,
+                  "y": 57
+                },
+                {
+                  "x": 161.5,
+                  "y": 57
+                },
+                {
+                  "x": 163.5,
+                  "y": 57
+                },
+                {
+                  "x": 164,
+                  "y": 57
+                }
+              ],
+              "path": "M 40.5 57 L 43.166666666666664 57 L 45.833333333333336 57 L 48.5 57 L 51.5 57 L 53.25 57 L 55 57 L 57.166666666666664 57 L 59.333333333333336 57 L 61.5 57 L 63.25 57 L 65 57 L 66.75 57 L 68.5 57 L 70.5 57 L 72.5 57 L 74.25 57 L 76 57 L 77.75 57 L 79.5 57 L 81.5 57 L 83.5 57 L 85.5 57 L 87.5 57 L 89.25 57 L 91 57 L 93 57 L 95 57 L 97 57 L 99 57 L 101 57 L 103 57 L 105 57 L 107 57 L 109 57 L 111 57 L 113 57 L 115 57 L 117 57 L 119 57 L 121 57 L 123 57 L 125 57 L 127 57 L 129 57 L 131 57 L 133.25 57 L 135.5 57 L 137.5 57 L 139.5 57 L 141.5 57 L 143.5 57 L 145.5 57 L 147.5 57 L 149.5 57 L 151.5 57 L 153.5 57 L 155.5 57 L 157.5 57 L 159.5 57 L 161.5 57 L 163.5 57 L 164 57"
+            }
+          },
+          {
+            "type": "path",
+            "id": 1,
+            "color": "#27312D",
+            "width": 4,
+            "finished": [],
+            "active": {
+              "points": [
+                {
+                  "x": 40.5,
+                  "y": 106
+                },
+                {
+                  "x": 43.166666666666664,
+                  "y": 106
+                },
+                {
+                  "x": 45.833333333333336,
+                  "y": 106
+                },
+                {
+                  "x": 48.5,
+                  "y": 106
+                },
+                {
+                  "x": 51.5,
+                  "y": 106
+                },
+                {
+                  "x": 53.25,
+                  "y": 106
+                },
+                {
+                  "x": 55,
+                  "y": 106
+                },
+                {
+                  "x": 58,
+                  "y": 106
+                },
+                {
+                  "x": 59.75,
+                  "y": 106
+                },
+                {
+                  "x": 61.5,
+                  "y": 106
+                },
+                {
+                  "x": 63.25,
+                  "y": 106
+                },
+                {
+                  "x": 65,
+                  "y": 106
+                },
+                {
+                  "x": 66.75,
+                  "y": 106
+                },
+                {
+                  "x": 68.5,
+                  "y": 106
+                },
+                {
+                  "x": 70.5,
+                  "y": 106
+                },
+                {
+                  "x": 72.5,
+                  "y": 106
+                },
+                {
+                  "x": 74.25,
+                  "y": 106
+                },
+                {
+                  "x": 76,
+                  "y": 106
+                },
+                {
+                  "x": 77.75,
+                  "y": 106
+                },
+                {
+                  "x": 79.5,
+                  "y": 106
+                },
+                {
+                  "x": 81.5,
+                  "y": 106
+                },
+                {
+                  "x": 83.5,
+                  "y": 106
+                },
+                {
+                  "x": 85.5,
+                  "y": 106
+                },
+                {
+                  "x": 87.5,
+                  "y": 106
+                },
+                {
+                  "x": 89.25,
+                  "y": 106
+                },
+                {
+                  "x": 91,
+                  "y": 106
+                },
+                {
+                  "x": 93,
+                  "y": 106
+                },
+                {
+                  "x": 95,
+                  "y": 106
+                },
+                {
+                  "x": 97,
+                  "y": 106
+                },
+                {
+                  "x": 99,
+                  "y": 106
+                },
+                {
+                  "x": 101,
+                  "y": 106
+                },
+                {
+                  "x": 103,
+                  "y": 106
+                },
+                {
+                  "x": 105,
+                  "y": 106
+                },
+                {
+                  "x": 107,
+                  "y": 106
+                },
+                {
+                  "x": 109,
+                  "y": 106
+                },
+                {
+                  "x": 111,
+                  "y": 106
+                },
+                {
+                  "x": 113,
+                  "y": 106
+                },
+                {
+                  "x": 115,
+                  "y": 106
+                },
+                {
+                  "x": 117,
+                  "y": 106
+                },
+                {
+                  "x": 119,
+                  "y": 106
+                },
+                {
+                  "x": 121,
+                  "y": 106
+                },
+                {
+                  "x": 123,
+                  "y": 106
+                },
+                {
+                  "x": 125,
+                  "y": 106
+                },
+                {
+                  "x": 127,
+                  "y": 106
+                },
+                {
+                  "x": 129,
+                  "y": 106
+                },
+                {
+                  "x": 131,
+                  "y": 106
+                },
+                {
+                  "x": 133.25,
+                  "y": 106
+                },
+                {
+                  "x": 135.5,
+                  "y": 106
+                },
+                {
+                  "x": 137.5,
+                  "y": 106
+                },
+                {
+                  "x": 139.5,
+                  "y": 106
+                },
+                {
+                  "x": 141.5,
+                  "y": 106
+                },
+                {
+                  "x": 143.5,
+                  "y": 106
+                },
+                {
+                  "x": 145.5,
+                  "y": 106
+                },
+                {
+                  "x": 147.5,
+                  "y": 106
+                },
+                {
+                  "x": 149.5,
+                  "y": 106
+                },
+                {
+                  "x": 151.5,
+                  "y": 106
+                },
+                {
+                  "x": 153.5,
+                  "y": 106
+                },
+                {
+                  "x": 155.5,
+                  "y": 106
+                },
+                {
+                  "x": 157.5,
+                  "y": 106
+                },
+                {
+                  "x": 159.5,
+                  "y": 106
+                },
+                {
+                  "x": 161.5,
+                  "y": 106
+                },
+                {
+                  "x": 163.5,
+                  "y": 106
+                },
+                {
+                  "x": 164,
+                  "y": 106
+                }
+              ],
+              "path": "M 40.5 106 L 43.166666666666664 106 L 45.833333333333336 106 L 48.5 106 L 51.5 106 L 53.25 106 L 55 106 L 58 106 L 59.75 106 L 61.5 106 L 63.25 106 L 65 106 L 66.75 106 L 68.5 106 L 70.5 106 L 72.5 106 L 74.25 106 L 76 106 L 77.75 106 L 79.5 106 L 81.5 106 L 83.5 106 L 85.5 106 L 87.5 106 L 89.25 106 L 91 106 L 93 106 L 95 106 L 97 106 L 99 106 L 101 106 L 103 106 L 105 106 L 107 106 L 109 106 L 111 106 L 113 106 L 115 106 L 117 106 L 119 106 L 121 106 L 123 106 L 125 106 L 127 106 L 129 106 L 131 106 L 133.25 106 L 135.5 106 L 137.5 106 L 139.5 106 L 141.5 106 L 143.5 106 L 145.5 106 L 147.5 106 L 149.5 106 L 151.5 106 L 153.5 106 L 155.5 106 L 157.5 106 L 159.5 106 L 161.5 106 L 163.5 106 L 164 106"
+            }
+          }
+        ],
+        "guideVisible": true
+      },
+      "templateId": "alphabet:a",
+      "theme": "light",
+      "capturedAt": "2026-12-29T23:21:46.640Z"
+    },
+    "safeAreaSource": {
+      "providerFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 667
+      },
+      "providerBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 667
+      },
+      "insets": {
+        "top": 20,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    "errors": [],
+    "revealCompared": false,
+    "checkpointSaved": false
+  },
+  {
+    "capture": {
+      "platform": "ios",
+      "viewport": {
+        "width": 375,
+        "height": 667,
+        "fontScale": 2.643
+      },
+      "safeArea": {
+        "x": 0,
+        "y": 20,
+        "width": 375,
+        "height": 647
+      },
+      "mode": "practice",
+      "revealed": false,
+      "content": {
+        "selectedContent": "character",
+        "strokeOrderAvailable": true
+      },
+      "targets": {
+        "canvas-ink": {
+          "rect": {
+            "x": 106.5,
+            "y": 316,
+            "width": 162,
+            "height": 162
+          },
+          "parent": "canvas"
+        },
+        "canvas": {
+          "rect": {
+            "x": 105.5,
+            "y": 315,
+            "width": 164,
+            "height": 164
+          },
+          "parent": "workspace"
+        },
+        "pen-text": {
+          "rect": {
+            "x": 30.5,
+            "y": 560,
+            "width": 59,
+            "height": 41.5
+          },
+          "parent": "tool-pen",
+          "lines": [
+            {
+              "x": 0.055159713424515644,
+              "y": 0,
+              "width": 58.88968057315097,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-pen": {
+          "rect": {
+            "x": 12,
+            "y": 532,
+            "width": 97,
+            "height": 75.5
+          },
+          "parent": "tools"
+        },
+        "eraser-text": {
+          "rect": {
+            "x": 130,
+            "y": 560,
+            "width": 99,
+            "height": 41.5
+          },
+          "parent": "tool-eraser",
+          "lines": [
+            {
+              "x": 0.11649860820772062,
+              "y": 0,
+              "width": 98.76700278358456,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-eraser": {
+          "rect": {
+            "x": 115,
+            "y": 532,
+            "width": 129,
+            "height": 75.5
+          },
+          "parent": "tools"
+        },
+        "clear-text": {
+          "rect": {
+            "x": 265,
+            "y": 560,
+            "width": 82.5,
+            "height": 41.5
+          },
+          "parent": "tool-clear",
+          "lines": [
+            {
+              "x": 0.016941221798347783,
+              "y": 0,
+              "width": 82.4661175564033,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-clear": {
+          "rect": {
+            "x": 250,
+            "y": 532,
+            "width": 113,
+            "height": 75.5
+          },
+          "parent": "tools"
+        },
+        "canvas-guide": {
+          "rect": {
+            "x": 122.5,
+            "y": 342,
+            "width": 132,
+            "height": 111
+          },
+          "parent": "canvas"
+        },
+        "activity-practice-text": {
+          "rect": {
+            "x": 21,
+            "y": 31,
+            "width": 101,
+            "height": 76
+          },
+          "parent": "activity-practice",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 100.70029426537587,
+              "height": 37.84858432598412
+            },
+            {
+              "x": 0,
+              "y": 37.84858432598412,
+              "width": 17.505958562779256,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-practice": {
+          "rect": {
+            "x": 15,
+            "y": 31,
+            "width": 113,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "activity-quiz-text": {
+          "rect": {
+            "x": 154.5,
+            "y": 50,
+            "width": 66,
+            "height": 38
+          },
+          "parent": "activity-quiz",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 65.73905554151395,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-quiz": {
+          "rect": {
+            "x": 131,
+            "y": 31,
+            "width": 113,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "activity-flashcards-text": {
+          "rect": {
+            "x": 253,
+            "y": 31,
+            "width": 101,
+            "height": 76
+          },
+          "parent": "activity-flashcards",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 94.1488782917088,
+              "height": 37.84858432598412
+            },
+            {
+              "x": 0,
+              "y": 37.84858432598412,
+              "width": 62.849505708700235,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-flashcards": {
+          "rect": {
+            "x": 247,
+            "y": 31,
+            "width": 113,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "tools": {
+          "rect": {
+            "x": 12,
+            "y": 479.5,
+            "width": 351,
+            "height": 180
+          },
+          "parent": "workspace"
+        },
+        "workspace": {
+          "rect": {
+            "x": 12,
+            "y": 315,
+            "width": 351,
+            "height": 344
+          }
+        },
+        "selected-name": {
+          "rect": {
+            "x": 12,
+            "y": 175,
+            "width": 28.5,
+            "height": 63.5
+          },
+          "parent": "selected-content",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 28.35495769649299,
+              "height": 63.0809738766402
+            }
+          ]
+        },
+        "choose-template-text": {
+          "rect": {
+            "x": 22,
+            "y": 254.5,
+            "width": 296.5,
+            "height": 44.5
+          },
+          "parent": "choose-template",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 296.1512810344311,
+              "height": 44.15668171364814
+            }
+          ]
+        },
+        "choose-template": {
+          "rect": {
+            "x": 12,
+            "y": 246.5,
+            "width": 316.5,
+            "height": 60.5
+          },
+          "parent": "selected-content"
+        },
+        "selected-content": {
+          "rect": {
+            "x": 12,
+            "y": 129,
+            "width": 351,
+            "height": 178
+          }
+        },
+        "stroke-control-text": {
+          "rect": {
+            "x": 16,
+            "y": 616.5,
+            "width": 176.5,
+            "height": 38
+          },
+          "parent": "stroke-control",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 176.45324923613202,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "stroke-control": {
+          "rect": {
+            "x": 12,
+            "y": 611.5,
+            "width": 351,
+            "height": 48
+          }
+        },
+        "controls": {
+          "rect": {
+            "x": 12,
+            "y": 28,
+            "width": 351,
+            "height": 101
+          }
+        }
+      },
+      "drawing": {
+        "attemptId": 3,
+        "frame": {
+          "center": {
+            "x": 82,
+            "y": 82
+          },
+          "scale": 111.52000000000001,
+          "vectorBounds": {
+            "left": 15.829106159999995,
+            "top": 26.239999999999995,
+            "width": 132.34178768,
+            "height": 111.52000000000001
+          },
+          "fontSize": 0
+        },
+        "marks": [
+          {
+            "type": "path",
+            "id": 1,
+            "color": "#27312D",
+            "width": 4,
+            "finished": [],
+            "active": {
+              "points": [
+                {
+                  "x": 40.5,
+                  "y": 106
+                },
+                {
+                  "x": 43.166666666666664,
+                  "y": 106
+                },
+                {
+                  "x": 45.833333333333336,
+                  "y": 106
+                },
+                {
+                  "x": 48.5,
+                  "y": 106
+                },
+                {
+                  "x": 51.5,
+                  "y": 106
+                },
+                {
+                  "x": 53.25,
+                  "y": 106
+                },
+                {
+                  "x": 55,
+                  "y": 106
+                },
+                {
+                  "x": 58,
+                  "y": 106
+                },
+                {
+                  "x": 59.75,
+                  "y": 106
+                },
+                {
+                  "x": 61.5,
+                  "y": 106
+                },
+                {
+                  "x": 63.25,
+                  "y": 106
+                },
+                {
+                  "x": 65,
+                  "y": 106
+                },
+                {
+                  "x": 66.75,
+                  "y": 106
+                },
+                {
+                  "x": 68.5,
+                  "y": 106
+                },
+                {
+                  "x": 70.5,
+                  "y": 106
+                },
+                {
+                  "x": 72.5,
+                  "y": 106
+                },
+                {
+                  "x": 74.25,
+                  "y": 106
+                },
+                {
+                  "x": 76,
+                  "y": 106
+                },
+                {
+                  "x": 77.75,
+                  "y": 106
+                },
+                {
+                  "x": 79.5,
+                  "y": 106
+                },
+                {
+                  "x": 81.5,
+                  "y": 106
+                },
+                {
+                  "x": 83.5,
+                  "y": 106
+                },
+                {
+                  "x": 85.5,
+                  "y": 106
+                },
+                {
+                  "x": 87.5,
+                  "y": 106
+                },
+                {
+                  "x": 89.25,
+                  "y": 106
+                },
+                {
+                  "x": 91,
+                  "y": 106
+                },
+                {
+                  "x": 93,
+                  "y": 106
+                },
+                {
+                  "x": 95,
+                  "y": 106
+                },
+                {
+                  "x": 97,
+                  "y": 106
+                },
+                {
+                  "x": 99,
+                  "y": 106
+                },
+                {
+                  "x": 101,
+                  "y": 106
+                },
+                {
+                  "x": 103,
+                  "y": 106
+                },
+                {
+                  "x": 105,
+                  "y": 106
+                },
+                {
+                  "x": 107,
+                  "y": 106
+                },
+                {
+                  "x": 109,
+                  "y": 106
+                },
+                {
+                  "x": 111,
+                  "y": 106
+                },
+                {
+                  "x": 113,
+                  "y": 106
+                },
+                {
+                  "x": 115,
+                  "y": 106
+                },
+                {
+                  "x": 117,
+                  "y": 106
+                },
+                {
+                  "x": 119,
+                  "y": 106
+                },
+                {
+                  "x": 121,
+                  "y": 106
+                },
+                {
+                  "x": 123,
+                  "y": 106
+                },
+                {
+                  "x": 125,
+                  "y": 106
+                },
+                {
+                  "x": 127,
+                  "y": 106
+                },
+                {
+                  "x": 129,
+                  "y": 106
+                },
+                {
+                  "x": 131,
+                  "y": 106
+                },
+                {
+                  "x": 133.25,
+                  "y": 106
+                },
+                {
+                  "x": 135.5,
+                  "y": 106
+                },
+                {
+                  "x": 137.5,
+                  "y": 106
+                },
+                {
+                  "x": 139.5,
+                  "y": 106
+                },
+                {
+                  "x": 141.5,
+                  "y": 106
+                },
+                {
+                  "x": 143.5,
+                  "y": 106
+                },
+                {
+                  "x": 145.5,
+                  "y": 106
+                },
+                {
+                  "x": 147.5,
+                  "y": 106
+                },
+                {
+                  "x": 149.5,
+                  "y": 106
+                },
+                {
+                  "x": 151.5,
+                  "y": 106
+                },
+                {
+                  "x": 153.5,
+                  "y": 106
+                },
+                {
+                  "x": 155.5,
+                  "y": 106
+                },
+                {
+                  "x": 157.5,
+                  "y": 106
+                },
+                {
+                  "x": 159.5,
+                  "y": 106
+                },
+                {
+                  "x": 161.5,
+                  "y": 106
+                },
+                {
+                  "x": 163.5,
+                  "y": 106
+                },
+                {
+                  "x": 164,
+                  "y": 106
+                }
+              ],
+              "path": "M 40.5 106 L 43.166666666666664 106 L 45.833333333333336 106 L 48.5 106 L 51.5 106 L 53.25 106 L 55 106 L 58 106 L 59.75 106 L 61.5 106 L 63.25 106 L 65 106 L 66.75 106 L 68.5 106 L 70.5 106 L 72.5 106 L 74.25 106 L 76 106 L 77.75 106 L 79.5 106 L 81.5 106 L 83.5 106 L 85.5 106 L 87.5 106 L 89.25 106 L 91 106 L 93 106 L 95 106 L 97 106 L 99 106 L 101 106 L 103 106 L 105 106 L 107 106 L 109 106 L 111 106 L 113 106 L 115 106 L 117 106 L 119 106 L 121 106 L 123 106 L 125 106 L 127 106 L 129 106 L 131 106 L 133.25 106 L 135.5 106 L 137.5 106 L 139.5 106 L 141.5 106 L 143.5 106 L 145.5 106 L 147.5 106 L 149.5 106 L 151.5 106 L 153.5 106 L 155.5 106 L 157.5 106 L 159.5 106 L 161.5 106 L 163.5 106 L 164 106"
+            }
+          }
+        ],
+        "guideVisible": true
+      },
+      "templateId": "alphabet:a",
+      "theme": "light",
+      "capturedAt": "2026-12-29T23:22:09.607Z"
+    },
+    "safeAreaSource": {
+      "providerFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 667
+      },
+      "providerBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 667
+      },
+      "insets": {
+        "top": 20,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    "errors": [],
+    "revealCompared": false,
+    "checkpointSaved": false
+  },
+  {
+    "capture": {
+      "platform": "ios",
+      "viewport": {
+        "width": 375,
+        "height": 667,
+        "fontScale": 2.643
+      },
+      "safeArea": {
+        "x": 0,
+        "y": 20,
+        "width": 375,
+        "height": 647
+      },
+      "mode": "practice",
+      "revealed": false,
+      "content": {
+        "selectedContent": "character",
+        "strokeOrderAvailable": true
+      },
+      "targets": {
+        "canvas-ink": {
+          "rect": {
+            "x": 106.5,
+            "y": 316,
+            "width": 162,
+            "height": 162
+          },
+          "parent": "canvas"
+        },
+        "canvas": {
+          "rect": {
+            "x": 105.5,
+            "y": 315,
+            "width": 164,
+            "height": 164
+          },
+          "parent": "workspace"
+        },
+        "pen-text": {
+          "rect": {
+            "x": 30.5,
+            "y": 560,
+            "width": 59,
+            "height": 41.5
+          },
+          "parent": "tool-pen",
+          "lines": [
+            {
+              "x": 0.055159713424515644,
+              "y": 0,
+              "width": 58.88968057315097,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-pen": {
+          "rect": {
+            "x": 12,
+            "y": 532,
+            "width": 97,
+            "height": 75.5
+          },
+          "parent": "tools"
+        },
+        "eraser-text": {
+          "rect": {
+            "x": 130,
+            "y": 560,
+            "width": 99,
+            "height": 41.5
+          },
+          "parent": "tool-eraser",
+          "lines": [
+            {
+              "x": 0.11649860820772062,
+              "y": 0,
+              "width": 98.76700278358456,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-eraser": {
+          "rect": {
+            "x": 115,
+            "y": 532,
+            "width": 129,
+            "height": 75.5
+          },
+          "parent": "tools"
+        },
+        "clear-text": {
+          "rect": {
+            "x": 265,
+            "y": 560,
+            "width": 82.5,
+            "height": 41.5
+          },
+          "parent": "tool-clear",
+          "lines": [
+            {
+              "x": 0.016941221798347783,
+              "y": 0,
+              "width": 82.4661175564033,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-clear": {
+          "rect": {
+            "x": 250,
+            "y": 532,
+            "width": 113,
+            "height": 75.5
+          },
+          "parent": "tools"
+        },
+        "canvas-guide": {
+          "rect": {
+            "x": 122.5,
+            "y": 342,
+            "width": 132,
+            "height": 111
+          },
+          "parent": "canvas"
+        },
+        "activity-practice-text": {
+          "rect": {
+            "x": 21,
+            "y": 31,
+            "width": 101,
+            "height": 76
+          },
+          "parent": "activity-practice",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 100.70029426537587,
+              "height": 37.84858432598412
+            },
+            {
+              "x": 0,
+              "y": 37.84858432598412,
+              "width": 17.505958562779256,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-practice": {
+          "rect": {
+            "x": 15,
+            "y": 31,
+            "width": 113,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "activity-quiz-text": {
+          "rect": {
+            "x": 154.5,
+            "y": 50,
+            "width": 66,
+            "height": 38
+          },
+          "parent": "activity-quiz",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 65.73905554151395,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-quiz": {
+          "rect": {
+            "x": 131,
+            "y": 31,
+            "width": 113,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "activity-flashcards-text": {
+          "rect": {
+            "x": 253,
+            "y": 31,
+            "width": 101,
+            "height": 76
+          },
+          "parent": "activity-flashcards",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 94.1488782917088,
+              "height": 37.84858432598412
+            },
+            {
+              "x": 0,
+              "y": 37.84858432598412,
+              "width": 62.849505708700235,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-flashcards": {
+          "rect": {
+            "x": 247,
+            "y": 31,
+            "width": 113,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "tools": {
+          "rect": {
+            "x": 12,
+            "y": 479.5,
+            "width": 351,
+            "height": 180
+          },
+          "parent": "workspace"
+        },
+        "workspace": {
+          "rect": {
+            "x": 12,
+            "y": 315,
+            "width": 351,
+            "height": 344
+          }
+        },
+        "selected-name": {
+          "rect": {
+            "x": 12,
+            "y": 175,
+            "width": 28.5,
+            "height": 63.5
+          },
+          "parent": "selected-content",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 28.35495769649299,
+              "height": 63.0809738766402
+            }
+          ]
+        },
+        "choose-template-text": {
+          "rect": {
+            "x": 22,
+            "y": 254.5,
+            "width": 296.5,
+            "height": 44.5
+          },
+          "parent": "choose-template",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 296.1512810344311,
+              "height": 44.15668171364814
+            }
+          ]
+        },
+        "choose-template": {
+          "rect": {
+            "x": 12,
+            "y": 246.5,
+            "width": 316.5,
+            "height": 60.5
+          },
+          "parent": "selected-content"
+        },
+        "selected-content": {
+          "rect": {
+            "x": 12,
+            "y": 129,
+            "width": 351,
+            "height": 178
+          }
+        },
+        "stroke-control-text": {
+          "rect": {
+            "x": 16,
+            "y": 616.5,
+            "width": 176.5,
+            "height": 38
+          },
+          "parent": "stroke-control",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 176.45324923613202,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "stroke-control": {
+          "rect": {
+            "x": 12,
+            "y": 611.5,
+            "width": 351,
+            "height": 48
+          }
+        },
+        "controls": {
+          "rect": {
+            "x": 12,
+            "y": 28,
+            "width": 351,
+            "height": 101
+          }
+        }
+      },
+      "drawing": {
+        "attemptId": 3,
+        "frame": {
+          "center": {
+            "x": 82,
+            "y": 82
+          },
+          "scale": 111.52000000000001,
+          "vectorBounds": {
+            "left": 15.829106159999995,
+            "top": 26.239999999999995,
+            "width": 132.34178768,
+            "height": 111.52000000000001
+          },
+          "fontSize": 0
+        },
+        "marks": [
+          {
+            "type": "path",
+            "id": 1,
+            "color": "#27312D",
+            "width": 4,
+            "finished": [],
+            "active": {
+              "points": [
+                {
+                  "x": 40.5,
+                  "y": 106
+                },
+                {
+                  "x": 43.166666666666664,
+                  "y": 106
+                },
+                {
+                  "x": 45.833333333333336,
+                  "y": 106
+                },
+                {
+                  "x": 48.5,
+                  "y": 106
+                },
+                {
+                  "x": 51.5,
+                  "y": 106
+                },
+                {
+                  "x": 53.25,
+                  "y": 106
+                },
+                {
+                  "x": 55,
+                  "y": 106
+                },
+                {
+                  "x": 58,
+                  "y": 106
+                },
+                {
+                  "x": 59.75,
+                  "y": 106
+                },
+                {
+                  "x": 61.5,
+                  "y": 106
+                },
+                {
+                  "x": 63.25,
+                  "y": 106
+                },
+                {
+                  "x": 65,
+                  "y": 106
+                },
+                {
+                  "x": 66.75,
+                  "y": 106
+                },
+                {
+                  "x": 68.5,
+                  "y": 106
+                },
+                {
+                  "x": 70.5,
+                  "y": 106
+                },
+                {
+                  "x": 72.5,
+                  "y": 106
+                },
+                {
+                  "x": 74.25,
+                  "y": 106
+                },
+                {
+                  "x": 76,
+                  "y": 106
+                },
+                {
+                  "x": 77.75,
+                  "y": 106
+                },
+                {
+                  "x": 79.5,
+                  "y": 106
+                },
+                {
+                  "x": 81.5,
+                  "y": 106
+                },
+                {
+                  "x": 83.5,
+                  "y": 106
+                },
+                {
+                  "x": 85.5,
+                  "y": 106
+                },
+                {
+                  "x": 87.5,
+                  "y": 106
+                },
+                {
+                  "x": 89.25,
+                  "y": 106
+                },
+                {
+                  "x": 91,
+                  "y": 106
+                },
+                {
+                  "x": 93,
+                  "y": 106
+                },
+                {
+                  "x": 95,
+                  "y": 106
+                },
+                {
+                  "x": 97,
+                  "y": 106
+                },
+                {
+                  "x": 99,
+                  "y": 106
+                },
+                {
+                  "x": 101,
+                  "y": 106
+                },
+                {
+                  "x": 103,
+                  "y": 106
+                },
+                {
+                  "x": 105,
+                  "y": 106
+                },
+                {
+                  "x": 107,
+                  "y": 106
+                },
+                {
+                  "x": 109,
+                  "y": 106
+                },
+                {
+                  "x": 111,
+                  "y": 106
+                },
+                {
+                  "x": 113,
+                  "y": 106
+                },
+                {
+                  "x": 115,
+                  "y": 106
+                },
+                {
+                  "x": 117,
+                  "y": 106
+                },
+                {
+                  "x": 119,
+                  "y": 106
+                },
+                {
+                  "x": 121,
+                  "y": 106
+                },
+                {
+                  "x": 123,
+                  "y": 106
+                },
+                {
+                  "x": 125,
+                  "y": 106
+                },
+                {
+                  "x": 127,
+                  "y": 106
+                },
+                {
+                  "x": 129,
+                  "y": 106
+                },
+                {
+                  "x": 131,
+                  "y": 106
+                },
+                {
+                  "x": 133.25,
+                  "y": 106
+                },
+                {
+                  "x": 135.5,
+                  "y": 106
+                },
+                {
+                  "x": 137.5,
+                  "y": 106
+                },
+                {
+                  "x": 139.5,
+                  "y": 106
+                },
+                {
+                  "x": 141.5,
+                  "y": 106
+                },
+                {
+                  "x": 143.5,
+                  "y": 106
+                },
+                {
+                  "x": 145.5,
+                  "y": 106
+                },
+                {
+                  "x": 147.5,
+                  "y": 106
+                },
+                {
+                  "x": 149.5,
+                  "y": 106
+                },
+                {
+                  "x": 151.5,
+                  "y": 106
+                },
+                {
+                  "x": 153.5,
+                  "y": 106
+                },
+                {
+                  "x": 155.5,
+                  "y": 106
+                },
+                {
+                  "x": 157.5,
+                  "y": 106
+                },
+                {
+                  "x": 159.5,
+                  "y": 106
+                },
+                {
+                  "x": 161.5,
+                  "y": 106
+                },
+                {
+                  "x": 163.5,
+                  "y": 106
+                },
+                {
+                  "x": 164,
+                  "y": 106
+                }
+              ],
+              "path": "M 40.5 106 L 43.166666666666664 106 L 45.833333333333336 106 L 48.5 106 L 51.5 106 L 53.25 106 L 55 106 L 58 106 L 59.75 106 L 61.5 106 L 63.25 106 L 65 106 L 66.75 106 L 68.5 106 L 70.5 106 L 72.5 106 L 74.25 106 L 76 106 L 77.75 106 L 79.5 106 L 81.5 106 L 83.5 106 L 85.5 106 L 87.5 106 L 89.25 106 L 91 106 L 93 106 L 95 106 L 97 106 L 99 106 L 101 106 L 103 106 L 105 106 L 107 106 L 109 106 L 111 106 L 113 106 L 115 106 L 117 106 L 119 106 L 121 106 L 123 106 L 125 106 L 127 106 L 129 106 L 131 106 L 133.25 106 L 135.5 106 L 137.5 106 L 139.5 106 L 141.5 106 L 143.5 106 L 145.5 106 L 147.5 106 L 149.5 106 L 151.5 106 L 153.5 106 L 155.5 106 L 157.5 106 L 159.5 106 L 161.5 106 L 163.5 106 L 164 106"
+            }
+          },
+          {
+            "type": "path",
+            "id": 2,
+            "color": "#27312D",
+            "width": 4,
+            "finished": [],
+            "active": {
+              "points": [
+                {
+                  "x": 40.5,
+                  "y": 131
+                },
+                {
+                  "x": 43.166666666666664,
+                  "y": 131
+                },
+                {
+                  "x": 45.833333333333336,
+                  "y": 131
+                },
+                {
+                  "x": 48.5,
+                  "y": 131
+                },
+                {
+                  "x": 51.5,
+                  "y": 131
+                },
+                {
+                  "x": 53.25,
+                  "y": 131
+                },
+                {
+                  "x": 55,
+                  "y": 131
+                },
+                {
+                  "x": 58,
+                  "y": 131
+                },
+                {
+                  "x": 59.75,
+                  "y": 131
+                },
+                {
+                  "x": 61.5,
+                  "y": 131
+                },
+                {
+                  "x": 63.25,
+                  "y": 131
+                },
+                {
+                  "x": 65,
+                  "y": 131
+                },
+                {
+                  "x": 66.75,
+                  "y": 131
+                },
+                {
+                  "x": 68.5,
+                  "y": 131
+                },
+                {
+                  "x": 70.5,
+                  "y": 131
+                },
+                {
+                  "x": 72.5,
+                  "y": 131
+                },
+                {
+                  "x": 74.25,
+                  "y": 131
+                },
+                {
+                  "x": 76,
+                  "y": 131
+                },
+                {
+                  "x": 77.75,
+                  "y": 131
+                },
+                {
+                  "x": 79.5,
+                  "y": 131
+                },
+                {
+                  "x": 81.5,
+                  "y": 131
+                },
+                {
+                  "x": 83.5,
+                  "y": 131
+                },
+                {
+                  "x": 85.5,
+                  "y": 131
+                },
+                {
+                  "x": 87.5,
+                  "y": 131
+                },
+                {
+                  "x": 89.25,
+                  "y": 131
+                },
+                {
+                  "x": 91,
+                  "y": 131
+                },
+                {
+                  "x": 93,
+                  "y": 131
+                },
+                {
+                  "x": 95,
+                  "y": 131
+                },
+                {
+                  "x": 97,
+                  "y": 131
+                },
+                {
+                  "x": 99,
+                  "y": 131
+                },
+                {
+                  "x": 101,
+                  "y": 131
+                },
+                {
+                  "x": 103,
+                  "y": 131
+                },
+                {
+                  "x": 105,
+                  "y": 131
+                },
+                {
+                  "x": 107,
+                  "y": 131
+                },
+                {
+                  "x": 109,
+                  "y": 131
+                },
+                {
+                  "x": 111,
+                  "y": 131
+                },
+                {
+                  "x": 113,
+                  "y": 131
+                },
+                {
+                  "x": 115,
+                  "y": 131
+                },
+                {
+                  "x": 117,
+                  "y": 131
+                },
+                {
+                  "x": 119,
+                  "y": 131
+                },
+                {
+                  "x": 121.66666666666667,
+                  "y": 131
+                },
+                {
+                  "x": 124.33333333333333,
+                  "y": 131
+                },
+                {
+                  "x": 127,
+                  "y": 131
+                },
+                {
+                  "x": 129,
+                  "y": 131
+                },
+                {
+                  "x": 131,
+                  "y": 131
+                },
+                {
+                  "x": 133.25,
+                  "y": 131
+                },
+                {
+                  "x": 135.5,
+                  "y": 131
+                },
+                {
+                  "x": 137.5,
+                  "y": 131
+                },
+                {
+                  "x": 139.5,
+                  "y": 131
+                },
+                {
+                  "x": 141.5,
+                  "y": 131
+                },
+                {
+                  "x": 143.5,
+                  "y": 131
+                },
+                {
+                  "x": 145.5,
+                  "y": 131
+                },
+                {
+                  "x": 147.5,
+                  "y": 131
+                },
+                {
+                  "x": 149.5,
+                  "y": 131
+                },
+                {
+                  "x": 151.5,
+                  "y": 131
+                },
+                {
+                  "x": 153.5,
+                  "y": 131
+                },
+                {
+                  "x": 155.5,
+                  "y": 131
+                },
+                {
+                  "x": 157.5,
+                  "y": 131
+                },
+                {
+                  "x": 159.5,
+                  "y": 131
+                },
+                {
+                  "x": 161.5,
+                  "y": 131
+                },
+                {
+                  "x": 163.5,
+                  "y": 131
+                },
+                {
+                  "x": 164,
+                  "y": 131
+                }
+              ],
+              "path": "M 40.5 131 L 43.166666666666664 131 L 45.833333333333336 131 L 48.5 131 L 51.5 131 L 53.25 131 L 55 131 L 58 131 L 59.75 131 L 61.5 131 L 63.25 131 L 65 131 L 66.75 131 L 68.5 131 L 70.5 131 L 72.5 131 L 74.25 131 L 76 131 L 77.75 131 L 79.5 131 L 81.5 131 L 83.5 131 L 85.5 131 L 87.5 131 L 89.25 131 L 91 131 L 93 131 L 95 131 L 97 131 L 99 131 L 101 131 L 103 131 L 105 131 L 107 131 L 109 131 L 111 131 L 113 131 L 115 131 L 117 131 L 119 131 L 121.66666666666667 131 L 124.33333333333333 131 L 127 131 L 129 131 L 131 131 L 133.25 131 L 135.5 131 L 137.5 131 L 139.5 131 L 141.5 131 L 143.5 131 L 145.5 131 L 147.5 131 L 149.5 131 L 151.5 131 L 153.5 131 L 155.5 131 L 157.5 131 L 159.5 131 L 161.5 131 L 163.5 131 L 164 131"
+            }
+          }
+        ],
+        "guideVisible": true
+      },
+      "templateId": "alphabet:a",
+      "theme": "light",
+      "capturedAt": "2026-12-29T23:22:32.724Z"
+    },
+    "safeAreaSource": {
+      "providerFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 667
+      },
+      "providerBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 667
+      },
+      "insets": {
+        "top": 20,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    "errors": [],
+    "revealCompared": false,
+    "checkpointSaved": false
+  },
+  {
+    "capture": {
+      "platform": "ios",
+      "viewport": {
+        "width": 375,
+        "height": 667,
+        "fontScale": 2.643
+      },
+      "safeArea": {
+        "x": 0,
+        "y": 20,
+        "width": 375,
+        "height": 647
+      },
+      "mode": "practice",
+      "revealed": false,
+      "content": {
+        "selectedContent": "character",
+        "strokeOrderAvailable": true
+      },
+      "targets": {
+        "canvas-ink": {
+          "rect": {
+            "x": 106.5,
+            "y": 316,
+            "width": 162,
+            "height": 162
+          },
+          "parent": "canvas"
+        },
+        "canvas": {
+          "rect": {
+            "x": 105.5,
+            "y": 315,
+            "width": 164,
+            "height": 164
+          },
+          "parent": "workspace"
+        },
+        "pen-text": {
+          "rect": {
+            "x": 30.5,
+            "y": 560,
+            "width": 59,
+            "height": 41.5
+          },
+          "parent": "tool-pen",
+          "lines": [
+            {
+              "x": 0.055159713424515644,
+              "y": 0,
+              "width": 58.88968057315097,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-pen": {
+          "rect": {
+            "x": 12,
+            "y": 532,
+            "width": 97,
+            "height": 75.5
+          },
+          "parent": "tools"
+        },
+        "eraser-text": {
+          "rect": {
+            "x": 130,
+            "y": 560,
+            "width": 99,
+            "height": 41.5
+          },
+          "parent": "tool-eraser",
+          "lines": [
+            {
+              "x": 0.11649860820772062,
+              "y": 0,
+              "width": 98.76700278358456,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-eraser": {
+          "rect": {
+            "x": 115,
+            "y": 532,
+            "width": 129,
+            "height": 75.5
+          },
+          "parent": "tools"
+        },
+        "clear-text": {
+          "rect": {
+            "x": 265,
+            "y": 560,
+            "width": 82.5,
+            "height": 41.5
+          },
+          "parent": "tool-clear",
+          "lines": [
+            {
+              "x": 0.016941221798347783,
+              "y": 0,
+              "width": 82.4661175564033,
+              "height": 41.00263301981613
+            }
+          ]
+        },
+        "tool-clear": {
+          "rect": {
+            "x": 250,
+            "y": 532,
+            "width": 113,
+            "height": 75.5
+          },
+          "parent": "tools"
+        },
+        "canvas-guide": {
+          "rect": {
+            "x": 122.5,
+            "y": 342,
+            "width": 132,
+            "height": 111
+          },
+          "parent": "canvas"
+        },
+        "activity-practice-text": {
+          "rect": {
+            "x": 21,
+            "y": 31,
+            "width": 101,
+            "height": 76
+          },
+          "parent": "activity-practice",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 100.70029426537587,
+              "height": 37.84858432598412
+            },
+            {
+              "x": 0,
+              "y": 37.84858432598412,
+              "width": 17.505958562779256,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-practice": {
+          "rect": {
+            "x": 15,
+            "y": 31,
+            "width": 113,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "activity-quiz-text": {
+          "rect": {
+            "x": 154.5,
+            "y": 50,
+            "width": 66,
+            "height": 38
+          },
+          "parent": "activity-quiz",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 65.73905554151395,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-quiz": {
+          "rect": {
+            "x": 131,
+            "y": 31,
+            "width": 113,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "activity-flashcards-text": {
+          "rect": {
+            "x": 253,
+            "y": 31,
+            "width": 101,
+            "height": 76
+          },
+          "parent": "activity-flashcards",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 94.1488782917088,
+              "height": 37.84858432598412
+            },
+            {
+              "x": 0,
+              "y": 37.84858432598412,
+              "width": 62.849505708700235,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "activity-flashcards": {
+          "rect": {
+            "x": 247,
+            "y": 31,
+            "width": 113,
+            "height": 76
+          },
+          "clip": "controls"
+        },
+        "tools": {
+          "rect": {
+            "x": 12,
+            "y": 479.5,
+            "width": 351,
+            "height": 180
+          },
+          "parent": "workspace"
+        },
+        "workspace": {
+          "rect": {
+            "x": 12,
+            "y": 315,
+            "width": 351,
+            "height": 344
+          }
+        },
+        "selected-name": {
+          "rect": {
+            "x": 12,
+            "y": 175,
+            "width": 28.5,
+            "height": 63.5
+          },
+          "parent": "selected-content",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 28.35495769649299,
+              "height": 63.0809738766402
+            }
+          ]
+        },
+        "choose-template-text": {
+          "rect": {
+            "x": 22,
+            "y": 254.5,
+            "width": 296.5,
+            "height": 44.5
+          },
+          "parent": "choose-template",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 296.1512810344311,
+              "height": 44.15668171364814
+            }
+          ]
+        },
+        "choose-template": {
+          "rect": {
+            "x": 12,
+            "y": 246.5,
+            "width": 316.5,
+            "height": 60.5
+          },
+          "parent": "selected-content"
+        },
+        "selected-content": {
+          "rect": {
+            "x": 12,
+            "y": 129,
+            "width": 351,
+            "height": 178
+          }
+        },
+        "stroke-control-text": {
+          "rect": {
+            "x": 16,
+            "y": 616.5,
+            "width": 176.5,
+            "height": 38
+          },
+          "parent": "stroke-control",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 176.45324923613202,
+              "height": 37.84858432598412
+            }
+          ]
+        },
+        "stroke-control": {
+          "rect": {
+            "x": 12,
+            "y": 611.5,
+            "width": 351,
+            "height": 48
+          }
+        },
+        "controls": {
+          "rect": {
+            "x": 12,
+            "y": 28,
+            "width": 351,
+            "height": 101
+          }
+        }
+      },
+      "drawing": {
+        "attemptId": 3,
+        "frame": {
+          "center": {
+            "x": 82,
+            "y": 82
+          },
+          "scale": 111.52000000000001,
+          "vectorBounds": {
+            "left": 15.829106159999995,
+            "top": 26.239999999999995,
+            "width": 132.34178768,
+            "height": 111.52000000000001
+          },
+          "fontSize": 0
+        },
+        "marks": [],
+        "guideVisible": true
+      },
+      "templateId": "alphabet:a",
+      "theme": "light",
+      "capturedAt": "2026-12-29T23:22:54.241Z"
+    },
+    "safeAreaSource": {
+      "providerFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 667
+      },
+      "providerBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 667
+      },
+      "insets": {
+        "top": 20,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    "errors": [],
+    "revealCompared": false,
+    "checkpointSaved": false
+  }
+]

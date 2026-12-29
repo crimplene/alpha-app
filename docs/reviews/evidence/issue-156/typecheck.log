@@ -1,0 +1,2 @@
+src/WorkspaceLayout.tsx(58,13): error TS2322: Type 'false | "" | 0 | 0n | { width: string; } | null | undefined' is not assignable to type 'StyleProp<Readonly<Partial<ViewStyle>>>'.
+  Type '0' is not assignable to type 'StyleProp<Readonly<Partial<ViewStyle>>>'.

@@ -1,0 +1,103 @@
+Running on Issue 155 compact iPhone SE - iOS 26.1 - 425E9CBC-4C74-4C2E-ADD3-772051B3B7E2
+ > Flow expo-quiz-landscape
+Run open-expo.yml...
+  Stop ${APP_ID}... COMPLETED
+  Open ${EXPO_URL}... COMPLETED
+  Run flow when "Open in.*Expo Go.*" is visible...
+  Run flow when "Open in.*Expo Go.*" is visible... SKIPPED
+  Assert that "Open native layout checks" is visible... COMPLETED
+Run open-expo.yml... COMPLETED
+Run native-layout/quiz-landscape.yml...
+  Set orientation PORTRAIT... COMPLETED
+  Run wait-orientation.yml...
+    Assert that id: native-layout-${ORIENTATION} is visible... COMPLETED
+    Wait for animation to end within 5000 ms... COMPLETED
+  Run wait-orientation.yml... COMPLETED
+  Run show-activities.yml...
+    Assert that "Dismiss layout checks" is not visible... COMPLETED
+    Run flow when id: workspace-activities-first is visible...
+      Repeat 5 times...
+        Swiping in DOWN direction on id: workspace-controls at 90%, 60%... COMPLETED
+      Repeat 5 times... COMPLETED
+      Wait for animation to end within 5000 ms... COMPLETED
+    Run flow when id: workspace-activities-first is visible... COMPLETED
+    Run flow when id: workspace-identity-first is visible...
+    Run flow when id: workspace-identity-first is visible... SKIPPED
+    Assert that "Practice mode" is visible... COMPLETED
+    Assert that "Quiz mode" is visible... COMPLETED
+    Assert that "Flashcards mode" is visible... COMPLETED
+  Run show-activities.yml... COMPLETED
+  Tap on "Practice mode"... COMPLETED
+  Tap on "Quiz mode"... COMPLETED
+  Assert that "Reveal answer" is visible... COMPLETED
+  Set orientation LANDSCAPE_LEFT... COMPLETED
+  Run wait-orientation.yml...
+    Assert that id: native-layout-${ORIENTATION} is visible... COMPLETED
+    Wait for animation to end within 5000 ms... COMPLETED
+  Run wait-orientation.yml... COMPLETED
+  Assert that "Reveal answer" is visible... COMPLETED
+  Run check.yml...
+    Run show-activities.yml...
+      Assert that "Dismiss layout checks" is not visible... COMPLETED
+      Run flow when id: workspace-activities-first is visible...
+        Repeat 5 times...
+          Swiping in DOWN direction on id: workspace-controls at 90%, 60%... COMPLETED
+        Repeat 5 times... COMPLETED
+        Wait for animation to end within 5000 ms... COMPLETED
+      Run flow when id: workspace-activities-first is visible... COMPLETED
+      Run flow when id: workspace-identity-first is visible...
+      Run flow when id: workspace-identity-first is visible... SKIPPED
+      Assert that "Practice mode" is visible... COMPLETED
+      Assert that "Quiz mode" is visible... COMPLETED
+      Assert that "Flashcards mode" is visible... COMPLETED
+    Run show-activities.yml... COMPLETED
+    Take screenshot ${RUN_LABEL}-workspace... COMPLETED
+    Tap on "Open native layout checks"... COMPLETED
+    Assert that "Dismiss layout checks" is visible... COMPLETED
+    Run check-open.yml...
+      Scrolling UP until "Save ink checkpoint" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+      Scrolling DOWN until "${ACTION}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+      Tap on "${ACTION}"... COMPLETED
+      Scrolling UP until id: native-layout-report is visible with speed 40, visibility percentage 10%, timeout 20000 ms, with centering disabled... COMPLETED
+      Assert that "${EXPECTED}.*" is visible... COMPLETED
+      Assert that ".*font scale ${FONT_SCALE} ·.*" is visible... COMPLETED
+      Take screenshot ${RUN_LABEL}-report... COMPLETED
+    Run check-open.yml... COMPLETED
+    Tap on "Dismiss layout checks"... COMPLETED
+  Run check.yml... COMPLETED
+  Tap on "Reveal answer"... COMPLETED
+  Run check.yml...
+    Run show-activities.yml...
+      Assert that "Dismiss layout checks" is not visible... COMPLETED
+      Run flow when id: workspace-activities-first is visible...
+        Repeat 5 times...
+          Swiping in DOWN direction on id: workspace-controls at 90%, 60%... COMPLETED
+        Repeat 5 times... COMPLETED
+        Wait for animation to end within 5000 ms... COMPLETED
+      Run flow when id: workspace-activities-first is visible... COMPLETED
+      Run flow when id: workspace-identity-first is visible...
+      Run flow when id: workspace-identity-first is visible... SKIPPED
+      Assert that "Practice mode" is visible... COMPLETED
+      Assert that "Quiz mode" is visible... COMPLETED
+      Assert that "Flashcards mode" is visible... COMPLETED
+    Run show-activities.yml... COMPLETED
+    Take screenshot ${RUN_LABEL}-workspace... COMPLETED
+    Tap on "Open native layout checks"... COMPLETED
+    Assert that "Dismiss layout checks" is visible... COMPLETED
+    Run check-open.yml...
+      Scrolling UP until "Save ink checkpoint" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+      Scrolling DOWN until "${ACTION}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+      Tap on "${ACTION}"... COMPLETED
+      Scrolling UP until id: native-layout-report is visible with speed 40, visibility percentage 10%, timeout 20000 ms, with centering disabled... COMPLETED
+      Assert that "${EXPECTED}.*" is visible... COMPLETED
+      Assert that ".*font scale ${FONT_SCALE} ·.*" is visible... COMPLETED
+      Take screenshot ${RUN_LABEL}-report... COMPLETED
+    Run check-open.yml... COMPLETED
+    Tap on "Dismiss layout checks"... COMPLETED
+  Run check.yml... COMPLETED
+  Set orientation PORTRAIT... COMPLETED
+  Run wait-orientation.yml...
+    Assert that id: native-layout-${ORIENTATION} is visible... COMPLETED
+    Wait for animation to end within 5000 ms... COMPLETED
+  Run wait-orientation.yml... COMPLETED
+Run native-layout/quiz-landscape.yml... COMPLETED

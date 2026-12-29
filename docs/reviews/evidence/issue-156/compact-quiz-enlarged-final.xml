@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Issue 155 compact iPhone SE - iOS 26.1 - 425E9CBC-4C74-4C2E-ADD3-772051B3B7E2" tests="1" failures="1" time="166.8" timestamp="2026-12-29T23:29:15">
+    <testcase id="loaded-quiz" name="loaded-quiz" classname="loaded-quiz" file=".maestro/loaded-quiz.yaml" time="166.761" timestamp="2026-12-29T23:29:15" status="ERROR">
+      <failure>Assertion is false: "Dismiss layout checks" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
