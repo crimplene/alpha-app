@@ -1,0 +1,75 @@
+{
+  "deviceModel": "iPad mini (A17 Pro)",
+  "udid": "E06E9C19-782A-49FF-A849-D4DC71FD98D2",
+  "os": "iOS 26.1 (23B86)",
+  "target": "simulator",
+  "runner": "Maestro CLI 2.14.0",
+  "hostApp": "Expo Go 58.0.9",
+  "systemTextCategory": "large",
+  "actualRNFontScales": [
+    1
+  ],
+  "runnerExitCode": 0,
+  "actualCaptureCount": 2,
+  "cases": [
+    {
+      "name": "expo-quiz-landscape",
+      "commandStartMs": 1798567858121,
+      "commandEndMs": 1798567914301,
+      "captures": [
+        {
+          "captureIndex": 0,
+          "capturedAt": "2026-12-29T18:11:35.259Z",
+          "mode": "quiz",
+          "viewport": {
+            "width": 1133,
+            "height": 744,
+            "fontScale": 1
+          },
+          "templateId": "alphabet:tha",
+          "theme": "light",
+          "revealed": false,
+          "strokeCount": 0,
+          "canvas": {
+            "x": 468.5,
+            "y": 114,
+            "width": 528,
+            "height": 528
+          },
+          "errors": []
+        },
+        {
+          "captureIndex": 1,
+          "capturedAt": "2026-12-29T18:11:50.344Z",
+          "mode": "quiz",
+          "viewport": {
+            "width": 1133,
+            "height": 744,
+            "fontScale": 1
+          },
+          "templateId": "alphabet:tha",
+          "theme": "light",
+          "revealed": true,
+          "strokeCount": 0,
+          "canvas": {
+            "x": 468.5,
+            "y": 114,
+            "width": 528,
+            "height": 528
+          },
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "unmatchedCaptureIndices": [],
+  "captureFile": "ipad-default-landscape-captures.json",
+  "resultFile": "ipad-default-landscape.xml",
+  "runnerLog": "ipad-default-landscape.log",
+  "screenshots": [
+    "screenshots/ipad-default-landscape/expo-quiz-landscape/ipad-default-landscape-revealed-workspace.png",
+    "screenshots/ipad-default-landscape/expo-quiz-landscape/ipad-default-landscape-hidden-report.png",
+    "screenshots/ipad-default-landscape/expo-quiz-landscape/ipad-default-landscape-revealed-report.png",
+    "screenshots/ipad-default-landscape/expo-quiz-landscape/ipad-default-landscape-hidden-workspace.png"
+  ]
+}

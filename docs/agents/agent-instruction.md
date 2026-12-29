@@ -6,7 +6,7 @@ Follow existing architectural patterns.
 
 Implement the changes using TDD.
 
-Use maestro for tests (it is installed)
+Maestro is installed and available for native end-to-end tests. Resolve its executable in the current session; do not assume it is missing or reinstall it without checking. Follow [the native run guide](native-layout-tests.md) and the agreed [Maestro decisions and actions](../reviews/maestro-test-decisions.md). Keep Jest for deterministic logic and failure permutations; use Maestro for the agreed native journeys. Report actual execution separately from authored flows.
 
 Run the relevant tests.
 

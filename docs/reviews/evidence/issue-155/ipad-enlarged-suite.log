@@ -1,0 +1,8 @@
+
+Waiting for flows to complete...
+[Passed] expo-quiz-landscape (1m 15s)
+[Passed] expo-quiz-ink (2m 17s)
+[Failed] expo-practice (1m 15s) (Assertion is false: "Native layout passed[\s\S]* · practice.*" is visible)
+
+1/3 Flow Failed
+

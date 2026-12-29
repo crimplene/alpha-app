@@ -1,0 +1,53 @@
+2026-12-29 16:19:03.193 xcodebuild[45499:69492321] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-29 16:19:03.244 xcodebuild[45499:69492321] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-29 16:19:03.258 xcodebuild[45499:69492321] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+65864
+
+2026-12-29 16:20:14.292391+0000 maestro-driver-iosUITests-Runner[45792:69495256] [Default] Running tests...
+2026-12-29 16:20:15.150743+0000 maestro-driver-iosUITests-Runner[45792:69495256] snapshotKeyHonorModalViews configured to value: false
+2026-12-29 16:20:15.150975+0000 maestro-driver-iosUITests-Runner[45792:69495256] Disabling snapshotKeyHonorModalViews to make elements behind modals visible
+2026-12-29 16:20:15.151482+0000 maestro-driver-iosUITests-Runner[45792:69495256] Successfully swizzled 'defaultParameters' on XCAXClient_iOS
+2026-12-29 16:20:15.151778+0000 maestro-driver-iosUITests-Runner[45792:69495256] Successfully swizzled 'snapshotParameters' on XCTElementQuery
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-29 16:20:24.146.
+Test Suite 'maestro-driver-iosUITests.xctest' started at 2026-12-29 16:20:24.148.
+Test Suite 'SwipeRouteHandlerV2ClassificationTests' started at 2026-12-29 16:20:24.148.
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testClassifiedTimeoutPreservesTheRealMessage]' started.
+    t =     0.01s Start Test at 2026-12-29 16:20:24.157
+    t =     0.01s Set Up
+    t =     0.02s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testClassifiedTimeoutPreservesTheRealMessage]' passed (0.018 seconds).
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testMainThreadBusyIsClassifiedAsTimeout]' started.
+    t =     0.00s Start Test at 2026-12-29 16:20:24.175
+    t =     0.00s Set Up
+    t =     0.01s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testMainThreadBusyIsClassifiedAsTimeout]' passed (0.006 seconds).
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testTimeoutMessageWithWrongDomainStaysInternal]' started.
+    t =     0.00s Start Test at 2026-12-29 16:20:24.422
+    t =     0.00s Set Up
+    t =     0.00s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testTimeoutMessageWithWrongDomainStaysInternal]' passed (0.005 seconds).
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testUIQueryTimeoutIsClassifiedAsTimeout]' started.
+    t =     0.00s Start Test at 2026-12-29 16:20:24.427
+    t =     0.00s Set Up
+    t =     0.02s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testUIQueryTimeoutIsClassifiedAsTimeout]' passed (0.024 seconds).
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testUnrelatedXCTFutureErrorStaysInternal]' started.
+    t =     0.00s Start Test at 2026-12-29 16:20:24.451
+    t =     0.00s Set Up
+    t =     0.01s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testUnrelatedXCTFutureErrorStaysInternal]' passed (0.006 seconds).
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testXCTFutureCode1000WithUnrelatedMessageStaysInternal]' started.
+    t =     0.00s Start Test at 2026-12-29 16:20:24.458
+    t =     0.00s Set Up
+    t =     0.00s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testXCTFutureCode1000WithUnrelatedMessageStaysInternal]' passed (0.006 seconds).
+Test Suite 'SwipeRouteHandlerV2ClassificationTests' passed at 2026-12-29 16:20:24.578.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.064 (0.429) seconds
+Test Suite 'maestro_driver_iosUITests' started at 2026-12-29 16:20:24.578.
+    t =      nans Suite Set Up
+Test Case '-[maestro_driver_iosUITests.maestro_driver_iosUITests testHttpServer]' started.
+    t =     0.00s Start Test at 2026-12-29 16:20:24.580
+    t =     0.00s Set Up
+2026-12-29 16:20:24.582191+0000 maestro-driver-iosUITests-Runner[45792:69495434] [maestro_driver_iosUITests] Will start HTTP server
+2026-12-29 16:20:24.816883+0000 maestro-driver-iosUITests-Runner[45792:69495435] [FlyingFox] starting server 127.0.0.1:57882

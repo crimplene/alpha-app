@@ -1,0 +1,358 @@
+[
+  {
+    "capture": {
+      "platform": "ios",
+      "viewport": {
+        "width": 375,
+        "height": 667,
+        "fontScale": 1
+      },
+      "safeArea": {
+        "x": 0,
+        "y": 20,
+        "width": 375,
+        "height": 647
+      },
+      "mode": "practice",
+      "revealed": false,
+      "content": {
+        "selectedContent": "character",
+        "strokeOrderAvailable": true
+      },
+      "targets": {
+        "activity-practice-text": {
+          "rect": {
+            "x": 55,
+            "y": 113.5,
+            "width": 49,
+            "height": 14.5
+          },
+          "parent": "activity-practice",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 48.74705457687378,
+              "height": 14.3203125
+            }
+          ]
+        },
+        "activity-practice": {
+          "rect": {
+            "x": 27,
+            "y": 97,
+            "width": 105,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-quiz-text": {
+          "rect": {
+            "x": 174,
+            "y": 113.5,
+            "width": 27,
+            "height": 14.5
+          },
+          "parent": "activity-quiz",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 26.650732040405273,
+              "height": 14.3203125
+            }
+          ]
+        },
+        "activity-quiz": {
+          "rect": {
+            "x": 135,
+            "y": 97,
+            "width": 105,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "activity-flashcards-text": {
+          "rect": {
+            "x": 263,
+            "y": 113.5,
+            "width": 64.5,
+            "height": 14.5
+          },
+          "parent": "activity-flashcards",
+          "clip": "controls",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 64.24261951446533,
+              "height": 14.3203125
+            }
+          ]
+        },
+        "activity-flashcards": {
+          "rect": {
+            "x": 243,
+            "y": 97,
+            "width": 105,
+            "height": 48
+          },
+          "clip": "controls"
+        },
+        "controls": {
+          "rect": {
+            "x": 24,
+            "y": 36,
+            "width": 327,
+            "height": 124
+          }
+        },
+        "choose-template-text": {
+          "rect": {
+            "x": 221.5,
+            "y": 198,
+            "width": 119.5,
+            "height": 17
+          },
+          "parent": "choose-template",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 119.4692747592926,
+              "height": 16.70703125
+            }
+          ]
+        },
+        "choose-template": {
+          "rect": {
+            "x": 211.5,
+            "y": 182.5,
+            "width": 139.5,
+            "height": 48
+          },
+          "parent": "selected-content"
+        },
+        "selected-content": {
+          "rect": {
+            "x": 24,
+            "y": 160,
+            "width": 327,
+            "height": 70.5
+          }
+        },
+        "canvas-ink": {
+          "rect": {
+            "x": 44.5,
+            "y": 239.5,
+            "width": 286.5,
+            "height": 286.5
+          },
+          "parent": "canvas"
+        },
+        "canvas": {
+          "rect": {
+            "x": 43.5,
+            "y": 238.5,
+            "width": 288.5,
+            "height": 288.5
+          },
+          "parent": "workspace"
+        },
+        "pen-text": {
+          "rect": {
+            "x": 61.5,
+            "y": 581,
+            "width": 24,
+            "height": 16
+          },
+          "parent": "tool-pen",
+          "lines": [
+            {
+              "x": 0.11493653059005737,
+              "y": 0,
+              "width": 23.770126938819885,
+              "height": 15.513671875
+            }
+          ]
+        },
+        "tool-pen": {
+          "rect": {
+            "x": 24,
+            "y": 553,
+            "width": 99.5,
+            "height": 50
+          },
+          "parent": "tools"
+        },
+        "eraser-text": {
+          "rect": {
+            "x": 158.5,
+            "y": 581,
+            "width": 41,
+            "height": 16
+          },
+          "parent": "tool-eraser",
+          "lines": [
+            {
+              "x": 0.23531585931777954,
+              "y": 0,
+              "width": 40.52936828136444,
+              "height": 15.513671875
+            }
+          ]
+        },
+        "tool-eraser": {
+          "rect": {
+            "x": 129.5,
+            "y": 553,
+            "width": 100,
+            "height": 50
+          },
+          "parent": "tools"
+        },
+        "clear-text": {
+          "rect": {
+            "x": 276.5,
+            "y": 581,
+            "width": 33.5,
+            "height": 16
+          },
+          "parent": "tool-clear",
+          "lines": [
+            {
+              "x": 0.09029877185821533,
+              "y": 0,
+              "width": 33.31940245628357,
+              "height": 15.513671875
+            }
+          ]
+        },
+        "tool-clear": {
+          "rect": {
+            "x": 235.5,
+            "y": 553,
+            "width": 115.5,
+            "height": 50
+          },
+          "parent": "tools"
+        },
+        "tools": {
+          "rect": {
+            "x": 24,
+            "y": 527,
+            "width": 327,
+            "height": 128
+          },
+          "parent": "workspace"
+        },
+        "workspace": {
+          "rect": {
+            "x": 24,
+            "y": 238.5,
+            "width": 327,
+            "height": 416.5
+          }
+        },
+        "selected-name": {
+          "rect": {
+            "x": 24,
+            "y": 194.5,
+            "width": 11,
+            "height": 24
+          },
+          "parent": "selected-content",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 10.851761167868972,
+              "height": 23.8671875
+            }
+          ]
+        },
+        "canvas-guide": {
+          "rect": {
+            "x": 72.5,
+            "y": 285.5,
+            "width": 232,
+            "height": 196
+          },
+          "parent": "canvas"
+        },
+        "stroke-control-text": {
+          "rect": {
+            "x": 28,
+            "y": 623.5,
+            "width": 74,
+            "height": 14.5
+          },
+          "parent": "stroke-control",
+          "lines": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 73.53830623626709,
+              "height": 14.3203125
+            }
+          ]
+        },
+        "stroke-control": {
+          "rect": {
+            "x": 24,
+            "y": 607,
+            "width": 327,
+            "height": 48
+          }
+        }
+      },
+      "drawing": {
+        "attemptId": 1,
+        "frame": {
+          "center": {
+            "x": 144.25,
+            "y": 144.25
+          },
+          "scale": 196.18,
+          "vectorBounds": {
+            "left": 27.845714189999995,
+            "top": 46.16,
+            "width": 232.80857162,
+            "height": 196.18
+          },
+          "fontSize": 0
+        },
+        "marks": [],
+        "guideVisible": true
+      },
+      "templateId": "alphabet:a",
+      "theme": "light",
+      "capturedAt": "2026-12-29T18:27:55.738Z"
+    },
+    "safeAreaSource": {
+      "providerFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 667
+      },
+      "providerBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 667
+      },
+      "insets": {
+        "top": 20,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    "errors": [],
+    "revealCompared": false,
+    "checkpointSaved": false
+  }
+]

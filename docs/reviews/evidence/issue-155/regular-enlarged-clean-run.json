@@ -1,0 +1,86 @@
+{
+  "deviceModel": "iPhone 16e",
+  "udid": "D67F4DEA-8264-4B2E-816E-0F000A84EB65",
+  "os": "iOS 26.1 (23B86)",
+  "target": "simulator",
+  "runner": "Maestro CLI 2.14.0",
+  "hostApp": "Expo Go 58.0.9",
+  "systemTextCategory": "accessibility-extra-large",
+  "actualRNFontScale": 2.643,
+  "runnerExitCode": 1,
+  "actualCaptureCount": 2,
+  "cases": [
+    {
+      "name": "expo-quiz-landscape",
+      "commandStartMs": 1798564326194,
+      "commandEndMs": 1798564385720,
+      "captures": [
+        {
+          "captureIndex": 0,
+          "capturedAt": "2026-12-29T17:12:45.970Z",
+          "mode": "quiz",
+          "viewport": {
+            "width": 844,
+            "height": 390,
+            "fontScale": 2.643
+          },
+          "templateId": "alphabet:ṭha",
+          "theme": "light",
+          "revealed": false,
+          "canvas": {
+            "x": 544.3333282470703,
+            "y": 241.6666717529297,
+            "width": 14.666666984558105,
+            "height": 14.666666984558105
+          },
+          "errors": [
+            "canvas: less than 120dp of writing space"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "expo-quiz-ink",
+      "commandStartMs": 1798564388370,
+      "commandEndMs": 1798564438818,
+      "captures": [
+        {
+          "captureIndex": 1,
+          "capturedAt": "2026-12-29T17:13:40.787Z",
+          "mode": "quiz",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "fontScale": 2.643
+          },
+          "templateId": "alphabet:śa",
+          "theme": "light",
+          "revealed": false,
+          "canvas": {
+            "x": 161.3333282470703,
+            "y": 561.6666717529297,
+            "width": 67.66666412353516,
+            "height": 67.66666412353516
+          },
+          "errors": [
+            "canvas: less than 120dp of writing space"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "expo-practice",
+      "commandStartMs": 1798565342163,
+      "commandEndMs": 1798566289587,
+      "captures": []
+    }
+  ],
+  "captureFile": "regular-enlarged-clean-captures.json",
+  "resultFile": "regular-enlarged-clean.xml",
+  "runnerLog": "regular-enlarged-clean.log",
+  "screenshots": [
+    "screenshots/regular-enlarged-clean/expo-quiz-landscape/iphone-regular-enlarged-landscape-hidden-workspace.png",
+    "screenshots/regular-enlarged-clean/expo-quiz-ink/iphone-regular-enlarged-initial-workspace.png",
+    "screenshots/regular-enlarged-clean/expo-practice/iphone-regular-enlarged-alphabet-portrait-workspace.png"
+  ]
+}

@@ -1,0 +1,28 @@
+Running on iPhone 16e - iOS 26.1 - D67F4DEA-8264-4B2E-816E-0F000A84EB65
+ > Flow 155-landscape-reveal
+Launch app "${APP_ID}" without stopping app... COMPLETED
+Set orientation PORTRAIT... COMPLETED
+Launch app "${APP_ID}" without stopping app... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Tap on "Quiz mode"... COMPLETED
+Set orientation LANDSCAPE_LEFT... COMPLETED
+Launch app "${APP_ID}" without stopping app... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Assert that "Reveal answer" is visible... COMPLETED
+Run /Users/dave/alpha-app/.maestro/native-layout/check.yml...
+  Tap on "Open native layout checks"... COMPLETED
+  Assert that "Dismiss layout checks" is visible... FAILED
+Run /Users/dave/alpha-app/.maestro/native-layout/check.yml... FAILED
+
+Assertion is false: "Dismiss layout checks" is visible
+
+Assertion '"Dismiss layout checks" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state
+- This could be a real regression that needs to be addressed
+
+==== Debug output (logs & screenshots) ====
+
+/tmp/155-landscape-reveal-activated/.maestro/tests/2026-12-29_160229

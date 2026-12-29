@@ -1,0 +1,61 @@
+Running 2 projects:
+- Android
+- iOS
+FAIL Android __tests__/SelectedContentContext.native.test.tsx (13.012 s)
+  ● selected catalog context › shows each Practice form once with its name outside the canvas at 320 / 2
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (node_modules/jest-circus/build/jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 5000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+          28 |     { width: 844, height: 390, fontScale: 1 },
+          29 |     { width: 844, height: 390, fontScale: 2 },
+        > 30 |   ])('shows each Practice form once with its name outside the canvas at $width / $fontScale', async (size) => {
+             |     ^
+          31 |     const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
+          32 |     await act(() => Dimensions.set({ window: { ...window, ...size }, screen: { ...screen, ...size } }));
+          33 |     try {
+
+          at eachBind (node_modules/jest-each/build/index.js:54:13)
+          at __tests__/SelectedContentContext.native.test.tsx:30:5
+          at Object.<anonymous> (__tests__/SelectedContentContext.native.test.tsx:24:9)
+
+
+Summary of all failing tests
+FAIL __tests__/SelectedContentContext.native.test.tsx (13.012 s)
+  ● selected catalog context › shows each Practice form once with its name outside the canvas at 320 / 2
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (node_modules/jest-circus/build/jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 5000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+          28 |     { width: 844, height: 390, fontScale: 1 },
+          29 |     { width: 844, height: 390, fontScale: 2 },
+        > 30 |   ])('shows each Practice form once with its name outside the canvas at $width / $fontScale', async (size) => {
+             |     ^
+          31 |     const window = Dimensions.get('window'); const screen = Dimensions.get('screen');
+          32 |     await act(() => Dimensions.set({ window: { ...window, ...size }, screen: { ...screen, ...size } }));
+          33 |     try {
+
+          at eachBind (node_modules/jest-each/build/index.js:54:13)
+          at __tests__/SelectedContentContext.native.test.tsx:30:5
+          at Object.<anonymous> (__tests__/SelectedContentContext.native.test.tsx:24:9)
+
+
+Test Suites: 1 failed, 53 passed, 54 total
+Tests:       1 failed, 1009 passed, 1010 total
+Snapshots:   0 total
+Time:        175.693 s
+Ran all test suites in 2 projects.

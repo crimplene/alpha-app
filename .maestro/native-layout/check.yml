@@ -1,5 +1,7 @@
 appId: ${APP_ID}
 ---
+- runFlow: show-activities.yml
+- takeScreenshot: ${RUN_LABEL}-workspace
 - tapOn:
     text: Open native layout checks
     retryTapIfNoChange: true

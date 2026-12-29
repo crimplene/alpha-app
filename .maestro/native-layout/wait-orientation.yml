@@ -1,0 +1,10 @@
+# Driver rotation completion precedes the app's native viewport update on iOS.
+# Wait for the opt-in launcher rendered with that viewport before using bounds.
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible:
+      id: native-layout-${ORIENTATION}
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 5000

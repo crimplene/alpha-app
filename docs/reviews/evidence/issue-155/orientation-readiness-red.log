@@ -1,0 +1,80 @@
+Running 2 projects:
+- Android
+- iOS
+FAIL Android __tests__/NativeLayoutChecks.native.test.tsx
+  ● exposes the rendered orientation to native drivers and updates it after rotation (#155)
+
+    Unable to find an element with testID: native-layout-portrait
+
+    [36m<>[39m
+      [36m<View[39m
+        [33mtestID[39m=[32m"actual-workspace"[39m
+      [36m>[39m
+        [36m<Text>[39m
+          [0mWorkspace[0m
+        [36m</Text>[39m
+      [36m</View>[39m
+      [36m<View[39m
+        [33maccessibilityLabel[39m=[32m"Open native layout checks"[39m
+        [33maccessibilityRole[39m=[32m"button"[39m
+        [33maccessible[39m=[32m{true}[39m
+      [36m>[39m
+        [36m<Text>[39m
+          [0mLayout checks[0m
+        [36m</Text>[39m
+      [36m</View>[39m
+    [36m</>[39m
+
+      41 |       </SafeAreaFrameContext.Provider>,
+      42 |     );
+    > 43 |     expect(app.getByTestId('native-layout-portrait')).toBeTruthy();
+         |                ^
+      44 |     expect(app.queryByTestId('native-layout-landscape')).toBeNull();
+      45 |     await resize(844, 390);
+      46 |     expect(app.getByTestId('native-layout-landscape')).toBeTruthy();
+
+      at Object.getByTestId (__tests__/NativeLayoutChecks.native.test.tsx:43:16)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+FAIL iOS __tests__/NativeLayoutChecks.native.test.tsx
+  ● exposes the rendered orientation to native drivers and updates it after rotation (#155)
+
+    Unable to find an element with testID: native-layout-portrait
+
+    [36m<>[39m
+      [36m<View[39m
+        [33mtestID[39m=[32m"actual-workspace"[39m
+      [36m>[39m
+        [36m<Text>[39m
+          [0mWorkspace[0m
+        [36m</Text>[39m
+      [36m</View>[39m
+      [36m<View[39m
+        [33maccessibilityLabel[39m=[32m"Open native layout checks"[39m
+        [33maccessibilityRole[39m=[32m"button"[39m
+        [33maccessible[39m=[32m{true}[39m
+      [36m>[39m
+        [36m<Text>[39m
+          [0mLayout checks[0m
+        [36m</Text>[39m
+      [36m</View>[39m
+    [36m</>[39m
+
+      41 |       </SafeAreaFrameContext.Provider>,
+      42 |     );
+    > 43 |     expect(app.getByTestId('native-layout-portrait')).toBeTruthy();
+         |                ^
+      44 |     expect(app.queryByTestId('native-layout-landscape')).toBeNull();
+      45 |     await resize(844, 390);
+      46 |     expect(app.getByTestId('native-layout-landscape')).toBeTruthy();
+
+      at Object.getByTestId (__tests__/NativeLayoutChecks.native.test.tsx:43:16)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 4 passed, 6 total
+Snapshots:   0 total
+Time:        5.305 s
+Ran all test suites within paths "__tests__/NativeLayoutChecks.native.test.tsx" in 2 projects.

@@ -53,3 +53,7 @@ Artifacts: [native captures](evidence/issue-154/ios-enlarged-captures.json), [ru
 `NativeInkRecorded.native.test.ts` replays the actual default and enlarged native captures through layout, Reveal, preservation and edit assertions. It also confirms ordinary layout passes on the native negative-control capture while ink preservation rejects the dropped strokes. This is recorded-data replay, not another native run or simulated-dimension native evidence.
 
 `npx jest --selectProjects iOS Android --runInBand --watch=false`: **54 suites / 1,008 tests passed** against the final source, including the recorded-data replay. `npm run lint`, `npx tsc --noEmit` and `git diff --check` passed without warnings or errors. No coverage percentage was measured. The earlier detector red/green and actual native negative-control evidence remain distinct from this final passing run.
+
+## User Android acceptance and closure
+
+After receiving the Android verification instructions, the user reported that all checks pass and explicitly requested closure of #154. The user subsequently clarified that Android verification was manual and enlarged font scale was not tested. Device model, OS, exact default font scale and artifacts were not supplied. Android enlarged-text coverage remains unverified under #155. The earlier unavailable Android cells describe agent-executed evidence, not a rejection of the user's acceptance. #154 was closed and independently confirmed CLOSED. Detailed device/text-size coverage remains #155, now verified to have zero open blockers.

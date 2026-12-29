@@ -6,12 +6,15 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: ${ACTION}
     direction: DOWN
-- tapOn: ${ACTION}
+    centerElement: true
+- tapOn:
+    text: ${ACTION}
+    retryTapIfNoChange: true
 - scrollUntilVisible:
     element:
       id: native-layout-report
     direction: UP
     visibilityPercentage: 10
 - assertVisible: '${EXPECTED}.*'
-- assertVisible: '.*font scale ${FONT_SCALE}.*'
+- assertVisible: '.*font scale ${FONT_SCALE} ·.*'
 - takeScreenshot: ${RUN_LABEL}-report

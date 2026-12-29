@@ -4,4 +4,4 @@ appId: ${APP_ID}
     file: check.yml
     env:
       ACTION: Capture native layout
-      EXPECTED: Native layout passed
+      EXPECTED: 'Native layout passed[\s\S]* · practice'

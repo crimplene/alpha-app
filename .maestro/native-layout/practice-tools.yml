@@ -1,0 +1,56 @@
+# Real Guided Tracing input. Counts complement layout checks; Quiz separately
+# asserts exact guide-relative preservation through rotation.
+appId: ${APP_ID}
+---
+- tapOn: Pen
+- swipe:
+    from:
+      text: Drawing canvas
+      point: '25%, 35%'
+    direction: RIGHT
+    duration: 800
+- swipe:
+    from:
+      text: Drawing canvas
+      point: '25%, 65%'
+    direction: RIGHT
+    duration: 800
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Capture native layout
+      EXPECTED: 'Native layout passed[\s\S]* · practice[\s\S]*Strokes: 2'
+      RUN_LABEL: ${RUN_LABEL}-draw
+- tapOn: Eraser
+- swipe:
+    from:
+      text: Drawing canvas
+      point: '25%, 35%'
+    direction: RIGHT
+    duration: 800
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Capture native layout
+      EXPECTED: 'Native layout passed[\s\S]* · practice[\s\S]*Strokes: 1'
+      RUN_LABEL: ${RUN_LABEL}-erase
+- tapOn: Pen
+- swipe:
+    from:
+      text: Drawing canvas
+      point: '25%, 80%'
+    direction: RIGHT
+    duration: 800
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Capture native layout
+      EXPECTED: 'Native layout passed[\s\S]* · practice[\s\S]*Strokes: 2'
+      RUN_LABEL: ${RUN_LABEL}-continue
+- tapOn: Clear drawing
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Capture native layout
+      EXPECTED: 'Native layout passed[\s\S]* · practice[\s\S]*Strokes: 0'
+      RUN_LABEL: ${RUN_LABEL}-clear

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Issue 155 compact iPhone SE - iOS 26.1 - 425E9CBC-4C74-4C2E-ADD3-772051B3B7E2" tests="1" failures="1" time="41.001" timestamp="2026-12-29T18:29:10">
+    <testcase id="compact-enlarged-quiz" name="compact-enlarged-quiz" classname="compact-enlarged-quiz" file="/tmp/155-compact-enlarged-quiz.yml" time="40.968" timestamp="2026-12-29T18:29:10" status="ERROR">
+      <failure>Assertion is false: "Native layout passed.*" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

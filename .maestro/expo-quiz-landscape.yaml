@@ -1,0 +1,7 @@
+# Run independently so a Practice failure does not prevent Quiz evidence.
+appId: ${APP_ID}
+name: expo-quiz-landscape
+---
+- runFlow: open-expo.yml
+- runFlow:
+    file: native-layout/quiz-landscape.yml

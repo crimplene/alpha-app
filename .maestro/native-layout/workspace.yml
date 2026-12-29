@@ -1,36 +1,6 @@
-# Run separately at default and enlarged SYSTEM text size; FONT_SCALE is checked
-# against the real useWindowDimensions value, never injected into the app.
+# Aggregate convenience journey; the suite also runs each case independently.
 appId: ${APP_ID}
 ---
-- assertVisible: Open native layout checks
-- setOrientation: PORTRAIT
-- tapOn: Practice mode
-- tapOn: 'Choose (character|word)'
-- tapOn: Alphabet
-- tapOn: Choose character
-- tapOn: 'a, अ'
-- runFlow:
-    file: capture.yml
-    env:
-      RUN_LABEL: ${RUN_LABEL}-portrait-alphabet
-- runFlow:
-    file: quiz-ink.yml
-    env:
-      RUN_LABEL: ${RUN_LABEL}-quiz-ink
-- tapOn: Practice mode
-- tapOn: Choose character
-- tapOn: Words
-- tapOn: Choose word
-- tapOn: 'Lesson 1,.*'
-- tapOn: Choose word
-- tapOn: 'devanāgarī, देवनागरी'
-- runFlow:
-    file: capture.yml
-    env:
-      RUN_LABEL: ${RUN_LABEL}-portrait-word
-- setOrientation: LANDSCAPE_LEFT
-- runFlow:
-    file: capture.yml
-    env:
-      RUN_LABEL: ${RUN_LABEL}-landscape-word
-- setOrientation: PORTRAIT
+- runFlow: practice.yml
+- runFlow: quiz-ink.yml
+- runFlow: quiz-landscape.yml

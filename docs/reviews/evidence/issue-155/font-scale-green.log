@@ -1,0 +1,9 @@
+Running 2 projects:
+- Android
+- iOS
+
+Test Suites: 2 passed, 2 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        0.288 s, estimated 1 s
+Ran all test suites within paths "__tests__/MaestroAssertions.native.test.ts" in 2 projects.

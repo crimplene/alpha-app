@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+name: compact-enlarged-quiz
+---
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: Open native layout checks
+    timeout: 60000
+- runFlow: /Users/dave/alpha-app/.maestro/native-layout/quiz-ink.yml

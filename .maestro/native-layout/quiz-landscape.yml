@@ -1,0 +1,36 @@
+# Independent landscape Reveal case: fresh Quiz, not a continuation of ink edits.
+appId: ${APP_ID}
+---
+- setOrientation: PORTRAIT
+- runFlow:
+    file: wait-orientation.yml
+    env:
+      ORIENTATION: portrait
+- runFlow: show-activities.yml
+- tapOn: Practice mode
+- tapOn: Quiz mode
+- assertVisible: Reveal answer
+- setOrientation: LANDSCAPE_LEFT
+- runFlow:
+    file: wait-orientation.yml
+    env:
+      ORIENTATION: landscape
+- assertVisible: Reveal answer
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Save pre-Reveal checkpoint
+      EXPECTED: Reveal checkpoint saved
+      RUN_LABEL: ${RUN_LABEL}-landscape-hidden
+- tapOn: Reveal answer
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Check Reveal stability
+      EXPECTED: Reveal stability passed
+      RUN_LABEL: ${RUN_LABEL}-landscape-revealed
+- setOrientation: PORTRAIT
+- runFlow:
+    file: wait-orientation.yml
+    env:
+      ORIENTATION: portrait

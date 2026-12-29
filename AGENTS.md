@@ -40,6 +40,8 @@ Every bug fix must have a regression test that reproduces the reported failure t
 
 Use the opt-in [rendered native layout checks](docs/agents/native-layout-tests.md) for repeatable native bounds/text measurements and pre/post-Quiz-Reveal comparisons. Keep detector/Jest results, actual native captures and Maestro execution evidence distinct; adding a flow does not mean it ran.
 
+Maestro is installed and available for native end-to-end tests. Check its executable in the current session before considering installation. Follow the agreed [Maestro test decisions and actions](docs/reviews/maestro-test-decisions.md); supplement the existing Jest coverage with the prioritised native journeys.
+
 ## Deferred screen-reader work
 
 TalkBack, VoiceOver and other screen-reader support remain important, but are deferred and are not a current implementation priority (user decision, 2026-12-21).

@@ -1,0 +1,71 @@
+Running on iPhone 16e - iOS 26.1 - D67F4DEA-8264-4B2E-816E-0F000A84EB65
+ > Flow workspace
+Assert that "Open native layout checks" is visible... COMPLETED
+Set orientation PORTRAIT... COMPLETED
+Tap on "Practice mode"... COMPLETED
+Run practice-layout.yml...
+  Tap on "Choose (character|word)"... COMPLETED
+  Scrolling UP until "${SOURCE}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+  Tap on "${SOURCE}"... COMPLETED
+  Tap on "Choose (character|word)"... COMPLETED
+  Scrolling DOWN until "${TEMPLATE}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+  Tap on "${TEMPLATE}"... COMPLETED
+  Assert that "${SELECTED}" is visible... COMPLETED
+  Run capture.yml...
+    Run check.yml...
+      Tap on "Open native layout checks"... COMPLETED
+      Assert that "Dismiss layout checks" is visible... COMPLETED
+      Run check-open.yml...
+        Scrolling UP until "Save ink checkpoint" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+        Scrolling DOWN until "${ACTION}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+        Tap on "${ACTION}"... COMPLETED
+        Scrolling UP until id: native-layout-report is visible with speed 40, visibility percentage 10%, timeout 20000 ms, with centering disabled... COMPLETED
+        Assert that "${EXPECTED}.*" is visible... COMPLETED
+        Assert that ".*font scale ${FONT_SCALE}.*" is visible... COMPLETED
+        Take screenshot ${RUN_LABEL}-report... COMPLETED
+      Run check-open.yml... COMPLETED
+      Tap on "Dismiss layout checks"... COMPLETED
+    Run check.yml... COMPLETED
+  Run capture.yml... COMPLETED
+  Take screenshot ${RUN_LABEL}-portrait-workspace... COMPLETED
+  Set orientation LANDSCAPE_LEFT... COMPLETED
+  Wait for animation to end within 5000 ms... COMPLETED
+  Run capture.yml...
+    Run check.yml...
+      Tap on "Open native layout checks"... COMPLETED
+      Assert that "Dismiss layout checks" is visible... COMPLETED
+      Run check-open.yml...
+        Scrolling UP until "Save ink checkpoint" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+        Scrolling DOWN until "${ACTION}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+        Tap on "${ACTION}"... COMPLETED
+        Scrolling UP until id: native-layout-report is visible with speed 40, visibility percentage 10%, timeout 20000 ms, with centering disabled... COMPLETED
+        Assert that "${EXPECTED}.*" is visible... COMPLETED
+        Assert that ".*font scale ${FONT_SCALE}.*" is visible... COMPLETED
+        Take screenshot ${RUN_LABEL}-report... COMPLETED
+      Run check-open.yml... COMPLETED
+      Tap on "Dismiss layout checks"... COMPLETED
+    Run check.yml... COMPLETED
+  Run capture.yml... COMPLETED
+  Take screenshot ${RUN_LABEL}-landscape-workspace... COMPLETED
+  Set orientation PORTRAIT... COMPLETED
+  Wait for animation to end within 5000 ms... COMPLETED
+Run practice-layout.yml... COMPLETED
+Run practice-layout.yml...
+  Tap on "Choose (character|word)"... COMPLETED
+  Scrolling UP until "${SOURCE}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... FAILED
+Run practice-layout.yml... FAILED
+
+No visible element found: "Mātrā"
+
+Could not find a visible element matching selector: "Mātrā"
+Tip: Try adjusting the following settings to improve detection:
+- `timeout`: current = 20000ms → Increase if you need more time to find the element
+- `speed`: current = 40 (0-100 scale) → Increase for faster scrolling if element is far away
+- `waitToSettleTimeoutMs`: current = Not defined → Set this value (e.g., 500ms) if your UI updates frequently between scrolls
+- `visibilityPercentage`: current = 100% → Lower this value if you want to detect partially visible elements
+- `centerElement`: current = false → Enable if you want the element to be centered after finding it
+
+
+==== Debug output (logs & screenshots) ====
+
+/tmp/155-regular-default/.maestro/tests/2026-12-28_234609

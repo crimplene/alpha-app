@@ -1,0 +1,48 @@
+{
+  "deviceModel": "iPhone 16e",
+  "udid": "D67F4DEA-8264-4B2E-816E-0F000A84EB65",
+  "os": "iOS 26.1 (23B86)",
+  "target": "simulator",
+  "runner": "Maestro CLI 2.14.0",
+  "hostApp": "Expo Go 58.0.9",
+  "systemTextCategory": "large",
+  "actualRNFontScale": 1,
+  "runnerExitCode": 0,
+  "expectedCaptureCount": 2,
+  "actualCaptureCount": 2,
+  "captureFile": "regular-default-landscape-captures.json",
+  "resultFile": "regular-default-landscape.xml",
+  "runnerLog": "regular-default-landscape.log",
+  "screenshots": [
+    "screenshots/regular-default-landscape/iphone-regular-default-landscape-hidden-report.png",
+    "screenshots/regular-default-landscape/iphone-regular-default-landscape-hidden-workspace.png",
+    "screenshots/regular-default-landscape/iphone-regular-default-landscape-revealed-report.png",
+    "screenshots/regular-default-landscape/iphone-regular-default-landscape-revealed-workspace.png"
+  ],
+  "cells": [
+    {
+      "scenario": "quiz-landscape-hidden",
+      "viewport": {
+        "width": 844,
+        "height": 390,
+        "fontScale": 1
+      },
+      "templateId": "alphabet:ṝ",
+      "theme": "light",
+      "revealed": false,
+      "errors": []
+    },
+    {
+      "scenario": "quiz-landscape-revealed",
+      "viewport": {
+        "width": 844,
+        "height": 390,
+        "fontScale": 1
+      },
+      "templateId": "alphabet:ṝ",
+      "theme": "light",
+      "revealed": true,
+      "errors": []
+    }
+  ]
+}

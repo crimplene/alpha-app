@@ -33,13 +33,24 @@ Each capture writes one `NATIVE_LAYOUT_CAPTURE` JSON line to Metro with viewport
 
 ## Repeat with Maestro
 
-The optional flows in `.maestro/native-layout/` drive the same checker and normal app controls. Install Maestro from its official documentation if needed; the repository does not add it to app dependencies. Connect Expo Go to the opt-in server first. Use the installed host app's exact bundle/package ID as `APP_ID` (Expo Go differs from app.json's standalone app IDs).
+The flows in `.maestro/native-layout/` drive the same checker and normal app controls. Maestro is installed and available; resolve its executable in the current session before considering installation. The repository does not add it to app dependencies. Connect Expo Go to the opt-in server first. Use the installed host app's exact bundle/package ID as `APP_ID` (Expo Go differs from app.json's standalone app IDs).
 
 ```sh
-maestro test -e APP_ID=<installed-host-app-id> -e FONT_SCALE=1 -e RUN_LABEL=iphone-default .maestro/native-layout/workspace.yml
+maestro test --config .maestro/config.yaml -e APP_ID=<installed-host-app-id> -e FONT_SCALE=1 -e RUN_LABEL=iphone-default .maestro/native-layout/workspace.yml
 ```
 
-Configure the OS enlarged-text setting, read its actual RN scale from a capture, then repeat with that exact `FONT_SCALE` and a distinct label. A flow checks that value against the real report, so an enlarged run cannot be claimed from a default-size pass. The flow covers Alphabet Practice and a long Word in both orientations, Quiz Reveal comparison in each orientation, and rotation while revealed. It does not clear app storage. It changes the current mode/template, resets Quiz attempts and briefly selects drawing tools; use a test session and restore any desired settings afterwards.
+For Expo Go, prefer opening the project **inside the same runner session** so driver startup cannot leave the host at the home screen. Pass the exact launch URL (including the automation parameters):
+
+```sh
+maestro --device <device-id> test --config .maestro/config.yaml \
+  -e APP_ID=<installed-host-app-id> -e FONT_SCALE=1 -e RUN_LABEL=device-default \
+  -e 'EXPO_URL=<exact Expo launch URL>' \
+  --debug-output <artifact-directory> .maestro/expo-workspace.yaml
+```
+
+`expo-workspace.yaml` uses `openLink`, accepts only the matching first-launch “Open in Expo Go?” confirmation when present, waits for the opt-in launcher, then calls the existing workspace flow. It does not clear storage or restart an attempt during the ink journey. This uses [Maestro's documented Expo launch approach](https://docs.maestro.dev/get-started/supported-platform/react-native.md) and [iOS deep-link confirmation handling](https://docs.maestro.dev/reference/commands-available/openlink.md).
+
+Configure the OS enlarged-text setting, read its actual RN scale from a capture, then repeat with that exact `FONT_SCALE` and a distinct label. A flow checks that value against the real report, so an enlarged run cannot be claimed from a default-size pass. The workspace flow covers Alphabet, Mātrā, Virāma, a conjunct and a long Word in both orientations, Guided Tracing drawing/erase/continue/Clear, Quiz Reveal comparison in each orientation, and non-empty ink rotation while revealed. It does not clear app storage. It changes the current mode/template, resets Quiz attempts and briefly selects drawing tools; use a test session and restore any desired settings afterwards.
 
 Screenshots are artifacts, not automatically approved goldens. The flows have no web target. No Maestro run or CI integration is established just by adding YAML. Run on an installed, loaded opt-in development app; release/preview builds correctly lack the checker.
 
@@ -79,7 +90,7 @@ Each new report includes `safeAreaSource` with the context `providerFrame`, meas
 Use `.maestro/native-layout/quiz-ink.yml` for the focused ink journey (also called by `workspace.yml`). It starts a fresh Quiz, selects Pen, draws two separate native strokes from different positions inside the measured canvas, then saves an ink checkpoint. No Retry, Next, mode or template change occurs between that checkpoint and rotation. The flow checks Reveal, portrait → landscape → portrait preservation, erases exactly one stroke, draws another, and clears the canvas. Default and enlarged system font settings must be separate runs; `FONT_SCALE` is asserted against the actual capture.
 
 ```sh
-maestro --device <device-id> test -e APP_ID=<installed-host-app-id> -e FONT_SCALE=1 -e RUN_LABEL=quiz-ink-default --debug-output <artifact-directory> .maestro/native-layout/quiz-ink.yml
+maestro --device <device-id> test --config .maestro/config.yaml -e APP_ID=<installed-host-app-id> -e FONT_SCALE=1 -e RUN_LABEL=quiz-ink-default --debug-output <artifact-directory> .maestro/native-layout/quiz-ink.yml
 ```
 
 The app's test tools provide **Save ink checkpoint**, **Check ink preservation**, **Check erased ink**, **Check continued ink** and **Check cleared ink**. Saving requires at least two distinguishable strokes, not an empty canvas. It also saves the pre-Reveal bounds for **Check Reveal stability**. The latter compares both layout and non-empty ink. After rotation use **Check ink preservation**, which compares guide-relative geometry without incorrectly requiring the old orientation's window bounds.
@@ -89,3 +100,31 @@ The opt-in tracer observation reads the exact M/L path strings supplied to the S
 The shared `check.yml` / `check-open.yml` helpers handle the report panel's retained scroll position. The former empty-canvas `quiz-reveal.yml` is retired. Ordinary and release builds attach no additional measurement refs or test controls. No stored settings, navigation IDs, gesture semantics, scoring, or screen-reader work changes.
 
 The checker panel is an in-window development overlay, so it stays in the same window during rotation and allocates no workspace space. The focused flow keeps it open across the return rotation, verifies the background workspace, then dismisses it before further drawing. Every helper asserts that the panel is open before scrolling; a missed launcher tap therefore cannot turn a diagnostic scroll into a canvas stroke. The process-only Expo launch flags are part of the native run preconditions, not a change to application settings.
+
+## Focused device evidence (#155)
+
+Use `.maestro/config.yaml` explicitly. After each orientation command, `wait-orientation.yml` waits for the opt-in launcher's actual portrait/landscape viewport test identifier before settling animation and tapping controls; an ignored/delayed rotation fails rather than being counted as a landscape pass. Suite discovery includes three independent entries (Practice, Quiz ink and landscape Reveal) and excludes their parameterised helpers. Each entry opens the project once; no app restart occurs inside the non-empty ink journey. The iOS runner uses the documented `snapshotKeyHonorModalViews: false` option because default snapshots intermittently omitted visible Fabric modal content during native execution. This affects test discovery of UI nodes only; it is not an application accessibility change or screen-reader verification. Modal-open gates and actual native bounds remain required. See [Maestro's workspace configuration](https://docs.maestro.dev/reference/workspace-configuration.md).
+
+Run the suite separately on each required compact/regular iPhone, Android phone, iPad and Android tablet at default and sufficiently enlarged **system** text. Select a supported setting with an actual RN scale of at least 2 where available; record the actual setting/scale rather than treating the older 1.353 run as 2× or maximum text. Record unavailable settings/targets explicitly. Preserve original device settings and restore them afterwards.
+
+`practice-layout.yml` selects Alphabet a, Mātrā kḹ, Virāma kh, conjunct kṣa and devanāgarī through the picker, taking portrait/landscape reports and workspace screenshots. `practice-tools.yml` checks actual native stroke counts after draw (2), erase (1), continued drawing (2) and Clear (0); it does not claim exact Guided Tracing rotation alignment. `quiz-ink.yml` supplies the exact non-empty rotation comparison. The independent landscape hidden/revealed comparison starts a fresh attempt. A complete suite has 24 captures: Practice 14, Quiz ink 8 and landscape Reveal 2. `expo-workspace.yaml` is an optional sequential aggregate with the same 24 checks; it stops at the first failure.
+
+For each run retain the runner exit/result/log, native JSON lines from Metro, screenshots, device model/OS/UDID, simulator/emulator versus physical, logical dimensions, actual text category/font scale, app theme and selected scenario for every orientation. Keep screenshot legibility review and actual tool interactions distinct from automated bounds results. See [the #155 report](../reviews/issue-155-implementation.md) for measured evidence and unavailable cells.
+
+
+Run all discovered entries or pass one entry explicitly (use the same environment parameters as above):
+
+```sh
+maestro --device <device-id> test --config .maestro/config.yaml \
+  -e APP_ID=host.exp.Exponent -e FONT_SCALE=<actual-scale> -e RUN_LABEL=<device-text> \
+  -e 'EXPO_URL=<exact Expo launch URL>' --format JUNIT --output <results.xml> \
+  --debug-output <artifact-directory> .maestro
+```
+
+For a focused rerun replace `.maestro` with `.maestro/expo-practice.yaml`, `.maestro/expo-quiz-ink.yaml` or `.maestro/expo-quiz-landscape.yaml`. Inspect the result's case count and individual outcomes; an overall failure does not invalidate a separately recorded passing capture, and partial captures do not establish a complete passing journey.
+
+For cold iOS driver startup, `MAESTRO_DRIVER_STARTUP_TIMEOUT=240000` permits up to four minutes for bootstrap. Use `--no-reinstall-driver` only when that target already has the matching installed driver. This does not extend app assertion deadlines. First-launch OS confirmation may require a manual Open if the runner cannot dismiss it; record zero app captures as blocked, not as a layout pass.
+
+At enlarged text, `show-activities.yml` scrolls the real bounded header/sidebar before checking its activity buttons. Every bounds assertion remains active. New captures include app-supplied active `templateId`, effective `theme` and `capturedAt`; historical files retain their original metadata. Workspace screenshots are taken before assertions so failing layout remains reviewable. Restore the original system text category and verify its readback after each device run.
+
+For an **already loaded** opt-in project, `.maestro/loaded-workspace.yaml` uses `launchApp: { stopApp: false }` to foreground that session after driver startup, then runs the aggregate. Pass `APP_ID`, `FONT_SCALE` and `RUN_LABEL`; no `EXPO_URL` is used. This follows [Maestro's foreground-without-restart command](https://docs.maestro.dev/reference/commands-available/launchapp). It does not establish a cold-launch/restart test or clear storage. Verify that the correct project and process-only Expo flags were loaded first. Avoid repeatedly queueing deep links while an OS confirmation is pending; drain/resolve the existing confirmations and inspect the app before retrying.

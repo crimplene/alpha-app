@@ -1,0 +1,48 @@
+Running 2 projects:
+- Android
+- iOS
+FAIL Android __tests__/NativeLayoutCapture.native.test.tsx
+  ● records supplied active template/theme and capture time for device evidence (#155)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "alphabet:a"
+    Received: undefined
+
+      55 |   const { log } = await renderRecorded(captures[0].capture, windowBounds, noInsets, windowBounds, { templateId: 'alphabet:a', theme: 'dark' });
+      56 |   const result = await readResult(log);
+    > 57 |   expect(result.capture.templateId).toBe('alphabet:a');
+         |                                     ^
+      58 |   expect(result.capture.theme).toBe('dark');
+      59 |   expect(Number.isFinite(Date.parse(result.capture.capturedAt))).toBe(true);
+      60 | });
+
+      at Object.toBe (__tests__/NativeLayoutCapture.native.test.tsx:57:37)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+FAIL iOS __tests__/NativeLayoutCapture.native.test.tsx
+  ● records supplied active template/theme and capture time for device evidence (#155)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "alphabet:a"
+    Received: undefined
+
+      55 |   const { log } = await renderRecorded(captures[0].capture, windowBounds, noInsets, windowBounds, { templateId: 'alphabet:a', theme: 'dark' });
+      56 |   const result = await readResult(log);
+    > 57 |   expect(result.capture.templateId).toBe('alphabet:a');
+         |                                     ^
+      58 |   expect(result.capture.theme).toBe('dark');
+      59 |   expect(Number.isFinite(Date.parse(result.capture.capturedAt))).toBe(true);
+      60 | });
+
+      at Object.toBe (__tests__/NativeLayoutCapture.native.test.tsx:57:37)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 34 passed, 36 total
+Snapshots:   0 total
+Time:        4.255 s, estimated 10 s
+Ran all test suites within paths "__tests__/NativeLayoutCapture.native.test.tsx" in 2 projects.

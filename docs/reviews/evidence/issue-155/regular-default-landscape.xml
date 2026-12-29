@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="iPhone 16e - iOS 26.1 - D67F4DEA-8264-4B2E-816E-0F000A84EB65" tests="1" failures="0" time="43.481" timestamp="2026-12-29T18:08:23">
+    <testcase id="expo-quiz-landscape" name="expo-quiz-landscape" classname="expo-quiz-landscape" file=".maestro/expo-quiz-landscape.yaml" time="43.463" timestamp="2026-12-29T18:08:23" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

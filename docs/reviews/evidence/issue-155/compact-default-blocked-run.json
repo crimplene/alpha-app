@@ -1,0 +1,21 @@
+{
+  "deviceModel": "iPhone SE (3rd generation)",
+  "deviceName": "Issue 155 compact iPhone SE",
+  "udid": "425E9CBC-4C74-4C2E-ADD3-772051B3B7E2",
+  "os": "iOS 26.1 (23B86)",
+  "target": "simulator",
+  "hostApp": "Expo Go 58.0.9",
+  "runner": "Maestro CLI 2.14.0",
+  "systemTextCategory": "large",
+  "actualRNFontScale": null,
+  "logicalAppDimensions": null,
+  "theme": null,
+  "runnerExitCode": 1,
+  "driverStartupTimeoutMs": 240000,
+  "actualCaptureCount": 0,
+  "status": "unverified",
+  "reason": "The first-deep-link Open in Expo Go confirmation remained after the reported native tap. The opt-in launcher did not appear; manual opening requested.",
+  "runnerLog": "compact-default-launch-blocked.log",
+  "screenshot": "compact-expo-launch-prompt.png",
+  "cells": []
+}

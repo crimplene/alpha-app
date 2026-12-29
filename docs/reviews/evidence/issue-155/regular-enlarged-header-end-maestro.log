@@ -1,0 +1,38 @@
+Running on iPhone 16e - iOS 26.1 - D67F4DEA-8264-4B2E-816E-0F000A84EB65
+ > Flow 155-header-scroll
+Run /Users/dave/alpha-app/.maestro/open-expo.yml...
+  Stop ${APP_ID}... COMPLETED
+  Open ${EXPO_URL}... COMPLETED
+  Run flow when "Open in.*Expo Go.*" is visible...
+  Run flow when "Open in.*Expo Go.*" is visible... SKIPPED
+  Assert that "Open native layout checks" is visible... COMPLETED
+Run /Users/dave/alpha-app/.maestro/open-expo.yml... COMPLETED
+Set orientation PORTRAIT... COMPLETED
+Run /Users/dave/alpha-app/.maestro/native-layout/wait-orientation.yml...
+  Assert that id: native-layout-${ORIENTATION} is visible... COMPLETED
+  Wait for animation to end within 5000 ms... COMPLETED
+Run /Users/dave/alpha-app/.maestro/native-layout/wait-orientation.yml... COMPLETED
+Tap on "Choose character"... COMPLETED
+Tap on "a, अ"... COMPLETED
+Assert that "Selected character: a, अ" is visible... COMPLETED
+Repeat 5 times...
+  Swiping in UP direction on id: workspace-controls at 50%, 80%... COMPLETED
+Repeat 5 times... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Assert that "Selected character: a, अ" is visible... COMPLETED
+Run /Users/dave/alpha-app/.maestro/native-layout/check.yml...
+  Assert that "Dismiss layout checks" is not visible... COMPLETED
+  Take screenshot ${RUN_LABEL}-workspace... COMPLETED
+  Tap on "Open native layout checks"... COMPLETED
+  Assert that "Dismiss layout checks" is visible... COMPLETED
+  Run check-open.yml...
+    Scrolling UP until "Save ink checkpoint" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+    Scrolling DOWN until "${ACTION}" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+    Tap on "${ACTION}"... COMPLETED
+    Scrolling UP until id: native-layout-report is visible with speed 40, visibility percentage 10%, timeout 20000 ms, with centering disabled... COMPLETED
+    Assert that "${EXPECTED}.*" is visible... COMPLETED
+    Assert that ".*font scale ${FONT_SCALE}.*" is visible... COMPLETED
+    Take screenshot ${RUN_LABEL}-report... COMPLETED
+  Run check-open.yml... COMPLETED
+  Tap on "Dismiss layout checks"... COMPLETED
+Run /Users/dave/alpha-app/.maestro/native-layout/check.yml... COMPLETED

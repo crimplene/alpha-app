@@ -74,6 +74,8 @@ export default function App({ mode, onModeChange, children }: AppProps) {
   return (
     <SafeAreaProvider ref={nativeLayoutChecksEnabled ? setNativeLayoutProvider : undefined}>
       <NativeLayoutChecks quizPromptId={isQuizMode ? writing.quiz.character?.id : undefined} providerRef={nativeLayoutProviderRef} enabled={nativeLayoutChecksEnabled} mode={mode} revealed={isQuizMode && writing.quiz.answerVisible}
+        templateId={isQuizMode ? writing.quiz.character?.id : isFlashcardMode ? undefined : selectedTemplate?.id}
+        theme={isDarkMode ? 'dark' : 'light'}
         content={{ selectedContent: !selectedTemplate ? 'none' : selection?.source === 'words' ? 'word' : 'character', strokeOrderAvailable: Boolean(writing.strokeOrder) }}>
       <SafeAreaView style={styles.screen}>
         <StatusBar style={isDarkMode ? 'light' : 'dark'} />

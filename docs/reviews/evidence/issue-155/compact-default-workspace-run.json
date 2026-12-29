@@ -1,0 +1,52 @@
+{
+  "deviceModel": "iPhone SE (3rd generation)",
+  "udid": "425E9CBC-4C74-4C2E-ADD3-772051B3B7E2",
+  "os": "iOS 26.1 (23B86)",
+  "target": "simulator",
+  "runner": "Maestro CLI 2.14.0",
+  "hostApp": "Expo Go 58.0.9",
+  "systemTextCategory": "large",
+  "actualRNFontScales": [
+    1
+  ],
+  "runnerExitCode": 1,
+  "actualCaptureCount": 1,
+  "cases": [
+    {
+      "name": "loaded-workspace",
+      "commandStartMs": 1798568863650,
+      "commandEndMs": 1798568892768,
+      "captures": [
+        {
+          "captureIndex": 0,
+          "capturedAt": "2026-12-29T18:27:55.738Z",
+          "mode": "practice",
+          "viewport": {
+            "width": 375,
+            "height": 667,
+            "fontScale": 1
+          },
+          "templateId": "alphabet:a",
+          "theme": "light",
+          "revealed": false,
+          "strokeCount": 0,
+          "canvas": {
+            "x": 43.5,
+            "y": 238.5,
+            "width": 288.5,
+            "height": 288.5
+          },
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "unmatchedCaptureIndices": [],
+  "captureFile": "compact-default-workspace-captures.json",
+  "resultFile": "compact-default-workspace.xml",
+  "runnerLog": "compact-default-workspace.log",
+  "screenshots": [
+    "screenshots/compact-default-workspace/loaded-workspace/iphone-compact-default-alphabet-portrait-report.png",
+    "screenshots/compact-default-workspace/loaded-workspace/iphone-compact-default-alphabet-portrait-workspace.png"
+  ]
+}

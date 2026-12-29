@@ -1,0 +1,39 @@
+# SOURCE starts at its first lesson. Select TEMPLATE through the normal picker.
+appId: ${APP_ID}
+---
+- tapOn:
+    text: 'Choose (character|word)'
+    retryTapIfNoChange: true
+- assertVisible: Close character picker
+- scrollUntilVisible:
+    element: ${SOURCE}
+    direction: UP
+- tapOn: ${SOURCE}
+- tapOn:
+    text: 'Choose (character|word)'
+    retryTapIfNoChange: true
+- assertVisible: Close character picker
+- scrollUntilVisible:
+    element: ${TEMPLATE}
+    direction: DOWN
+    centerElement: true
+- tapOn: ${TEMPLATE}
+- assertVisible: ${SELECTED}
+- runFlow:
+    file: capture.yml
+    env:
+      RUN_LABEL: ${RUN_LABEL}-portrait
+- setOrientation: LANDSCAPE_LEFT
+- runFlow:
+    file: wait-orientation.yml
+    env:
+      ORIENTATION: landscape
+- runFlow:
+    file: capture.yml
+    env:
+      RUN_LABEL: ${RUN_LABEL}-landscape
+- setOrientation: PORTRAIT
+- runFlow:
+    file: wait-orientation.yml
+    env:
+      ORIENTATION: portrait

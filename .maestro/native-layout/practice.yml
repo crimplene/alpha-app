@@ -1,0 +1,51 @@
+# Repeat at default and enlarged SYSTEM text; FONT_SCALE checks the real value.
+appId: ${APP_ID}
+---
+- assertVisible: Open native layout checks
+- setOrientation: PORTRAIT
+- runFlow:
+    file: wait-orientation.yml
+    env:
+      ORIENTATION: portrait
+- runFlow: show-activities.yml
+- tapOn: Practice mode
+- assertVisible: Drawing canvas
+- runFlow:
+    file: practice-layout.yml
+    env:
+      SOURCE: Alphabet
+      TEMPLATE: 'a, अ'
+      SELECTED: 'Selected character: a, अ'
+      RUN_LABEL: ${RUN_LABEL}-alphabet
+- runFlow:
+    file: practice-layout.yml
+    env:
+      SOURCE: Mātrā
+      TEMPLATE: 'kḹ, कॣ'
+      SELECTED: 'Selected character: kḹ, कॣ'
+      RUN_LABEL: ${RUN_LABEL}-matra
+- runFlow:
+    file: practice-layout.yml
+    env:
+      SOURCE: Virāma
+      TEMPLATE: 'kh, ख्'
+      SELECTED: 'Selected character: kh, ख्'
+      RUN_LABEL: ${RUN_LABEL}-virama
+- runFlow:
+    file: practice-layout.yml
+    env:
+      SOURCE: Saṃyuktākṣara
+      TEMPLATE: 'kṣa, क्ष.*'
+      SELECTED: 'Selected character: kṣa, क्ष'
+      RUN_LABEL: ${RUN_LABEL}-conjunct
+- runFlow:
+    file: practice-layout.yml
+    env:
+      SOURCE: Words
+      TEMPLATE: 'devanāgarī, देवनागरी'
+      SELECTED: 'Selected word: devanāgarī, देवनागरी'
+      RUN_LABEL: ${RUN_LABEL}-word
+- runFlow:
+    file: practice-tools.yml
+    env:
+      RUN_LABEL: ${RUN_LABEL}-practice-tools

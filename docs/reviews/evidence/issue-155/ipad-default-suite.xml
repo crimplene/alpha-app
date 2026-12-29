@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="iPad mini (A17 Pro) - iOS 26.1 - E06E9C19-782A-49FF-A849-D4DC71FD98D2" tests="3" failures="0" time="273.711" timestamp="2026-12-29T18:12:27">
+    <testcase id="expo-quiz-landscape" name="expo-quiz-landscape" classname="expo-quiz-landscape" file=".maestro/expo-quiz-landscape.yaml" time="51.623" timestamp="2026-12-29T18:12:27" status="SUCCESS"/>
+    <testcase id="expo-quiz-ink" name="expo-quiz-ink" classname="expo-quiz-ink" file=".maestro/expo-quiz-ink.yaml" time="78.168" timestamp="2026-12-29T18:13:18" status="SUCCESS"/>
+    <testcase id="expo-practice" name="expo-practice" classname="expo-practice" file=".maestro/expo-practice.yaml" time="143.836" timestamp="2026-12-29T18:14:37" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

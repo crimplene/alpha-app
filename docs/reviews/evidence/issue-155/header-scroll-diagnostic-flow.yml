@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+---
+- runFlow: /Users/dave/alpha-app/.maestro/open-expo.yml
+- setOrientation: PORTRAIT
+- runFlow:
+    file: /Users/dave/alpha-app/.maestro/native-layout/wait-orientation.yml
+    env:
+      ORIENTATION: portrait
+- tapOn: Choose character
+- tapOn: 'a, अ'
+- assertVisible: 'Selected character: a, अ'
+- repeat:
+    times: 5
+    commands:
+      - swipe:
+          from:
+            id: workspace-controls
+            point: '50%, 80%'
+          direction: UP
+          duration: 400
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible: 'Selected character: a, अ'
+- runFlow:
+    file: /Users/dave/alpha-app/.maestro/native-layout/check.yml
+    env:
+      ACTION: Capture native layout
+      EXPECTED: Native layout passed

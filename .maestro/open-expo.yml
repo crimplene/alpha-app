@@ -1,0 +1,16 @@
+# Establish a fresh test session without clearing preferences or progress.
+# No restart occurs inside the subsequent non-empty ink journey.
+appId: ${APP_ID}
+---
+- stopApp
+- openLink: ${EXPO_URL}
+- runFlow:
+    when:
+      visible: 'Open in.*Expo Go.*'
+    commands:
+      - tapOn:
+          text: Open
+          retryTapIfNoChange: true
+- extendedWaitUntil:
+    visible: Open native layout checks
+    timeout: 60000

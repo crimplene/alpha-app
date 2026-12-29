@@ -1,0 +1,9 @@
+Running 2 projects:
+- Android
+- iOS
+
+Test Suites: 2 passed, 2 total
+Tests:       36 passed, 36 total
+Snapshots:   0 total
+Time:        3.164 s, estimated 9 s
+Ran all test suites within paths "__tests__/NativeLayoutCapture.native.test.tsx" in 2 projects.

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="iPhone 16e - iOS 26.1 - D67F4DEA-8264-4B2E-816E-0F000A84EB65" tests="3" failures="3" time="1966.99" timestamp="2026-12-29T17:12:06">
+    <testcase id="expo-quiz-landscape" name="expo-quiz-landscape" classname="expo-quiz-landscape" file=".maestro/expo-quiz-landscape.yaml" time="62.278" timestamp="2026-12-29T17:12:06" status="ERROR">
+      <failure>Assertion is false: "Reveal checkpoint saved.*" is visible</failure>
+    </testcase>
+    <testcase id="expo-quiz-ink" name="expo-quiz-ink" classname="expo-quiz-ink" file=".maestro/expo-quiz-ink.yaml" time="953.696" timestamp="2026-12-29T17:13:08" status="ERROR">
+      <failure>Assertion is false: "Native layout passed.*" is visible</failure>
+    </testcase>
+    <testcase id="expo-practice" name="expo-practice" classname="expo-practice" file=".maestro/expo-practice.yaml" time="950.88" timestamp="2026-12-29T17:29:02" status="ERROR">
+      <failure>Unknown error</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,44 @@
+{
+  "deviceModel": "iPhone 16e",
+  "udid": "D67F4DEA-8264-4B2E-816E-0F000A84EB65",
+  "os": "iOS 26.1 (23B86)",
+  "target": "simulator",
+  "hostApp": "Expo Go 58.0.9",
+  "runner": "Maestro CLI 2.14.0",
+  "systemTextCategory": "accessibility-extra-large",
+  "theme": "light",
+  "runnerExitCode": 1,
+  "expectedCaptureCount": 1,
+  "actualCaptureCount": 1,
+  "captureFile": "regular-enlarged-scrolled-captures.json",
+  "runnerLog": "regular-enlarged-scrolled-maestro.log",
+  "cells": [
+    {
+      "scenario": "practice-alphabet-a-portrait-after-two-header-swipes",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 2.643
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 0,
+      "errors": [
+        "activity-practice-text: clipped by controls",
+        "activity-practice: clipped by controls",
+        "activity-quiz-text: clipped by controls",
+        "activity-quiz: clipped by controls",
+        "activity-flashcards-text: clipped by controls",
+        "activity-flashcards: clipped by controls",
+        "activity-quiz: overlaps choose-template",
+        "activity-flashcards: overlaps choose-template"
+      ]
+    }
+  ],
+  "screenshots": [
+    "screenshots/regular-enlarged-scrolled/regular-enlarged-scrolled-workspace.png"
+  ],
+  "actualRNFontScale": 2.643,
+  "note": "Diagnostic scroll-position check, not a complete workspace run."
+}

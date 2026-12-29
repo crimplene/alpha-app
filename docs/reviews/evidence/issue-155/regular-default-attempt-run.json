@@ -1,0 +1,339 @@
+{
+  "deviceModel": "iPhone 16e",
+  "udid": "D67F4DEA-8264-4B2E-816E-0F000A84EB65",
+  "os": "iOS 26.1 (23B86)",
+  "target": "simulator",
+  "hostApp": "Expo Go 58.0.9",
+  "runner": "Maestro CLI 2.14.0",
+  "systemTextCategory": "large",
+  "theme": "light",
+  "runnerExitCode": 1,
+  "expectedCaptureCount": 24,
+  "actualCaptureCount": 22,
+  "captureFile": "regular-default-attempt-captures.json",
+  "runnerLog": "regular-default-attempt-maestro.log",
+  "cells": [
+    {
+      "scenario": "practice-alphabet-a-portrait",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 0,
+      "errors": []
+    },
+    {
+      "scenario": "practice-alphabet-a-landscape",
+      "viewport": {
+        "width": 844,
+        "height": 390,
+        "fontScale": 1
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 0,
+      "errors": []
+    },
+    {
+      "scenario": "practice-matra-kl-portrait",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 0,
+      "errors": []
+    },
+    {
+      "scenario": "practice-matra-kl-landscape",
+      "viewport": {
+        "width": 844,
+        "height": 390,
+        "fontScale": 1
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 0,
+      "errors": []
+    },
+    {
+      "scenario": "practice-virama-kh-portrait",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 0,
+      "errors": []
+    },
+    {
+      "scenario": "practice-virama-kh-landscape",
+      "viewport": {
+        "width": 844,
+        "height": 390,
+        "fontScale": 1
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 0,
+      "errors": []
+    },
+    {
+      "scenario": "practice-conjunct-ksa-portrait",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 0,
+      "errors": []
+    },
+    {
+      "scenario": "practice-conjunct-ksa-landscape",
+      "viewport": {
+        "width": 844,
+        "height": 390,
+        "fontScale": 1
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 0,
+      "errors": []
+    },
+    {
+      "scenario": "practice-word-devanagari-portrait",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 0,
+      "errors": []
+    },
+    {
+      "scenario": "practice-word-devanagari-landscape",
+      "viewport": {
+        "width": 844,
+        "height": 390,
+        "fontScale": 1
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 0,
+      "errors": []
+    },
+    {
+      "scenario": "practice-draw",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 2,
+      "errors": []
+    },
+    {
+      "scenario": "practice-erase",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 1,
+      "errors": []
+    },
+    {
+      "scenario": "practice-continue",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 2,
+      "errors": []
+    },
+    {
+      "scenario": "practice-clear",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 0,
+      "errors": []
+    },
+    {
+      "scenario": "quiz-initial",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "quiz",
+      "revealed": false,
+      "promptId": "alphabet:ra",
+      "strokeCount": 0,
+      "errors": []
+    },
+    {
+      "scenario": "quiz-two-strokes",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "quiz",
+      "revealed": false,
+      "promptId": "alphabet:ra",
+      "strokeCount": 2,
+      "errors": []
+    },
+    {
+      "scenario": "quiz-reveal",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "quiz",
+      "revealed": true,
+      "promptId": "alphabet:ra",
+      "strokeCount": 2,
+      "errors": []
+    },
+    {
+      "scenario": "quiz-landscape",
+      "viewport": {
+        "width": 844,
+        "height": 390,
+        "fontScale": 1
+      },
+      "mode": "quiz",
+      "revealed": true,
+      "promptId": "alphabet:ra",
+      "strokeCount": 2,
+      "errors": []
+    },
+    {
+      "scenario": "quiz-portrait-return",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "quiz",
+      "revealed": true,
+      "promptId": "alphabet:ra",
+      "strokeCount": 2,
+      "errors": []
+    },
+    {
+      "scenario": "quiz-erase",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "quiz",
+      "revealed": true,
+      "promptId": "alphabet:ra",
+      "strokeCount": 1,
+      "errors": []
+    },
+    {
+      "scenario": "quiz-continue",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "quiz",
+      "revealed": true,
+      "promptId": "alphabet:ra",
+      "strokeCount": 2,
+      "errors": []
+    },
+    {
+      "scenario": "quiz-clear",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 1
+      },
+      "mode": "quiz",
+      "revealed": true,
+      "promptId": "alphabet:ra",
+      "strokeCount": 0,
+      "errors": []
+    }
+  ],
+  "screenshots": [
+    "screenshots/regular-default-attempt/iphone-regular-default-quiz-ink-continue-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-practice-tools-continue-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-alphabet-landscape-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-conjunct-portrait-workspace.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-practice-tools-draw-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-virama-portrait-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-conjunct-landscape-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-matra-portrait-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-alphabet-portrait-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-quiz-ink-hidden-ink.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-quiz-ink-two-strokes-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-quiz-ink-initial-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-alphabet-portrait-workspace.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-word-portrait-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-quiz-ink-portrait-return-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-alphabet-landscape-workspace.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-quiz-ink-landscape-ink.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-matra-landscape-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-virama-landscape-workspace.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-conjunct-portrait-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-conjunct-landscape-workspace.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-practice-tools-erase-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-word-portrait-workspace.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-matra-landscape-workspace.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-quiz-ink-reveal-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-quiz-ink-erase-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-virama-landscape-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-quiz-ink-landscape-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-quiz-ink-clear-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-word-landscape-workspace.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-matra-portrait-workspace.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-practice-tools-clear-report.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-virama-portrait-workspace.png",
+    "screenshots/regular-default-attempt/iphone-regular-default-word-landscape-report.png"
+  ]
+}

@@ -1,0 +1,11 @@
+# For an already loaded opt-in project. Foreground it after driver startup;
+# preserve the running session and avoid queueing another Expo launch link.
+appId: ${APP_ID}
+name: loaded-workspace
+---
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: Open native layout checks
+    timeout: 60000
+- runFlow: native-layout/workspace.yml

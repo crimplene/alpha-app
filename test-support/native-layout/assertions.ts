@@ -22,6 +22,10 @@ export type LayoutCapture = {
   targets: Record<string, Target>;
   drawing?: NativeDrawing;
   quizPromptId?: string;
+  /** Optional on historical recordings; supplied by current opt-in app state. */
+  templateId?: string;
+  theme?: 'light' | 'dark';
+  capturedAt?: string;
 };
 
 const EPSILON = 1; // Native pixel rounding can differ by a fraction of a dp.

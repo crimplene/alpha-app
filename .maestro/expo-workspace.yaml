@@ -1,0 +1,8 @@
+# Keep the exact CLI launch URL, including Expo's process-only automation flags.
+# Launch after the native driver is ready, not before driver installation.
+appId: ${APP_ID}
+name: expo-workspace
+---
+- runFlow: open-expo.yml
+- runFlow:
+    file: native-layout/workspace.yml

@@ -1,0 +1,8 @@
+
+Waiting for flows to complete...
+[Failed] expo-quiz-landscape (1m 2s) (Assertion is false: "Reveal checkpoint saved.*" is visible)
+[Failed] expo-quiz-ink (15m 54s) (Assertion is false: "Native layout passed.*" is visible)
+[Failed] expo-practice (15m 51s)
+
+3/3 Flows Failed
+

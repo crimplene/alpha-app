@@ -1,0 +1,10 @@
+# Run the journey, not parameterised helper flows, when discovering this suite.
+flows:
+  - expo-practice.yaml
+  - expo-quiz-ink.yaml
+  - expo-quiz-landscape.yaml
+platform:
+  ios:
+    # The default modal-filtered snapshot intermittently omits visible Fabric
+    # modal content on iOS 26. This changes the runner, not app reader behavior.
+    snapshotKeyHonorModalViews: false

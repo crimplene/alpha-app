@@ -1,0 +1,18 @@
+# Diagnostic: accept only the existing Open in Expo Go confirmations observed
+# in current screenshots. No new deep link, stop, restart or storage change.
+appId: host.exp.Exponent
+---
+- repeat:
+    times: 5
+    commands:
+      - runFlow:
+          when:
+            visible: 'Open in.*Expo Go.*'
+          commands:
+            - tapOn:
+                point: '70%, 55%'
+            - waitForAnimationToEnd:
+                timeout: 5000
+- extendedWaitUntil:
+    visible: Open native layout checks
+    timeout: 60000

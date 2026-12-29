@@ -1,0 +1,44 @@
+{
+  "deviceModel": "iPhone 16e",
+  "udid": "D67F4DEA-8264-4B2E-816E-0F000A84EB65",
+  "os": "iOS 26.1 (23B86)",
+  "target": "simulator",
+  "hostApp": "Expo Go 58.0.9",
+  "runner": "Maestro CLI 2.14.0",
+  "systemTextCategory": "accessibility-extra-large",
+  "theme": "light",
+  "runnerExitCode": 1,
+  "expectedCaptureCount": 24,
+  "actualCaptureCount": 1,
+  "captureFile": "regular-enlarged-initial-captures.json",
+  "runnerLog": "regular-enlarged-initial-maestro.log",
+  "cells": [
+    {
+      "scenario": "practice-alphabet-a-portrait",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "fontScale": 2.643
+      },
+      "mode": "practice",
+      "revealed": false,
+      "promptId": null,
+      "strokeCount": 0,
+      "errors": [
+        "activity-practice-text: clipped by controls",
+        "activity-practice: clipped by controls",
+        "activity-quiz-text: clipped by controls",
+        "activity-quiz: clipped by controls",
+        "activity-flashcards-text: clipped by controls",
+        "activity-flashcards: clipped by controls",
+        "activity-practice: overlaps canvas",
+        "activity-quiz: overlaps canvas",
+        "activity-flashcards: overlaps canvas"
+      ]
+    }
+  ],
+  "screenshots": [],
+  "expectedFontScaleAtLaunch": 2.353,
+  "actualRNFontScale": 2.643,
+  "note": "Calibration established actual RN scale 2.643; layout assertion failed before the expected-font assertion was reached. Subsequent runs must use 2.643."
+}

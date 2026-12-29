@@ -1,0 +1,9 @@
+Running 2 projects:
+- Android
+- iOS
+
+Test Suites: 54 passed, 54 total
+Tests:       1010 passed, 1010 total
+Snapshots:   0 total
+Time:        134.018 s
+Ran all test suites in 2 projects.

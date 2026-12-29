@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-12-29",
+  "regularIPhone": {
+    "udid": "D67F4DEA-8264-4B2E-816E-0F000A84EB65",
+    "originalCategory": "large",
+    "restoredCategoryReadback": "large",
+    "readbackBeforeShutdown": true,
+    "state": "booted; original state restored, category large independently read back again after boot"
+  },
+  "compactIPhone": {
+    "udid": "425E9CBC-4C74-4C2E-ADD3-772051B3B7E2",
+    "originalCategory": "large",
+    "restoredCategoryReadback": "large",
+    "state": "shutdown; target created for this task"
+  },
+  "iPad": {
+    "udid": "E06E9C19-782A-49FF-A849-D4DC71FD98D2",
+    "originalCategory": "large",
+    "restoredCategoryReadback": "large",
+    "state": "shutdown; original state restored"
+  },
+  "otherSettings": "No saved Expo Go menu setting or app preference was changed by the test setup. Flows change mode/template/tool and Quiz attempts in the test session; no app storage clear."
+}

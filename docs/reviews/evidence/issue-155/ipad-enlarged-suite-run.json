@@ -1,0 +1,328 @@
+{
+  "deviceModel": "iPad mini (A17 Pro)",
+  "udid": "E06E9C19-782A-49FF-A849-D4DC71FD98D2",
+  "os": "iOS 26.1 (23B86)",
+  "target": "simulator",
+  "runner": "Maestro CLI 2.14.0",
+  "hostApp": "Expo Go 58.0.9",
+  "systemTextCategory": "accessibility-extra-large",
+  "actualRNFontScales": [
+    2.643
+  ],
+  "runnerExitCode": 1,
+  "actualCaptureCount": 12,
+  "cases": [
+    {
+      "name": "expo-practice",
+      "commandStartMs": 1798568467557,
+      "commandEndMs": 1798568540974,
+      "captures": [
+        {
+          "captureIndex": 10,
+          "capturedAt": "2026-12-29T18:21:44.755Z",
+          "mode": "practice",
+          "viewport": {
+            "width": 744,
+            "height": 1133,
+            "fontScale": 2.643
+          },
+          "templateId": "alphabet:a",
+          "theme": "light",
+          "revealed": false,
+          "strokeCount": 0,
+          "canvas": {
+            "x": 116,
+            "y": 408.5,
+            "width": 512.5,
+            "height": 512.5
+          },
+          "errors": []
+        },
+        {
+          "captureIndex": 11,
+          "capturedAt": "2026-12-29T18:22:02.506Z",
+          "mode": "practice",
+          "viewport": {
+            "width": 1133,
+            "height": 744,
+            "fontScale": 2.643
+          },
+          "templateId": "alphabet:a",
+          "theme": "light",
+          "revealed": false,
+          "strokeCount": 0,
+          "canvas": {
+            "x": 447.5,
+            "y": 40,
+            "width": 570,
+            "height": 570
+          },
+          "errors": [
+            "choose-template-text: outside safe area",
+            "choose-template-text: clipped by controls",
+            "choose-template: outside safe area",
+            "choose-template: clipped by controls",
+            "selected-content: outside safe area",
+            "selected-content: clipped by controls",
+            "stroke-control-text: outside safe area",
+            "stroke-control: outside safe area"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "expo-quiz-ink",
+      "commandStartMs": 1798568330061,
+      "commandEndMs": 1798568465929,
+      "captures": [
+        {
+          "captureIndex": 2,
+          "capturedAt": "2026-12-29T18:19:23.474Z",
+          "mode": "quiz",
+          "viewport": {
+            "width": 744,
+            "height": 1133,
+            "fontScale": 2.643
+          },
+          "templateId": "alphabet:ṝ",
+          "theme": "light",
+          "revealed": false,
+          "strokeCount": 0,
+          "canvas": {
+            "x": 125.5,
+            "y": 480,
+            "width": 493,
+            "height": 493
+          },
+          "errors": []
+        },
+        {
+          "captureIndex": 3,
+          "capturedAt": "2026-12-29T18:19:38.024Z",
+          "mode": "quiz",
+          "viewport": {
+            "width": 744,
+            "height": 1133,
+            "fontScale": 2.643
+          },
+          "templateId": "alphabet:ṝ",
+          "theme": "light",
+          "revealed": false,
+          "strokeCount": 2,
+          "canvas": {
+            "x": 125.5,
+            "y": 480,
+            "width": 493,
+            "height": 493
+          },
+          "errors": []
+        },
+        {
+          "captureIndex": 4,
+          "capturedAt": "2026-12-29T18:20:03.341Z",
+          "mode": "quiz",
+          "viewport": {
+            "width": 744,
+            "height": 1133,
+            "fontScale": 2.643
+          },
+          "templateId": "alphabet:ṝ",
+          "theme": "light",
+          "revealed": true,
+          "strokeCount": 2,
+          "canvas": {
+            "x": 125.5,
+            "y": 480,
+            "width": 493,
+            "height": 493
+          },
+          "errors": []
+        },
+        {
+          "captureIndex": 5,
+          "capturedAt": "2026-12-29T18:20:18.358Z",
+          "mode": "quiz",
+          "viewport": {
+            "width": 1133,
+            "height": 744,
+            "fontScale": 2.643
+          },
+          "templateId": "alphabet:ṝ",
+          "theme": "light",
+          "revealed": true,
+          "strokeCount": 2,
+          "canvas": {
+            "x": 530,
+            "y": 204.5,
+            "width": 405.5,
+            "height": 405.5
+          },
+          "errors": []
+        },
+        {
+          "captureIndex": 6,
+          "capturedAt": "2026-12-29T18:20:23.889Z",
+          "mode": "quiz",
+          "viewport": {
+            "width": 744,
+            "height": 1133,
+            "fontScale": 2.643
+          },
+          "templateId": "alphabet:ṝ",
+          "theme": "light",
+          "revealed": true,
+          "strokeCount": 2,
+          "canvas": {
+            "x": 125.5,
+            "y": 480,
+            "width": 493,
+            "height": 493
+          },
+          "errors": []
+        },
+        {
+          "captureIndex": 7,
+          "capturedAt": "2026-12-29T18:20:38.074Z",
+          "mode": "quiz",
+          "viewport": {
+            "width": 744,
+            "height": 1133,
+            "fontScale": 2.643
+          },
+          "templateId": "alphabet:ṝ",
+          "theme": "light",
+          "revealed": true,
+          "strokeCount": 1,
+          "canvas": {
+            "x": 125.5,
+            "y": 480,
+            "width": 493,
+            "height": 493
+          },
+          "errors": []
+        },
+        {
+          "captureIndex": 8,
+          "capturedAt": "2026-12-29T18:20:52.057Z",
+          "mode": "quiz",
+          "viewport": {
+            "width": 744,
+            "height": 1133,
+            "fontScale": 2.643
+          },
+          "templateId": "alphabet:ṝ",
+          "theme": "light",
+          "revealed": true,
+          "strokeCount": 2,
+          "canvas": {
+            "x": 125.5,
+            "y": 480,
+            "width": 493,
+            "height": 493
+          },
+          "errors": []
+        },
+        {
+          "captureIndex": 9,
+          "capturedAt": "2026-12-29T18:21:04.373Z",
+          "mode": "quiz",
+          "viewport": {
+            "width": 744,
+            "height": 1133,
+            "fontScale": 2.643
+          },
+          "templateId": "alphabet:ṝ",
+          "theme": "light",
+          "revealed": true,
+          "strokeCount": 0,
+          "canvas": {
+            "x": 125.5,
+            "y": 480,
+            "width": 493,
+            "height": 493
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "expo-quiz-landscape",
+      "commandStartMs": 1798568254735,
+      "commandEndMs": 1798568328095,
+      "captures": [
+        {
+          "captureIndex": 0,
+          "capturedAt": "2026-12-29T18:18:19.274Z",
+          "mode": "quiz",
+          "viewport": {
+            "width": 1133,
+            "height": 744,
+            "fontScale": 2.643
+          },
+          "templateId": "alphabet:ña",
+          "theme": "light",
+          "revealed": false,
+          "strokeCount": 0,
+          "canvas": {
+            "x": 530,
+            "y": 204.5,
+            "width": 405.5,
+            "height": 405.5
+          },
+          "errors": []
+        },
+        {
+          "captureIndex": 1,
+          "capturedAt": "2026-12-29T18:18:45.008Z",
+          "mode": "quiz",
+          "viewport": {
+            "width": 1133,
+            "height": 744,
+            "fontScale": 2.643
+          },
+          "templateId": "alphabet:ña",
+          "theme": "light",
+          "revealed": true,
+          "strokeCount": 0,
+          "canvas": {
+            "x": 530,
+            "y": 204.5,
+            "width": 405.5,
+            "height": 405.5
+          },
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "unmatchedCaptureIndices": [],
+  "captureFile": "ipad-enlarged-suite-captures.json",
+  "resultFile": "ipad-enlarged-suite.xml",
+  "runnerLog": "ipad-enlarged-suite.log",
+  "screenshots": [
+    "screenshots/ipad-enlarged-suite/expo-quiz-landscape/ipad-enlarged-landscape-hidden-workspace.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-landscape/ipad-enlarged-landscape-revealed-report.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-landscape/ipad-enlarged-landscape-revealed-workspace.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-landscape/ipad-enlarged-landscape-hidden-report.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-erase-workspace.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-initial-report.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-erase-report.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-hidden-ink.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-continue-report.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-reveal-report.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-initial-workspace.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-clear-report.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-two-strokes-report.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-reveal-workspace.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-landscape-report.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-landscape-ink.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-landscape-workspace.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-portrait-return-report.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-continue-workspace.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-clear-workspace.png",
+    "screenshots/ipad-enlarged-suite/expo-quiz-ink/ipad-enlarged-two-strokes-workspace.png",
+    "screenshots/ipad-enlarged-suite/expo-practice/ipad-enlarged-alphabet-landscape-workspace.png",
+    "screenshots/ipad-enlarged-suite/expo-practice/ipad-enlarged-alphabet-portrait-workspace.png",
+    "screenshots/ipad-enlarged-suite/expo-practice/ipad-enlarged-alphabet-portrait-report.png"
+  ]
+}

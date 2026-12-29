@@ -1,14 +1,59 @@
-# Session handoff — 28 December 2026
+# Session handoff — 29 December 2026
 
 Read this alongside the current root AGENTS.md, the issue acceptance criteria and only the relevant architectural/source documents. The latest user-supplied AGENTS.md replaces earlier versions. Repository: `/Users/dave/alpha-app`; GitHub: `crimplene/alpha-app`.
 
 ## Current task and repository state
 
-The user explicitly requested implementation of **#154**, then requested this handoff. Implementation is in commit **`e8cd475` (`154`)**. The preceding #153 commits are `c27b4c9`, `2d78fb4`, `ab6ae04`. Do not redo or overwrite those changes. No instruction to close #154 has been given.
+**#154 is CLOSED**, explicitly requested by the user after they reported that all Android verification steps pass. Closure was independently confirmed through GitHub. Verification comment: https://github.com/crimplene/alpha-app/issues/154#issuecomment-8167998357. Android is user-verified. During #155 the user clarified the checks were manual and enlarged font scale was not tested. Model, OS, exact default font scale and artifacts were not supplied; Android enlarged coverage remains unverified. Do not invent those details or describe this as an agent-executed Android run.
 
-At handoff inspection, the tracked tree was clean. The pre-existing untracked `docs/agents/agent-instruction.md` belongs to the user; preserve it. It asks agents to read the Agents folder and issue acceptance criteria, use relevant architecture, follow existing patterns/TDD, use Maestro, avoid unrelated refactoring, and report progress/concerns on the issue.
+Implementation is in **`e8cd475` (`154`)**, with follow-up evidence/replay tests committed in **`cb0121a` (`154`)**. The preceding #153 commits are `c27b4c9`, `2d78fb4`, `ab6ae04`. Do not redo or overwrite them. #153 is also closed. #127 and #149 remain closed.
 
-This handoff also preserves the completed enlarged-text native evidence in `docs/reviews/evidence/issue-154/`; these newly copied artifacts are not yet committed. The implementation report still needs its final enlarged-run/validation section.
+Current uncommitted work is the #155 suite/test-support changes, evidence/report/run-guide updates, agreed Maestro decisions/availability notes, the Android clarification in the #154 report, and this handoff. The #154 replay test and evidence are already committed. Preserve the user-owned `docs/agents/agent-instruction.md` and unrelated files. No commit has been made for #155.
+
+## #155 implementation and evidence — 29 December
+
+**#155 remains OPEN; the full device matrix is incomplete.** The new Maestro flows and evidence collection are implemented, uncommitted and reviewed in `docs/reviews/issue-155-implementation.md`. Default suite has independent Practice (14 captures), Quiz ink (8), and landscape Reveal (2) cases. Optional `loaded-workspace.yaml` foregrounds an existing opt-in session with `stopApp: false` and calls the aggregate. The opt-in launcher exposes actual rendered orientation; captures add template/theme/time. Font matching rejects numeric prefixes. All three interface changes have red/green tests. No product layout, ink ownership, font cap, assertion tolerance or accessibility property changed.
+
+Actual native results (all iOS 26.1 (23B86) simulators / Expo Go 58.0.9 / Maestro 2.14.0):
+
+- Regular iPhone 16e default, scale 1: 22 passing captures in an exit-1 partial run plus a separate exit-0 landscape Reveal pair. Scenarios are covered across two sessions, not one passing full-suite run.
+- Regular iPhone enlarged, actual scale 2.643: hidden Quiz canvas **67.67dp portrait / 14.67dp landscape**, failing the 120dp minimum. One enlarged Practice Alphabet portrait capture passed after legitimate header scrolling; full enlarged Practice unverified.
+- iPad mini A17 Pro default, scale 1: **three cases / 24 captures pass**, exit 0; both orientations, all five Practice forms/tools and full non-empty Quiz Reveal/rotation/editing.
+- iPad enlarged, scale 2.643: both Quiz cases pass (10 captures), Alphabet portrait passes, Alphabet landscape reports chooser/selected-content/Stroke order outside bounds. Pre-check screenshot and native coordinates differ by about 110dp; **investigate scroll/capture position before assigning product root cause**. Remaining Practice cells were not reached. Overall suite exit 1, 11/12 captures pass.
+- Compact iPhone SE3 default, scale 1: one passing Alphabet portrait capture at 375×667. Aggregate exits 1 because rendered landscape never appears after driver rotation command. Remaining scenarios unverified.
+- Compact enlarged, scale 2.643: hidden Quiz canvas **327×2dp**, invalid ink bounds, tools outside safe area. No drawing/Reveal/rotation reached. Added measured screenshot evidence to #156.
+- Android: user's acceptance was **manual; enlarged font scale was not tested**. Model/OS/exact default scale/artifacts absent. No local Android target. Do not infer detailed #155 cells from #154 closure or Android Jest.
+
+**#156 — Keep Quiz writing canvas usable at enlarged system text** was filed under #128 and independently verified OPEN. Regular and compact iPhone failures have native red Maestro regressions; no product fix or green run exists. https://github.com/crimplene/alpha-app/issues/156. Compact evidence comment: https://github.com/crimplene/alpha-app/issues/156#issuecomment-8195712941. Do not silently cap font scale, weaken the 120dp/1dp rules or add route/device-specific offsets.
+
+Compact launch recovery: initial label taps left queued Open in Expo Go confirmations; Computer Use native pipe failed. A diagnostic accepted only existing prompts, then `simctl launch` foregrounded the loaded app. **No manual Open is needed now.** Do not queue repeated deep links. Native driver bootstrap allowance is documented `MAESTRO_DRIVER_STARTUP_TIMEOUT=240000`; app assertions are unchanged. Maestro path `/tmp/154-maestro/maestro/bin/maestro` is temporary; resolve availability before use.
+
+**Cleanup complete:** all three original system text categories `large` restored and independently read back. Original iPhone 16e `D67F4DEA-8264-4B2E-816E-0F000A84EB65` is booted again (original state), with final readback `large`. iPad `E06E9C19-782A-49FF-A849-D4DC71FD98D2` is shut down (original state). Task-created compact `425E9CBC-4C74-4C2E-ADD3-772051B3B7E2` is shut down. No native runner remains active. Isolated Metro 8092 remains in session 24890, logging `/tmp/155-metro.log`; leave unrelated servers alone.
+
+Final validation: **56 suites / 1,024 tests pass** with `npm test -- --selectProjects iOS Android` (coverage enabled, 26.804s), after native runners finished and test devices were shut down. Lint has no warnings; TypeScript and `git diff --check` pass. Final logs under `docs/reviews/evidence/issue-155/`. The earlier contended timeout remains diagnostic; no test timeout was increased. No browser or screen-reader run is claimed.
+
+Final #155 progress comment (independently verified; issue remains OPEN): https://github.com/crimplene/alpha-app/issues/155#issuecomment-8195805245. The user subsequently confirmed the app is running in the simulator; no additional manual launch action is needed.
+
+Immediate outstanding work: triage/implement #156's shared-space fix and obtain the native green results; investigate the enlarged iPad capture/scroll discrepancy; resolve compact native rotation and finish missing compact/enlarged Practice cells; obtain Android phone/tablet targets and required metadata. Read current issue criteria and the report before continuing. The agreed Settings/persistence/picker/Flashcards journeys remain subsequent work. Do not pick deferred reader work.
+
+## Next task — #155
+
+The user subsequently agreed to the [Maestro test decisions and ordered actions](../docs/reviews/maestro-test-decisions.md). Maestro is installed and available; this is now explicit in root AGENTS.md and `docs/agents/agent-instruction.md`. Start with #155 workspace coverage and Settings with existing Quiz ink, then persistence, picker/navigation and Flashcards smoke coverage. These are recorded actions, not newly implemented tests; subsequent journeys do not expand #155's acceptance criteria.
+
+https://github.com/crimplene/alpha-app/issues/155 — **Complete native device evidence for the Quiz prompt allocation change**. It is OPEN and has **zero open blockers**, independently verified after closing #154. Native dependency links to closed #153/#154 remain valid; do not delete them. Parent #128 retains P1; #155 is the focused P2 follow-up. The user has now explicitly requested implementation of #155. Work is in progress; see `docs/reviews/issue-155-implementation.md` for current evidence and outstanding cells.
+
+On resuming #155, read its current acceptance criteria, root AGENTS.md, `docs/agents/agent-instruction.md`, `docs/agents/domain.md`, GLOSSARY.md, ADR 0001 and `docs/agents/native-layout-tests.md`. Read only relevant sources. Inspect available devices and existing evidence before choosing missing cells. Use the repaired shared checker and flows; preserve WorkspaceLayout allocation, Quiz state and tracer geometry ownership. Do not add device-specific route sizing.
+
+Acceptance scope:
+
+- Record model, OS, physical versus simulator/emulator, logical dimensions, actual system text category/RN font scale, theme, orientation, selected content, runner, pass/fail and artifact for each cell.
+- Cover compact/regular iPhone, Android phone, iPad and Android tablet in supported portrait/landscape at default and sufficiently enlarged text. Existing iPhone scale 1.353 does not establish 2× or maximum text coverage.
+- Exercise Guided Tracing with Alphabet, complex forms and long Words; Quiz before/after Reveal; readable non-overlapping prompt/answer/actions, usable canvas and operable Pen/Eraser/Clear inside safe areas.
+- Rotate after Reveal with non-empty multi-stroke ink; verify alignment/state, erase and continued drawing.
+- Distinguish actual native captures, Maestro execution, user verification, recorded-data replay, browser checks and simulated Jest dimensions. Mark unavailable cells unverified.
+- File product failures with interface-level red/green regressions. Run lint/typecheck for changes. TalkBack/VoiceOver remains deferred and is not a gate.
+
+Reuse the #154 iPhone default/enlarged artifacts below where they meet specific cells. The user's Android acceptance closes #154 but lacks the metadata/artifacts required to populate #155's detailed matrix. Collect those details as part of that task rather than treating every Android matrix cell as measured.
 
 ## What #154 changes
 
@@ -31,7 +76,7 @@ Relevant files:
 - `.maestro/native-layout/quiz-ink.yml`, `check.yml`, `check-open.yml`: native journey and reusable report interactions. `workspace.yml` calls the new journey; old `quiz-reveal.yml` was removed.
 - `__tests__/NativeInkAssertions.native.test.ts`: detector regressions.
 - `docs/agents/native-layout-tests.md`: current run guide and automation prerequisites.
-- `docs/reviews/issue-154-implementation.md`: implementation/evidence report, not yet fully finalised.
+- `docs/reviews/issue-154-implementation.md`: implementation/evidence report; Android manual/enlarged clarification added during #155.
 
 Assertions compare stable stroke IDs/styles and every exact M/L path point supplied to the SVG renderer, normalised by the existing guide frame's center/scale. They check unchanged prompt/attempt, retained revealed state and native SVG geometry. This is more than presence-only checking, but does not claim GPU/pixel-equivalence validation. Native guide placement is relative to the measured ink viewport **inside the existing 1dp canvas border**, not the outer canvas origin. Keep the 1dp tolerance; do not weaken assertions to hide failures.
 
@@ -62,7 +107,7 @@ Canonical evidence directory: `docs/reviews/evidence/issue-154/`:
 - `ios-enlarged-captures.json`, `ios-enlarged-maestro.log`, two enlarged PNGs — copied into the repo during handoff extraction.
 - `available-devices.log` — copied during handoff extraction.
 
-**Android native execution remains unavailable.** Maestro listed iOS simulators and Chromium but no Android target. Do not call Android Jest results native verification. iPad and the broader phone/tablet matrix remain #155. No web/Maestro browser or screen-reader execution is claimed.
+**Agent-executed Android native coverage was unavailable.** Maestro listed iOS simulators and Chromium but no Android target. The user subsequently reported all Android verification steps pass and requested closure; this is user verification without supplied device metadata/artifacts. Do not call Android Jest results native verification. iPad and the broader phone/tablet matrix remain #155. No web/Maestro browser or screen-reader execution is claimed.
 
 ## Critical Expo Go automation discovery
 
@@ -89,16 +134,15 @@ MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true \
 
 The runner does not support runtime-generated swipe start/end strings in the attempted syntax. The final flow uses supported element-relative native swipes from different canvas positions. It checks that the report panel is open before scrolling, explicitly settles rotation and keeps the panel open across the return rotation so diagnostic gestures cannot accidentally draw on the canvas.
 
-## Pending cleanup and completion of #154
+## Completed cleanup and final validation of #154
 
-1. **Restore simulator system text to `large`.** The restoration command was NOT executed; last known setting is `extra-extra-extra-large`. Use approved simulator access: `xcrun simctl ui booted content_size large`, then read it back. Do not reset app data or change unrelated settings. Final native flow left portrait orientation and an empty revealed Quiz canvas.
-2. Add automated replay of the actual default/enlarged/negative captures, if useful. The intended `__tests__/NativeInkRecorded.native.test.ts` was **not written** because the tool batch was rejected before any commands ran. For positive cases replay layout, the saved Reveal comparison, preservation and edits; for the negative case confirm ordinary layout passes while ink preservation fails.
-3. Rerun full relevant presets against final code. The last full iOS/Android run was **52 suites / 1,002 tests passed**, but it predates the final panel/frame-validation changes; do not present it as final validation. The final test command was not executed after the approval failure. No test coverage percentage was measured in this task.
-4. Finalise `docs/reviews/issue-154-implementation.md` with enlarged results, actual validation counts and an explicit Android-unavailable matrix. Keep native evidence distinct from recorded-data replay and simulated dimensions.
-5. Update #154 with progress, artifacts and remaining Android verification when GitHub approval works. No #154 progress/final comment has been published in this implementation session. Leave the issue open until the user requests closure.
-6. Use #155 for the focused native matrix after #154; #153 is already closed. Verify current native dependency state before editing tracker relationships.
+- Restored simulator text with `xcrun simctl ui booted content_size large`; independent readback returned `large`. No app data reset or unrelated setting change.
+- Added `__tests__/NativeInkRecorded.native.test.ts`: replays actual default/enlarged captures through layout, saved Reveal, preservation and edit assertions; negative replay confirms ordinary layout passes while missing ink fails. This is replay, not a new native execution.
+- Final `npx jest --selectProjects iOS Android --runInBand --watch=false`: **54 suites / 1,008 tests passed** against final source. `npm run lint`, `npx tsc --noEmit` and `git diff --check` passed. No coverage percentage measured.
+- Finalised `docs/reviews/issue-154-implementation.md` with enlarged results and explicit evidence distinctions. Added the subsequent user Android acceptance without inventing missing metadata.
+- Published progress at https://github.com/crimplene/alpha-app/issues/154#issuecomment-8167571834; subsequent user verification/closure comment supersedes its open/unavailable status. #154 independently confirmed CLOSED; #155 open-blocker count independently confirmed 0.
 
-The rejection was an **automatic approval-review usage-limit failure**, not a credential failure or unsafe-action determination. It said the action was not executed, not to bypass review, and to resolve the service problem or ask for guidance. The quoted retry time was 6:02 PM; verify current availability rather than assuming it has elapsed. Do not retry the same blocked simulator/GitHub action through another path. Local authorised file work was unaffected.
+The prior session's automatic approval-review usage-limit failure has cleared: approved simulator and GitHub actions worked in this continuation. A GitHub GraphQL error during close published the comment but left the issue open; state/comments were checked before retrying closure without a duplicate comment. The retry succeeded and state was independently verified. Do not infer credential problems or bypass approval on future failures.
 
 ## Completed #153 and GitHub recovery
 
@@ -111,8 +155,8 @@ Its Android safe-area fix measures the enclosing SafeAreaProvider through the sa
 The three review follow-ups were published and natively linked:
 
 - #153 — P1, missing measurement guard, child of #127; now closed.
-- #154 — P2, native non-empty Quiz ink, child of #127; current task.
-- #155 — P2, focused native device evidence, child of #128; blocked by #153/#154 (now only #154 should remain open). Broader #128 remains P1.
+- #154 — P2, native non-empty Quiz ink, child of #127; now closed.
+- #155 — P2, focused native device evidence, child of #128; next task, with zero open blockers after #153/#154 closure. Broader #128 remains P1.
 
 Previously requested closures #127 and #149 were completed and independently confirmed. Do not reopen them merely because follow-ups exist.
 
@@ -132,6 +176,6 @@ Verify mutations independently. If a transport reset makes the result uncertain,
 - TalkBack/VoiceOver, pronunciation and related reader testing are deferred. Record future work but do not implement or select it from a generic “next” request. Preserve existing behavior. References: #124, #129 and the reader portion of #128; `docs/agents/screen-reader-backlog.md`.
 - Do not spawn agents unless the user or applicable skill explicitly authorises delegation. No subagents were needed for #154.
 
-## Handoff extraction checks
+## Current handoff checks
 
-After preserving the enlarged evidence and writing this handoff, `npm run lint`, `npx tsc --noEmit` and `git diff --check` all passed. This is fresh lint/type validation of the current source. It does not replace the still-pending final full Jest run or restore the simulator's text setting. No implementation code or the user's untracked instruction file was changed during handoff extraction.
+Final source validation is recorded above. This continuation changes documentation and adds the native capture replay test; it does not change framework APIs or product layout. The user's Android verification is recorded separately from agent-run evidence. No subagents were used. No commits were created during this continuation.

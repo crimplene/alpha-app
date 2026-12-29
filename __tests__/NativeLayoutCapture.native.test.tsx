@@ -25,7 +25,7 @@ function RecordedTarget({ id, value }: { id: string; value: Target }) {
 const captures = recordings as unknown as { capture: LayoutCapture }[];
 const windowBounds: Rect = { x: 0, y: 0, width: 360, height: 700.3333333333334 };
 const noInsets = { top: 0, left: 0, right: 0, bottom: 0 };
-async function renderRecorded(capture: LayoutCapture, bounds: Rect | null = windowBounds, insets = noInsets, frame = { ...windowBounds, y: 31.66666603088379 }) {
+async function renderRecorded(capture: LayoutCapture, bounds: Rect | null = windowBounds, insets = noInsets, frame = { ...windowBounds, y: 31.66666603088379 }, metadata: { templateId?: string; theme?: 'light' | 'dark' } = {}) {
   const log = jest.spyOn(console, 'info').mockImplementation(() => {});
   const measureProvider = jest.fn((done: (x: number, y: number, width: number, height: number) => void) => {
     if (bounds) done(bounds.x, bounds.y, bounds.width, bounds.height);
@@ -34,7 +34,7 @@ async function renderRecorded(capture: LayoutCapture, bounds: Rect | null = wind
   const app = await render(
     <SafeAreaFrameContext.Provider value={frame}>
       <SafeAreaInsetsContext.Provider value={insets}>
-        <NativeLayoutChecks providerRef={providerRef} enabled mode={capture.mode} revealed={capture.revealed} content={capture.content}>
+        <NativeLayoutChecks {...metadata} providerRef={providerRef} enabled mode={capture.mode} revealed={capture.revealed} content={capture.content}>
           <Text>Recorded workspace</Text>
           {Object.entries(capture.targets).map(([id, value]) => <RecordedTarget key={id} id={id} value={value} />)}
         </NativeLayoutChecks>
@@ -50,6 +50,14 @@ async function readResult(log: { mock: { calls: unknown[][] } }) {
   const output = log.mock.calls.find(([value]) => String(value).startsWith('NATIVE_LAYOUT_CAPTURE '))!;
   return JSON.parse(String(output[0]).split('NATIVE_LAYOUT_CAPTURE ')[1]);
 }
+
+it('records supplied active template/theme and capture time for device evidence (#155)', async () => {
+  const { log } = await renderRecorded(captures[0].capture, windowBounds, noInsets, windowBounds, { templateId: 'alphabet:a', theme: 'dark' });
+  const result = await readResult(log);
+  expect(result.capture.templateId).toBe('alphabet:a');
+  expect(result.capture.theme).toBe('dark');
+  expect(Number.isFinite(Date.parse(result.capture.capturedAt))).toBe(true);
+});
 
 it.each(captures.map((row, index) => [index, row.capture] as const))(
   'captures recorded Android case %s in the provider native coordinate space', async (_index, recorded) => {

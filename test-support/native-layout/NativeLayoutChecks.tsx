@@ -80,14 +80,14 @@ async function collect(registry: Registry, providerRef: RefObject<NativeNode | n
   throw new Error('Native layout is still changing; wait for the screen to settle and capture again');
 }
 
-type Props = { providerRef: RefObject<NativeNode | null>; enabled: boolean; quizPromptId?: string; mode: LayoutCapture['mode']; revealed: boolean; content: WorkspaceContent; children: ReactNode };
+type Props = { providerRef: RefObject<NativeNode | null>; enabled: boolean; quizPromptId?: string; templateId?: string; theme?: LayoutCapture['theme']; mode: LayoutCapture['mode']; revealed: boolean; content: WorkspaceContent; children: ReactNode };
 export function NativeLayoutChecks({ enabled, children, ...state }: Props) {
   // Release builds cannot enable the checker, even if an environment flag is set.
   if (!__DEV__ || !enabled || Platform.OS === 'web') return children;
   return <EnabledChecks {...state}>{children}</EnabledChecks>;
 }
 
-function EnabledChecks({ mode, revealed, content, children, providerRef, quizPromptId }: Omit<Props, 'enabled'>) {
+function EnabledChecks({ mode, revealed, content, children, providerRef, quizPromptId, templateId, theme }: Omit<Props, 'enabled'>) {
   const registry = useMemo<Registry>(() => ({ entries: new Map(), revision: 0 }), []);
   const viewport = useWindowDimensions();
   const frame = useSafeAreaFrame();
@@ -112,7 +112,8 @@ function EnabledChecks({ mode, revealed, content, children, providerRef, quizPro
         // use measureInWindow. Measure the provider with that same API before
         // applying its local insets; never subtract a guessed status-bar size.
         safeArea: { x: providerBounds.x + insets.left, y: providerBounds.y + insets.top, width: providerBounds.width - insets.left - insets.right, height: providerBounds.height - insets.top - insets.bottom },
-        mode, revealed, content, targets, drawing, quizPromptId,
+        mode, revealed, content, targets, drawing, quizPromptId, templateId, theme,
+        capturedAt: new Date().toISOString(),
       };
       const errors = checkNativeLayout(value, compareReveal ? checkpoint.current : undefined);
       if (inkAction === 'save') errors.push(...checkInkCheckpoint(value));
@@ -159,6 +160,7 @@ function EnabledChecks({ mode, revealed, content, children, providerRef, quizPro
     <RegistryContext.Provider value={registry}>
       {children}
       <Pressable accessibilityRole="button" accessibilityLabel="Open native layout checks"
+        testID={`native-layout-${viewport.width > viewport.height ? 'landscape' : 'portrait'}`}
         style={[styles.launcher, { top: insets.top + 2, left: insets.left + 2 }]} onPress={() => { setReport('Capture this screen to inspect its native bounds.'); setOpen(true); }}>
         <Text style={styles.text}>Layout checks</Text>
       </Pressable>

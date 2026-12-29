@@ -1,0 +1,106 @@
+Running 2 projects:
+- Android
+- iOS
+FAIL Android __tests__/MaestroAssertions.native.test.ts
+  ● matches expected font scale 1 against actual 1.353: false (#155)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      20 |   const report = `Native layout passed\nios · 390×844 · font scale ${actual} · practice\n43 measured targets\nStrokes: 0`;
+      21 |   const matcher = new RegExp(`^(?:${expression.replace('${FONT_SCALE}', expected)})$`, 's');
+    > 22 |   expect(matcher.test(report)).toBe(matches);
+         |                                ^
+      23 | });
+      24 |
+
+      at toBe (__tests__/MaestroAssertions.native.test.ts:22:32)
+
+  ● matches expected font scale 1.35 against actual 1.353: false (#155)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      20 |   const report = `Native layout passed\nios · 390×844 · font scale ${actual} · practice\n43 measured targets\nStrokes: 0`;
+      21 |   const matcher = new RegExp(`^(?:${expression.replace('${FONT_SCALE}', expected)})$`, 's');
+    > 22 |   expect(matcher.test(report)).toBe(matches);
+         |                                ^
+      23 | });
+      24 |
+
+      at toBe (__tests__/MaestroAssertions.native.test.ts:22:32)
+
+  ● matches expected font scale 2 against actual 2.643: false (#155)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      20 |   const report = `Native layout passed\nios · 390×844 · font scale ${actual} · practice\n43 measured targets\nStrokes: 0`;
+      21 |   const matcher = new RegExp(`^(?:${expression.replace('${FONT_SCALE}', expected)})$`, 's');
+    > 22 |   expect(matcher.test(report)).toBe(matches);
+         |                                ^
+      23 | });
+      24 |
+
+      at toBe (__tests__/MaestroAssertions.native.test.ts:22:32)
+
+FAIL iOS __tests__/MaestroAssertions.native.test.ts
+  ● matches expected font scale 1 against actual 1.353: false (#155)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      20 |   const report = `Native layout passed\nios · 390×844 · font scale ${actual} · practice\n43 measured targets\nStrokes: 0`;
+      21 |   const matcher = new RegExp(`^(?:${expression.replace('${FONT_SCALE}', expected)})$`, 's');
+    > 22 |   expect(matcher.test(report)).toBe(matches);
+         |                                ^
+      23 | });
+      24 |
+
+      at toBe (__tests__/MaestroAssertions.native.test.ts:22:32)
+
+  ● matches expected font scale 1.35 against actual 1.353: false (#155)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      20 |   const report = `Native layout passed\nios · 390×844 · font scale ${actual} · practice\n43 measured targets\nStrokes: 0`;
+      21 |   const matcher = new RegExp(`^(?:${expression.replace('${FONT_SCALE}', expected)})$`, 's');
+    > 22 |   expect(matcher.test(report)).toBe(matches);
+         |                                ^
+      23 | });
+      24 |
+
+      at toBe (__tests__/MaestroAssertions.native.test.ts:22:32)
+
+  ● matches expected font scale 2 against actual 2.643: false (#155)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      20 |   const report = `Native layout passed\nios · 390×844 · font scale ${actual} · practice\n43 measured targets\nStrokes: 0`;
+      21 |   const matcher = new RegExp(`^(?:${expression.replace('${FONT_SCALE}', expected)})$`, 's');
+    > 22 |   expect(matcher.test(report)).toBe(matches);
+         |                                ^
+      23 | });
+      24 |
+
+      at toBe (__tests__/MaestroAssertions.native.test.ts:22:32)
+
+Test Suites: 2 failed, 2 total
+Tests:       6 failed, 6 passed, 12 total
+Snapshots:   0 total
+Time:        2.029 s
+Ran all test suites within paths "__tests__/MaestroAssertions.native.test.ts" in 2 projects.

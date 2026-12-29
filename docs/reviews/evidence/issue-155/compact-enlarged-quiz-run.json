@@ -1,0 +1,64 @@
+{
+  "deviceModel": "iPhone SE (3rd generation)",
+  "udid": "425E9CBC-4C74-4C2E-ADD3-772051B3B7E2",
+  "os": "iOS 26.1 (23B86)",
+  "target": "simulator",
+  "runner": "Maestro CLI 2.14.0",
+  "hostApp": "Expo Go 58.0.9",
+  "systemTextCategory": "accessibility-extra-large",
+  "actualRNFontScales": [
+    2.643
+  ],
+  "runnerExitCode": 1,
+  "actualCaptureCount": 1,
+  "cases": [
+    {
+      "name": "compact-enlarged-quiz",
+      "commandStartMs": 1798568951181,
+      "commandEndMs": 1798568990248,
+      "captures": [
+        {
+          "captureIndex": 0,
+          "capturedAt": "2026-12-29T18:29:32.504Z",
+          "mode": "quiz",
+          "viewport": {
+            "width": 375,
+            "height": 667,
+            "fontScale": 2.643
+          },
+          "templateId": "alphabet:pha",
+          "theme": "light",
+          "revealed": false,
+          "strokeCount": 0,
+          "canvas": {
+            "x": 24,
+            "y": 548.5,
+            "width": 327,
+            "height": 2
+          },
+          "errors": [
+            "activity-practice-text: clipped by controls",
+            "activity-practice: clipped by controls",
+            "canvas-ink: empty or invalid bounds",
+            "pen-text: outside safe area",
+            "tool-pen: outside safe area",
+            "eraser-text: outside safe area",
+            "tool-eraser: outside safe area",
+            "clear-text: outside safe area",
+            "tool-clear: outside safe area",
+            "tools: outside safe area",
+            "tools: clipped by workspace",
+            "canvas: less than 120dp of writing space"
+          ]
+        }
+      ]
+    }
+  ],
+  "unmatchedCaptureIndices": [],
+  "captureFile": "compact-enlarged-quiz-captures.json",
+  "resultFile": "compact-enlarged-quiz.xml",
+  "runnerLog": "compact-enlarged-quiz.log",
+  "screenshots": [
+    "screenshots/compact-enlarged-quiz/compact-enlarged-quiz/iphone-compact-enlarged-initial-workspace.png"
+  ]
+}
