@@ -65,3 +65,5 @@ The compact enlarged full run (JUnit `compact-quiz-enlarged.xml`, exit 1) produc
 
 
 The guarded rerun again passed the first four captures and then stopped immediately when the diagnostic panel closed during its return-portrait action; the guard prevented further report scrolling into the canvas. The close/reopen after rotation is the unreliable interaction. Restored the established keep-panel-open pattern for the return preservation check. The product's activities-first header and scroll reset now keep its bounds valid behind that retained panel, so the earlier reason to reopen no longer applies. No checkpoint, state, bounds or ink assertion is skipped; another complete native run is required.
+
+Final validation in progress: lint passes. TypeScript caught the selected-sidebar style condition returning a general ReactNode (`selectedContent && style`) rather than a boolean. Narrow it with `Boolean(selectedContent)` after the active non-empty native journey finishes, to avoid hot-refreshing that attempt; then rerun typecheck. This is a typing correction, not a measured layout failure. Full broad tests still need the final green run.
