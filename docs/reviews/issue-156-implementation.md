@@ -1,6 +1,12 @@
 # #156 — enlarged Quiz writing space
 
-Implementation in progress, 29 December 2026. Issue remains open.
+**Paused by user decision, 29 December 2026: enlarged-text work is a very low priority backlog.** See [the decision](../agents/enlarged-text-backlog.md). #156 remains open at `priority:P3`; #121/#122 are likewise deferred and removed from `ready-for-agent`. #155/#128 retain ordinary default-text scope and priorities. Earlier implementation plans below are historical, not authorisation to resume.
+
+Decision published and independently verified: [#156](https://github.com/crimplene/alpha-app/issues/156#issuecomment-8203669200), [#155](https://github.com/crimplene/alpha-app/issues/155#issuecomment-8203670896), [#128](https://github.com/crimplene/alpha-app/issues/128#issuecomment-8203672652). GitHub credential access recovered; the earlier lookup failures are retained below as history.
+
+The last compact enlarged Quiz run completed **exit 0, eight captures**, with stroke counts `[0,2,2,2,2,1,2,0]`: Reveal, both rotations, exact ink preservation, erase, continued drawing and Clear pass. Guided Tracing completed **exit 0, six captures**, `[0,0,2,1,2,0]`. Actual simulator scale was 2.643. These results do not complete the default-text or wider device matrix, which remains unverified where missing.
+
+Cleanup: original system text category `large` restored and read back on compact/regular iPhones; compact shut down and original regular phone booted. Capture/screenshot collectors stopped; isolated Metro 8092 retained. No additional enlarged-text work is scheduled. The selected-content style guard was narrowed to `Boolean(selectedContent)` as a typing cleanup. Final checks pass: **56 suites / 1,030 tests**, lint without warnings, TypeScript and `git diff --check`. Browser and screen-reader testing was not performed.
 
 ## Reproduction
 

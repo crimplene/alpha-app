@@ -55,7 +55,7 @@ export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, identi
             boundedPortraitControls && styles.portraitWritingControls,
             boundedPortraitControls && compact && styles.compactPortraitControls,
             isLandscape && compact && styles.compactLandscapeControls,
-            isLandscape && compact && selectedContent && styles.selectedLandscapeControls,
+            isLandscape && compact && Boolean(selectedContent) && styles.selectedLandscapeControls,
           ]}
           scrollEnabled={scrollControls}
           showsVerticalScrollIndicator={scrollControls}

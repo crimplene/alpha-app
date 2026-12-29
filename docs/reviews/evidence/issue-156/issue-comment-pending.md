@@ -1,3 +1,7 @@
+# Historical progress draft — superseded
+
+GitHub access recovered. The current user deferral decision and result summary were published at https://github.com/crimplene/alpha-app/issues/156#issuecomment-8203669200 and linked on #155/#128. The draft below was never posted and retains historical partial status; do not publish it as current.
+
 Implementation progress for #156 (29 December 2026; issue remains open):
 
 - Independently reproduced the existing native regression on unfixed source: regular iPhone 16e simulator, iOS 26.1, actual RN scale 2.643, portrait canvas 67.67dp.

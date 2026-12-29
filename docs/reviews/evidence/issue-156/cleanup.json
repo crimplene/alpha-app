@@ -1,0 +1,12 @@
+{
+  "compactSimulator": "425E9CBC-4C74-4C2E-ADD3-772051B3B7E2",
+  "compactContentSizeRestoredAndReadBack": "large",
+  "compactFinalState": "Shutdown",
+  "regularSimulator": "D67F4DEA-8264-4B2E-816E-0F000A84EB65",
+  "regularContentSizeRestoredAndReadBack": "large",
+  "regularFinalState": "Booted",
+  "iPad": "Untouched; remains shutdown",
+  "captureAndScreenshotCollectors": "Stopped",
+  "metro": "Isolated opt-in server retained on 8092; /tmp/156-metro-continued.log",
+  "nativeDefaultTextVerificationAfterRestoration": "Not run; restoration is OS-setting readback only"
+}

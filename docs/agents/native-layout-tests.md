@@ -2,6 +2,8 @@
 
 Use this layer alongside Jest when changing workspace allocation, selected content, text reflow or Quiz Reveal. It runs against the actual application on iOS/Android. It measures native views with `measureInWindow` and rendered text lines with `onTextLayout`; it does not supply fake canvas dimensions or override system font scale.
 
+User decision, 2026-12-29: enlarged-text work is [deferred at very low priority](enlarged-text-backlog.md). The enlarged-text methods below remain available for a future explicitly prioritised task; they are not a current completion gate. Default-text native checks remain active.
+
 ## Start
 
 ```sh

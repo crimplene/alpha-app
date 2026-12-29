@@ -35,12 +35,18 @@ Every bug fix must have a regression test that reproduces the reported failure t
 
 ## Native layout verification
 
-- When changing workspace sizing or control placement, verify the rendered Guided Tracing and Quiz layouts in compact portrait and landscape at default and enlarged text sizes. Check rotation after Quiz Reveal. Confirm the canvas remains usable and Pen, Eraser, and Clear are visible and operable inside the safe area. Report native layout checks, browser checks, and tests with simulated dimensions separately. Follow [ADR 0001](docs/adr/0001-share-the-tracer-across-writing-experiences.md#native-layout-and-rotation) for device coverage.
+- When changing workspace sizing or control placement, verify the rendered Guided Tracing and Quiz layouts in compact portrait and landscape at default text size. Enlarged-text implementation and verification are deferred under the decision below. Check rotation after Quiz Reveal. Confirm the canvas remains usable and Pen, Eraser, and Clear are visible and operable inside the safe area. Report native layout checks, browser checks, and tests with simulated dimensions separately. Follow [ADR 0001](docs/adr/0001-share-the-tracer-across-writing-experiences.md#native-layout-and-rotation) for device coverage.
 - Give the shared workspace ownership of space allocation and control placement. Keep available space, orientation, and presentation explicit in layout decisions. Use orientation directly for orientation-dependent behavior. Treat sheet, docked, and inline as presentation choices.
 
 Use the opt-in [rendered native layout checks](docs/agents/native-layout-tests.md) for repeatable native bounds/text measurements and pre/post-Quiz-Reveal comparisons. Keep detector/Jest results, actual native captures and Maestro execution evidence distinct; adding a flow does not mean it ran.
 
 Maestro is installed and available for native end-to-end tests. Check its executable in the current session before considering installation. Follow the agreed [Maestro test decisions and actions](docs/reviews/maestro-test-decisions.md); supplement the existing Jest coverage with the prioritised native journeys.
+
+## Deferred enlarged-text work
+
+User decision, 2026-12-29: enlarged system text work is a **very low priority backlog**, not a current implementation or completion gate. Preserve existing scaling support, changes and evidence. Resume only when the user explicitly prioritises it; do not select it from a generic next-task request. Keep #156, #121 and #122 out of `ready-for-agent`; defer the enlarged-text portions of #155/#128 while retaining their default-text work. See [the recorded decision](docs/agents/enlarged-text-backlog.md).
+
+Default-text readability, contrast, touch targets, safe areas and ordinary native layout/rotation checks remain current requirements. Do not cap fonts, weaken assertions or mark deferred work verified.
 
 ## Deferred screen-reader work
 

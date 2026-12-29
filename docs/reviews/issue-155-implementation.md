@@ -1,5 +1,7 @@
 # Issue #155 — native workspace device evidence
 
+**Priority decision, 2026-12-29:** [Enlarged-text work is deferred at very low priority](../agents/enlarged-text-backlog.md). Its matrix cells remain unverified where incomplete and are not a current gate. Default-text device coverage and other ordinary native checks remain active; this issue is not closed by the deferral.
+
 Issue: https://github.com/crimplene/alpha-app/issues/155. Verification is in progress; unexecuted cells remain unverified. Settings, preference restart, picker/navigation and Flashcards journeys recorded in the Maestro decision document are separate follow-ups.
 
 ## Scenarios and ownership
