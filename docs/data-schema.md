@@ -4,6 +4,14 @@ Recorded 30 December 2026. This is the data dictionary and logical schema for th
 
 The linked TypeScript definitions and validators are authoritative for executable behavior. Update this reference when their fields, identity rules or storage formats change. Decisions and rollout history belong in [ADR 0001](adr/0001-share-the-tracer-across-writing-experiences.md), [ADR 0002](adr/0002-learning-set-identity.md) and [ADR 0003](adr/0003-recognition-progress-migration.md).
 
+## Contract evolution policy
+
+The app is currently pre-release; breaking changes are acceptable, with compatibility revisited explicitly during design and release reviews. This does not itself authorize data deletion or a reset. Future persisted formats and internal/external API contracts must be versioned and evolve through non-breaking schema changes; incompatible changes require a new version and an agreed migration/support policy. See [the recorded decision](adr/0003-recognition-progress-migration.md#release-stage-and-contract-policy). No API is currently introduced by this policy, and the current saved format and inactive version-2 preview below are unchanged.
+
+User-facing progress recovery/reset and pending/failed-save feedback are release backlog scope in [#177](https://github.com/crimplene/alpha-app/issues/177), not pre-release gates. Their behavior remains undecided; no persisted format or reset behavior changes through this deferral.
+
+Automatic import of existing Alphabet progress is excluded from the pre-release #141 slice (user decision, 30 December 2026). The migration planner remains an inactive implementation for future use. The approved new-store direction is empty recognition progress on first use, without importing legacy totals, while leaving the legacy store untouched. Existing valid new-store data must reload; failed reads and invalid/unsupported documents must not be treated as absence. Legacy retention is temporary: eventual removal is allowed once its recovery/support purpose ends and removal timing/affected versions are explicitly agreed. No deletion date is set. These decisions do not activate a new store or delete anything; the current legacy storage remains active until separately implemented changes.
+
 ## Implementation status
 
 | Area | Status | Definition / owner |

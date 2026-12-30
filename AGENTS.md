@@ -104,6 +104,18 @@ When triaging issues, use the [default label mapping](docs/agents/triage-labels.
 
 Before exploring the domain, read the [single-context documentation rules](docs/agents/domain.md).
 
+### Release stage and data compatibility
+
+User decision, 2026-12-30: the app is currently **pre-release**. Breaking changes are acceptable at this stage; supporting older pre-release formats and downgrade paths is not automatically a completion gate. This is not blanket authorization to delete learner data or reset progress.
+
+Keep asking about compatibility when reviewing data-model changes and release readiness; revisit the policy as the app approaches release. Future persisted data formats and internal or external API contracts must be explicitly versioned and evolve through non-breaking schema changes. Prefer additive optional fields, compatible defaults and readers that tolerate unknown fields; preserve existing field meanings and identity rules within a supported contract. An incompatible change needs an explicit new contract version and an agreed migration/support policy. Consider future API consumers in the design without building an API speculatively. See [ADR 0003](docs/adr/0003-recognition-progress-migration.md#release-stage-and-contract-policy).
+
+The user-facing progress recovery/reset flow and pending/failed-save feedback are deferred to release preparation in [#177](https://github.com/crimplene/alpha-app/issues/177), not pre-release completion gates (user decision, 2026-12-30). Keep compatibility questions explicit; no reset policy or data deletion is authorized by this deferral.
+
+Automatic migration of existing Alphabet recognition progress is also outside the pre-release #141 scope (user decision, 2026-12-30). Retain the existing pure migration planner for future work. This does not itself authorize deleting the legacy store or decide how a new store is initialized; see ADR 0003.
+
+The pre-release versioned recognition store should start empty on first use, with legacy `flashcard-character-stats` records left untouched and excluded from new totals (user decision, 2026-12-30). Reload an existing valid new store; never treat a failed read or invalid/unsupported new store as absent. This direction is not implemented by recording it. Legacy retention is temporary: the old store may be removed in a future cleanup after its recovery/support purpose ends and timing/affected versions are explicitly agreed; no deletion is authorized now.
+
 ### Data schema maintenance
 
 Maintain [the application data schema](docs/data-schema.md) as a human-readable reference. Update it in the same task whenever data entities, fields, relationships, identity rules, validation, storage keys/formats, or migration status change. Use plain-language explanations, field tables, and relevant diagrams/examples; generated types or machine-readable schemas alone do not satisfy this requirement. Clearly distinguish active behavior and persisted formats from proposed or inactive migration formats, and keep examples and source links accurate.

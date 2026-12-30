@@ -2,6 +2,12 @@
 
 Status: initial incremental decision for #112, 30 December 2026. The metadata, stable-lesson membership and explicit activity-pool slices are implemented; progress migration and reviewed Kana delivery remain future work. Builds on [ADR 0001](0001-share-the-tracer-across-writing-experiences.md).
 
+## #112 review agreement — 30 December 2026
+
+The user confirmed the reviewed pre-release direction: keep the shared language/script/learning-set/template/lesson model and explicit activity pools; use stable versioned recognition identity; initialize a new recognition store empty without importing legacy totals; reload existing valid new-store data; initially retain the legacy store, with eventual removal permitted. Migration, user-facing recovery/reset, downgrade handling and save-status feedback belong to release preparation rather than pre-release completion gates. Future supported contracts must evolve compatibly, and compatibility must be revisited in design/release reviews. See [ADR 0003](0003-recognition-progress-migration.md#release-stage-and-contract-policy) and [#177](https://github.com/crimplene/alpha-app/issues/177).
+
+This agreement supersedes the earlier requirement below to implement lossless legacy migration before the pre-release recognition-store slice. It settles the reviewed architecture direction for #141; it does not activate storage, verify implementation, close #112 or change tracker dependencies. The next implementation slice is the versioned store and coordinator/session integration, with failure/retry/concurrent-session tests and actual native restart/persistence checks. Existing pure-planner evidence does not establish that integration.
+
 ## Context and decision
 
 The current catalog groups Sanskrit Devanāgarī templates under Alphabet, Mātrā, Virāma, Saṃyuktākṣara and Words. Those picker sources are content categories, not separate scripts or languages. `hasLessons` currently makes group indexes into selection coordinates; neither those indexes nor display glyphs are durable learning identity.
