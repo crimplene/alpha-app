@@ -103,3 +103,7 @@ When triaging issues, use the [default label mapping](docs/agents/triage-labels.
 ### Domain docs
 
 Before exploring the domain, read the [single-context documentation rules](docs/agents/domain.md).
+
+### Data schema maintenance
+
+Maintain [the application data schema](docs/data-schema.md) as a human-readable reference. Update it in the same task whenever data entities, fields, relationships, identity rules, validation, storage keys/formats, or migration status change. Use plain-language explanations, field tables, and relevant diagrams/examples; generated types or machine-readable schemas alone do not satisfy this requirement. Clearly distinguish active behavior and persisted formats from proposed or inactive migration formats, and keep examples and source links accurate.

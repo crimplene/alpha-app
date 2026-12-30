@@ -1,0 +1,29 @@
+Running one project: iOS
+FAIL iOS __tests__/RecognitionProgressMigration.native.test.ts
+  ● maps all 48 historical Alphabet records to canonical template IDs independently of catalog grouping
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "[\"recognition\",\"sanskrit\",\"sanskrit-devanagari\",\"alphabet:a\"]",
+    +   "[\"recognition\",\"sanskrit\",\"sanskrit-devanagari\",\"alphabet:vowels\"]",
+      ]
+
+      123 |     const plan = planRecognitionMigration(raw);
+      124 |     if (plan.status === 'blocked') throw new Error('Expected a ready migration');
+    > 125 |     expect(Object.keys(plan.document.records)).toEqual([recognitionProgressKey({ ...sanskrit, templateId: template.id })]);
+          |                                                ^
+      126 |   }
+      127 | });
+      128 |
+
+      at Object.toEqual (__tests__/RecognitionProgressMigration.native.test.ts:125:48)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 15 skipped, 16 total
+Snapshots:   0 total
+Time:        0.342 s, estimated 1 s
+Ran all test suites matching RecognitionProgressMigration with tests matching "all 48".

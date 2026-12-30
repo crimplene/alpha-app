@@ -1,0 +1,21 @@
+Running one project: iOS
+FAIL iOS __tests__/RecognitionProgressMigration.native.test.ts
+  ● plans a lossless historical Alphabet migration and reloads it without reimporting
+
+    TypeError: (0 , _recognitionProgressMigration.planRecognitionMigration) is not a function
+
+      25 | it('plans a lossless historical Alphabet migration and reloads it without reimporting', () => {
+      26 |   const raw = ' { "अ": { "attempts": 7, "successes": 5, "reviewLevel": 3, "dueAt": "2027-01-06T10:00:00Z", "lastReviewedAt": "2026-12-30T10:00:00Z", "consecutiveCorrect": 2, "extension": { "keep": true } } } ';
+    > 27 |   const planned = planRecognitionMigration(raw);
+         |                                           ^
+      28 |   expect(planned.status).toBe('ready');
+      29 |   if (planned.status === 'blocked') throw new Error('Expected a migration document');
+      30 |   expect(planned.document.legacy.raw).toBe(raw);
+
+      at Object.<anonymous> (__tests__/RecognitionProgressMigration.native.test.ts:27:43)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 skipped, 2 total
+Snapshots:   0 total
+Time:        0.474 s, estimated 1 s
+Ran all test suites matching RecognitionProgressMigration with tests matching "plans a lossless".

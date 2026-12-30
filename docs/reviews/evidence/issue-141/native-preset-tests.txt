@@ -1,0 +1,59 @@
+
+> alpha-app@1.0.0 test
+> jest --coverage --runInBand --selectProjects iOS Android --silent
+
+Running 2 projects:
+- Android
+- iOS
+----------------------------------|---------|----------|---------|---------|---------------------------------------------
+File                              | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                           
+----------------------------------|---------|----------|---------|---------|---------------------------------------------
+All files                         |   96.14 |    90.09 |   98.51 |   98.26 |                                             
+ alpha-app                        |   96.31 |    89.72 |   98.75 |   98.29 |                                             
+  App.tsx                         |   94.11 |    94.23 |      90 |   96.77 | 48                                          
+  AppSettings.tsx                 |   89.74 |       80 |   94.11 |   91.17 | 147-149                                     
+  CharacterPicker.tsx             |     100 |    85.22 |     100 |     100 | 39,46-69,71,121,140,150,160,225,294,298,302 
+  CharacterPreview.tsx            |     100 |    68.18 |     100 |     100 | 8-19,30                                     
+  DrawingToolIcon.tsx             |     100 |      100 |     100 |     100 |                                             
+  FlashcardsScreen.tsx            |   96.55 |    89.33 |   91.66 |   96.15 | 123                                         
+  SelectedContentContext.tsx      |     100 |    93.75 |     100 |     100 | 33                                          
+  StrokeOrderControl.tsx          |     100 |      100 |     100 |     100 |                                             
+  StrokeOrderGuide.tsx            |   91.66 |       50 |     100 |     100 | 14                                          
+  TracerCanvas.tsx                |   99.13 |     92.1 |     100 |     100 | 78,189,238-246,264,291                      
+  WritingQuiz.tsx                 |   95.83 |    86.66 |     100 |     100 | 10-19,42-44,78,146,158,176                  
+  activityPools.ts                |     100 |    81.81 |     100 |     100 | 17,19                                       
+  appearancePreferences.ts        |     100 |      100 |     100 |     100 |                                             
+  characterCatalog.ts             |     100 |      100 |     100 |     100 |                                             
+  characterGuideArtwork.ts        |     100 |      100 |     100 |     100 |                                             
+  characterQuestions.ts           |     100 |     87.5 |     100 |     100 | 16-21                                       
+  drawingPreferences.ts           |   92.85 |    89.47 |     100 |      96 | 37                                          
+  flashcardProgress.ts            |     100 |      100 |     100 |     100 |                                             
+  flashcardReview.ts              |     100 |    95.23 |     100 |     100 | 24                                          
+  flashcardScheduling.ts          |     100 |    93.33 |     100 |     100 | 20                                          
+  flashcardSession.ts             |   94.11 |       94 |     100 |     100 | 38,103-104                                  
+  flashcardStats.ts               |   90.32 |    91.42 |     100 |   96.29 | 28                                          
+  legacyAlphabetProgressIds.ts    |     100 |      100 |     100 |     100 |                                             
+  lessonCatalog.ts                |     100 |      100 |     100 |     100 |                                             
+  recognitionProgressMigration.ts |   95.71 |    96.47 |     100 |   98.03 | 14                                          
+  themeStyles.ts                  |     100 |      100 |     100 |     100 |                                             
+  tracerGeometry.ts               |   97.67 |    89.28 |     100 |     100 | 29,34-51                                    
+  tracerGestures.ts               |    86.9 |    84.04 |   94.44 |   87.32 | 100-101,109,114,120-121,125-127             
+  useFlashcardSession.ts          |    92.5 |    85.96 |     100 |     100 | 35-47,68,86-108                             
+  usePreferences.ts               |   96.92 |    81.25 |     100 |     100 | 64-73,84                                    
+  useTracerInk.ts                 |   98.57 |    94.59 |     100 |     100 | 111                                         
+  useWritingAttempt.ts            |   97.95 |    93.87 |     100 |     100 | 19,51-53                                    
+  writingSystems.ts               |     100 |      100 |     100 |     100 |                                             
+ alpha-app/src                    |   89.74 |    94.36 |   88.88 |   96.96 |                                             
+  WorkspaceContext.ts             |   83.33 |       50 |     100 |     100 | 27                                          
+  WorkspaceLayout.tsx             |    90.9 |    95.65 |    87.5 |   96.42 | 50                                          
+ alpha-app/src/app                |     100 |      100 |     100 |     100 |                                             
+  _layout.tsx                     |     100 |      100 |     100 |     100 |                                             
+  flashcards.tsx                  |     100 |      100 |     100 |     100 |                                             
+  index.tsx                       |     100 |      100 |     100 |     100 |                                             
+  quiz.tsx                        |     100 |      100 |     100 |     100 |                                             
+----------------------------------|---------|----------|---------|---------|---------------------------------------------
+
+Test Suites: 66 passed, 66 total
+Tests:       1114 passed, 1114 total
+Snapshots:   0 total
+Time:        26.988 s

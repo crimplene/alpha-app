@@ -1,6 +1,6 @@
 # Devanagari writing practice
 
-The app helps learners practise writing Devanagari characters and Sanskrit words.
+The app helps learners practise writing Devanagari characters and Sanskrit words. See the [application data schema](docs/data-schema.md) for fields, relationships and current versus proposed storage formats.
 
 ## Language
 

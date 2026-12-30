@@ -1,0 +1,21 @@
+Running one project: iOS
+FAIL iOS __tests__/RecognitionProgressMigration.native.test.ts
+  ● detects older-client snapshot changes without overwriting either copy
+
+    TypeError: (0 , _recognitionProgressMigration.compareLegacySnapshot) is not a function
+
+      133 |   if (plan.status === 'blocked') throw new Error('Expected a ready document');
+      134 |   const before = JSON.stringify(plan.document);
+    > 135 |   expect(compareLegacySnapshot(plan.document, original)).toEqual({ status: 'unchanged' });
+          |                               ^
+      136 |   expect(compareLegacySnapshot(plan.document, changed)).toEqual({ status: 'conflict', importedRaw: original, currentRaw: changed });
+      137 |   expect(compareLegacySnapshot(plan.document, null)).toEqual({ status: 'conflict', importedRaw: original, currentRaw: null });
+      138 |   expect(JSON.stringify(plan.document)).toBe(before);
+
+      at Object.<anonymous> (__tests__/RecognitionProgressMigration.native.test.ts:135:31)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 16 skipped, 17 total
+Snapshots:   0 total
+Time:        0.326 s, estimated 1 s
+Ran all test suites matching RecognitionProgressMigration with tests matching "older-client".
