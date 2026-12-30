@@ -13,6 +13,10 @@ Agreed with the user on 28 December 2026 after reviewing Jest tests, test suppor
 - Restart/persistence journeys must preserve app storage. Do not clear the user's Expo Go data to establish test preconditions; use a dedicated test session/device or explicit isolated setup.
 - TalkBack/VoiceOver remains deferred. Selecting controls by existing labels does not constitute screen-reader verification.
 
+## Published follow-ups
+
+The local actions below are now tracked on GitHub: [#160 Settings](https://github.com/crimplene/alpha-app/issues/160), [#161 restart persistence](https://github.com/crimplene/alpha-app/issues/161), [#162 picker/navigation](https://github.com/crimplene/alpha-app/issues/162), and [#163 Flashcards](https://github.com/crimplene/alpha-app/issues/163), under #128. Follow the order after #155 default-text workspace evidence. Publication does not mean the flows were written or executed. The 2026-12-29 enlarged-text deferral supersedes the enlarged-text portions below; screen-reader work remains separately deferred.
+
 ## Ordered actions
 
 1. [ ] Expand workspace coverage for #155 (flows implemented; iPad default suite passed, enlarged evidence and unavailable cells tracked in [the #155 report](issue-155-implementation.md)): Alphabet and complex forms in portrait/landscape, long Words, actual enlarged text, native bounds and operable controls across the required device matrix. Reuse the existing Quiz ink rotation journey.

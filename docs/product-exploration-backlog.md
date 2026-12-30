@@ -47,3 +47,24 @@ The first deliverable is a prioritised review and proposed experiments. Implemen
 ## Agreed Kana direction
 
 Support recognition and writing with romanised prompts. Plan hiragana and katakana with progressively introduced combinations and small forms; validate the first implementation with a small hiragana group. Extract common concepts incrementally from Devanagari and Kana, revisiting abstractions as additional writing systems reveal requirements.
+
+
+## Published language and content follow-ups — 2026-12-30
+
+GitHub remains canonical. See the [publication audit](reviews/backlog-publication-2026-12-30.md) for sources, labels and scope.
+
+- [#157](https://github.com/crimplene/alpha-app/issues/157): Hiragana, and [#158](https://github.com/crimplene/alpha-app/issues/158): Katakana — associated but separate learning sets.
+- [#159](https://github.com/crimplene/alpha-app/issues/159): Modern Standard Arabic; distinguish language and Arabic script requirements.
+- [#164](https://github.com/crimplene/alpha-app/issues/164): Explore Pāli learning content in Devanagari.
+- [#165](https://github.com/crimplene/alpha-app/issues/165): Explore future Hindi learning content in Devanagari.
+- [#166](https://github.com/crimplene/alpha-app/issues/166): Explore Tamil writing and learning requirements.
+- [#167](https://github.com/crimplene/alpha-app/issues/167): Explore Grantha script learning and content scope.
+- [#168](https://github.com/crimplene/alpha-app/issues/168): Explore Korean Hangul recognition and writing.
+- [#169](https://github.com/crimplene/alpha-app/issues/169): Explore Greek recognition and writing requirements.
+- [#170](https://github.com/crimplene/alpha-app/issues/170): Explore Cyrillic script learning and language scope.
+- [#171](https://github.com/crimplene/alpha-app/issues/171): Review additional future writing-system candidates.
+- [#172](https://github.com/crimplene/alpha-app/issues/172): Review and extend common Devanagari conjunct practice coverage.
+- [#173](https://github.com/crimplene/alpha-app/issues/173): Plan a reviewed 100-word Sanskrit yoga practice collection.
+- [#174](https://github.com/crimplene/alpha-app/issues/174): historical web guide-alignment triage, separate from native UX scope.
+
+Shared-model options and per-set differences feed #112. Future explorations are `needs-triage`, not approved implementation. Existing enlarged-text and screen-reader deferrals supersede historical verification language above. Native journey follow-ups #160–#163 are under #128, separate from #155.

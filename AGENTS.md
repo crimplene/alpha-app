@@ -27,11 +27,32 @@ Run lint and typecheck before declaring any task done. Fix every lint warning an
 
 Every bug fix must have a regression test that reproduces the reported failure through the relevant interface and verifies the expected behavior. Run the test against the unfixed code to confirm it fails for the reported reason, then run it again with the fix to confirm it passes.
 
+## Fix or file defects
+
+User decision, 2026-12-30: classify defects by learner impact and recovery options, rather than implementation effort. Apply this rule when defects are found during other work:
+
+| Severity | Action |
+| --- | --- |
+| Critical: data loss, corrupted progress, or a crash on a core journey | Stop dependent work and fix immediately. |
+| High: a core learning action fails with no reasonable workaround | Fix in the current task if contained. Otherwise file a blocker and pause the affected work. |
+| Medium: a usable workaround exists; behavior is confusing or partly broken | File a separate issue. Fix now only if it directly prevents the current task's acceptance criteria. |
+| Low: a cosmetic defect, minor inconsistency, or cleanup | File for later and continue. |
+
+If severity is uncertain, investigate enough to classify it before choosing. Every fix requires the red-before/green-after interface regression above and relevant checks. Every filed defect must include reproduction steps, learner impact, evidence, and a workaround (or explicitly state that none is known). Follow the issue-tracker conventions and existing priority/triage labels; severity does not replace delivery priority.
+
+Every defect issue, at every severity, must define a set of covering regression tests for the reported failure, expected behavior, and relevant affected paths. Identify the interface and test level for each case; reuse existing tests where they provide meaningful coverage. For an unfixed or deferred issue, record the required cases and any existing coverage or gaps without claiming the tests pass. Before closing a fixed issue, implement or update that covering set, demonstrate the reported failure on unfixed code and success with the fix, and record the results. Use native or browser checks where the failure requires them; simulated tests alone do not establish rendered-device behavior. Do not weaken assertions or add tests solely to mirror the implementation.
+
+Deferred enlarged-text and screen-reader work stays deferred unless the user explicitly reprioritises it. A severity assessment alone does not authorise resuming either area.
+
 ## Navigation & Routing
 
 - Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
+
+## Lesson content minimum
+
+User decision, 2026-12-30: ordinary published lessons require at least **three distinct reviewed eligible items per advertised activity**; Flashcards also require three distinct valid answer choices. This is an operational minimum, not a pedagogical claim. Evaluate actual activity eligibility rather than raw entry counts. Explicit smaller subsets and incomplete runtime pools must be handled safely without silently borrowing content from another lesson/set. Follow the [operational minimum and required covering tests](docs/agents/lesson-operational-minimum.md); recording the rule does not mean enforcement is implemented or verified.
 
 ## Native layout verification
 
