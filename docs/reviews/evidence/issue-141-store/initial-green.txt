@@ -1,0 +1,10 @@
+
+> alpha-app@1.0.0 test
+> jest --coverage --runInBand --selectProjects iOS --runTestsByPath __tests__/RecognitionProgressStore.native.test.ts --coverage=false
+
+Running one project: iOS
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        0.547 s, estimated 2 s
+Ran all test suites within paths "__tests__/RecognitionProgressStore.native.test.ts".

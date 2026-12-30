@@ -1,20 +1,8 @@
 import { HISTORICAL_ALPHABET_PROGRESS_IDS } from './legacyAlphabetProgressIds';
 import { REVIEW_INTERVAL_DAYS, type CharacterFlashcardStats } from './flashcardScheduling';
 
-/** Identity excludes lesson membership, editable glyphs and prompt aliases. */
-export type RecognitionIdentity = {
-  languageId: string;
-  learningSetId: string;
-  templateId: string;
-};
-
-export function recognitionProgressKey(identity: RecognitionIdentity) {
-  const parts = [identity.languageId, identity.learningSetId, identity.templateId];
-  if (parts.some((part) => typeof part !== 'string' || !part.trim())) {
-    throw new Error('Recognition identity requires language, learning set and template IDs.');
-  }
-  return JSON.stringify(['recognition', ...parts]);
-}
+import { recognitionProgressKey, type RecognitionIdentity } from './recognitionIdentity';
+export { recognitionProgressKey, type RecognitionIdentity } from './recognitionIdentity';
 
 export type LegacyProgressMapping = {
   legacyKey: string;
@@ -66,6 +54,15 @@ function isDocument(value: Record<string, unknown>): value is RecognitionProgres
     isIdentity(record.identity) && recognitionProgressKey(record.identity) === key && isStatistics(record.stats)) &&
     value.legacy.unresolved.every((issue) => isRecord(issue) && typeof issue.legacyKey === 'string' &&
       ['unmapped-key', 'ambiguous-source', 'target-collision', 'invalid-statistics'].includes(String(issue.reason)));
+}
+
+/** Decode only the versioned contract; never interpret input as legacy progress. */
+export function decodeRecognitionProgress(raw: string): RecognitionProgressDocument {
+  const parsed: unknown = JSON.parse(raw);
+  if (!isRecord(parsed) || parsed.format !== 'alphappa-recognition-progress' || !isDocument(parsed)) {
+    throw new Error('Unsupported or invalid recognition progress document.');
+  }
+  return parsed;
 }
 
 /** Pure preview only: callers own storage, activation and recovery decisions. */

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Issue 141 isolated persistence - iOS 26.1 - F9E762A2-9E3F-410C-A025-28C4BDBA65D0" tests="1" failures="0" time="14.621" timestamp="2026-12-30T20:38:02">
+    <testcase id="issue-141-progress-restart" name="issue-141-progress-restart" classname="issue-141-progress-restart" file=".maestro/issue-141-progress-restart.yaml" time="14.612" timestamp="2026-12-30T20:38:02" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

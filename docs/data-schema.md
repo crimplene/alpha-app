@@ -1,16 +1,16 @@
 # Application data schema
 
-Recorded 30 December 2026. This is the data dictionary and logical schema for the current application and the implemented migration preview. There is no relational database: content is bundled TypeScript data, learner preferences/progress use AsyncStorage, and activity state lives in memory. The diagrams describe relationships, not database tables or enforced foreign keys.
+Recorded 30 December 2026. This is the data dictionary and logical schema for the current application and the active versioned recognition store and retained migration planner. There is no relational database: content is bundled TypeScript data, learner preferences/progress use AsyncStorage, and activity state lives in memory. The diagrams describe relationships, not database tables or enforced foreign keys.
 
 The linked TypeScript definitions and validators are authoritative for executable behavior. Update this reference when their fields, identity rules or storage formats change. Decisions and rollout history belong in [ADR 0001](adr/0001-share-the-tracer-across-writing-experiences.md), [ADR 0002](adr/0002-learning-set-identity.md) and [ADR 0003](adr/0003-recognition-progress-migration.md).
 
 ## Contract evolution policy
 
-The app is currently pre-release; breaking changes are acceptable, with compatibility revisited explicitly during design and release reviews. This does not itself authorize data deletion or a reset. Future persisted formats and internal/external API contracts must be versioned and evolve through non-breaking schema changes; incompatible changes require a new version and an agreed migration/support policy. See [the recorded decision](adr/0003-recognition-progress-migration.md#release-stage-and-contract-policy). No API is currently introduced by this policy, and the current saved format and inactive version-2 preview below are unchanged.
+The app is currently pre-release; breaking changes are acceptable, with compatibility revisited explicitly during design and release reviews. This does not itself authorize data deletion or a reset. Future persisted formats and internal/external API contracts must be versioned and evolve through non-breaking schema changes; incompatible changes require a new version and an agreed migration/support policy. See [the recorded decision](adr/0003-recognition-progress-migration.md#release-stage-and-contract-policy). No API is introduced by this policy; the active storage contract and retained migration planner are distinguished below.
 
 User-facing progress recovery/reset and pending/failed-save feedback are release backlog scope in [#177](https://github.com/crimplene/alpha-app/issues/177), not pre-release gates. Their behavior remains undecided; no persisted format or reset behavior changes through this deferral.
 
-Automatic import of existing Alphabet progress is excluded from the pre-release #141 slice (user decision, 30 December 2026). The migration planner remains an inactive implementation for future use. The approved new-store direction is empty recognition progress on first use, without importing legacy totals, while leaving the legacy store untouched. Existing valid new-store data must reload; failed reads and invalid/unsupported documents must not be treated as absence. Legacy retention is temporary: eventual removal is allowed once its recovery/support purpose ends and removal timing/affected versions are explicitly agreed. No deletion date is set. These decisions do not activate a new store or delete anything; the current legacy storage remains active until separately implemented changes.
+Automatic import of existing Alphabet progress is excluded from the pre-release #141 slice (user decision, 30 December 2026). The migration planner remains an inactive implementation for future use. The approved new-store direction is empty recognition progress on first use, without importing legacy totals, while leaving the legacy store untouched. Existing valid new-store data must reload; failed reads and invalid/unsupported documents must not be treated as absence. Legacy retention is temporary: eventual removal is allowed once its recovery/support purpose ends and removal timing/affected versions are explicitly agreed. No deletion date is set. The pre-release versioned store is now wired into the application as described below. The legacy key is retained and untouched; it is no longer used by application sessions.
 
 ## Implementation status
 
@@ -19,8 +19,8 @@ Automatic import of existing Alphabet progress is excluded from the pre-release 
 | Languages, scripts and learning sets | Bundled, active | [writingSystems.ts](../writingSystems.ts) |
 | Templates, sources and ordered membership | Bundled, active | [characterCatalog.ts](../characterCatalog.ts), [lessonCatalog.ts](../lessonCatalog.ts) |
 | Activity eligibility and reviewed-publication validation | Active functions; no publishing UI | [activityPools.ts](../activityPools.ts) |
-| Letter-keyed recognition statistics | **Current saved format** | [flashcardStats.ts](../flashcardStats.ts), [flashcardScheduling.ts](../flashcardScheduling.ts) |
-| Identity-keyed version-2 recognition document | **Pure migration preview; not active storage** | [recognitionProgressMigration.ts](../recognitionProgressMigration.ts) |
+| Letter-keyed recognition statistics | **Retained legacy format; no live session reads/writes** | [flashcardStats.ts](../flashcardStats.ts), [flashcardScheduling.ts](../flashcardScheduling.ts) |
+| Identity-keyed version-2 recognition document | **Active saved format; empty first-use initialization** | [recognitionProgress.ts](../recognitionProgress.ts), [recognitionIdentity.ts](../recognitionIdentity.ts), codec in [recognitionProgressMigration.ts](../recognitionProgressMigration.ts) |
 | Appearance and drawing preferences | Saved, active | [appearancePreferences.ts](../appearancePreferences.ts), [drawingPreferences.ts](../drawingPreferences.ts) |
 | Selection, questions, scores and learner ink | In memory; not saved attempts/history | Writing/Flashcard hooks and tracer |
 
@@ -111,13 +111,14 @@ AsyncStorage keys and their exact string value formats:
 
 | Key | Stored string | Reader / writer |
 | --- | --- | --- |
-| `flashcard-character-stats` | JSON object mapping display letters to statistics | `loadFlashcardStats` / `saveFlashcardStats` |
+| `recognition-progress-v2` | Tagged version-2 JSON document with identity-keyed records | `createRecognitionProgress` through the singleton in `flashcardProgress.ts` |
+| `flashcard-character-stats` | Retained legacy JSON object mapping display letters to statistics | Legacy helpers remain in `flashcardStats.ts`; live sessions never read/write this key |
 | `drawing-preferences` | JSON object containing drawing preferences | `loadDrawingPreferences` / `saveDrawingPreferences` |
 | `app-theme` | Plain string `light` or `dark`, **not JSON-quoted** | `loadAppTheme` / `saveAppTheme` |
 
 There are no other production AsyncStorage keys in the current code. Content registries, lesson membership, selected content, Quiz history, session scores and learner drawings are not stored in these keys.
 
-### Live recognition statistics: legacy format
+### Retained legacy recognition statistics
 
 ```ts
 type CharacterFlashcardStats = {
@@ -131,7 +132,7 @@ type CharacterFlashcardStats = {
 type FlashcardStats = Record<string, CharacterFlashcardStats>;
 ```
 
-Current saved example:
+Retained legacy example:
 
 ```json
 {
@@ -146,11 +147,11 @@ Current saved example:
 }
 ```
 
-The live reader requires numeric nonnegative counts with `successes <= attempts`. Valid optional review levels are integers from 0 to 5; consecutive-correct counts are nonnegative integers; dates are strings accepted by `Date.parse`. Invalid mandatory records are omitted from the returned view; invalid optional fields and unknown fields are omitted by this legacy reader. Malformed JSON or a non-object root returns an empty view; that read does not overwrite the source. These are the current reader's checks, not a claim that it enforces a stricter database schema. In particular, the migration planner additionally checks that counts are finite and retains extensions/original data rather than applying legacy-reader projection.
+The retained legacy helper requires numeric nonnegative counts with `successes <= attempts`. Valid optional review levels are integers from 0 to 5; consecutive-correct counts are nonnegative integers; dates are strings accepted by `Date.parse`. Invalid mandatory records are omitted from the returned view; invalid optional fields and unknown fields are omitted by this legacy reader. Malformed JSON or a non-object root returns an empty view; that read does not overwrite the source. These are the current reader's checks, not a claim that it enforces a stricter database schema. In particular, the migration planner additionally checks that counts are finite and retains extensions/original data rather than applying legacy-reader projection.
 
-The scheduler uses opaque string keys, but **current live consumers supply display letters**. Do not assume the live application already saves by template ID. A correct answer increments attempts/successes and advances review level, capped at 5; intervals are 1, 3, 7, 14 and 30 days. An incorrect answer resets the level/consecutive-correct count and schedules a retry after ten minutes.
+The scheduler uses opaque string keys. **Live consumers now supply encoded recognition identity**, including language, learning set and stable template ID; display letters remain answer/feedback content only. A correct answer increments attempts/successes and advances review level, capped at 5; intervals are 1, 3, 7, 14 and 30 days. An incorrect answer resets the level/consecutive-correct count and schedules a retry after ten minutes.
 
-[flashcardProgress.ts](../flashcardProgress.ts) owns the current serialized operation queue, pending attempts and subscribers. Scheduling is pure. Statistics are recognition history, not evidence of writing mastery; per-session Success/Failure totals are separate transient data.
+[flashcardProgress.ts](../flashcardProgress.ts) exposes one application-wide coordinator created by [recognitionProgress.ts](../recognitionProgress.ts), which owns the serialized queue, pending attempts and subscribers. Scheduling is pure. Statistics are recognition history, not evidence of writing mastery; per-session Success/Failure totals are separate transient data.
 
 ### Drawing and appearance preferences
 
@@ -172,9 +173,13 @@ type AppTheme = 'light' | 'dark';
 
 Drawing-preference reads return valid fields only; missing/invalid fields use the app defaults in [usePreferences.ts](../usePreferences.ts). Theme reads select `dark` only for the exact stored string, otherwise `light`. These preferences do not contain selected tool, content selection or saved ink.
 
-## Version-2 recognition document: preview only
+## Active version-2 recognition document
 
-**Implemented as a pure planner/decoder; not an active AsyncStorage format. No version-2 storage key has been selected or wired into the app.**
+The active key is `recognition-progress-v2`. An absent key gives an empty recognition view without consulting legacy storage; the first answer writes the document. An existing supported document reloads its counts and scheduling. Invalid JSON, invalid identity/statistics, unsupported versions, failed reads and unresolved migration diagnostics reject loading/saving rather than becoming empty progress. Existing UI error/retry handling is preserved; expanded recovery and save-status presentation remain release backlog #177.
+
+`legacy` is retained in the version-2 contract for compatibility with the earlier planner. Fresh pre-release documents use `{ raw: null, unresolved: [] }`; this is not a claim that legacy storage is absent or that it was inspected. No automatic import or downgrade reconciliation runs. If an existing valid document carries retained legacy bytes, writes preserve them. The old store remains untouched until a separately agreed retirement.
+
+The coordinator validates encoded data before writing and checks exact read-back bytes. During the running process it retains pending answers after failures. If a write committed but its confirmation failed, a subsequent operation recognizes that exact candidate before replaying pending answers. A conflicting document during an unconfirmed write blocks overwrite. A new process reloads committed records once; in-memory attempts that never reached storage are not crash-durable. The queue serializes mounted sessions in this JavaScript process; it is not a cross-process transaction or synchronization protocol.
 
 ```ts
 type RecognitionIdentity = {
@@ -208,7 +213,7 @@ type RecognitionProgressDocument = {
 
 Each identity field must be a nonempty string; IDs are not normalized. A record's object key must match its encoded identity. Different languages/learning sets remain independent even when glyphs or answers coincide. Moving a template between lessons does not change its key.
 
-Illustrative complete preview document:
+Illustrative active document:
 
 ```json
 {
@@ -225,15 +230,17 @@ Illustrative complete preview document:
     }
   },
   "legacy": {
-    "raw": "{\"अ\":{\"attempts\":7,\"successes\":5}}",
+    "raw": null,
     "unresolved": []
   }
 }
 ```
 
-The preview requires finite valid counts and valid optional schedule fields; unknown statistic fields survive. `legacy.raw` retains the complete original string, including formatting, extensions and unresolved records. The fixed [historical alias table](../legacyAlphabetProgressIds.ts) maps 48 exact legacy Alphabet letters to their existing Sanskrit/Devanāgarī IDs. It must not be regenerated from editable glyphs, or extended to copy Sanskrit history into another language/set by inference.
+The shared decoder requires finite valid counts and valid optional schedule fields. Active writes preserve unknown document, identity, record and statistic fields, including when the scheduler updates an existing record. In an explicitly generated migration preview, `legacy.raw` retains the complete original string, including formatting, extensions and unresolved records. The fixed [historical alias table](../legacyAlphabetProgressIds.ts) maps 48 exact legacy Alphabet letters to their existing Sanskrit/Devanāgarī IDs. It must not be regenerated from editable glyphs, or extended to copy Sanskrit history into another language/set by inference.
 
-`planRecognitionMigration` returns one of:
+### Retained migration planner — inactive
+
+`planRecognitionMigration` remains a pure future-migration tool. The live store uses its strict versioned decoder, never its legacy-import path. The planner returns one of:
 
 | Status | Payload | Meaning |
 | --- | --- | --- |
@@ -243,7 +250,7 @@ The preview requires finite valid counts and valid optional schedule fields; unk
 
 Replanning a recognized valid version-2 document preserves its canonical records and imported snapshot. Unsupported versions or identity/key mismatches are blocked. `compareLegacySnapshot` reports `unchanged` or `conflict` with both imported/current snapshots. It does not reconcile old/new histories or write a rollback.
 
-[ADR 0003](adr/0003-recognition-progress-migration.md) specifies the remaining activation/recovery decisions and coordinator/native persistence tests. A JavaScript queue alone does not make multi-key/cross-client storage transactional. The current planner has no storage I/O and does not change the live legacy format.
+[ADR 0003](adr/0003-recognition-progress-migration.md) records the reviewed pre-release contract and deferred release decisions. The planner has no storage I/O and is not invoked for live initialization or automatic migration. See [the store implementation report](reviews/issue-141-versioned-store.md) for automated and actual native evidence and their limits.
 
 ## Transient runtime data and absent models
 

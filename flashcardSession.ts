@@ -1,16 +1,19 @@
 import { getDistinctFlashcardAnswerCount } from './characterQuestions';
 import { type CharacterTemplate } from './characterCatalog';
+import { defaultRecognitionKey } from './recognitionIdentity';
 import { getFlashcardReview } from './flashcardReview';
 import { recordFlashcardAttempt, type FlashcardStats } from './flashcardScheduling';
 
 type PracticeMode = 'review' | 'mixed';
 type Questions = {
+  progressKey?: (character: CharacterTemplate) => string;
   characters: readonly CharacterTemplate[];
   next: (currentId?: string) => CharacterTemplate;
   options: (character: CharacterTemplate) => CharacterTemplate[];
 };
 
 export type FlashcardSession = {
+  progressKey: (character: CharacterTemplate) => string;
   characters: readonly CharacterTemplate[];
   question: {
     character: CharacterTemplate;
@@ -34,10 +37,11 @@ const question = (character: CharacterTemplate, questions: Questions): Flashcard
   ({ character, options: questions.options(character), answer: null });
 
 export function startFlashcardSession(stats: FlashcardStats, now: number, questions: Questions): FlashcardSession {
-  const due = getFlashcardReview(stats, now, undefined, questions.characters).first;
+  const due = getFlashcardReview(stats, now, undefined, questions.characters, questions.progressKey).first;
   if (getDistinctFlashcardAnswerCount(questions.characters) < 2) throw new Error('Flashcards requires two eligible choices.');
   return {
     characters: questions.characters,
+    progressKey: questions.progressKey ?? defaultRecognitionKey,
     question: question(due ?? questions.next(), questions),
     score: { successes: 0, failures: 0 },
     mode: due ? 'review' : 'mixed',
@@ -47,7 +51,7 @@ export function startFlashcardSession(stats: FlashcardStats, now: number, questi
 }
 
 export function flashcardSessionView(session: FlashcardSession, stats: FlashcardStats) {
-  const review = session.feedbackReview ?? getFlashcardReview(stats, session.reviewAsOf, session.question.character.letter, session.characters);
+  const review = session.feedbackReview ?? getFlashcardReview(stats, session.reviewAsOf, session.question.character.id, session.characters, session.progressKey);
   const answered = session.question.answer !== null;
   const continueMixed = session.mode === 'review' && !review.next;
   return {
@@ -56,7 +60,7 @@ export function flashcardSessionView(session: FlashcardSession, stats: Flashcard
     score: session.score,
     reviewComplete: session.reviewComplete,
     dueCount: review.count,
-    characterProgress: stats[session.question.character.letter],
+    characterProgress: stats[session.progressKey(session.question.character)],
     canReview: review.first !== undefined && !answered,
     canChangeToMixed: !answered,
     canAnswer: !answered,
@@ -81,7 +85,7 @@ export function transitionFlashcardSession(
   if (action.type === 'answer') {
     if (answered || !session.question.options.some(({ letter }) => letter === action.letter)) return unchanged;
     const correct = action.letter === session.question.character.letter;
-    const nextStats = recordFlashcardAttempt(stats, session.question.character.letter, correct, new Date(now));
+    const nextStats = recordFlashcardAttempt(stats, session.progressKey(session.question.character), correct, new Date(now));
     return {
       session: {
         ...session,
@@ -91,13 +95,13 @@ export function transitionFlashcardSession(
           failures: session.score.failures + Number(!correct),
         },
         reviewAsOf: now,
-        feedbackReview: getFlashcardReview(nextStats, now, session.question.character.letter, session.characters),
+        feedbackReview: getFlashcardReview(nextStats, now, session.question.character.id, session.characters, session.progressKey),
       },
       stats: nextStats,
     };
   }
   // Review choices during feedback use the answer-time snapshot.
-  const review = session.feedbackReview ?? getFlashcardReview(stats, session.reviewAsOf, session.question.character.letter, session.characters);
+  const review = session.feedbackReview ?? getFlashcardReview(stats, session.reviewAsOf, session.question.character.id, session.characters, session.progressKey);
   if (action.type === 'changeMode') {
     if (answered || action.mode === session.mode) return unchanged;
     const character = action.mode === 'review' ? review.first : questions.next(session.question.character.id);

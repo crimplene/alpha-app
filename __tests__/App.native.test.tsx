@@ -9,10 +9,7 @@ import App from '../test-support/TestApp';
 import { AppSettings } from '../AppSettings';
 import { getInkWidth } from '../tracerGeometry';
 import { getFlashcardOptions, getNextFlashcardCharacter } from '../characterQuestions';
-import {
-  loadFlashcardStats,
-  saveFlashcardStats,
-} from '../flashcardStats';
+import { readRecognitionStats, seedRecognitionStats, alphabetKey } from '../test-support/recognitionProgress';
 import { loadAppTheme, saveAppTheme } from '../appearancePreferences';
 import { ALPHABET_CHARACTERS, CHARACTER_SOURCES, getActiveCharacterGroups, getLessonGroups } from '../characterCatalog';
 
@@ -950,7 +947,7 @@ describe('flashcards', () => {
   });
 
   it('renders the catalog outline for the śa Flashcard', async () => {
-    await saveFlashcardStats({ श: { attempts: 1, successes: 0 } });
+    await seedRecognitionStats({ श: { attempts: 1, successes: 0 } });
     const app = await render(<App />);
     await fireEvent.press(app.getByLabelText('Flashcards mode'));
     await waitFor(() => expect(
@@ -964,10 +961,7 @@ describe('flashcards', () => {
   });
 
   it('starts with due cards and switches to mixed practice when the queue is clear', async () => {
-    await AsyncStorage.setItem(
-      'flashcard-character-stats',
-      JSON.stringify({ अ: { attempts: 1, successes: 0 } }),
-    );
+    await seedRecognitionStats({ अ: { attempts: 1, successes: 0 } });
     const { getByLabelText, getByTestId } = await render(<App />);
     await fireEvent.press(getByLabelText('Flashcards mode'));
     await waitFor(() => {
@@ -1043,8 +1037,8 @@ describe('flashcards', () => {
 
       await fireEvent.press(option());
       await waitFor(async () => {
-        expect(await loadFlashcardStats()).toMatchObject({
-          [answer.letter]: { attempts: 2, successes: 2 },
+        expect(await readRecognitionStats()).toMatchObject({
+          [alphabetKey(answer.letter)]: { attempts: 2, successes: 2 },
         });
         expect(queryByText(error)).toBeNull();
       });
@@ -1104,25 +1098,14 @@ describe('flashcards', () => {
     expect(getByText('Failure 1')).toBeTruthy();
     expect(getByTestId('flashcard-feedback').props.children).toContain('Not quite');
     await waitFor(async () => {
-      const saved = JSON.parse(
-        (await AsyncStorage.getItem('flashcard-character-stats')) ?? '{}',
-      ) as Record<
-        string,
-        {
-          attempts: number;
-          successes: number;
-          reviewLevel: number;
-          consecutiveCorrect: number;
-          dueAt: string;
-        }
-      >;
-      expect(saved[firstTarget.letter]).toMatchObject({
+      const saved = await readRecognitionStats();
+      expect(saved[alphabetKey(firstTarget.letter)]).toMatchObject({
         attempts: 1,
         successes: 1,
         reviewLevel: 1,
         consecutiveCorrect: 1,
       });
-      expect(saved[secondTarget.letter]).toMatchObject({
+      expect(saved[alphabetKey(secondTarget.letter)]).toMatchObject({
         attempts: 1,
         successes: 0,
         reviewLevel: 0,

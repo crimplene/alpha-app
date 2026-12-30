@@ -21,6 +21,8 @@ import { useWritingAttempt, type WritingMode } from './useWritingAttempt';
 import { getThemeStyles, THEME_COLORS } from './themeStyles';
 import { AppSettings } from './AppSettings';
 import { useFlashcardSession } from './useFlashcardSession';
+import { DEFAULT_CONTENT_SELECTION } from './activityPools';
+import { LEARNING_SETS } from './writingSystems';
 import { WorkspaceContext } from './src/WorkspaceContext';
 import { WorkspaceLayout } from './src/WorkspaceLayout';
 
@@ -56,7 +58,10 @@ export default function App({ mode, onModeChange, children }: AppProps) {
   const { selection, selectedTemplate } = writing;
   const isQuizMode = mode === 'quiz';
   const isFlashcardMode = mode === 'flashcards';
-  const flashcards = useFlashcardSession(isFlashcardMode, writing.pools.flashcards);
+  const learningSetId = selection?.learningSetId ?? DEFAULT_CONTENT_SELECTION.learningSetId;
+  const flashcards = useFlashcardSession(isFlashcardMode, writing.pools.flashcards, {
+    learningSetId, languageId: LEARNING_SETS[learningSetId].languageId,
+  });
   const [tool, setTool] = useState<TracerTool>('pen');
   if (isFlashcardMode && tool !== 'pen') setTool('pen');
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode, {

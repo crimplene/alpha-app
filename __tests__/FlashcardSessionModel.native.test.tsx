@@ -1,4 +1,6 @@
 import { expect, it } from '@jest/globals';
+import { defaultRecognitionKey } from '../recognitionIdentity';
+import { alphabetKey } from '../test-support/recognitionFixtures';
 import { FLASHCARD_CHARACTERS } from '../characterCatalog';
 import { startFlashcardSession, transitionFlashcardSession, flashcardSessionView } from '../flashcardSession';
 
@@ -12,8 +14,8 @@ const now = new Date('2026-01-10T12:00:00Z').getTime();
 
 it('freezes review exhaustion during feedback until advance', () => {
   const stats = {
-    [first.letter]: { attempts: 1, successes: 0 },
-    [second.letter]: { attempts: 1, successes: 0, dueAt: new Date(now + 60_000).toISOString() },
+    [defaultRecognitionKey(first)]: { attempts: 1, successes: 0 },
+    [defaultRecognitionKey(second)]: { attempts: 1, successes: 0, dueAt: new Date(now + 60_000).toISOString() },
   };
   const session = startFlashcardSession(stats, now, questions);
   const answered = transitionFlashcardSession(session, stats, { type: 'answer', letter: first.letter }, now, questions);
@@ -26,7 +28,7 @@ it('freezes review exhaustion during feedback until advance', () => {
 });
 
 it('refreshes due reviews before answering without changing the question', () => {
-  const stats = { [first.letter]: { attempts: 1, successes: 0, dueAt: new Date(now + 60_000).toISOString() } };
+  const stats = { [defaultRecognitionKey(first)]: { attempts: 1, successes: 0, dueAt: new Date(now + 60_000).toISOString() } };
   const session = startFlashcardSession(stats, now, questions);
   const refreshed = transitionFlashcardSession(session, stats, { type: 'refresh' }, now + 60_000, questions);
   expect(refreshed.session.question).toBe(session.question);
@@ -48,9 +50,9 @@ it('ignores advance before answering and repeated answers and mode changes durin
 it('keeps due review, feedback, mixed practice and deadlines inside the explicit pool (#142)', () => {
   const scoped = { ...questions, characters: [first, second] };
   const stats = {
-    श: { attempts: 7, successes: 1 },
-    [second.letter]: { attempts: 2, successes: 0 },
-    [first.letter]: { attempts: 1, successes: 0, dueAt: new Date(now + 60_000).toISOString() },
+    [alphabetKey('श')]: { attempts: 7, successes: 1 },
+    [defaultRecognitionKey(second)]: { attempts: 2, successes: 0 },
+    [defaultRecognitionKey(first)]: { attempts: 1, successes: 0, dueAt: new Date(now + 60_000).toISOString() },
   };
   const session = startFlashcardSession(stats, now, scoped);
   expect(session.question.character.id).toBe(second.id);
@@ -61,5 +63,5 @@ it('keeps due review, feedback, mixed practice and deadlines inside the explicit
   expect([first.id, second.id]).toContain(advanced.session.question.character.id);
   const refreshed = transitionFlashcardSession(advanced.session, advanced.stats, { type: 'refresh' }, now + 60_000, scoped);
   expect(flashcardSessionView(refreshed.session, refreshed.stats).dueCount).toBe(1);
-  expect(refreshed.stats['श']).toEqual(stats['श']);
+  expect(refreshed.stats[alphabetKey('श')]).toEqual(stats[alphabetKey('श')]);
 });

@@ -1,0 +1,13 @@
+
+> alpha-app@1.0.0 test
+> jest --coverage --runInBand --selectProjects iOS Android --runTestsByPath __tests__/RecognitionProgressStore.native.test.ts --coverage=false
+
+Running 2 projects:
+- Android
+- iOS
+
+Test Suites: 2 passed, 2 total
+Tests:       34 passed, 34 total
+Snapshots:   0 total
+Time:        2.088 s
+Ran all test suites within paths "__tests__/RecognitionProgressStore.native.test.ts" in 2 projects.

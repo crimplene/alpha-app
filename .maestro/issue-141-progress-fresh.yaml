@@ -1,0 +1,19 @@
+# Requires an isolated native session with legacy progress seeded and the new store absent.
+appId: ${APP_ID}
+name: issue-141-progress-fresh
+---
+- runFlow: open-expo.yml
+- tapOn: Flashcards mode
+- extendedWaitUntil:
+    visible: 'Flashcard character.*'
+    timeout: 15000
+- assertVisible:
+    text: Review due cards
+    enabled: false
+- assertVisible: Correctly identified 0 of 0 times
+- tapOn:
+    text: 'Flashcard option.*'
+    index: 0
+- assertVisible: 'Correctly identified [01] of 1 times'
+- assertNotVisible: Flashcard progress could not be saved.
+- takeScreenshot: ${RUN_LABEL}-fresh-answer

@@ -1,0 +1,28 @@
+{
+  "legacyUnchanged": true,
+  "document": {
+    "format": "alphappa-recognition-progress",
+    "version": 2,
+    "records": {
+      "[\"recognition\",\"sanskrit\",\"sanskrit-devanagari\",\"alphabet:na\"]": {
+        "identity": {
+          "learningSetId": "sanskrit-devanagari",
+          "languageId": "sanskrit",
+          "templateId": "alphabet:na"
+        },
+        "stats": {
+          "attempts": 1,
+          "successes": 1,
+          "reviewLevel": 1,
+          "dueAt": "2026-12-31T20:36:17.070Z",
+          "lastReviewedAt": "2026-12-30T20:36:17.070Z",
+          "consecutiveCorrect": 1
+        }
+      }
+    },
+    "legacy": {
+      "raw": null,
+      "unresolved": []
+    }
+  }
+}

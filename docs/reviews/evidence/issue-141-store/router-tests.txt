@@ -1,0 +1,13 @@
+
+> alpha-app@1.0.0 test
+> jest --coverage --runInBand --selectProjects iOS Android --runTestsByPath __tests__/ModeNavigation.native.test.tsx --coverage=false
+
+Running 2 projects:
+- Android
+- iOS
+
+Test Suites: 2 passed, 2 total
+Tests:       16 passed, 16 total
+Snapshots:   0 total
+Time:        9.844 s
+Ran all test suites within paths "__tests__/ModeNavigation.native.test.tsx" in 2 projects.

@@ -1,0 +1,58 @@
+
+> alpha-app@1.0.0 test
+> jest --coverage --runInBand --selectProjects iOS --runTestsByPath __tests__/RecognitionProgressStore.native.test.ts --coverage=false
+
+Running one project: iOS
+FAIL iOS __tests__/RecognitionProgressStore.native.test.ts
+  ● starts empty without reading or changing legacy progress, then persists an identity-keyed answer
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Object {}
+    + Object {
+    +   "अ": Object {
+    +     "attempts": 9,
+    +     "successes": 8,
+    +   },
+    + }
+
+      20 |   await AsyncStorage.setItem('flashcard-character-stats', legacy);
+      21 |   const read = jest.spyOn(AsyncStorage, 'getItem');
+    > 22 |   expect(await loadFlashcardProgress()).toEqual({});
+         |                                         ^
+      23 |   expect(read).not.toHaveBeenCalledWith('flashcard-character-stats');
+      24 |   await recordFlashcardProgress(identity as never, true, now);
+      25 |   const saved = JSON.parse((await AsyncStorage.getItem(key))!);
+
+      at Object.toEqual (__tests__/RecognitionProgressStore.native.test.ts:22:41)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● rejects an unsupported new store instead of resetting or overwriting it
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: {}
+
+      33 |   const raw = JSON.stringify({ format: 'alphappa-recognition-progress', version: 999, records: {} });
+      34 |   await AsyncStorage.setItem(key, raw);
+    > 35 |   await expect(loadFlashcardProgress()).rejects.toThrow();
+         |               ^
+      36 |   expect(await AsyncStorage.getItem(key)).toBe(raw);
+      37 | });
+      38 |
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.<anonymous> (__tests__/RecognitionProgressStore.native.test.ts:35:15)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 2 total
+Snapshots:   0 total
+Time:        1.551 s
+Ran all test suites within paths "__tests__/RecognitionProgressStore.native.test.ts".

@@ -1,0 +1,22 @@
+# Requires the isolated fixture: Alphabet a, attempts 2/successes 1, immediately due.
+appId: ${APP_ID}
+name: issue-141-progress-answer
+---
+- runFlow: open-expo.yml
+- tapOn: Flashcards mode
+- extendedWaitUntil:
+    visible: Flashcard character अ
+    timeout: 15000
+- assertVisible: Correctly identified 1 of 2 times
+- assertVisible:
+    text: Review due cards
+    enabled: true
+- tapOn: Flashcard option a
+- assertVisible: Correct!
+- assertVisible: Correctly identified 2 of 3 times
+- assertVisible: Continue mixed practice
+- assertVisible:
+    text: Flashcard option a
+    enabled: false
+- assertNotVisible: Flashcard progress could not be saved.
+- takeScreenshot: ${RUN_LABEL}-saved-answer

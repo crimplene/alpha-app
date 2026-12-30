@@ -15,11 +15,11 @@ const DAY_IN_MS = 24 * 60 * 60 * 1000;
 
 export const recordFlashcardAttempt = (
   stats: FlashcardStats,
-  letter: string,
+  progressKey: string,
   success: boolean,
   reviewedAt: Date = new Date(),
 ): FlashcardStats => {
-  const previous = stats[letter] ?? { attempts: 0, successes: 0 };
+  const previous = stats[progressKey] ?? { attempts: 0, successes: 0 };
   const reviewLevel = success
     ? Math.min(
         (previous.reviewLevel ?? 0) + 1,
@@ -35,7 +35,8 @@ export const recordFlashcardAttempt = (
 
   return {
     ...stats,
-    [letter]: {
+    [progressKey]: {
+      ...previous,
       attempts: previous.attempts + 1,
       successes: previous.successes + (success ? 1 : 0),
       reviewLevel,

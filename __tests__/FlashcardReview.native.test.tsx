@@ -1,4 +1,5 @@
 import { expect, it } from '@jest/globals';
+import { alphabetStats, alphabetIdentity } from '../test-support/recognitionFixtures';
 import { getFlashcardReview } from '../flashcardReview';
 
 it('selects only due attempted characters, prioritizing the oldest due card', () => {
@@ -25,7 +26,7 @@ it('selects only due attempted characters, prioritizing the oldest due card', ()
     },
   };
 
-  const review = getFlashcardReview(stats, now, 'अ');
+  const review = getFlashcardReview(alphabetStats(stats), now, alphabetIdentity('अ').templateId);
   expect(review.count).toBe(3);
   expect(review.first?.letter).toBe('अ');
   expect(review.next?.letter).toBe('ई');

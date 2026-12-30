@@ -1,0 +1,24 @@
+{
+  "device": "isolated clone of iPhone SE 3rd generation",
+  "udid": "F9E762A2-9E3F-410C-A025-28C4BDBA65D0",
+  "os": "iOS 26.1",
+  "host": "Expo Go 58.0.9",
+  "maestro": "2.14.0",
+  "systemTextCategory": "large (default; unchanged)",
+  "theme": "light",
+  "runnerFlowsPassed": [
+    "fresh",
+    "answer",
+    "restart"
+  ],
+  "freshAttempts": 1,
+  "seededAttempts": 2,
+  "savedAttempts": 3,
+  "savedSuccesses": 2,
+  "afterRestartAttempts": 3,
+  "newStoreBytesUnchangedAcrossRestart": true,
+  "legacyBytesUnchanged": true,
+  "androidNativeExecuted": false,
+  "browserExecuted": false,
+  "isolatedCloneRemovedAfterRun": true
+}

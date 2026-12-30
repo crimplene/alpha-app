@@ -6,7 +6,7 @@ import { ALPHABET_CHARACTERS, CHARACTER_SOURCES } from '../characterCatalog';
 import { StyleSheet } from 'react-native';
 import { saveAppTheme } from '../appearancePreferences';
 import { getThemeColors } from '../themeStyles';
-import { loadFlashcardStats, saveFlashcardStats } from '../flashcardStats';
+import { readRecognitionStats, seedRecognitionStats, alphabetKey } from '../test-support/recognitionProgress';
 
 jest.mock('react-native-safe-area-context', () => jest.requireActual<{ default: unknown }>('react-native-safe-area-context/jest/mock').default);
 
@@ -71,7 +71,7 @@ it('generates no question or cross-pool fallback for an empty runtime pool (#142
 
 it.each([2, 3, 4])('keeps prompts, choices, review and saved attempts inside a %i-template runtime pool (#142)', async (count) => {
   await AsyncStorage.clear();
-  await saveFlashcardStats({ श: { attempts: 8, successes: 1 }, अ: { attempts: 2, successes: 1 } });
+  await seedRecognitionStats({ श: { attempts: 8, successes: 1 }, अ: { attempts: 2, successes: 1 } });
   const fixture = subset(count);
   try {
     const app = await render(<App />);
@@ -92,8 +92,8 @@ it.each([2, 3, 4])('keeps prompts, choices, review and saved attempts inside a %
     }
     await fireEvent.press(app.getByLabelText('Flashcard option a'));
     expect(app.getByText('Correct!')).toBeTruthy();
-    await waitFor(async () => expect((await loadFlashcardStats())['अ']?.attempts).toBe(3));
-    expect((await loadFlashcardStats())['श']).toMatchObject({ attempts: 8, successes: 1 });
+    await waitFor(async () => expect((await readRecognitionStats())[alphabetKey('अ')]?.attempts).toBe(3));
+    expect((await readRecognitionStats())[alphabetKey('श')]).toMatchObject({ attempts: 8, successes: 1 });
     await fireEvent.press(app.getByLabelText('Continue mixed practice'));
     expect(allowed.map(({ letter }) => `Flashcard character ${letter}`)).toContain(app.getByLabelText(/^Flashcard character /).props.accessibilityLabel);
     await act(async () => {});
@@ -103,7 +103,7 @@ it.each([2, 3, 4])('keeps prompts, choices, review and saved attempts inside a %
 
 it('retains explicit repeated lesson membership and saved recognition after moving the same template (#142)', async () => {
   await AsyncStorage.clear();
-  await saveFlashcardStats({ अ: { attempts: 2, successes: 1 } });
+  await seedRecognitionStats({ अ: { attempts: 2, successes: 1 } });
   const [a, aa, i, ii, u] = ALPHABET_CHARACTERS;
   const group = (id: string, title: string, characters: typeof ALPHABET_CHARACTERS) => ({
     id, title, characters, templateIds: characters.map(({ id }) => id),
@@ -123,7 +123,7 @@ it('retains explicit repeated lesson membership and saved recognition after movi
     await fireEvent.press(app.getByLabelText('Flashcards mode'));
     expect(await app.findByLabelText('Flashcard character अ')).toBeTruthy();
     await fireEvent.press(app.getByLabelText('Flashcard option a'));
-    await waitFor(async () => expect((await loadFlashcardStats())['अ']).toMatchObject({ attempts: 3, successes: 2 }));
+    await waitFor(async () => expect((await readRecognitionStats())[alphabetKey('अ')]).toMatchObject({ attempts: 3, successes: 2 }));
     await fireEvent.press(app.getByLabelText('Practice mode'));
     await fireEvent.press(app.getByLabelText('Choose character'));
     await fireEvent.press(app.getByLabelText('Lesson 1, First'));
@@ -138,7 +138,7 @@ it('retains explicit repeated lesson membership and saved recognition after movi
     await fireEvent.press(app.getByLabelText('Lesson 2, Second'));
     await fireEvent.press(app.getByLabelText('Flashcards mode'));
     expect(await app.findByText('Correctly identified 2 of 3 times')).toBeTruthy();
-    expect(Object.keys(await loadFlashcardStats())).toEqual(['अ']);
+    expect(Object.keys(await readRecognitionStats())).toEqual([alphabetKey('अ')]);
     await app.unmount();
   } finally {
     random.mockRestore(); groups.restore(); lessons.restore();
@@ -147,7 +147,7 @@ it('retains explicit repeated lesson membership and saved recognition after movi
 
 it('offers two distinct answers for three forms and credits the displayed form when answers coincide (#142)', async () => {
   await AsyncStorage.clear();
-  await saveFlashcardStats({ इ: { attempts: 1, successes: 0 } });
+  await seedRecognitionStats({ इ: { attempts: 1, successes: 0 } });
   const [a, aa, i] = ALPHABET_CHARACTERS;
   const sameAnswer = { ...i, transliteration: 'a' };
   const fixture = jest.replaceProperty(CHARACTER_SOURCES.alphabet, 'groups', [{
@@ -163,8 +163,8 @@ it('offers two distinct answers for three forms and credits the displayed form w
     expect(app.getByLabelText('Flashcard option ā')).toBeTruthy();
     await fireEvent.press(app.getByLabelText('Flashcard option a'));
     expect(app.getByText('Correct!')).toBeTruthy();
-    await waitFor(async () => expect((await loadFlashcardStats())['इ']).toMatchObject({ attempts: 2, successes: 1 }));
-    expect((await loadFlashcardStats())['अ']).toBeUndefined();
+    await waitFor(async () => expect((await readRecognitionStats())[alphabetKey('इ')]).toMatchObject({ attempts: 2, successes: 1 }));
+    expect((await readRecognitionStats())[alphabetKey('अ')]).toBeUndefined();
     await app.unmount();
   } finally { fixture.restore(); }
 });

@@ -4,7 +4,7 @@ import RootLayout from '../src/app/_layout';
 import PracticeRoute from '../src/app/index';
 import QuizRoute from '../src/app/quiz';
 import FlashcardsRoute from '../src/app/flashcards';
-import { loadFlashcardStats, saveFlashcardStats } from '../flashcardStats';
+import { readRecognitionStats, seedRecognitionStats, alphabetKey } from '../test-support/recognitionProgress';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -21,7 +21,7 @@ const routes = {
 describe('mode navigation', () => {
   it('starts due review when Flashcards is the initial route', async () => {
     await AsyncStorage.clear();
-    await saveFlashcardStats({ श: { attempts: 1, successes: 0 } });
+    await seedRecognitionStats({ श: { attempts: 1, successes: 0 } });
 
     const app = await renderRouter(routes, { initialUrl: '/flashcards' });
     expect(await app.findByLabelText('Flashcard character श')).toBeTruthy();
@@ -37,7 +37,7 @@ describe('mode navigation', () => {
     expect(app.getByLabelText('Mixed practice').props.accessibilityState.selected).toBe(true);
   });
 
-  it('starts mixed practice with malformed Flashcards progress and saves the next answer', async () => {
+  it('ignores malformed legacy progress and saves the next answer in the new store', async () => {
     await AsyncStorage.clear();
     await AsyncStorage.setItem('flashcard-character-stats', '{');
     const app = await renderRouter(routes, { initialUrl: '/flashcards' });
@@ -49,18 +49,18 @@ describe('mode navigation', () => {
 
     await fireEvent.press(app.getAllByLabelText(/^Flashcard option /)[0]);
     await waitFor(async () => {
-      expect((await loadFlashcardStats())[letter]?.attempts).toBe(1);
+      expect((await readRecognitionStats())[alphabetKey(letter)]?.attempts).toBe(1);
     });
   });
 
   it('starts due review after retrying a transient Flashcards storage error', async () => {
     await AsyncStorage.clear();
-    await saveFlashcardStats({ श: { attempts: 1, successes: 0 } });
+    await seedRecognitionStats({ श: { attempts: 1, successes: 0 } });
     const getItem = jest.mocked(AsyncStorage.getItem);
     const read = getItem.getMockImplementation();
     if (!read) throw new Error('Expected the AsyncStorage mock to have a read implementation');
     getItem.mockImplementation(async (key) => {
-      if (key === 'flashcard-character-stats') throw new Error('Storage unavailable');
+      if (key === 'recognition-progress-v2') throw new Error('Storage unavailable');
       return read(key);
     });
     const log = jest.spyOn(console, 'error').mockImplementation(() => {});
@@ -82,7 +82,7 @@ describe('mode navigation', () => {
 
   it('opens Practice, follows mode tabs, and starts fresh sessions when going back', async () => {
     await AsyncStorage.clear();
-    await saveFlashcardStats({ अ: { attempts: 1, successes: 0 } });
+    await seedRecognitionStats({ अ: { attempts: 1, successes: 0 } });
     const app = await renderRouter(routes);
 
     expect(app.getPathname()).toBe('/');
@@ -130,13 +130,13 @@ describe('mode navigation', () => {
     await fireEvent.press(app.getByLabelText('Flashcards mode'));
     expect(app.getByText('Success 0')).toBeTruthy();
     expect(app.getByText('Review due (0)')).toBeTruthy();
-    expect((await loadFlashcardStats())['अ'].successes).toBe(1);
+    expect((await readRecognitionStats())[alphabetKey('अ')].successes).toBe(1);
   });
 });
 
 it('retains the selected Words lesson across activities and explains unavailable pools without Alphabet fallback (#142)', async () => {
   await AsyncStorage.clear();
-  await saveFlashcardStats({ श: { attempts: 2, successes: 1 } });
+  await seedRecognitionStats({ श: { attempts: 2, successes: 1 } });
   const app = await renderRouter(routes);
   await fireEvent.press(app.getByLabelText('Choose character'));
   await fireEvent.press(app.getByLabelText('Words'));
@@ -154,5 +154,26 @@ it('retains the selected Words lesson across activities and explains unavailable
   expect(app.getByLabelText('Selected word: dhana, धन')).toBeTruthy();
   await fireEvent.press(app.getByLabelText('Choose word'));
   expect(app.getByLabelText('Lesson 2, Words 6–10').props.accessibilityState.checked).toBe(true);
-  expect((await loadFlashcardStats())['श']).toMatchObject({ attempts: 2, successes: 1 });
+  expect((await readRecognitionStats())[alphabetKey('श')]).toMatchObject({ attempts: 2, successes: 1 });
 });
+
+it.each(['{', JSON.stringify({ format: 'alphappa-recognition-progress', version: 999 })])(
+  'keeps invalid or unsupported versioned progress intact and offers the existing load retry: %s', async (raw) => {
+    await AsyncStorage.clear();
+    await AsyncStorage.setItem('recognition-progress-v2', raw);
+    const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const app = await renderRouter(routes, { initialUrl: '/flashcards' });
+      const retry = await app.findByLabelText('Retry loading flashcard progress');
+      expect(app.queryByLabelText(/^Flashcard character /)).toBeNull();
+      expect(app.getByText('Saved flashcard progress could not be loaded.')).toBeTruthy();
+      expect(await AsyncStorage.getItem('recognition-progress-v2')).toBe(raw);
+      await fireEvent.press(retry);
+      expect(await app.findByLabelText('Retry loading flashcard progress')).toBeTruthy();
+      expect(await AsyncStorage.getItem('recognition-progress-v2')).toBe(raw);
+      await seedRecognitionStats({ श: { attempts: 1, successes: 0 } });
+      await fireEvent.press(app.getByLabelText('Retry loading flashcard progress'));
+      expect(await app.findByLabelText('Flashcard character श')).toBeTruthy();
+    } finally { log.mockRestore(); }
+  },
+);

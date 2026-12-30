@@ -1,0 +1,17 @@
+# Run after the answer flow; open-expo stops the process without clearing storage.
+appId: ${APP_ID}
+name: issue-141-progress-restart
+---
+- runFlow: open-expo.yml
+- tapOn: Flashcards mode
+- extendedWaitUntil:
+    visible: 'Flashcard character.*'
+    timeout: 15000
+- assertVisible:
+    text: Review due cards
+    enabled: false
+- assertVisible: Success 0
+- assertVisible: Failure 0
+- assertNotVisible: Saved flashcard progress could not be loaded.
+- assertNotVisible: Flashcard progress could not be saved.
+- takeScreenshot: ${RUN_LABEL}-restarted

@@ -1,16 +1,17 @@
 import { FLASHCARD_CHARACTERS, type CharacterTemplate } from './characterCatalog';
+import { defaultRecognitionKey } from './recognitionIdentity';
 import { type FlashcardStats } from './flashcardScheduling';
 
-export function getFlashcardReview(stats: FlashcardStats, now: number, currentLetter?: string, characters: readonly CharacterTemplate[] = FLASHCARD_CHARACTERS) {
+export function getFlashcardReview(stats: FlashcardStats, now: number, currentId?: string, characters: readonly CharacterTemplate[] = FLASHCARD_CHARACTERS, progressKey: (character: CharacterTemplate) => string = defaultRecognitionKey) {
   const due: { character: CharacterTemplate; deadline: number; level: number }[] = [];
   let nextDueAt: number | null = null;
 
   for (const character of characters) {
-    const progress = stats[character.letter];
+    const progress = stats[progressKey(character)];
     if (!progress) continue;
 
     const parsedDeadline = progress.dueAt ? Date.parse(progress.dueAt) : NaN;
-    // Legacy progress without a deadline is immediately due.
+    // Attempted progress without a deadline is immediately due.
     const deadline = Number.isFinite(parsedDeadline) ? parsedDeadline : -Infinity;
     if (deadline <= now) {
       due.push({ character, deadline, level: progress.reviewLevel ?? 0 });
@@ -25,6 +26,6 @@ export function getFlashcardReview(stats: FlashcardStats, now: number, currentLe
   });
 
   const first = due[0]?.character;
-  const next = due.find(({ character }) => character.letter !== currentLetter)?.character ?? first;
+  const next = due.find(({ character }) => character.id !== currentId)?.character ?? first;
   return { first, next, count: due.length, nextDueAt };
 }
