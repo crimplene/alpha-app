@@ -1,0 +1,12 @@
+{
+  "device": "45759657-677D-4F6C-A386-8B34E4548025",
+  "sourceDevice": "425E9CBC-4C74-4C2E-ADD3-772051B3B7E2",
+  "model": "iPhone SE (3rd generation)",
+  "target": "iOS simulator",
+  "runtime": "26.1",
+  "build": "23B86",
+  "systemTextCategory": "large",
+  "settingsChanged": false,
+  "expoGoVersion": "58.0.9",
+  "maestroVersion": "2.14.0"
+}

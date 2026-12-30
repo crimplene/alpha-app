@@ -1,0 +1,23 @@
+{
+  "App.tsx": "93938d670fc9f8317467f71b59f4da3ac367709b175b85290489bc6de487563e",
+  "WritingQuiz.tsx": "6a8c97383172409c561c4890af6492ef48c2cfe3ddfa9dae9d69e1eeb153afee",
+  "CharacterPicker.tsx": "bb208f56b6cfacb13f0e3ed48d62e2937278e90aab3f749c2c19be85553b24b7",
+  "TracerCanvas.tsx": "b1e47d84879ab740e3ec9a4daac67c0fa996ca6ae5974bed31bdd358c46d6f0d",
+  "useWritingAttempt.ts": "380da6bb5d2095af64bb6178e09a52865e0415a012c03f4e0e45d6e925467c11",
+  "src/WorkspaceLayout.tsx": "62f4bb5f531601f0521f2e26998c0641a8262b0bb4c07ff7e38e97b20c3c9ce0",
+  "src/app/quiz.tsx": "2b78fe7113cdb5bd383ddd0993f1c9fc4e4d21ebbba623fe35dd8500ceca6ec8",
+  ".maestro/config.yaml": "32f96adc97585f4eba8aa3e4180dd32ff48dd414368a89a5dfd4d59f3721b9a1",
+  ".maestro/expo-practice.yaml": "1c51bbac43ac8bd316b6e7f6029590a12c39923e78fb33967db44a6fa3fc432b",
+  ".maestro/expo-quiz-landscape.yaml": "106e5fb4d40988479937d5978027a8fa230635ea49a5db61f52c3b7b3f6ab87a",
+  ".maestro/native-layout/practice-layout.yml": "1a5b25b9ceeb282ca1486ce0427afe2f4dc0d11da63c7b140050274d3c0a055c",
+  ".maestro/native-layout/capture.yml": "f6709d2aac038170f8b222131c99cbe19da0da9cae7f1debe58159298659a4ca",
+  ".maestro/native-layout/practice-tools.yml": "fdc56ecd3c43056b31e48c7ba4ce8d60b118a38444174e1e33872474e9f4ce87",
+  ".maestro/native-layout/quiz-landscape.yml": "5d8342de8c46e97efe25328ce04ba6187e8f490d64646037915c8764f6e1c061",
+  ".maestro/native-layout/quiz-ink.yml": "2b9d6ef5a542375c44e1399dfffbb53dbf6e232a662bf5f89a511a9de6c24f8c",
+  ".maestro/native-layout/show-activities.yml": "5c2b139b7719cad7d50b2875e55df7b743f7b7c0ade74c20fbd83e086c1586b6",
+  ".maestro/native-layout/wait-orientation.yml": "db723c597bcd1239a1c83f827c697174f52bdb08d5904e053edbe81ad8b36d21",
+  ".maestro/native-layout/workspace.yml": "6aedd9367eef774b5bdbd1b4d287505387fdaff3797f7f542d61110dd597401b",
+  ".maestro/native-layout/check-open.yml": "bf35190166d5c1b9a51e7f04c994fe6464ad4cb6963cbc8ec598e2a3e8c26818",
+  ".maestro/native-layout/check.yml": "47e048898b9e2d60dc4e7dd3cc463daa1f2de4c8a471fe0cb548b69bbf6f677a",
+  ".maestro/native-layout/practice.yml": "227a9adbe2a4b50e4e7522802ec0dc3b84bee7301a5b14da708aa6326b9d56ed"
+}

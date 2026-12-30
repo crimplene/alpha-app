@@ -1,0 +1,28 @@
+{
+  "sourceRevision": "55bd054",
+  "sourceWorkingTree": "Application and Maestro sources unchanged; pre-existing handoff edit preserved. New files are verification evidence/documentation only.",
+  "model": "iPhone SE (3rd generation)",
+  "target": "iOS simulator",
+  "runtime": "26.1",
+  "build": "23B86",
+  "systemTextCategory": "large",
+  "observedFontScale": 1,
+  "theme": "light",
+  "expoGoVersion": "58.0.9",
+  "maestroVersion": "2.14.0",
+  "sourceDevice": "425E9CBC-4C74-4C2E-ADD3-772051B3B7E2",
+  "practiceClone": "9749F89A-8862-479B-BF69-E5FABD40BC84",
+  "settingsChanged": false,
+  "checks": {
+    "lint": {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "warnings": 0
+    },
+    "typecheck": {
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    }
+  },
+  "scope": "Native verification; no application, flow, schema or dependency edits. No new Jest/browser execution. The helper run JSON leaves observedFontScale null; the actual scale above comes from all 14 native captures."
+}

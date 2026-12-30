@@ -2,6 +2,8 @@
 
 See [the report](../../issue-155-implementation.md) for the device matrix and interpretation. JSON and screenshots are actual native observations unless explicitly identified as diagnostics or Jest. Files are local review artifacts until committed/published.
 
+- [Compact default-text follow-up, 30 December 2026](compact-default-2026-12-30/README.md): current compact native evidence at `55bd054`, superseding the earlier compact default rotation blocker. Reuses separately identified #142 Quiz ink evidence; does not turn historical failed runs into passes.
+
 - `regular-default-attempt-*`: 22 passing captures, overall runner exit 1 before the last landscape Reveal pair. Includes Practice five forms/both orientations/tools and uninterrupted non-empty Quiz Reveal/rotation/editing.
 - `regular-default-landscape-*`: separate focused case, exit 0, two passing native landscape hidden/revealed captures. Does not turn the earlier failed run into an exit-0 run.
 - `ipad-default-suite-*`: exit 0, three cases and 24 passing native captures at actual scale 1. `ipad-default-landscape-*` is a separate passing two-capture preflight.

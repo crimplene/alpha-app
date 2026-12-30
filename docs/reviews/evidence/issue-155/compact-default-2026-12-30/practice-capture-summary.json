@@ -1,0 +1,282 @@
+[
+  {
+    "capturedAt": "2026-12-30T22:34:23.801Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "alphabet:a",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 43.5,
+      "y": 238.5,
+      "width": 288.5,
+      "height": 288.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:34:38.318Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 667,
+      "height": 375,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "alphabet:a",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 306,
+      "y": 8,
+      "width": 285,
+      "height": 285
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:34:57.934Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "matras:kḹ",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 43.5,
+      "y": 238.5,
+      "width": 288.5,
+      "height": 288.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:35:12.601Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 667,
+      "height": 375,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "matras:kḹ",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 306,
+      "y": 8,
+      "width": 285,
+      "height": 285
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:35:34.751Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "virama:kha",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 43.5,
+      "y": 238.5,
+      "width": 288.5,
+      "height": 288.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:35:49.401Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 667,
+      "height": 375,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "virama:kha",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 306,
+      "y": 8,
+      "width": 285,
+      "height": 285
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:36:13.634Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "samyuktakshara:kṣa",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 43.5,
+      "y": 238.5,
+      "width": 288.5,
+      "height": 288.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:36:28.034Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 667,
+      "height": 375,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "samyuktakshara:kṣa",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 306,
+      "y": 8,
+      "width": 285,
+      "height": 285
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:36:58.684Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "words:devanāgarī",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 24,
+      "y": 238.5,
+      "width": 327,
+      "height": 340.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:37:12.633Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 667,
+      "height": 375,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "words:devanāgarī",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 242.5,
+      "y": 8,
+      "width": 412.5,
+      "height": 285
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:37:34.101Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "words:devanāgarī",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 24,
+      "y": 238.5,
+      "width": 327,
+      "height": 340.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:37:48.818Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "words:devanāgarī",
+    "strokeCount": 1,
+    "canvas": {
+      "x": 24,
+      "y": 238.5,
+      "width": 327,
+      "height": 340.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:38:03.401Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "words:devanāgarī",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 24,
+      "y": 238.5,
+      "width": 327,
+      "height": 340.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:38:16.200Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "words:devanāgarī",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 24,
+      "y": 238.5,
+      "width": 327,
+      "height": 340.5
+    },
+    "errors": [],
+    "revealCompared": false
+  }
+]
