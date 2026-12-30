@@ -2,8 +2,11 @@
 
 See [the report](../../issue-155-implementation.md) for the device matrix and interpretation. JSON and screenshots are actual native observations unless explicitly identified as diagnostics or Jest. Files are local review artifacts until committed/published.
 
+**Tracker wrap-up, 30 December 2026:** #155 is closed for the completed iOS normal-text scope. Remaining Android evidence is [open native sub-issue #178](https://github.com/crimplene/alpha-app/issues/178), blocked until tools/targets are available and kept outside `ready-for-agent`. Deferred enlarged-text/reader scope, including the enlarged-iPad discrepancy, remains unresolved under #128/#156. This is not Android or deferred-scope acceptance.
+
 - [Compact default-text follow-up, 30 December 2026](compact-default-2026-12-30/README.md): current compact native evidence at `55bd054`, superseding the earlier compact default rotation blocker. Reuses separately identified #142 Quiz ink evidence; does not turn historical failed runs into passes.
 - [iPad default-text follow-up, 30 December 2026](ipad-default-2026-12-30/README.md): complete current aggregate, exit 0 / 24 passing native captures. Includes the prior red native run and repair of the Quiz flows' stale implicit-Alphabet precondition after Word practice. Application behavior is unchanged.
+- [Regular-iPhone normal-text follow-up, 30 December 2026](iphone-default-2026-12-30/README.md): complete unchanged aggregate at `fb38fca`, exit 0 / 24 passing native captures at normal 1× text. Current Android preflight is blocked by unavailable `adb`. The raw iOS text-category name `large` is retained as metadata, not an enlarged-text claim.
 
 - `regular-default-attempt-*`: 22 passing captures, overall runner exit 1 before the last landscape Reveal pair. Includes Practice five forms/both orientations/tools and uninterrupted non-empty Quiz Reveal/rotation/editing.
 - `regular-default-landscape-*`: separate focused case, exit 0, two passing native landscape hidden/revealed captures. Does not turn the earlier failed run into an exit-0 run.

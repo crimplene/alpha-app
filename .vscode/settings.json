@@ -2,6 +2,6 @@
     "objectscript.conn": {
         "server": "vhi-dev",
         "ns": "DAVEDEV",
-        "active": true
+        "active": false
     }
 }

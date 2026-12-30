@@ -1,0 +1,17 @@
+{
+  "sourceRevision": "fb38fca",
+  "sourceWorkingTree": "Clean; existing corrected flows and app sources unchanged.",
+  "sourceDevice": "D67F4DEA-8264-4B2E-816E-0F000A84EB65",
+  "clone": "18DC95C1-2FD5-464F-912B-F65913201A6A",
+  "model": "iPhone 16e",
+  "target": "iOS simulator",
+  "runtime": "26.1",
+  "build": "23B86",
+  "systemTextCategory": "large",
+  "settingsChanged": false,
+  "maestroVersion": "2.14.0",
+  "expoGoVersion": "58.0.9",
+  "userFacingTextSize": "normal (1x)",
+  "observedFontScale": 1,
+  "textSizeExplanation": "Raw iOS category large corresponds to normal 1x in these native captures. No system text adjustment was necessary or performed."
+}

@@ -1,0 +1,21 @@
+{
+  "lint": {
+    "command": "npm run lint",
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "typecheck": {
+    "command": "npx tsc --noEmit",
+    "exitCode": 0
+  },
+  "native": {
+    "flow": ".maestro/expo-workspace.yaml",
+    "exitCode": 0,
+    "captures": 24,
+    "captureErrors": 0,
+    "actualFontScale": 1
+  },
+  "newJestExecution": false,
+  "browserExecution": false,
+  "androidExecution": false
+}
