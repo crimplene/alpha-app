@@ -443,12 +443,15 @@ Record TalkBack/VoiceOver options, findings and testing needs in the backlog; do
 
 ---
 
-Extend the practices to all common conjunct consonant groups
+Extend the practices to all common conjunct consonant groups in devanagari
 
 ----
 
 Extend the words to include the top 200 common in each language. This should be broken down into separate quizzes
 
 For sanskrit  words that could be found in yoga. for example pose names or words that appear in patanjali's yoga sutras. Make sure asana is in there even though it only appears once
+
+---
+
 
 

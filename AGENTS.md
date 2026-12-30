@@ -92,6 +92,15 @@ Docs: https://docs.expo.dev/eas/index.md
 
 ## Agent skills
 
+### Project baseline skills
+
+User decision, 2026-12-30: these repository-owned skills are part of the baseline for future sessions. They live in `.agents/skills/` for project discovery and support automatic selection as well as explicit `$native-verify` / `$finish-task` invocation. Read the linked skill when its task applies, including when the session's initial skill catalog has not refreshed:
+
+- [native-verify](.agents/skills/native-verify/SKILL.md): use for affected native layout, input, rotation, restart or persistence verification. It coordinates the existing native guidance, isolated fixtures, Maestro evidence and cleanup of task-owned resources.
+- [finish-task](.agents/skills/finish-task/SKILL.md): use before reporting an implementation or issue-based task complete, or preparing its authorized commit. Reconcile scope, checks, new artifacts, authorized issue progress and remaining verification; preserve unrelated changes and existing approval boundaries.
+
+These skills supplement the task-specific requirements below. They do not resume deferred work or grant permission to commit, push, deploy or close issues.
+
 ### Issue tracker
 
 For GitHub Issues in `crimplene/alpha-app`, read [issue tracker conventions](docs/agents/issue-tracker.md).

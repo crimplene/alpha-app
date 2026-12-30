@@ -1,0 +1,6 @@
+interface:
+  display_name: "Finish Task"
+  short_description: "Reconcile checks, evidence and issue progress"
+  default_prompt: "Use $finish-task to reconcile the completed work with its acceptance criteria and evidence."
+policy:
+  allow_implicit_invocation: true

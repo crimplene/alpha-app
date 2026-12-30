@@ -6,7 +6,7 @@ Follow existing architectural patterns.
 
 Implement the changes using TDD.
 
-Maestro is installed and available for native end-to-end tests. Resolve its executable in the current session; do not assume it is missing or reinstall it without checking. Follow [the native run guide](native-layout-tests.md) and the agreed [Maestro decisions and actions](../reviews/maestro-test-decisions.md). Keep Jest for deterministic logic and failure permutations; use Maestro for the agreed native journeys. Report actual execution separately from authored flows.
+For native verification, use the baseline [native-verify skill](../../.agents/skills/native-verify/SKILL.md). It coordinates the existing run guide, installed Maestro, isolated journeys, evidence and resource preservation. Pure-module and documentation work do not acquire an unrelated device gate.
 
 Run the relevant tests.
 
@@ -14,4 +14,4 @@ Avoid unrelated refactoring.
 
 Report any architectural concerns separately.
 
-Update the issue with implementation progress and outstanding concerns.
+Before reporting completion, use the baseline [finish-task skill](../../.agents/skills/finish-task/SKILL.md) to reconcile checks, evidence, authorized issue progress and outstanding concerns. These project skills are available to future sessions through `.agents/skills/` and AGENTS.md.

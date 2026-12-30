@@ -1,0 +1,6 @@
+interface:
+  display_name: "Native Verify"
+  short_description: "Run isolated native checks and retain evidence"
+  default_prompt: "Use $native-verify to verify the affected native journey and report actual device evidence."
+policy:
+  allow_implicit_invocation: true

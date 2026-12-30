@@ -1,0 +1,764 @@
+{
+  "reviewDate": "2026-12-30",
+  "repository": "crimplene/alpha-app",
+  "sourceCommit": "be73116",
+  "verifiedAgainstLiveGitHub": true,
+  "issuesReviewed": 62,
+  "prioritiesAdded": 31,
+  "existingPrioritiesChanged": 7,
+  "existingPrioritiesRetained": 24,
+  "priorityCounts": {
+    "P2": 23,
+    "P3": 36,
+    "P1": 3
+  },
+  "wontfix": [
+    130
+  ],
+  "issues": [
+    {
+      "number": 105,
+      "title": "Product exploration: native UX, writing systems and future learning capabilities",
+      "url": "https://github.com/crimplene/alpha-app/issues/105",
+      "points": 3,
+      "priority": "P2",
+      "previousPriorities": [],
+      "classification": "parent",
+      "rationale": "Maintain the roadmap, reconcile delivered slices and select the next bounded investigation; excludes implementing all child stories.",
+      "wontfix": false
+    },
+    {
+      "number": 106,
+      "title": "Review native UX for usability, accessibility and learning effectiveness",
+      "url": "https://github.com/crimplene/alpha-app/issues/106",
+      "points": 3,
+      "priority": "P2",
+      "previousPriorities": [],
+      "classification": "review",
+      "rationale": "Initial UX/engineering reports exist. Reconcile findings with shipped changes and outstanding evidence under #128/#107; avoid repeating the initial review.",
+      "wontfix": false
+    },
+    {
+      "number": 107,
+      "title": "Plan beginner usability and learning-effectiveness testing",
+      "url": "https://github.com/crimplene/alpha-app/issues/107",
+      "points": 3,
+      "priority": "P2",
+      "previousPriorities": [
+        "priority:P1"
+      ],
+      "classification": "planning",
+      "rationale": "The study protocol already exists. Remaining work is protocol/pilot-readiness review and baseline arrangements, not running an entire recruited retention study.",
+      "wontfix": false
+    },
+    {
+      "number": 108,
+      "title": "Explore optional contextual guidance and beginner explanations",
+      "url": "https://github.com/crimplene/alpha-app/issues/108",
+      "points": 5,
+      "priority": "P2",
+      "previousPriorities": [
+        "priority:P2"
+      ],
+      "classification": "planning",
+      "rationale": "Resolve beginner terminology, guide discovery and dismissible/reopenable Help through a bounded prototype; learner review is still needed.",
+      "wontfix": false
+    },
+    {
+      "number": 109,
+      "title": "Explore an optional stroke-guide animation proof of concept",
+      "url": "https://github.com/crimplene/alpha-app/issues/109",
+      "points": 5,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Scope and evaluate one optional stroke-animation proof of concept, including static/reduced-motion alternatives; no word guides or full animation system.",
+      "wontfix": false
+    },
+    {
+      "number": 110,
+      "title": "Explore approximate writing feedback and comparison with templates",
+      "url": "https://github.com/crimplene/alpha-app/issues/110",
+      "points": 8,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Similarity feedback needs representative labeled attempts, tolerance/feedback experiments and learner interpretation; this estimates exploration, not a production handwriting grader.",
+      "wontfix": false
+    },
+    {
+      "number": 111,
+      "title": "Explore learning progression and practice for confused characters",
+      "url": "https://github.com/crimplene/alpha-app/issues/111",
+      "points": 5,
+      "priority": "P2",
+      "previousPriorities": [],
+      "classification": "planning",
+      "rationale": "Define a small progression/contrast-practice proposal and measurable learning goals without equating recognition with writing mastery.",
+      "wontfix": false
+    },
+    {
+      "number": 112,
+      "title": "Design shared writing-system concepts through Devanagari and Kana",
+      "url": "https://github.com/crimplene/alpha-app/issues/112",
+      "points": 2,
+      "priority": "P2",
+      "previousPriorities": [
+        "priority:P2"
+      ],
+      "classification": "review",
+      "rationale": "The architecture review is agreed and identity/membership/pools/versioned progress are committed. Reconcile acceptance and existing tracker blockers; no new universal model or legacy migration.",
+      "wontfix": false
+    },
+    {
+      "number": 113,
+      "title": "Plan the first small hiragana learning group",
+      "url": "https://github.com/crimplene/alpha-app/issues/113",
+      "points": 5,
+      "priority": "P2",
+      "previousPriorities": [],
+      "classification": "planning",
+      "rationale": "Select and review the first eligible Hiragana group, prompts, asset provenance and rollout checks. Qualified content review and current blockers remain prerequisites.",
+      "wontfix": false
+    },
+    {
+      "number": 114,
+      "title": "Explore separately delivered learning-content modules",
+      "url": "https://github.com/crimplene/alpha-app/issues/114",
+      "points": 8,
+      "priority": "P3",
+      "previousPriorities": [
+        "priority:P3"
+      ],
+      "classification": "future",
+      "rationale": "Evaluate independently delivered content contracts, versioning, install/remove and asset tradeoffs; excludes building distribution infrastructure.",
+      "wontfix": false
+    },
+    {
+      "number": 115,
+      "title": "Explore future Kana pronunciation support",
+      "url": "https://github.com/crimplene/alpha-app/issues/115",
+      "points": 5,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Investigate curated pronunciation sources, licensing, quality review and a bounded replay experience; pronunciation remains beyond initial Kana delivery.",
+      "wontfix": false
+    },
+    {
+      "number": 116,
+      "title": "Explore future Kana vocabulary learning",
+      "url": "https://github.com/crimplene/alpha-app/issues/116",
+      "points": 5,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Specify a bounded Kana vocabulary learning proposal, coordinated with #144/#175; no full vocabulary course or audio delivery.",
+      "wontfix": false
+    },
+    {
+      "number": 117,
+      "title": "Explore saving and revisiting drawing attempts",
+      "url": "https://github.com/crimplene/alpha-app/issues/117",
+      "points": 5,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Validate whether saved drawings help learners, then define capture, retention, storage and recovery options; no blanket capture/upload.",
+      "wontfix": false
+    },
+    {
+      "number": 118,
+      "title": "Review offline-learning requirements in the future",
+      "url": "https://github.com/crimplene/alpha-app/issues/118",
+      "points": 3,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "deferred",
+      "rationale": "Offline policy remains explicitly deferred. Estimate the future requirements/options review, not additional offline infrastructure.",
+      "wontfix": false
+    },
+    {
+      "number": 119,
+      "title": "Explore reusable teacher-created activities and group delivery",
+      "url": "https://github.com/crimplene/alpha-app/issues/119",
+      "points": 8,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Resolve teacher authoring, groups, scheduling, response and reuse workflows, then split delivery; accounts/notifications are not implicitly approved.",
+      "wontfix": false
+    },
+    {
+      "number": 120,
+      "title": "Explore useful cohort questions, privacy and reporting",
+      "url": "https://github.com/crimplene/alpha-app/issues/120",
+      "points": 8,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Define useful cohort questions, minimum data and a reviewed privacy/consent approach; estimate investigation, not analytics collection or legal sign-off.",
+      "wontfix": false
+    },
+    {
+      "number": 121,
+      "title": "Keep all activity modes readable at enlarged text in landscape",
+      "url": "https://github.com/crimplene/alpha-app/issues/121",
+      "points": 5,
+      "priority": "P3",
+      "previousPriorities": [
+        "priority:P3"
+      ],
+      "classification": "deferred",
+      "rationale": "Existing layout changes and captures cover part of the enlarged-text problem; remaining targeted verification/corrections stay explicitly deferred.",
+      "wontfix": false
+    },
+    {
+      "number": 122,
+      "title": "Separate Quiz prompt and revealed answer at enlarged text",
+      "url": "https://github.com/crimplene/alpha-app/issues/122",
+      "points": 3,
+      "priority": "P3",
+      "previousPriorities": [
+        "priority:P3"
+      ],
+      "classification": "deferred",
+      "rationale": "Prompt/answer reservation is implemented; remaining enlarged-text evidence and any justified corrections remain deferred, not obsolete or verified.",
+      "wontfix": false
+    },
+    {
+      "number": 123,
+      "title": "Provide a single-pointer Previous action for Quiz history",
+      "url": "https://github.com/crimplene/alpha-app/issues/123",
+      "points": 1,
+      "priority": "P3",
+      "previousPriorities": [
+        "priority:P1"
+      ],
+      "classification": "implemented",
+      "rationale": "Previous already exists in WritingQuiz.tsx, with App history regressions and #145 native observations. Review acceptance/closure evidence instead of reimplementing it.",
+      "wontfix": false
+    },
+    {
+      "number": 124,
+      "title": "Include the revealed Quiz character in its accessible answer name",
+      "url": "https://github.com/crimplene/alpha-app/issues/124",
+      "points": 5,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "deferred",
+      "rationale": "The answer-label change exists, but actual VoiceOver/TalkBack behavior remains unverified. Estimate future agreed reader testing only; keep deferred.",
+      "wontfix": false
+    },
+    {
+      "number": 126,
+      "title": "Establish usable native targets for activity and drawing controls",
+      "url": "https://github.com/crimplene/alpha-app/issues/126",
+      "points": 8,
+      "priority": "P1",
+      "previousPriorities": [
+        "priority:P1"
+      ],
+      "classification": "verification",
+      "rationale": "Effective native targets/safe areas remain a core usability requirement across default-text phone/tablet layouts; rendered measurement and any contained fixes remain.",
+      "wontfix": false
+    },
+    {
+      "number": 128,
+      "title": "Complete native and assistive-technology verification for the UX review",
+      "url": "https://github.com/crimplene/alpha-app/issues/128",
+      "points": 13,
+      "priority": "P1",
+      "previousPriorities": [
+        "priority:P1"
+      ],
+      "classification": "parent",
+      "rationale": "Remaining default-text native, device, contrast and lifecycle verification is substantial. This umbrella overlaps #155/#160-#163 and must not be summed with them; enlarged-text/readers stay deferred.",
+      "wontfix": false
+    },
+    {
+      "number": 129,
+      "title": "Design accessible stroke instructions and meaningful learning alternatives",
+      "url": "https://github.com/crimplene/alpha-app/issues/129",
+      "points": 8,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "deferred",
+      "rationale": "Nonvisual stroke guidance requires reviewed alternatives, actual access-needs research and an agreed reader protocol. Keep explicitly deferred.",
+      "wontfix": false
+    },
+    {
+      "number": 130,
+      "title": "Make app Appearance and optional Help reachable in every activity",
+      "url": "https://github.com/crimplene/alpha-app/issues/130",
+      "points": 0,
+      "priority": "P3",
+      "previousPriorities": [
+        "priority:P2"
+      ],
+      "classification": "superseded",
+      "rationale": "The old Settings exploration is superseded by delivered #146; optional Help remains in #108 and native Settings journeys in #160. No further implementation belongs in this duplicate scope.",
+      "wontfix": true
+    },
+    {
+      "number": 131,
+      "title": "Prototype a compact learning workspace with clear content context",
+      "url": "https://github.com/crimplene/alpha-app/issues/131",
+      "points": 1,
+      "priority": "P3",
+      "previousPriorities": [
+        "priority:P2"
+      ],
+      "classification": "implemented",
+      "rationale": "The workspace proposal was accepted and split into delivered #145-#148. Remaining effort is acceptance/archive review; broader verification belongs to #128/#155.",
+      "wontfix": false
+    },
+    {
+      "number": 132,
+      "title": "Clarify Flashcard session totals, saved recognition and next practice",
+      "url": "https://github.com/crimplene/alpha-app/issues/132",
+      "points": 5,
+      "priority": "P2",
+      "previousPriorities": [
+        "priority:P2"
+      ],
+      "classification": "planning",
+      "rationale": "Session/history/review copy still needs beginner-comprehension validation. Keep this separate from release save-status/recovery scope in #177.",
+      "wontfix": false
+    },
+    {
+      "number": 133,
+      "title": "Give Pen and Eraser clear pressed feedback without changing tool semantics",
+      "url": "https://github.com/crimplene/alpha-app/issues/133",
+      "points": 1,
+      "priority": "P3",
+      "previousPriorities": [
+        "priority:P2"
+      ],
+      "classification": "implemented",
+      "rationale": "TracerCanvas.tsx already supplies transient pressed fill for Pen/Eraser; #145 records delivery. Check focused acceptance evidence instead of adding another interaction layer.",
+      "wontfix": false
+    },
+    {
+      "number": 134,
+      "title": "Remove the unused CONJUNCT_SSA_BODY stroke constant",
+      "url": "https://github.com/crimplene/alpha-app/issues/134",
+      "points": 1,
+      "priority": "P3",
+      "previousPriorities": [
+        "priority:P3"
+      ],
+      "classification": "cleanup",
+      "rationale": "CONJUNCT_SSA_BODY is still a non-exported unused definition. Delete only that definition and confirm exported geometry is unchanged.",
+      "wontfix": false
+    },
+    {
+      "number": 135,
+      "title": "Verify and remove the unreferenced splash artwork if obsolete",
+      "url": "https://github.com/crimplene/alpha-app/issues/135",
+      "points": 2,
+      "priority": "P3",
+      "previousPriorities": [
+        "priority:P3"
+      ],
+      "classification": "cleanup",
+      "rationale": "The splash asset is unreferenced by current config; external build/branding use still needs confirmation before removal.",
+      "wontfix": false
+    },
+    {
+      "number": 136,
+      "title": "Decide whether to retire legacy native-text guide and Flashcard fallbacks",
+      "url": "https://github.com/crimplene/alpha-app/issues/136",
+      "points": 3,
+      "priority": "P3",
+      "previousPriorities": [
+        "priority:P3"
+      ],
+      "classification": "cleanup",
+      "rationale": "Text-artwork branches remain supported in types/renderers despite an all-vector catalog. Make the contract decision and inventory callers before coordinated retirement.",
+      "wontfix": false
+    },
+    {
+      "number": 137,
+      "title": "Review retirement of scheduling re-exports from flashcardStats",
+      "url": "https://github.com/crimplene/alpha-app/issues/137",
+      "points": 2,
+      "priority": "P3",
+      "previousPriorities": [
+        "priority:P3"
+      ],
+      "classification": "cleanup",
+      "rationale": "Live scheduling consumers have moved; legacy compatibility exports still have tests. Decide retirement and preserve meaningful storage/rules coverage.",
+      "wontfix": false
+    },
+    {
+      "number": 138,
+      "title": "Move test-only jest-expo into development dependencies",
+      "url": "https://github.com/crimplene/alpha-app/issues/138",
+      "points": 2,
+      "priority": "P3",
+      "previousPriorities": [
+        "priority:P3"
+      ],
+      "classification": "cleanup",
+      "rationale": "jest-expo remains in runtime dependencies. Verify EAS install/test semantics, Expo-compatible lockfile and runner availability before reclassification.",
+      "wontfix": false
+    },
+    {
+      "number": 139,
+      "title": "Refresh shared-tracer documentation for the current all-vector catalog",
+      "url": "https://github.com/crimplene/alpha-app/issues/139",
+      "points": 1,
+      "priority": "P3",
+      "previousPriorities": [
+        "priority:P3"
+      ],
+      "classification": "cleanup",
+      "rationale": "ADR 0001 still allows text guides for current sets although the catalog is all-vector. Clarify current state versus historical allowance without retiring the contract by implication.",
+      "wontfix": false
+    },
+    {
+      "number": 140,
+      "title": "Review meaningful untested gesture and lifecycle behaviours",
+      "url": "https://github.com/crimplene/alpha-app/issues/140",
+      "points": 3,
+      "priority": "P2",
+      "previousPriorities": [
+        "priority:P2"
+      ],
+      "classification": "review",
+      "rationale": "Re-map meaningful gesture/preference/session branch gaps using the current suite, which now includes versioned-progress failures/concurrency; add tests only for real uncovered risks.",
+      "wontfix": false
+    },
+    {
+      "number": 141,
+      "title": "Design stable Flashcard progress identity and existing-data migration for Kana",
+      "url": "https://github.com/crimplene/alpha-app/issues/141",
+      "points": 3,
+      "priority": "P2",
+      "previousPriorities": [
+        "priority:P2"
+      ],
+      "classification": "verification",
+      "rationale": "The approved pre-release store is committed in 7eeb3b9 with iOS restart evidence. Remaining scope is Android native persistence and acceptance reconciliation; automatic migration/recovery is release work, not new pre-release implementation.",
+      "wontfix": false
+    },
+    {
+      "number": 142,
+      "title": "Make Quiz and Flashcard content pools explicit for small Kana groups",
+      "url": "https://github.com/crimplene/alpha-app/issues/142",
+      "points": 2,
+      "priority": "P2",
+      "previousPriorities": [
+        "priority:P2"
+      ],
+      "classification": "verification",
+      "rationale": "Explicit pools, publication validation and small-pool behavior are committed, with compact iOS evidence. Reuse those tests and complete outstanding cross-platform acceptance; do not rebuild pools.",
+      "wontfix": false
+    },
+    {
+      "number": 143,
+      "title": "Product idea: Build a form from writing-system components",
+      "url": "https://github.com/crimplene/alpha-app/issues/143",
+      "points": 8,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Explore a reviewed first component-assembly activity and narrow script policies; task/progress/interaction choices remain open and no fourth top-level mode is approved.",
+      "wontfix": false
+    },
+    {
+      "number": 144,
+      "title": "Product idea: Word Quiz for vocabulary building",
+      "url": "https://github.com/crimplene/alpha-app/issues/144",
+      "points": 8,
+      "priority": "P2",
+      "previousPriorities": [],
+      "classification": "planning",
+      "rationale": "Resolve vocabulary objective, meaning/form identity, reviewed first quiz and progress semantics; this is learning-design/prototype effort, not delivery of every language collection.",
+      "wontfix": false
+    },
+    {
+      "number": 151,
+      "title": "Refine Paper and Forest palette after accessibility fixes",
+      "url": "https://github.com/crimplene/alpha-app/issues/151",
+      "points": 5,
+      "priority": "P3",
+      "previousPriorities": [
+        "priority:P3"
+      ],
+      "classification": "future",
+      "rationale": "Palette refinement remains optional after readability work; compare current roles/states, obtain direction approval and verify relevant native contrast pairings.",
+      "wontfix": false
+    },
+    {
+      "number": 155,
+      "title": "Complete native device evidence for the Quiz prompt allocation change",
+      "url": "https://github.com/crimplene/alpha-app/issues/155",
+      "points": 8,
+      "priority": "P1",
+      "previousPriorities": [
+        "priority:P2"
+      ],
+      "classification": "verification",
+      "rationale": "Raise the active default-text device evidence gap to match its learner-facing layout risk and #128 priority. Existing iOS captures reduce effort, but Android/tablet and incomplete cells remain; enlarged-text stays deferred.",
+      "wontfix": false
+    },
+    {
+      "number": 156,
+      "title": "Keep Quiz writing canvas usable at enlarged system text",
+      "url": "https://github.com/crimplene/alpha-app/issues/156",
+      "points": 5,
+      "priority": "P3",
+      "previousPriorities": [
+        "priority:P3"
+      ],
+      "classification": "deferred",
+      "rationale": "Keep the implemented enlarged-text work and partial native evidence. Remaining matrix verification/corrections stay very-low-priority backlog, without weakening canvas assertions.",
+      "wontfix": false
+    },
+    {
+      "number": 157,
+      "title": "Hiragana: separate learning set using shared writing infrastructure",
+      "url": "https://github.com/crimplene/alpha-app/issues/157",
+      "points": 13,
+      "priority": "P2",
+      "previousPriorities": [],
+      "classification": "delivery",
+      "rationale": "Estimate one reviewed small Hiragana slice through all three existing activities and iOS/Android verification, not the full syllabary. Depends on #112/#113 and qualified content/asset review.",
+      "wontfix": false
+    },
+    {
+      "number": 158,
+      "title": "Katakana: separate learning set using shared writing infrastructure",
+      "url": "https://github.com/crimplene/alpha-app/issues/158",
+      "points": 13,
+      "priority": "P2",
+      "previousPriorities": [],
+      "classification": "delivery",
+      "rationale": "Estimate one independently reviewed small Katakana slice using shared infrastructure, not a full catalog or mechanical Hiragana conversion. Group/content choices remain open.",
+      "wontfix": false
+    },
+    {
+      "number": 159,
+      "title": "Explore Modern Standard Arabic learning and shared writing infrastructure",
+      "url": "https://github.com/crimplene/alpha-app/issues/159",
+      "points": 8,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Arabic exploration must resolve representative joining/marked/RTL targets and reuse tradeoffs; no full MSA course, shaping engine or audio is estimated.",
+      "wontfix": false
+    },
+    {
+      "number": 160,
+      "title": "Add native Settings journey with revealed Quiz ink",
+      "url": "https://github.com/crimplene/alpha-app/issues/160",
+      "points": 5,
+      "priority": "P2",
+      "previousPriorities": [
+        "priority:P2"
+      ],
+      "classification": "verification",
+      "rationale": "Author and execute Settings-with-revealed-ink rotation/input/dismissal checks on available native targets, including Android Back; retain exact ink/state evidence.",
+      "wontfix": false
+    },
+    {
+      "number": 161,
+      "title": "Verify preference persistence through a real app restart",
+      "url": "https://github.com/crimplene/alpha-app/issues/161",
+      "points": 5,
+      "priority": "P2",
+      "previousPriorities": [
+        "priority:P2"
+      ],
+      "classification": "verification",
+      "rationale": "Verify all saved preferences through real restart in isolated native sessions. #141 recognition persistence does not establish colour/thickness/theme/stroke-toggle persistence.",
+      "wontfix": false
+    },
+    {
+      "number": 162,
+      "title": "Add native picker and activity navigation journey",
+      "url": "https://github.com/crimplene/alpha-app/issues/162",
+      "points": 5,
+      "priority": "P2",
+      "previousPriorities": [
+        "priority:P2"
+      ],
+      "classification": "verification",
+      "rationale": "Exercise native picker scrolling, selection/reset, mode navigation and modal Back behavior. #142 provides partial reuse, not the complete journey.",
+      "wontfix": false
+    },
+    {
+      "number": 163,
+      "title": "Add native Flashcards answer and navigation smoke journey",
+      "url": "https://github.com/crimplene/alpha-app/issues/163",
+      "points": 3,
+      "priority": "P2",
+      "previousPriorities": [
+        "priority:P2"
+      ],
+      "classification": "verification",
+      "rationale": "Reuse #141 answer/locked-choice/restart flows, then cover Next, default-text landscape and leave/return on the required available platforms.",
+      "wontfix": false
+    },
+    {
+      "number": 164,
+      "title": "Explore Pāli learning content in Devanagari",
+      "url": "https://github.com/crimplene/alpha-app/issues/164",
+      "points": 5,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Review a small Pāli/Devanagari scope with language-specific prompts/progress and asset reuse; no automatic Sanskrit learning transfer or full course.",
+      "wontfix": false
+    },
+    {
+      "number": 165,
+      "title": "Explore future Hindi learning content in Devanagari",
+      "url": "https://github.com/crimplene/alpha-app/issues/165",
+      "points": 5,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Choose Hindi inventory, prompts and a small reviewed scope independently of Sanskrit/Pāli; estimate the proposal, not course delivery.",
+      "wontfix": false
+    },
+    {
+      "number": 166,
+      "title": "Explore Tamil writing and learning requirements",
+      "url": "https://github.com/crimplene/alpha-app/issues/166",
+      "points": 8,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Obtain Tamil examples and review marks/combinations, authored geometry and prompt/curriculum requirements before proposing a small slice.",
+      "wontfix": false
+    },
+    {
+      "number": 167,
+      "title": "Explore Grantha script learning and content scope",
+      "url": "https://github.com/crimplene/alpha-app/issues/167",
+      "points": 8,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Grantha needs target language/tradition/style decisions and qualified examples before scope/provenance and shared-infrastructure design can be settled.",
+      "wontfix": false
+    },
+    {
+      "number": 168,
+      "title": "Explore Korean Hangul recognition and writing",
+      "url": "https://github.com/crimplene/alpha-app/issues/168",
+      "points": 8,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Investigate Hangul component/block roles, prompt identity and a reviewed small slice without introducing a universal composition framework.",
+      "wontfix": false
+    },
+    {
+      "number": 169,
+      "title": "Explore Greek recognition and writing requirements",
+      "url": "https://github.com/crimplene/alpha-app/issues/169",
+      "points": 5,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Select Greek variety/period, case/variant scope and handwriting examples, then propose an independent reviewed learning slice.",
+      "wontfix": false
+    },
+    {
+      "number": 170,
+      "title": "Explore Cyrillic script learning and language scope",
+      "url": "https://github.com/crimplene/alpha-app/issues/170",
+      "points": 5,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Choose a specific Cyrillic language and reviewed case/handwriting/prompt scope; do not estimate a universal Cyrillic catalog.",
+      "wontfix": false
+    },
+    {
+      "number": 171,
+      "title": "Review additional future writing-system candidates",
+      "url": "https://github.com/crimplene/alpha-app/issues/171",
+      "points": 8,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "future",
+      "rationale": "Triage six additional writing-system candidates using representative requirements, then split prioritized stories. This is a comparative options review, not implementation of all six.",
+      "wontfix": false
+    },
+    {
+      "number": 172,
+      "title": "Review and extend common Devanagari conjunct practice coverage",
+      "url": "https://github.com/crimplene/alpha-app/issues/172",
+      "points": 8,
+      "priority": "P2",
+      "previousPriorities": [],
+      "classification": "planning",
+      "rationale": "Audit delivered conjuncts against reviewed common-group criteria and specify a bounded missing-content tranche. Re-estimate actual asset additions once gaps are known.",
+      "wontfix": false
+    },
+    {
+      "number": 173,
+      "title": "Plan a reviewed 200-word Sanskrit yoga collection including āsana",
+      "url": "https://github.com/crimplene/alpha-app/issues/173",
+      "points": 13,
+      "priority": "P2",
+      "previousPriorities": [],
+      "classification": "planning",
+      "rationale": "The 200-word Sanskrit yoga plan includes auditing existing entries, sources/forms/meanings/licensing and qualified review. Excludes authoring and shipping all new vector assets or vocabulary assessment.",
+      "wontfix": false
+    },
+    {
+      "number": 174,
+      "title": "Reassess the historical web guide alignment report",
+      "url": "https://github.com/crimplene/alpha-app/issues/174",
+      "points": 2,
+      "priority": "P3",
+      "previousPriorities": [],
+      "classification": "investigation",
+      "rationale": "The web alignment report is historical but not disproved. Reproduce on the current tracer/browser before deciding whether it is obsolete; retain it meanwhile.",
+      "wontfix": false
+    },
+    {
+      "number": 175,
+      "title": "Plan 200-word collections per language divided into separate quizzes",
+      "url": "https://github.com/crimplene/alpha-app/issues/175",
+      "points": 8,
+      "priority": "P2",
+      "previousPriorities": [],
+      "classification": "planning",
+      "rationale": "Define the per-language collection/quiz contract and a reviewed first grouping/progress proposal; excludes populating 200 words for every future language.",
+      "wontfix": false
+    },
+    {
+      "number": 176,
+      "title": "Keep native .test.ts assertion suites out of the Web Jest project",
+      "url": "https://github.com/crimplene/alpha-app/issues/176",
+      "points": 3,
+      "priority": "P2",
+      "previousPriorities": [
+        "priority:P3"
+      ],
+      "classification": "maintenance",
+      "rationale": "Raise the reproducible default/Web runner failure to P2: it impairs trustworthy standard checks. Verify discovery and intended native/Web/default execution without weakening assertions.",
+      "wontfix": false
+    },
+    {
+      "number": 177,
+      "title": "Release: define versioned progress contracts, recovery and save-status feedback",
+      "url": "https://github.com/crimplene/alpha-app/issues/177",
+      "points": 13,
+      "priority": "P2",
+      "previousPriorities": [
+        "priority:P2"
+      ],
+      "classification": "release",
+      "rationale": "Release contract/recovery/save-status decisions and implementation remain substantial, despite reusable codec/coordinator/iOS evidence. Split after decisions; this is not a pre-release gate or speculative API build.",
+      "wontfix": false
+    }
+  ]
+}
