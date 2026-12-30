@@ -1,3 +1,4 @@
+import { type LearningSetId } from './writingSystems';
 import { ALPHABET_GUIDES, CONJUNCT_GUIDES, CONJUNCT_STROKE_ORDERS, MATRA_GUIDES, MATRA_STROKE_ORDERS, STARTER_VOWEL_STROKE_ORDERS, VIRAMA_GUIDES, VIRAMA_STROKE_ORDERS, WORD_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type VectorArtwork } from './characterGuideArtwork';
 
 export type CharacterTemplate = {
@@ -323,46 +324,51 @@ const WORD_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork }
 // Catalog order is the order in which sources appear in the picker.
 export const CHARACTER_SOURCES = {
   alphabet: {
+    learningSetId: 'sanskrit-devanagari',
     title: 'Alphabet',
     subtitle: 'Choose an alphabet character to trace',
     hasLessons: false,
     groups: CHARACTER_GROUPS,
   },
   matras: {
+    learningSetId: 'sanskrit-devanagari',
     title: 'Mātrā',
     subtitle: 'Choose a vowel sign attached to क',
     hasLessons: false,
     groups: MATRA_GROUPS,
   },
   virama: {
+    learningSetId: 'sanskrit-devanagari',
     title: 'Virāma',
     subtitle: 'Choose a consonant without its inherent vowel',
     hasLessons: false,
     groups: VIRAMA_GROUPS,
   },
   samyuktakshara: {
+    learningSetId: 'sanskrit-devanagari',
     title: 'Saṃyuktākṣara',
     subtitle: 'Choose a conjunct to trace',
     hasLessons: true,
     groups: SAMYUKTAKSHARA_GROUPS,
   },
   words: {
+    learningSetId: 'sanskrit-devanagari',
     title: 'Words',
     subtitle: 'Choose a Sanskrit word to trace',
     hasLessons: true,
     groups: WORD_GROUPS,
   },
-} satisfies Record<string, { title: string; subtitle: string; hasLessons: boolean; groups: CharacterGroup[] }>;
+} satisfies Record<string, { learningSetId: LearningSetId; title: string; subtitle: string; hasLessons: boolean; groups: CharacterGroup[] }>;
 
 export type CharacterSource = keyof typeof CHARACTER_SOURCES;
 export const CHARACTER_SOURCE_ORDER = Object.keys(CHARACTER_SOURCES) as CharacterSource[];
 
 export function resolveTemplateSelection(id: string) {
   for (const source of CHARACTER_SOURCE_ORDER) {
-    const { groups, hasLessons } = CHARACTER_SOURCES[source];
+    const { groups, hasLessons, learningSetId } = CHARACTER_SOURCES[source];
     for (const [index, group] of groups.entries()) {
       const template = group.characters.find((character) => character.id === id);
-      if (template) return { source, lesson: hasLessons ? index : 0, template };
+      if (template) return { source, lesson: hasLessons ? index : 0, template, learningSetId };
     }
   }
 }

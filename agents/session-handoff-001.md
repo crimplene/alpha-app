@@ -12,7 +12,7 @@ Last verified tracker state: #121, #122 and #156 are OPEN, `priority:P3`, `needs
 
 ## Choosing the next task
 
-**No new task has been selected, claimed or started.** Recheck live acceptance criteria, source implementation and open blockers before choosing.
+**User selected #112 on 30 December 2026; initial implementation is in progress in the working tree.** Live issue/backlog and #113/#141/#142/#157/#158 requirements were read. See [ADR 0002](../docs/adr/0002-learning-set-identity.md) for the first additive catalog identity slice and remaining migration chunks. `writingSystems.ts` registers delivered Sanskrit/Devanāgarī only; all existing sources now declare learning-set identity and template resolution returns it. No template IDs, storage, activity pools or UI were migrated. #112 remains open; do not treat metadata as completion or as permission to ship unreviewed Kana content. No tracker mutation or commit was made.
 
 The last lookup found #155 OPEN with zero open blockers: dependencies #153/#154 are CLOSED. Its remaining default-text native evidence is the existing follow-on work, but it is `needs-triage`, not `ready-for-agent`. Missing Android targets/metadata still limit completion.
 
@@ -54,3 +54,7 @@ Before native runs, follow the [native run guide](../docs/agents/native-layout-t
 For GitHub operations, follow [GitHub access](../docs/agents/github-access.md) and use `python3 scripts/github.py`. Credential lookup previously timed out, then recovered; all decision writes were independently verified. Preserve existing credentials/scopes. After an uncertain mutation, inspect state before retrying.
 
 For workspace changes, read [domain guidance](../docs/agents/domain.md), GLOSSARY.md and [ADR 0001](../docs/adr/0001-share-the-tracer-across-writing-experiences.md). The shared workspace owns allocation, Quiz owns experience state and the tracer owns guide/ink geometry. Preserve existing assertion thresholds and the distinction between provider-local insets and window-coordinate measurements; detailed checker history is archived.
+
+## #112 initial slice validation — 30 December 2026
+
+iOS/Android Jest presets: 58 suites / 1,034 tests passed. Expo lint, TypeScript and whitespace checks passed. New tests exercise catalog resolution for all existing templates and preserve known IDs/selection coordinates. No native or browser execution was needed for this metadata-only slice or is claimed. Remaining #112 design/migration work is listed in ADR 0002; progress and activity pools remain unchanged.

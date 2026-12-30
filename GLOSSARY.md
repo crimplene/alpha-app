@@ -24,3 +24,6 @@ Writing practice with a visible character guide and optional stroke-order cues.
 
 **Quiz**:
 Writing recall from a prompt, with the guide revealed alongside the learner's drawing after submission.
+
+**Learning-set identity**:
+A stable identifier for a language/script content collection, independent of picker categories, lesson position, display text and companion-set correspondences. Current catalog sources explicitly belong to the Sanskrit/Devanāgarī learning set; see [ADR 0002](docs/adr/0002-learning-set-identity.md).
