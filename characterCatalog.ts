@@ -1,3 +1,4 @@
+import { createLessonCatalog } from './lessonCatalog';
 import { type LearningSetId } from './writingSystems';
 import { ALPHABET_GUIDES, CONJUNCT_GUIDES, CONJUNCT_STROKE_ORDERS, MATRA_GUIDES, MATRA_STROKE_ORDERS, STARTER_VOWEL_STROKE_ORDERS, VIRAMA_GUIDES, VIRAMA_STROKE_ORDERS, WORD_GUIDES, vectorArtwork, type GuideArtwork, type StrokeOrder, type VectorArtwork } from './characterGuideArtwork';
 
@@ -11,6 +12,7 @@ export type CharacterTemplate = {
 };
 
 type CharacterGroup<T extends CharacterTemplate = CharacterTemplate> = {
+  id: string;
   title: string;
   characters: T[];
 };
@@ -18,6 +20,7 @@ type CharacterGroup<T extends CharacterTemplate = CharacterTemplate> = {
 // Artwork keys refer to the authored outlines independently of editable display text.
 const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork }>[] = [
   {
+    id: 'alphabet:vowels',
     title: 'Vowels',
     characters: [
       { id: 'alphabet:a', letter: 'अ', transliteration: 'a', artwork: vectorArtwork(ALPHABET_GUIDES['अ']), strokeOrder: STARTER_VOWEL_STROKE_ORDERS['अ'] },
@@ -37,6 +40,7 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtw
     ],
   },
   {
+    id: 'alphabet:velar',
     title: 'Velar',
     characters: [
       { id: 'alphabet:ka', letter: 'क', transliteration: 'ka', artwork: vectorArtwork(ALPHABET_GUIDES['क']) },
@@ -47,6 +51,7 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtw
     ],
   },
   {
+    id: 'alphabet:palatal',
     title: 'Palatal',
     characters: [
       { id: 'alphabet:ca', letter: 'च', transliteration: 'ca', artwork: vectorArtwork(ALPHABET_GUIDES['च']) },
@@ -57,6 +62,7 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtw
     ],
   },
   {
+    id: 'alphabet:retroflex',
     title: 'Retroflex',
     characters: [
       {
@@ -84,6 +90,7 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtw
     ],
   },
   {
+    id: 'alphabet:dental',
     title: 'Dental',
     characters: [
       { id: 'alphabet:ta', letter: 'त', transliteration: 'ta', artwork: vectorArtwork(ALPHABET_GUIDES['त']) },
@@ -94,6 +101,7 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtw
     ],
   },
   {
+    id: 'alphabet:labial',
     title: 'Labial',
     characters: [
       { id: 'alphabet:pa', letter: 'प', transliteration: 'pa', artwork: vectorArtwork(ALPHABET_GUIDES['प']) },
@@ -104,6 +112,7 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtw
     ],
   },
   {
+    id: 'alphabet:approximants',
     title: 'Approximants',
     characters: [
       { id: 'alphabet:ya', letter: 'य', transliteration: 'ya', artwork: vectorArtwork(ALPHABET_GUIDES['य']) },
@@ -113,6 +122,7 @@ const CHARACTER_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtw
     ],
   },
   {
+    id: 'alphabet:sibilants-other',
     title: 'Sibilants and other',
     characters: [
       { id: 'alphabet:śa', letter: 'श', transliteration: 'śa', artwork: vectorArtwork(ALPHABET_GUIDES['श']) },
@@ -129,6 +139,7 @@ export const FLASHCARD_CHARACTERS = ALPHABET_CHARACTERS;
 
 const MATRA_GROUPS: CharacterGroup[] = [
   {
+    id: 'matras:ka-vowel-signs',
     title: 'Mātrā (क + vowel sign)',
     characters: [
       { id: 'matras:kā', letter: 'का', transliteration: 'kā', artwork: vectorArtwork(MATRA_GUIDES['का']), strokeOrder: MATRA_STROKE_ORDERS['का'] },
@@ -163,6 +174,7 @@ function viramaTemplate(
 
 const VIRAMA_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork }>[] = [
   {
+    id: 'virama:consonants',
     title: 'Consonants with Virāma (no vowel)',
     characters: [
       viramaTemplate('virama:ka', 'क्', 'k'),
@@ -204,6 +216,7 @@ const VIRAMA_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork
 ];
 const SAMYUKTAKSHARA_GROUPS: CharacterGroup[] = [
   {
+    id: 'samyuktakshara:common',
     title: 'Important and common conjuncts',
     characters: [
       { id: 'samyuktakshara:kṣa', letter: 'क्ष', transliteration: 'kṣa', components: 'क् + ष', artwork: vectorArtwork(CONJUNCT_GUIDES['क्ष']), strokeOrder: CONJUNCT_STROKE_ORDERS['क्ष'] },
@@ -219,6 +232,7 @@ const SAMYUKTAKSHARA_GROUPS: CharacterGroup[] = [
     ],
   },
   {
+    id: 'samyuktakshara:ra',
     title: 'Conjuncts involving र (ra)',
     characters: [
       { id: 'samyuktakshara:kra', letter: 'क्र', transliteration: 'kra', components: 'क् + र', artwork: vectorArtwork(CONJUNCT_GUIDES['क्र']), strokeOrder: CONJUNCT_STROKE_ORDERS['क्र'] },
@@ -234,6 +248,7 @@ const SAMYUKTAKSHARA_GROUPS: CharacterGroup[] = [
     ],
   },
   {
+    id: 'samyuktakshara:nasal',
     title: 'Nasal consonant combinations',
     characters: [
       { id: 'samyuktakshara:nta', letter: 'न्त', transliteration: 'nta', components: 'न् + त', artwork: vectorArtwork(CONJUNCT_GUIDES['न्त']), strokeOrder: CONJUNCT_STROKE_ORDERS['न्त'] },
@@ -249,6 +264,7 @@ const SAMYUKTAKSHARA_GROUPS: CharacterGroup[] = [
     ],
   },
   {
+    id: 'samyuktakshara:sibilants',
     title: 'Conjuncts involving स, श and ष',
     characters: [
       { id: 'samyuktakshara:sta', letter: 'स्त', transliteration: 'sta', components: 'स् + त', artwork: vectorArtwork(CONJUNCT_GUIDES['स्त']), strokeOrder: CONJUNCT_STROKE_ORDERS['स्त'] },
@@ -264,6 +280,7 @@ const SAMYUKTAKSHARA_GROUPS: CharacterGroup[] = [
     ],
   },
   {
+    id: 'samyuktakshara:other',
     title: 'Other useful conjuncts',
     characters: [
       { id: 'samyuktakshara:cca', letter: 'च्च', transliteration: 'cca', components: 'च् + च', artwork: vectorArtwork(CONJUNCT_GUIDES['च्च']), strokeOrder: CONJUNCT_STROKE_ORDERS['च्च'] },
@@ -281,6 +298,7 @@ const SAMYUKTAKSHARA_GROUPS: CharacterGroup[] = [
 ];
 const WORD_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork }>[] = [
   {
+    id: 'words:group-1',
     title: 'Words 1–5',
     characters: [
       { id: 'words:ahiṃsā', letter: 'अहिंसा', transliteration: 'ahiṃsā', artwork: vectorArtwork(WORD_GUIDES['अहिंसा']) },
@@ -291,6 +309,7 @@ const WORD_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork }
     ],
   },
   {
+    id: 'words:group-2',
     title: 'Words 6–10',
     characters: [
       { id: 'words:dhana', letter: 'धन', transliteration: 'dhana', artwork: vectorArtwork(WORD_GUIDES['धन']) },
@@ -301,6 +320,7 @@ const WORD_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork }
     ],
   },
   {
+    id: 'words:group-3',
     title: 'Words 11–15',
     characters: [
       { id: 'words:prakṛti', letter: 'प्रकृति', transliteration: 'prakṛti', artwork: vectorArtwork(WORD_GUIDES['प्रकृति']) },
@@ -311,6 +331,7 @@ const WORD_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork }
     ],
   },
   {
+    id: 'words:group-4',
     title: 'Words 16–20',
     characters: [
       { id: 'words:saṅgha', letter: 'सङ्घ', transliteration: 'saṅgha', artwork: vectorArtwork(WORD_GUIDES['सङ्घ']) },
@@ -322,7 +343,7 @@ const WORD_GROUPS: CharacterGroup<CharacterTemplate & { artwork: VectorArtwork }
   },
 ];
 // Catalog order is the order in which sources appear in the picker.
-export const CHARACTER_SOURCES = {
+const AUTHORED_SOURCES = {
   alphabet: {
     learningSetId: 'sanskrit-devanagari',
     title: 'Alphabet',
@@ -360,21 +381,43 @@ export const CHARACTER_SOURCES = {
   },
 } satisfies Record<string, { learningSetId: LearningSetId; title: string; subtitle: string; hasLessons: boolean; groups: CharacterGroup[] }>;
 
+// The authoring groups above retain the existing content order. Runtime membership
+// resolves IDs against one content registry instead of owning copies of templates.
+const authoredSources = Object.values(AUTHORED_SOURCES);
+export const CHARACTER_LESSON_CATALOG = createLessonCatalog(
+  authoredSources.flatMap(({ groups }) => groups.flatMap(({ characters }) => characters)),
+  authoredSources.flatMap(({ groups }) => groups.map(({ id, title, characters }) => ({
+    id, title, templateIds: characters.map(({ id: templateId }) => templateId),
+  }))),
+);
+
+type CatalogGroup = CharacterGroup & { templateIds: readonly string[] };
+export const CHARACTER_SOURCES = Object.fromEntries(
+  Object.entries(AUTHORED_SOURCES).map(([source, definition]) => [source, {
+    ...definition,
+    groups: definition.groups.map(({ id }) => {
+      const lesson = CHARACTER_LESSON_CATALOG.getLesson(id)!;
+      return { ...lesson, characters: CHARACTER_LESSON_CATALOG.getLessonTemplates(id) };
+    }),
+  }]),
+) as { [Source in keyof typeof AUTHORED_SOURCES]: Omit<typeof AUTHORED_SOURCES[Source], 'groups' | 'hasLessons'> & { hasLessons: boolean; groups: CatalogGroup[] } };
+
 export type CharacterSource = keyof typeof CHARACTER_SOURCES;
 export const CHARACTER_SOURCE_ORDER = Object.keys(CHARACTER_SOURCES) as CharacterSource[];
 
-export function resolveTemplateSelection(id: string) {
+export function resolveTemplateSelection(id: string, lessonId?: string) {
   for (const source of CHARACTER_SOURCE_ORDER) {
     const { groups, hasLessons, learningSetId } = CHARACTER_SOURCES[source];
     for (const [index, group] of groups.entries()) {
+      if (lessonId !== undefined && group.id !== lessonId) continue;
       const template = group.characters.find((character) => character.id === id);
-      if (template) return { source, lesson: hasLessons ? index : 0, template, learningSetId };
+      if (template) return { source, lesson: hasLessons ? index : 0, template, learningSetId, lessonId: hasLessons ? group.id : undefined };
     }
   }
 }
 
 export function getCharacterTemplate(id: string) {
-  return resolveTemplateSelection(id)?.template;
+  return CHARACTER_LESSON_CATALOG.getTemplate(id);
 }
 
 export function getLessonGroups(source: CharacterSource): CharacterGroup[] {
@@ -382,20 +425,20 @@ export function getLessonGroups(source: CharacterSource): CharacterGroup[] {
   return hasLessons ? groups : [];
 }
 
-export function getActiveCharacterGroups(source: CharacterSource, lesson: number): CharacterGroup[] {
+export function getActiveCharacterGroups(source: CharacterSource, lesson: number | string): CharacterGroup[] {
   const { groups, hasLessons } = CHARACTER_SOURCES[source];
-  if (!hasLessons) return groups;
-  const group = groups[lesson];
+  if (!hasLessons) return typeof lesson === 'number' ? groups : [];
+  const group = typeof lesson === 'string' ? groups.find(({ id }) => id === lesson) : groups[lesson];
   return group ? [group] : [];
 }
 
-export function getDefaultTemplateId(source: CharacterSource, lesson = 0) {
+export function getDefaultTemplateId(source: CharacterSource, lesson: number | string = 0) {
   const group = getActiveCharacterGroups(source, lesson).find(({ characters }) => characters.length > 0);
   return group?.characters[0].id;
 }
 
-export function getAdjacentTemplateId(id: string, direction: 1 | -1) {
-  const selection = resolveTemplateSelection(id);
+export function getAdjacentTemplateId(id: string, direction: 1 | -1, lessonId?: string) {
+  const selection = resolveTemplateSelection(id, lessonId);
   if (!selection) return;
   const characters = getActiveCharacterGroups(selection.source, selection.lesson)
     .flatMap(({ characters }) => characters);

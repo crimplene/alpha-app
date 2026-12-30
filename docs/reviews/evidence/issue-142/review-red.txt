@@ -1,0 +1,9 @@
+FAIL iOS __tests__/FlashcardSessionModel.native.test.tsx
+  ● keeps due review, feedback, mixed practice and deadlines inside the explicit pool (#142)
+    Expected: 1
+    Received: 2
+    > 57 |   expect(flashcardSessionView(session, stats).dueCount).toBe(1);
+         |                                                         ^
+      at Object.toBe (__tests__/FlashcardSessionModel.native.test.tsx:57:57)
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 3 skipped, 4 total

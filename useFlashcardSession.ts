@@ -1,6 +1,7 @@
+import { FLASHCARD_CHARACTERS, type CharacterTemplate } from './characterCatalog';
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
-import { getFlashcardOptions, getNextFlashcardCharacter } from './characterQuestions';
+import { getDistinctFlashcardAnswerCount, getFlashcardOptions, getNextFlashcardCharacter } from './characterQuestions';
 import {
   type FlashcardStats,
 } from './flashcardScheduling';
@@ -9,14 +10,18 @@ import { loadFlashcardProgress, recordFlashcardProgress, subscribeFlashcardProgr
 
 const MAX_TIMER_DELAY_MS = 2 ** 31 - 1;
 
-const questions = { next: getNextFlashcardCharacter, options: getFlashcardOptions };
-
-export function useFlashcardSession(active: boolean) {
+export function useFlashcardSession(active: boolean, characters: readonly CharacterTemplate[] = FLASHCARD_CHARACTERS) {
+  const unavailable = getDistinctFlashcardAnswerCount(characters) < 2;
+  const questions = useMemo(() => ({
+    characters,
+    next: (id?: string) => getNextFlashcardCharacter(id, Math.random, characters)!,
+    options: (character: CharacterTemplate) => getFlashcardOptions(character, Math.random, characters),
+  }), [characters]);
   const [session, setSession] = useState<FlashcardSession | null>(null);
   const [stats, setStats] = useState<FlashcardStats | null>(null);
   const [progressError, setProgressError] = useState<string | null>(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
-  const entryStarted = useRef(false);
+  const entryStarted = useRef<readonly CharacterTemplate[] | null>(null);
 
   useEffect(() => {
     let current = true;
@@ -39,21 +44,21 @@ export function useFlashcardSession(active: boolean) {
   }, [loadAttempt]);
 
   const start = useEffectEvent(() => {
-    if (!stats) return;
+    if (!stats || unavailable) return;
     setSession(startFlashcardSession(stats, Date.now(), questions));
   });
 
-  const canStart = active && stats !== null;
+  const canStart = active && stats !== null && !unavailable;
   useLayoutEffect(() => {
-    if (canStart && !entryStarted.current) start();
-    entryStarted.current = canStart;
-  }, [canStart]);
+    if (canStart && entryStarted.current !== characters) start();
+    entryStarted.current = canStart ? characters : null;
+  }, [canStart, characters]);
 
   const reviewAsOf = session?.reviewAsOf;
   const view = useMemo(() => session && stats ? flashcardSessionView(session, stats) : null, [session, stats]);
   const answered = session?.question.answer != null;
 
-  const refreshReview = active && session !== null && !answered;
+  const refreshReview = active && session !== null && session.characters === characters && !answered;
   const nextDueAt = view?.nextDueAt;
   useEffect(() => {
     if (!refreshReview) return;
@@ -78,12 +83,12 @@ export function useFlashcardSession(active: boolean) {
   }, [refreshReview, nextDueAt, reviewAsOf, stats]);
 
   function changeMode(mode: 'review' | 'mixed') {
-    if (!session || !stats) return;
+    if (!session || session.characters !== characters || !stats) return;
     setSession(transitionFlashcardSession(session, stats, { type: 'changeMode', mode }, Date.now(), questions).session);
   }
 
   function answer(letter: string) {
-    if (!session || !stats) return;
+    if (!session || session.characters !== characters || !stats) return;
     const now = new Date();
     const next = transitionFlashcardSession(session, stats, { type: 'answer', letter }, now.getTime(), questions);
     if (next.session === session) return;
@@ -100,14 +105,15 @@ export function useFlashcardSession(active: boolean) {
   }
 
   function advance() {
-    if (!session || !stats) return false;
+    if (!session || session.characters !== characters || !stats) return false;
     const next = transitionFlashcardSession(session, stats, { type: 'advance' }, Date.now(), questions);
     setSession(next.session);
     return next.session !== session;
   }
 
   return {
-    current: active ? view : null,
+    current: active && session?.characters === characters ? view : null,
+    unavailable,
     progressError,
     retryLoad: () => {
       setProgressError(null);

@@ -69,6 +69,7 @@ describe('shared writing canvas allocation', () => {
         expect(guide.props.height).toBeLessThanOrEqual(available.height);
         expect(app.queryByLabelText('Stroke order')).toBeNull();
       }
+      await select('Alphabet', 'a, अ');
       await fireEvent.press(app.getByLabelText('Quiz mode'));
       await measure();
       const hiddenSize = frameSize();
@@ -230,6 +231,10 @@ describe('Eraser recovery with existing ink', () => {
       await fireEvent.press(app.getByLabelText('Choose character'));
       await fireEvent.press(app.getByLabelText('Words'));
       for (const mode of ['Practice mode', 'Quiz mode']) {
+        if (mode === 'Quiz mode') {
+          await fireEvent.press(app.getByLabelText('Choose word'));
+          await fireEvent.press(app.getByLabelText('Alphabet'));
+        }
         await fireEvent.press(app.getByLabelText(mode));
         const canvas = app.getByLabelText('Drawing canvas');
         await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 260, height: 180 } } });

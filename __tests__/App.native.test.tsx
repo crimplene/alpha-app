@@ -417,7 +417,7 @@ describe('drawing canvas', () => {
     expect(getByRole('button', { name: 'Eraser' }).props.accessibilityState.selected).toBe(true);
   });
 
-  it('switches from Practice to Quiz immediately and clears the previous drawing', async () => {
+  it('switches immediately to unavailable Quiz without borrowing content and clears ink on return', async () => {
     const { getByLabelText, queryByText } = await render(<App />);
     await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     await fireEvent.press(getByLabelText('Virāma'));
@@ -432,10 +432,11 @@ describe('drawing canvas', () => {
     await fireEvent.press(getByLabelText('Quiz mode'));
     expect(queryByText('Change experience?')).toBeNull();
     expect(getByLabelText('Quiz mode').props.accessibilityState.selected).toBe(true);
-    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
+    expect(queryByText('Quiz is unavailable for this selection. Choose content in Practice.')).toBeTruthy();
 
     await fireEvent.press(getByLabelText('Practice mode'));
     expect(getByLabelText('Selected character: k, क्')).toBeTruthy();
+    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
   });
 
   // Cover each picker source and conjunct lesson through the app.
@@ -1856,7 +1857,7 @@ describe('Quiz answer accessibility', () => {
   it('names the revealed form from its own template without leaking answers after navigation', async () => {
     const app = await render(<App />);
     await fireEvent.press(app.getByLabelText('Choose character'));
-    await fireEvent.press(app.getByLabelText('Words'));
+    await fireEvent.press(app.getByLabelText('a, अ'));
     await fireEvent.press(app.getByLabelText('Quiz mode'));
     const character = () => {
       const romanisation = app.getByLabelText(/^Quiz prompt:/).props.accessibilityLabel.replace('Quiz prompt: ', '');

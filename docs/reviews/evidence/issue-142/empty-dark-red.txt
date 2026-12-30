@@ -1,0 +1,9 @@
+FAIL iOS __tests__/ActivityRuntimePools.native.test.tsx
+  ● generates no question or cross-pool fallback for an empty runtime pool (#142)
+    TypeError: Cannot read properties of undefined (reading 'color')
+    > 64 |     expect(StyleSheet.flatten(app.getByText('Quiz is unavailable for this selection. Choose content in Practice.').props.style).color).toBe(getThemeColors(true).primaryText);
+         |                                                                                                                                ^
+      67 |     expect(app.queryByLabelText(/^Flashcard character /)).toBeNull();
+      at Object.<anonymous> (__tests__/ActivityRuntimePools.native.test.tsx:64:128)
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 5 skipped, 6 total

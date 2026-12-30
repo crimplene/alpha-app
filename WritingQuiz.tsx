@@ -11,13 +11,18 @@ export const getNextQuizCharacter = (currentId?: string, random = Math.random) =
   chooseDifferentCharacter(ALPHABET_CHARACTERS, currentId, random);
 
 type QuizSession = {
-  prompts: ReturnType<typeof getNextQuizCharacter>[];
+  prompts: CharacterTemplate[];
   index: number;
   answerVisible: boolean;
 };
 
-export function useWritingQuiz() {
+export function useWritingQuiz(characters: readonly CharacterTemplate[] = ALPHABET_CHARACTERS) {
   const [session, setSession] = useState<QuizSession | null>(null);
+  const [previousPool, setPreviousPool] = useState(characters);
+  if (previousPool !== characters) {
+    setPreviousPool(characters);
+    setSession(null);
+  }
 
   const setAnswerVisible = (answerVisible: boolean) =>
     setSession((current) => current && { ...current, answerVisible });
@@ -26,18 +31,20 @@ export function useWritingQuiz() {
     character: session?.prompts[session.index] ?? null,
     answerVisible: session?.answerVisible ?? false,
     canGoBack: (session?.index ?? 0) > 0,
+    canGoNext: characters.length > 1,
     start: () => {
-      setSession({ prompts: [getNextQuizCharacter()], index: 0, answerVisible: false });
+      const first = chooseDifferentCharacter(characters);
+      setSession(first ? { prompts: [first], index: 0, answerVisible: false } : null);
     },
     move: (direction: 1 | -1) => {
       const roll = direction === 1 ? Math.random() : 0;
       setSession((current) => {
-        if (!current) return current;
+        if (!current || direction === 1 && characters.length < 2) return current;
         const index = current.index + direction;
         if (index < 0) return current;
 
         const prompts = index === current.prompts.length
-          ? [...current.prompts, getNextQuizCharacter(current.prompts[current.index].id, () => roll)]
+          ? [...current.prompts, chooseDifferentCharacter(characters, current.prompts[current.index].id, () => roll)!]
           : current.prompts;
         return { prompts, index, answerVisible: false };
       });
@@ -55,6 +62,7 @@ type WritingQuizPromptProps = {
   onNext: () => void;
   onPrevious: () => void;
   canGoBack: boolean;
+  canGoNext?: boolean;
   isLandscape: boolean;
   isDarkMode: boolean;
 };
@@ -67,6 +75,7 @@ export function WritingQuizPrompt({
   onNext,
   onPrevious,
   canGoBack,
+  canGoNext = true,
   isLandscape,
   isDarkMode,
 }: WritingQuizPromptProps) {
@@ -158,6 +167,8 @@ export function WritingQuizPrompt({
           {...nextTarget}
           accessibilityRole="button"
           accessibilityLabel="Next quiz question"
+          disabled={!canGoNext}
+          accessibilityState={{ disabled: !canGoNext }}
           onPress={onNext}
           style={({ pressed }) => [
             styles.quizActionButton,

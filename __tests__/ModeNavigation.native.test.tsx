@@ -133,3 +133,26 @@ describe('mode navigation', () => {
     expect((await loadFlashcardStats())['अ'].successes).toBe(1);
   });
 });
+
+it('retains the selected Words lesson across activities and explains unavailable pools without Alphabet fallback (#142)', async () => {
+  await AsyncStorage.clear();
+  await saveFlashcardStats({ श: { attempts: 2, successes: 1 } });
+  const app = await renderRouter(routes);
+  await fireEvent.press(app.getByLabelText('Choose character'));
+  await fireEvent.press(app.getByLabelText('Words'));
+  await fireEvent.press(app.getByLabelText('Choose word'));
+  await fireEvent.press(app.getByLabelText('Lesson 2, Words 6–10'));
+  expect(app.getByLabelText('Selected word: dhana, धन')).toBeTruthy();
+
+  await fireEvent.press(app.getByLabelText('Quiz mode'));
+  expect(app.getByText('Quiz is unavailable for this selection. Choose content in Practice.')).toBeTruthy();
+  expect(app.queryByTestId('quiz-prompt')).toBeNull();
+  await fireEvent.press(app.getByLabelText('Flashcards mode'));
+  expect(await app.findByText('Flashcards is unavailable for this selection. Choose content in Practice.')).toBeTruthy();
+  expect(app.queryByLabelText(/^Flashcard character /)).toBeNull();
+  await fireEvent.press(app.getByLabelText('Practice mode'));
+  expect(app.getByLabelText('Selected word: dhana, धन')).toBeTruthy();
+  await fireEvent.press(app.getByLabelText('Choose word'));
+  expect(app.getByLabelText('Lesson 2, Words 6–10').props.accessibilityState.checked).toBe(true);
+  expect((await loadFlashcardStats())['श']).toMatchObject({ attempts: 2, successes: 1 });
+});

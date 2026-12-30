@@ -29,3 +29,8 @@ These cases are requirements, not claims of existing passing coverage:
 - Repeated lesson membership and lesson moves do not duplicate or reset the same item's progress within its language/learning set.
 
 Coordinate design and implementation in #112/#142, first Hiragana planning #113, and companion learning-set stories #157/#158. Preserve current data and shared workspace/tracer ownership. Product bug fixes require red-before/green-after regressions and relevant checks. Enlarged-text and screen-reader work remains deferred.
+
+
+## Implementation update — #142, 30 December 2026
+
+Reviewed per-activity publication validation and explicit runtime pool handling are now implemented in `activityPools.ts` and the shared activity rules. Future lesson publication must use that validator; no publishing UI currently exists. Existing activity support is explicitly grandfathered and audited, without inventing a new linguistic review or enabling unreviewed activities. See [the implementation and evidence report](../reviews/issue-142-implementation.md) for interface coverage, native versus simulated evidence and remaining limits. Multi-set progress migration remains #141; current same-set repeated membership/moves have compatibility coverage.

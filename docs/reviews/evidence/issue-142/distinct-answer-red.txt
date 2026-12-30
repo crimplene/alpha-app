@@ -1,0 +1,11 @@
+FAIL iOS __tests__/ActivityPools.native.test.tsx
+  ● counts distinct recognition answers separately from independently learned forms
+    Expected length: 4
+    Received length: 2
+    > 61 |   expect(pool).toHaveLength(4);
+         |                ^
+      63 |   const choices = getFlashcardOptions(sameAnswer.template, () => 0, pool);
+      64 |   expect(choices.map(({ transliteration }) => transliteration).sort()).toEqual(['a', 'i', 'ā'].sort());
+      at Object.toHaveLength (__tests__/ActivityPools.native.test.tsx:61:16)
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 8 skipped, 9 total

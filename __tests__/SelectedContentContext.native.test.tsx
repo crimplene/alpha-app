@@ -67,6 +67,7 @@ describe('selected catalog context', () => {
       await select('Words', 'words:devanāgarī', 'devanāgarī, देवनागरी');
       await select('Words', 'words:prāṇāyāma', 'prāṇāyāma, प्राणायाम', 3);
       await select('Words', 'words:pratyāhāra', 'pratyāhāra, प्रत्याहार', 3);
+      await select('Alphabet', 'alphabet:a', 'a, अ');
       await fireEvent.press(app.getByLabelText('Quiz mode'));
       expect(app.queryByTestId('selected-content-context')).toBeNull();
       expect(app.queryByTestId('character-preview-vector')).toBeNull();

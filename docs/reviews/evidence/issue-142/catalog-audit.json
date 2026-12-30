@@ -1,0 +1,122 @@
+[
+  {
+    "source": "alphabet",
+    "lessonId": null,
+    "eligibility": {
+      "practice": 48,
+      "quiz": 48,
+      "flashcards": 48
+    },
+    "reviewEvidence": "Existing support only; no new linguistic review attested"
+  },
+  {
+    "source": "matras",
+    "lessonId": null,
+    "eligibility": {
+      "practice": 13,
+      "quiz": 0,
+      "flashcards": 0
+    },
+    "reviewEvidence": "Existing support only; no new linguistic review attested"
+  },
+  {
+    "source": "virama",
+    "lessonId": null,
+    "eligibility": {
+      "practice": 34,
+      "quiz": 0,
+      "flashcards": 0
+    },
+    "reviewEvidence": "Existing support only; no new linguistic review attested"
+  },
+  {
+    "source": "samyuktakshara",
+    "lessonId": "samyuktakshara:common",
+    "eligibility": {
+      "practice": 10,
+      "quiz": 0,
+      "flashcards": 0
+    },
+    "reviewEvidence": "Existing support only; no new linguistic review attested"
+  },
+  {
+    "source": "samyuktakshara",
+    "lessonId": "samyuktakshara:ra",
+    "eligibility": {
+      "practice": 10,
+      "quiz": 0,
+      "flashcards": 0
+    },
+    "reviewEvidence": "Existing support only; no new linguistic review attested"
+  },
+  {
+    "source": "samyuktakshara",
+    "lessonId": "samyuktakshara:nasal",
+    "eligibility": {
+      "practice": 10,
+      "quiz": 0,
+      "flashcards": 0
+    },
+    "reviewEvidence": "Existing support only; no new linguistic review attested"
+  },
+  {
+    "source": "samyuktakshara",
+    "lessonId": "samyuktakshara:sibilants",
+    "eligibility": {
+      "practice": 10,
+      "quiz": 0,
+      "flashcards": 0
+    },
+    "reviewEvidence": "Existing support only; no new linguistic review attested"
+  },
+  {
+    "source": "samyuktakshara",
+    "lessonId": "samyuktakshara:other",
+    "eligibility": {
+      "practice": 10,
+      "quiz": 0,
+      "flashcards": 0
+    },
+    "reviewEvidence": "Existing support only; no new linguistic review attested"
+  },
+  {
+    "source": "words",
+    "lessonId": "words:group-1",
+    "eligibility": {
+      "practice": 5,
+      "quiz": 0,
+      "flashcards": 0
+    },
+    "reviewEvidence": "Existing support only; no new linguistic review attested"
+  },
+  {
+    "source": "words",
+    "lessonId": "words:group-2",
+    "eligibility": {
+      "practice": 5,
+      "quiz": 0,
+      "flashcards": 0
+    },
+    "reviewEvidence": "Existing support only; no new linguistic review attested"
+  },
+  {
+    "source": "words",
+    "lessonId": "words:group-3",
+    "eligibility": {
+      "practice": 5,
+      "quiz": 0,
+      "flashcards": 0
+    },
+    "reviewEvidence": "Existing support only; no new linguistic review attested"
+  },
+  {
+    "source": "words",
+    "lessonId": "words:group-4",
+    "eligibility": {
+      "practice": 5,
+      "quiz": 0,
+      "flashcards": 0
+    },
+    "reviewEvidence": "Existing support only; no new linguistic review attested"
+  }
+]

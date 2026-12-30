@@ -1,11 +1,11 @@
 import { FLASHCARD_CHARACTERS, type CharacterTemplate } from './characterCatalog';
 import { type FlashcardStats } from './flashcardScheduling';
 
-export function getFlashcardReview(stats: FlashcardStats, now: number, currentLetter?: string) {
+export function getFlashcardReview(stats: FlashcardStats, now: number, currentLetter?: string, characters: readonly CharacterTemplate[] = FLASHCARD_CHARACTERS) {
   const due: { character: CharacterTemplate; deadline: number; level: number }[] = [];
   let nextDueAt: number | null = null;
 
-  for (const character of FLASHCARD_CHARACTERS) {
+  for (const character of characters) {
     const progress = stats[character.letter];
     if (!progress) continue;
 

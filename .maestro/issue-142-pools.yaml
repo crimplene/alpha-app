@@ -1,0 +1,57 @@
+# Run against an already loaded opt-in project; never clear stored progress.
+appId: ${APP_ID}
+name: issue-142-pools
+---
+- launchApp:
+    stopApp: false
+- runFlow:
+    when:
+      visible: Dismiss layout checks
+    commands:
+      - tapOn: Dismiss layout checks
+- setOrientation: PORTRAIT
+- runFlow:
+    file: native-layout/wait-orientation.yml
+    env:
+      ORIENTATION: portrait
+- tapOn: Practice mode
+- tapOn: Choose character
+- tapOn: Words
+- tapOn: Choose word
+- tapOn: 'Lesson 2, Words 6–10'
+- assertVisible: 'Selected word: dhana, धन'
+- tapOn: Quiz mode
+- assertVisible: 'Quiz is unavailable for this selection. Choose content in Practice.'
+- assertNotVisible: Reveal answer
+- takeScreenshot: ${RUN_LABEL}-quiz-unavailable
+- tapOn: Flashcards mode
+- assertVisible: 'Flashcards is unavailable for this selection. Choose content in Practice.'
+- assertNotVisible: 'Flashcard character.*'
+- takeScreenshot: ${RUN_LABEL}-flashcards-unavailable
+- tapOn: Practice mode
+- assertVisible: 'Selected word: dhana, धन'
+- tapOn: Choose word
+- assertVisible: 'Lesson 2, Words 6–10'
+- tapOn: Alphabet
+- assertVisible: 'Selected character: a, अ'
+- tapOn: Flashcards mode
+- extendedWaitUntil:
+    visible: 'Flashcard character.*'
+    timeout: 15000
+- takeScreenshot: ${RUN_LABEL}-alphabet-flashcards
+- tapOn: Practice mode
+- runFlow:
+    file: native-layout/practice-layout.yml
+    env:
+      SOURCE: Alphabet
+      TEMPLATE: 'a, अ'
+      SELECTED: 'Selected character: a, अ'
+      RUN_LABEL: ${RUN_LABEL}-practice
+- runFlow:
+    file: native-layout/practice-tools.yml
+    env:
+      RUN_LABEL: ${RUN_LABEL}-practice-tools
+- runFlow:
+    file: native-layout/quiz-ink.yml
+    env:
+      RUN_LABEL: ${RUN_LABEL}-quiz

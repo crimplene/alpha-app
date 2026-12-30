@@ -4,6 +4,7 @@ import { startFlashcardSession, transitionFlashcardSession, flashcardSessionView
 
 const [first, second] = FLASHCARD_CHARACTERS;
 const questions = {
+  characters: FLASHCARD_CHARACTERS,
   next: () => second,
   options: () => [first, second],
 };
@@ -42,4 +43,23 @@ it('ignores advance before answering and repeated answers and mode changes durin
     expect(transitionFlashcardSession(answered.session, answered.stats, action, now, questions)).toEqual(answered);
   }
   expect(answered.session.score).toEqual({ successes: 1, failures: 0 });
+});
+
+it('keeps due review, feedback, mixed practice and deadlines inside the explicit pool (#142)', () => {
+  const scoped = { ...questions, characters: [first, second] };
+  const stats = {
+    श: { attempts: 7, successes: 1 },
+    [second.letter]: { attempts: 2, successes: 0 },
+    [first.letter]: { attempts: 1, successes: 0, dueAt: new Date(now + 60_000).toISOString() },
+  };
+  const session = startFlashcardSession(stats, now, scoped);
+  expect(session.question.character.id).toBe(second.id);
+  expect(flashcardSessionView(session, stats).dueCount).toBe(1);
+  const answered = transitionFlashcardSession(session, stats, { type: 'answer', letter: second.letter }, now, scoped);
+  expect(flashcardSessionView(answered.session, answered.stats).nextAction).toBe('continueMixed');
+  const advanced = transitionFlashcardSession(answered.session, answered.stats, { type: 'advance' }, now, scoped);
+  expect([first.id, second.id]).toContain(advanced.session.question.character.id);
+  const refreshed = transitionFlashcardSession(advanced.session, advanced.stats, { type: 'refresh' }, now + 60_000, scoped);
+  expect(flashcardSessionView(refreshed.session, refreshed.stats).dueCount).toBe(1);
+  expect(refreshed.stats['श']).toEqual(stats['श']);
 });

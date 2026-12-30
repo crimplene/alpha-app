@@ -1,0 +1,14 @@
+{
+  "App.tsx": "c599a024dbf7ca37359acd5282b5092e59688accd38315fb8bb34084188588f1",
+  "CharacterPicker.tsx": "bb208f56b6cfacb13f0e3ed48d62e2937278e90aab3f749c2c19be85553b24b7",
+  "FlashcardsScreen.tsx": "2744ac58340c16c78c7999a920333eda6683277a07e8569e6ca4ae17eb826fb7",
+  "WritingQuiz.tsx": "6a8c97383172409c561c4890af6492ef48c2cfe3ddfa9dae9d69e1eeb153afee",
+  "activityPools.ts": "d7c6032fc6afb36b84decc34b6d096a8e64a83484541f79336d00d73fca2698f",
+  "characterCatalog.ts": "a2ff2fb0bfe14f9ed09e87c606c65271bd057c116de5a80ce61ab0cae98e8b70",
+  "characterQuestions.ts": "3fca8bffb0f2e9db296160659d324f6a68557061a9b9708c110cdc5b556d2527",
+  "flashcardReview.ts": "033d34cbd3cae75c4839f5c8c0e732a172c52f47e12f6bae08c2404872e0579e",
+  "flashcardSession.ts": "82d352c11da13ad3b623a4fa8f7695a1aa52f74a86fef0568b58d10824adf972",
+  "useFlashcardSession.ts": "1c404030335a01993c65773d3996df789aa55715125638a2c81dbcc8ce3ade4d",
+  "useWritingAttempt.ts": "380da6bb5d2095af64bb6178e09a52865e0415a012c03f4e0e45d6e925467c11",
+  "src/app/quiz.tsx": "2b78fe7113cdb5bd383ddd0993f1c9fc4e4d21ebbba623fe35dd8500ceca6ec8"
+}

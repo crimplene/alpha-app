@@ -56,7 +56,7 @@ export default function App({ mode, onModeChange, children }: AppProps) {
   const { selection, selectedTemplate } = writing;
   const isQuizMode = mode === 'quiz';
   const isFlashcardMode = mode === 'flashcards';
-  const flashcards = useFlashcardSession(isFlashcardMode);
+  const flashcards = useFlashcardSession(isFlashcardMode, writing.pools.flashcards);
   const [tool, setTool] = useState<TracerTool>('pen');
   if (isFlashcardMode && tool !== 'pen') setTool('pen');
   const styles = useMemo(() => getThemeStyles(baseStyles, isDarkMode, {
@@ -66,8 +66,8 @@ export default function App({ mode, onModeChange, children }: AppProps) {
   }), [isDarkMode]);
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
 
-  const chooseGuideCharacter = (id: string) => {
-    writing.selectTemplate(id);
+  const chooseGuideCharacter = (id: string, lessonId?: string) => {
+    writing.selectTemplate(id, lessonId);
     setCharacterPickerVisible(false);
   };
 

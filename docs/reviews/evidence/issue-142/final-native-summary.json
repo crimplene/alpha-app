@@ -1,0 +1,282 @@
+[
+  {
+    "capturedAt": "2026-12-30T17:50:56.177Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "revealed": false,
+    "templateId": "alphabet:a",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 43.5,
+      "y": 238.5,
+      "width": 288.5,
+      "height": 288.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T17:51:10.761Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 667,
+      "height": 375,
+      "fontScale": 1
+    },
+    "revealed": false,
+    "templateId": "alphabet:a",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 306,
+      "y": 8,
+      "width": 285,
+      "height": 285
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T17:51:33.378Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "revealed": false,
+    "templateId": "alphabet:a",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 43.5,
+      "y": 238.5,
+      "width": 288.5,
+      "height": 288.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T17:51:48.243Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "revealed": false,
+    "templateId": "alphabet:a",
+    "strokeCount": 1,
+    "canvas": {
+      "x": 43.5,
+      "y": 238.5,
+      "width": 288.5,
+      "height": 288.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T17:52:03.295Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "revealed": false,
+    "templateId": "alphabet:a",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 43.5,
+      "y": 238.5,
+      "width": 288.5,
+      "height": 288.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T17:52:16.444Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "revealed": false,
+    "templateId": "alphabet:a",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 43.5,
+      "y": 238.5,
+      "width": 288.5,
+      "height": 288.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T17:52:38.528Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "revealed": false,
+    "templateId": "alphabet:ya",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 53.5,
+      "y": 310.5,
+      "width": 268.5,
+      "height": 268.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T17:52:52.044Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "revealed": false,
+    "templateId": "alphabet:ya",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 53.5,
+      "y": 310.5,
+      "width": 268.5,
+      "height": 268.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T17:53:13.844Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "revealed": true,
+    "templateId": "alphabet:ya",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 53.5,
+      "y": 310.5,
+      "width": 268.5,
+      "height": 268.5
+    },
+    "errors": [],
+    "revealCompared": true
+  },
+  {
+    "capturedAt": "2026-12-30T17:53:25.065Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 667,
+      "height": 375,
+      "fontScale": 1
+    },
+    "revealed": true,
+    "templateId": "alphabet:ya",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 343,
+      "y": 82,
+      "width": 211,
+      "height": 211
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T17:53:29.028Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "revealed": true,
+    "templateId": "alphabet:ya",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 53.5,
+      "y": 310.5,
+      "width": 268.5,
+      "height": 268.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T17:53:41.861Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "revealed": true,
+    "templateId": "alphabet:ya",
+    "strokeCount": 1,
+    "canvas": {
+      "x": 53.5,
+      "y": 310.5,
+      "width": 268.5,
+      "height": 268.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T17:53:54.544Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "revealed": true,
+    "templateId": "alphabet:ya",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 53.5,
+      "y": 310.5,
+      "width": 268.5,
+      "height": 268.5
+    },
+    "errors": [],
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T17:54:05.644Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 375,
+      "height": 667,
+      "fontScale": 1
+    },
+    "revealed": true,
+    "templateId": "alphabet:ya",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 53.5,
+      "y": 310.5,
+      "width": 268.5,
+      "height": 268.5
+    },
+    "errors": [],
+    "revealCompared": false
+  }
+]

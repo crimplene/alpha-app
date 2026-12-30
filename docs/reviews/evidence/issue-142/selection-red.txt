@@ -1,0 +1,8 @@
+FAIL iOS __tests__/ModeNavigation.native.test.tsx (9.343 s)
+  ● retains the selected Words lesson across activities and explains unavailable pools without Alphabet fallback (#142)
+    Unable to find an element with text: Quiz is unavailable for this selection. Choose content in Practice.
+    > 148 |   expect(app.getByText('Quiz is unavailable for this selection. Choose content in Practice.')).toBeTruthy();
+          |              ^
+      at Object.getByText (__tests__/ModeNavigation.native.test.tsx:148:14)
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 5 skipped, 6 total

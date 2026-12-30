@@ -26,6 +26,7 @@ export function FlashcardsScreen({ session, isLandscape, isDarkMode }: Flashcard
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const { current, progressError, retryLoad, changeMode, answer, advance } =
     session;
+  if (session.unavailable) return <Text style={styles.flashcardProgressText}>Flashcards is unavailable for this selection. Choose content in Practice.</Text>;
   if (!current) {
     return (
       <View style={styles.flashcardProgressMessage}>

@@ -11,7 +11,7 @@ type CharacterPickerProps = {
   selectedTemplateId: string | null;
   isDarkMode: boolean;
   onClose: () => void;
-  onSelect: (id: string) => void;
+  onSelect: (id: string, lessonId?: string) => void;
 };
 
 export function CharacterPicker({
@@ -36,7 +36,7 @@ export function CharacterPicker({
 
   const selectDefault = (source: CharacterSource, lesson?: number) => {
     const id = getDefaultTemplateId(source, lesson);
-    if (id) onSelect(id);
+    if (id) onSelect(id, getLessonGroups(source)[lesson ?? 0]?.id);
   };
 
   const lessonSelector = hasSelectableLessons ? (
@@ -286,7 +286,7 @@ export function CharacterPicker({
                         accessibilityRole="radio"
                         accessibilityLabel={`${transliteration}, ${letter}${components ? `, components ${components}` : ''}`}
                         accessibilityState={{ checked: selected }}
-                        onPress={() => onSelect(id)}
+                        onPress={() => onSelect(id, activeLessonGroups[selectedLesson]?.id)}
                         style={({ pressed }) => [
                           styles.characterOption,
                           isPickerLandscape && styles.landscapeCharacterOption,
