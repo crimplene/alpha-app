@@ -4,11 +4,11 @@ Repository: `/Users/dave/alpha-app`; GitHub: `crimplene/alpha-app`. Read root [A
 
 ## Current work and next step
 
-The user selected the #112 shared-model sequence, explicitly requested #142 implementation, then asked for the next step. #112 identity/membership and #142 activity pools are committed: HEAD verified **`98ee3ff` (`142`)**, following `58bfa26` (`112`). No commit was created by this agent.
+The user selected the #112 shared-model sequence, explicitly requested #142 implementation, then asked for the next step. HEAD is now verified **`eb7a96c` (`141`)**, following `98ee3ff` (`142`) and `58bfa26` (`112`). The #112 identity/membership, #142 activity pools and #141 design/planner/schema work are committed. No commit was created by this agent.
 
-The current working tree adds the **#141 design and pure recognition-progress migration planner**, not live migration. Read [ADR 0003](../docs/adr/0003-recognition-progress-migration.md) and [the #141 report](../docs/reviews/issue-141-design-and-planner.md). `recognitionProgressMigration.ts` and `legacyAlphabetProgressIds.ts` provide stable recognition keys, a fixed 48-letter historical mapping, lossless version-2 proposals, reload validation and changed-legacy snapshot detection. Unknown/invalid/ambiguous records require review; no histories are guessed or merged. **The app still saves letter-keyed statistics in `flashcard-character-stats`. No version-2 storage key or activation is implemented.**
+Commit `eb7a96c` includes the **#141 design and pure recognition-progress migration planner**, not live migration. Read [ADR 0003](../docs/adr/0003-recognition-progress-migration.md) and [the #141 report](../docs/reviews/issue-141-design-and-planner.md). `recognitionProgressMigration.ts` and `legacyAlphabetProgressIds.ts` provide stable recognition keys, a fixed 48-letter historical mapping, lossless version-2 proposals, reload validation and changed-legacy snapshot detection. Unknown/invalid/ambiguous records require review; no histories are guessed or merged. **The app still saves letter-keyed statistics in `flashcard-character-stats`. No version-2 storage key or activation is implemented.**
 
-If the user continues this sequence, the next implementation slice is the #141 coordinator/storage integration and conflict/recovery behavior described in ADR 0003. Resolve its recovery/downgrade decisions and cover failed reads/writes/read-back, interrupted activation, pending attempts, retries, concurrent sessions and older-client changes before activation. Actual-device restart/persistence verification remains required; a pure planner passing tests does not establish storage migration. A handoff request itself does not authorize starting that work.
+Latest agent recommendation, not a newly approved implementation task: settle #141’s recovery/downgrade contract in ADR 0003 under the #112 architecture work before coordinator/storage integration. The live tracker still marks #141 blocked by OPEN #112; do not describe it as ready merely because its planner exists. After those prerequisites are resolved, integration must cover failed reads/writes/read-back, interrupted activation, pending attempts, retries, concurrent sessions and older-client changes before activation. Actual-device restart/persistence verification remains required; a pure planner passing tests does not establish storage migration. A handoff request itself does not authorize starting that work.
 
 ## Decisions and constraints to preserve
 
@@ -22,9 +22,9 @@ If the user continues this sequence, the next implementation slice is the #141 c
 
 ## Working tree and tracker status
 
-Verified on 30 December: uncommitted work includes the #141 planner, historical alias table, regression tests, ADR/report/evidence; the schema document; updates to AGENTS.md, GLOSSARY.md, domain guidance, ADR 0002 and this handoff. Inspect live `git status` before editing; these are intentional session changes, not disposable leftovers. No live storage, UI or application data was changed by the #141/schema/handoff work.
+Verified on 30 December: the working tree was clean at the start of this `/handoff` review. The #141 planner, alias table, tests, ADR/report/evidence, schema, schema-maintenance instruction and related documentation are included in `eb7a96c`. This refresh changes only the active handoff; inspect live `git status` before editing. No live storage, UI or application data was changed by the #141/schema/skill/handoff work.
 
-Live GitHub check: **#112, #141 and #142 remain OPEN, P2, `needs-triage`** despite their respective local/committed slices. No closure is implied. #176 remains OPEN, P3, `needs-triage`: the Web Jest project includes native `.test.ts` assertion suites and fails on unavailable `structuredClone`. Do not claim the unfiltered Web/default test command is green.
+Live GitHub check: **#112, #141 and #142 remain OPEN, P2, `needs-triage`** despite their committed slices. #141 has an OPEN native dependency on #112. No closure is implied. #176 remains OPEN, P3, `needs-triage`: the Web Jest project includes native `.test.ts` assertion suites and fails on unavailable `structuredClone`. Do not claim the unfiltered Web/default test command is green.
 
 #121/#122/#156 remain OPEN, P3, `needs-triage`, outside `ready-for-agent`; enlarged-text work stays deferred. #155 retains P2 and #128 P1 for their ordinary default-text scope. Their broader native/device gaps remain in [the #155 report](../docs/reviews/issue-155-implementation.md) and [Maestro decisions](../docs/reviews/maestro-test-decisions.md). The #142 compact run below is separate evidence, not completion of #155's device matrix. Older #156 evidence is in [its report](../docs/reviews/issue-156-implementation.md); do not treat historical enlarged-text results as authorization to resume it.
 
@@ -44,7 +44,7 @@ Canonical #142 artifacts: [final JUnit](../docs/reviews/evidence/issue-142/final
 
 ## Operational state
 
-The user requested an Expo QR for physical-device testing. **Their LAN Metro server on port 8081 is still listening** (verified during this handoff review): `exp://192.168.10.111:8081`; QR image `/tmp/alpha-expo-qr.png`. Preserve this user-requested server; recheck its address/process before reuse. This is an ordinary LAN session, not the opt-in native-layout run.
+The user requested an Expo QR for physical-device testing. **Their LAN Metro server on port 8081 is still listening** (verified during this handoff review). Its last printed URL is `exp://192.168.10.111:8081`; QR image `/tmp/alpha-expo-qr.png`. Preserve this user-requested server; recheck its address/process before reuse. This is an ordinary LAN session, not the opt-in native-layout run.
 
 The task-only native Metro server on 8092 is stopped (no listener verified). The compact SE3 was restored to shutdown after #142, with its original text-size setting read back as `large`; no simulator was started for #141/schema work. Other simulator state has not been freshly inspected. Stable IDs for future checks:
 
@@ -54,6 +54,11 @@ The task-only native Metro server on 8092 is stopped (no listener verified). The
 
 Maestro 2.14.0 was verified at `.expo/test-tools/maestro/bin/maestro`; check the executable before considering installation. Follow [the native run guide](../docs/agents/native-layout-tests.md), including the complete Expo automation launch URL, opt-in environment and OS-confirmation handling. Do not queue repeated deep links or leave unrelated servers altered. Raw temporary #142 diagnostics were last retained at `/tmp/142-final-maestro`, `/tmp/142-initial-maestro-debug` and `/tmp/142-metro.log`; durable evidence is in the repository. Temporary paths/process details may expire.
 
-## Handoff maintenance
+## Session skills and handoff maintenance
 
-The user requested a reusable `handoff` skill to record decisions/activity needed by a future agent, review the active handoff and remove outdated information, then notify completion. The skill is installed and validated at `~/.codex/skills/handoff/SKILL.md`; invoke it as `$handoff`. This review consolidated the appended session diary, removed superseded HEAD/test-count/next-task/server descriptions, and retained current decisions, verification limits and source pointers. Skill validation, handoff-link checks, Expo lint, TypeScript and whitespace checks passed. Treat future checks as new evidence rather than perpetually appending conflicting “current” sections.
+The user requested two reusable skills, both installed and validated in the user’s Codex skill directory (outside this repository):
+
+- `handoff`: `~/.codex/skills/handoff/SKILL.md`; invoke with `$handoff` or `/handoff`. Record relevant chat decisions/activity, verify current state, remove stale/superseded handoff information, and notify completion.
+- `onboard`: `~/.codex/skills/onboard/SKILL.md`; invoke with `$onboard`. Review agent guidance/`agents/`, the active handoff and live backlog, then propose a bounded next task. It does not implement/claim the task, mutate issues or rewrite the handoff merely as part of onboarding.
+
+The first handoff cleanup consolidated the appended session diary and removed old HEAD/test-count/next-task/server claims. This `/handoff` refresh records the new #141 commit/clean-tree baseline, the verified #141 → #112 blocker, the latest recovery-contract recommendation and the new onboard skill. Keep current decisions, prerequisites and evidence limits in one place rather than appending conflicting “current” sections. Existing historical reports/archive remain available through the links above.
