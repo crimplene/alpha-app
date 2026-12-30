@@ -1,0 +1,22 @@
+{
+  "App.tsx": "93938d670fc9f8317467f71b59f4da3ac367709b175b85290489bc6de487563e",
+  "WritingQuiz.tsx": "6a8c97383172409c561c4890af6492ef48c2cfe3ddfa9dae9d69e1eeb153afee",
+  "TracerCanvas.tsx": "b1e47d84879ab740e3ec9a4daac67c0fa996ca6ae5974bed31bdd358c46d6f0d",
+  "CharacterPicker.tsx": "bb208f56b6cfacb13f0e3ed48d62e2937278e90aab3f749c2c19be85553b24b7",
+  "useWritingAttempt.ts": "380da6bb5d2095af64bb6178e09a52865e0415a012c03f4e0e45d6e925467c11",
+  "src/WorkspaceLayout.tsx": "62f4bb5f531601f0521f2e26998c0641a8262b0bb4c07ff7e38e97b20c3c9ce0",
+  ".maestro/config.yaml": "32f96adc97585f4eba8aa3e4180dd32ff48dd414368a89a5dfd4d59f3721b9a1",
+  ".maestro/expo-workspace.yaml": "ea9357d649f517e50bfaaf292ae2a4040909ebce0e679fce542a0b1055a40d55",
+  ".maestro/native-layout/practice-layout.yml": "1a5b25b9ceeb282ca1486ce0427afe2f4dc0d11da63c7b140050274d3c0a055c",
+  ".maestro/native-layout/capture.yml": "f6709d2aac038170f8b222131c99cbe19da0da9cae7f1debe58159298659a4ca",
+  ".maestro/native-layout/practice-tools.yml": "fdc56ecd3c43056b31e48c7ba4ce8d60b118a38444174e1e33872474e9f4ce87",
+  ".maestro/native-layout/quiz-landscape.yml": "a92e89f06d59eaf1790260e592cf7b42012971315ad58baf354b36b22b7110ae",
+  ".maestro/native-layout/quiz-ink.yml": "47ef48a978767995886a1da2f34fa7fb0a22a982304e0bd67855e4b4e0b42317",
+  ".maestro/native-layout/show-activities.yml": "5c2b139b7719cad7d50b2875e55df7b743f7b7c0ade74c20fbd83e086c1586b6",
+  ".maestro/native-layout/wait-orientation.yml": "db723c597bcd1239a1c83f827c697174f52bdb08d5904e053edbe81ad8b36d21",
+  ".maestro/native-layout/start-alphabet-quiz.yml": "aeb4d76db7670d5a91d2b421c8cf2ef438749d5a997087b91042487c08a8c3c3",
+  ".maestro/native-layout/workspace.yml": "6aedd9367eef774b5bdbd1b4d287505387fdaff3797f7f542d61110dd597401b",
+  ".maestro/native-layout/check-open.yml": "bf35190166d5c1b9a51e7f04c994fe6464ad4cb6963cbc8ec598e2a3e8c26818",
+  ".maestro/native-layout/check.yml": "47e048898b9e2d60dc4e7dd3cc463daa1f2de4c8a471fe0cb548b69bbf6f677a",
+  ".maestro/native-layout/practice.yml": "227a9adbe2a4b50e4e7522802ec0dc3b84bee7301a5b14da708aa6326b9d56ed"
+}

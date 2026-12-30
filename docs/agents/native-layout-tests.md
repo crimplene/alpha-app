@@ -111,6 +111,8 @@ Run the suite separately on each required compact/regular iPhone, Android phone,
 
 `practice-layout.yml` selects Alphabet a, Mātrā kḹ, Virāma kh, conjunct kṣa and devanāgarī through the picker, taking portrait/landscape reports and workspace screenshots. `practice-tools.yml` checks actual native stroke counts after draw (2), erase (1), continued drawing (2) and Clear (0); it does not claim exact Guided Tracing rotation alignment. `quiz-ink.yml` supplies the exact non-empty rotation comparison. The independent landscape hidden/revealed comparison starts a fresh attempt. A complete suite has 24 captures: Practice 14, Quiz ink 8 and landscape Reveal 2. `expo-workspace.yaml` is an optional sequential aggregate with the same 24 checks; it stops at the first failure.
 
+Both Quiz flows use `start-alphabet-quiz.yml` before starting their fresh attempt. It explicitly selects Alphabet through the ordinary Practice picker, then enters Quiz. Practice may have left a Word or another tracing-only selection active; #142 deliberately preserves that selection and shows Quiz as unavailable rather than borrowing Alphabet content. The test must establish eligible content itself. This setup runs only before checkpoints; the non-empty Reveal/rotation sequence still has no content switch or restart.
+
 For each run retain the runner exit/result/log, native JSON lines from Metro, screenshots, device model/OS/UDID, simulator/emulator versus physical, logical dimensions, actual text category/font scale, app theme and selected scenario for every orientation. Keep screenshot legibility review and actual tool interactions distinct from automated bounds results. See [the #155 report](../reviews/issue-155-implementation.md) for measured evidence and unavailable cells.
 
 

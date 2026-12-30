@@ -6,10 +6,7 @@ appId: ${APP_ID}
     file: wait-orientation.yml
     env:
       ORIENTATION: portrait
-- runFlow: show-activities.yml
-- tapOn: Practice mode
-- tapOn: Quiz mode
-- assertVisible: Reveal answer
+- runFlow: start-alphabet-quiz.yml
 - setOrientation: LANDSCAPE_LEFT
 - runFlow:
     file: wait-orientation.yml

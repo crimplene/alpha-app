@@ -1,0 +1,506 @@
+[
+  {
+    "capturedAt": "2026-12-30T22:53:36.894Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "alphabet:a",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 24,
+      "y": 264,
+      "width": 696,
+      "height": 696
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:53:50.827Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 1133,
+      "height": 744,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "alphabet:a",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 431.5,
+      "y": 40,
+      "width": 602,
+      "height": 602
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:54:10.194Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "matras:kḹ",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 24,
+      "y": 264,
+      "width": 696,
+      "height": 696
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:54:24.210Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 1133,
+      "height": 744,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "matras:kḹ",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 431.5,
+      "y": 40,
+      "width": 602,
+      "height": 602
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:54:43.376Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "virama:kha",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 24,
+      "y": 264,
+      "width": 696,
+      "height": 696
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:54:56.992Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 1133,
+      "height": 744,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "virama:kha",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 431.5,
+      "y": 40,
+      "width": 602,
+      "height": 602
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:55:16.926Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "samyuktakshara:kṣa",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 24,
+      "y": 264,
+      "width": 696,
+      "height": 696
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:55:30.376Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 1133,
+      "height": 744,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "samyuktakshara:kṣa",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 431.5,
+      "y": 40,
+      "width": 602,
+      "height": 602
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:55:49.109Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "words:devanāgarī",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 24,
+      "y": 250.5,
+      "width": 696,
+      "height": 774.5
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:56:02.509Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 1133,
+      "height": 744,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "words:devanāgarī",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 344,
+      "y": 40,
+      "width": 777,
+      "height": 602
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:56:19.943Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "words:devanāgarī",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 24,
+      "y": 250.5,
+      "width": 696,
+      "height": 774.5
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:56:34.359Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "words:devanāgarī",
+    "strokeCount": 1,
+    "canvas": {
+      "x": 24,
+      "y": 250.5,
+      "width": 696,
+      "height": 774.5
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:56:48.892Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "words:devanāgarī",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 24,
+      "y": 250.5,
+      "width": 696,
+      "height": 774.5
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:57:01.425Z",
+    "mode": "practice",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "words:devanāgarī",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 24,
+      "y": 250.5,
+      "width": 696,
+      "height": 774.5
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:57:26.725Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "alphabet:ca",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 24,
+      "y": 296,
+      "width": 696,
+      "height": 696
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:57:41.877Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "alphabet:ca",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 24,
+      "y": 296,
+      "width": 696,
+      "height": 696
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:58:06.692Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "alphabet:ca",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 24,
+      "y": 296,
+      "width": 696,
+      "height": 696
+    },
+    "errors": [],
+    "revealed": true,
+    "revealCompared": true
+  },
+  {
+    "capturedAt": "2026-12-30T22:58:20.276Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 1133,
+      "height": 744,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "alphabet:ca",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 468.5,
+      "y": 114,
+      "width": 528,
+      "height": 528
+    },
+    "errors": [],
+    "revealed": true,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:58:26.109Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "alphabet:ca",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 24,
+      "y": 296,
+      "width": 696,
+      "height": 696
+    },
+    "errors": [],
+    "revealed": true,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:58:40.758Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "alphabet:ca",
+    "strokeCount": 1,
+    "canvas": {
+      "x": 24,
+      "y": 296,
+      "width": 696,
+      "height": 696
+    },
+    "errors": [],
+    "revealed": true,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:58:55.325Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "alphabet:ca",
+    "strokeCount": 2,
+    "canvas": {
+      "x": 24,
+      "y": 296,
+      "width": 696,
+      "height": 696
+    },
+    "errors": [],
+    "revealed": true,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:59:07.975Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "alphabet:ca",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 24,
+      "y": 296,
+      "width": 696,
+      "height": 696
+    },
+    "errors": [],
+    "revealed": true,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T22:59:46.041Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 1133,
+      "height": 744,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "alphabet:da",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 468.5,
+      "y": 114,
+      "width": 528,
+      "height": 528
+    },
+    "errors": [],
+    "revealed": false,
+    "revealCompared": false
+  },
+  {
+    "capturedAt": "2026-12-30T23:00:07.990Z",
+    "mode": "quiz",
+    "viewport": {
+      "width": 1133,
+      "height": 744,
+      "fontScale": 1
+    },
+    "theme": "light",
+    "templateId": "alphabet:da",
+    "strokeCount": 0,
+    "canvas": {
+      "x": 468.5,
+      "y": 114,
+      "width": 528,
+      "height": 528
+    },
+    "errors": [],
+    "revealed": true,
+    "revealCompared": true
+  }
+]

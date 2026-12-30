@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Alpha native verify alpha-155-ipad-default-fixed-20261230 - iOS 26.1 - B317DB41-52F8-4237-9ED9-B889054E4217" tests="1" failures="0" time="432.638" timestamp="2026-12-30T22:53:01">
+    <testcase id="expo-workspace" name="expo-workspace" classname="expo-workspace" file=".maestro/expo-workspace.yaml" time="432.534" timestamp="2026-12-30T22:53:01" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

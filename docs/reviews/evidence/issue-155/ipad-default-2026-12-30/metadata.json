@@ -1,0 +1,14 @@
+{
+  "sourceRevision": "e6d3b78",
+  "sourceDevice": "E06E9C19-782A-49FF-A849-D4DC71FD98D2",
+  "clone": "B317DB41-52F8-4237-9ED9-B889054E4217",
+  "model": "iPad mini (A17 Pro)",
+  "target": "iOS simulator",
+  "runtime": "26.1",
+  "build": "23B86",
+  "systemTextCategory": "large",
+  "settingsChanged": false,
+  "maestroVersion": "2.14.0",
+  "expoGoVersion": "58.0.9",
+  "sourceWorkingTree": "Only start-alphabet-quiz.yml and its two Quiz callers changed; app sources unchanged."
+}

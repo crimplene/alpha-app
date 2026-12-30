@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Alpha native verify alpha-155-ipad-default-20261230 - iOS 26.1 - 217D2D4A-9E6B-4A4A-8F2A-8434DE6090B5" tests="1" failures="1" time="271.472" timestamp="2026-12-30T22:46:28">
+    <testcase id="expo-workspace" name="expo-workspace" classname="expo-workspace" file=".maestro/expo-workspace.yaml" time="271.391" timestamp="2026-12-30T22:46:28" status="ERROR">
+      <failure>Assertion is false: "Reveal answer" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

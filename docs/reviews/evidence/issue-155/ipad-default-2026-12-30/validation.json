@@ -1,0 +1,29 @@
+{
+  "lint": {
+    "command": "npm run lint",
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "typecheck": {
+    "command": "npx tsc --noEmit",
+    "exitCode": 0
+  },
+  "yamlSyntax": {
+    "parser": "existing js-yaml",
+    "files": [
+      ".maestro/native-layout/start-alphabet-quiz.yml",
+      ".maestro/native-layout/quiz-ink.yml",
+      ".maestro/native-layout/quiz-landscape.yml"
+    ],
+    "passed": true
+  },
+  "nativeRegression": {
+    "flow": ".maestro/expo-workspace.yaml",
+    "redExitCode": 1,
+    "redCaptureCount": 14,
+    "greenExitCode": 0,
+    "greenCaptureCount": 24
+  },
+  "newJestExecution": false,
+  "browserExecution": false
+}

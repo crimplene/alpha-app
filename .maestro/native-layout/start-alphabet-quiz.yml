@@ -1,0 +1,18 @@
+# Establish eligible content explicitly. Practice may have left a Word or other
+# tracing-only selection active; mode changes intentionally preserve that scope.
+# Call only before a new attempt, never inside the ink-preservation sequence.
+appId: ${APP_ID}
+---
+- runFlow: show-activities.yml
+- tapOn: Practice mode
+- tapOn:
+    text: 'Choose (character|word)'
+    retryTapIfNoChange: true
+- assertVisible: Close character picker
+- scrollUntilVisible:
+    element: Alphabet
+    direction: UP
+- tapOn: Alphabet
+- assertVisible: 'Selected character: a, अ'
+- tapOn: Quiz mode
+- assertVisible: Reveal answer
