@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Alpha native verify alpha-availability-sources-first - iOS 26.1 - EC83C8BE-0254-433F-8BDE-9DAF49CD3048" tests="1" failures="1" time="63.781" timestamp="2026-12-31T15:35:25">
+    <testcase id="activity-availability-sources" name="activity-availability-sources" classname="activity-availability-sources" file=".maestro/activity-availability-sources.yaml" time="63.739" timestamp="2026-12-31T15:35:25" status="ERROR">
+      <failure>Assertion is false: "Native layout passed[\s\S]* · practice.*" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

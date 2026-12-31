@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Alpha native verify alpha-availability-green - iOS 26.1 - 89D3D8C6-953C-45C9-91AE-158B1E6C35AA" tests="1" failures="0" time="226.457" timestamp="2026-12-30T23:51:59">
+    <testcase id="activity-availability" name="activity-availability" classname="activity-availability" file=".maestro/activity-availability.yaml" time="226.358" timestamp="2026-12-30T23:51:59" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

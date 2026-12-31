@@ -21,7 +21,10 @@ import { useWritingAttempt, type WritingMode } from './useWritingAttempt';
 import { getThemeStyles, THEME_COLORS } from './themeStyles';
 import { AppSettings } from './AppSettings';
 import { useFlashcardSession } from './useFlashcardSession';
-import { DEFAULT_CONTENT_SELECTION } from './activityPools';
+import { DEFAULT_CONTENT_SELECTION, getSelectedActivityPools } from './activityPools';
+import { getDefaultTemplateId, resolveTemplateSelection } from './characterCatalog';
+import { getDistinctFlashcardAnswerCount } from './characterQuestions';
+import { ActivityAvailabilityNotice } from './ActivityAvailabilityNotice';
 import { LEARNING_SETS } from './writingSystems';
 import { WorkspaceContext } from './src/WorkspaceContext';
 import { WorkspaceLayout } from './src/WorkspaceLayout';
@@ -56,6 +59,18 @@ export default function App({ mode, onModeChange, children }: AppProps) {
   const isDarkMode = appTheme === 'dark';
   const writing = useWritingAttempt(mode, showStrokeOrder);
   const { selection, selectedTemplate } = writing;
+  const availability = {
+    practice: true,
+    quiz: writing.pools.quiz.length > 0,
+    flashcards: getDistinctFlashcardAnswerCount(writing.pools.flashcards) >= 2,
+  };
+  const unavailableActivities = WRITING_MODES.filter(({ id }) => !availability[id]);
+  const alphabetId = getDefaultTemplateId('alphabet');
+  const alphabetSelection = alphabetId ? resolveTemplateSelection(alphabetId) : undefined;
+  const alphabetPools = alphabetSelection ? getSelectedActivityPools(alphabetSelection) : undefined;
+  const canChooseAlphabet = Boolean(alphabetSelection && alphabetPools && unavailableActivities.length &&
+    unavailableActivities.every(({ id }) => id === 'quiz' ? alphabetPools.quiz.length > 0
+      : id === 'flashcards' && getDistinctFlashcardAnswerCount(alphabetPools.flashcards) >= 2));
   const isQuizMode = mode === 'quiz';
   const isFlashcardMode = mode === 'flashcards';
   const learningSetId = selection?.learningSetId ?? DEFAULT_CONTENT_SELECTION.learningSetId;
@@ -68,6 +83,7 @@ export default function App({ mode, onModeChange, children }: AppProps) {
     activeModeText: 'selectedText',
     title: 'primaryText',
     modeText: 'secondaryText',
+    unavailableLabel: 'secondaryText',
   }), [isDarkMode]);
   const [isCharacterPickerVisible, setCharacterPickerVisible] = useState(false);
 
@@ -87,6 +103,16 @@ export default function App({ mode, onModeChange, children }: AppProps) {
         <WorkspaceLayout
           isLandscape={isLandscape}
           hasWritingTools={!isFlashcardMode}
+          activityNotice={unavailableActivities.length > 0 ? (
+            <ActivityAvailabilityNotice
+              activities={unavailableActivities.map(({ label }) => label)}
+              isLandscape={isLandscape} isDarkMode={isDarkMode}
+              onChooseAlphabet={canChooseAlphabet && alphabetId ? () => {
+                writing.selectTemplate(alphabetId, alphabetSelection?.lessonId);
+                if (mode !== 'practice') onModeChange('practice');
+              } : undefined}
+            />
+          ) : undefined}
           selectedContent={!isQuizMode && !isFlashcardMode ? (
             <SelectedContentContext selection={selection} isDarkMode={isDarkMode} onChoose={() => setCharacterPickerVisible(true)} />
           ) : undefined}
@@ -131,7 +157,7 @@ export default function App({ mode, onModeChange, children }: AppProps) {
               >
                 <View style={styles.modeSelector} accessibilityRole="tablist" accessibilityLabel="Activity">
                   {WRITING_MODES.map((option) => (
-                    <ActivityButton key={option.id} option={option} selected={mode === option.id} onPress={() => onModeChange(option.id)} styles={styles} fontScale={fontScale} />
+                    <ActivityButton key={option.id} option={option} selected={mode === option.id} disabled={!availability[option.id]} onPress={() => { if (availability[option.id]) onModeChange(option.id); }} styles={styles} fontScale={fontScale} />
                   ))}
                 </View>
 
@@ -164,17 +190,18 @@ export default function App({ mode, onModeChange, children }: AppProps) {
   );
 }
 
-function ActivityButton({ option: { id, label, accessibilityLabel }, selected, onPress, styles, fontScale }: {
-  option: typeof WRITING_MODES[number]; selected: boolean; onPress: () => void;
+function ActivityButton({ option: { id, label, accessibilityLabel }, selected, disabled, onPress, styles, fontScale }: {
+  option: typeof WRITING_MODES[number]; selected: boolean; disabled: boolean; onPress: () => void;
   styles: ReturnType<typeof getThemeStyles<typeof baseStyles>>; fontScale: number;
 }) {
   const target = useNativeLayoutTarget(`activity-${id}`, { clip: 'controls' });
   const text = useNativeLayoutTarget(`activity-${id}-text`, { parent: `activity-${id}`, clip: 'controls', text: true });
   return (
     <Pressable {...target} accessibilityRole="tab" accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ selected }} onPress={onPress}
+      accessibilityState={{ selected, disabled }} disabled={disabled} onPress={onPress}
       style={({ pressed }) => [styles.modeButton, { minWidth: 70 * Math.min(fontScale, 1.3) }, selected && styles.activeModeButton, pressed && styles.vowelButtonPressed]}>
       <Text {...text} style={[styles.modeText, selected && styles.activeModeText]}>{label}</Text>
+      {disabled && <Text style={styles.unavailableLabel}>Unavailable</Text>}
     </Pressable>
   );
 }
@@ -245,6 +272,7 @@ const baseStyles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '600',
   },
+  unavailableLabel: { fontSize: 10, marginTop: 2 },
   activeModeText: {
   },
   practiceControlRow: {

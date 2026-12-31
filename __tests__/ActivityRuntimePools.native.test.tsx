@@ -46,25 +46,30 @@ it('supports drawing, Reveal and Retry for one template and leaves Next disabled
     expect(app.getByLabelText('Reveal answer')).toBeTruthy();
     expect(app.getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
     await fireEvent.press(app.getByLabelText('Flashcards mode'));
-    expect(app.getByText('Flashcards is unavailable for this selection. Choose content in Practice.')).toBeTruthy();
+    expect(app.getByLabelText('Flashcards mode')).toHaveProperty('props.accessibilityState.disabled', true);
+    expect(app.getByText('Flashcards is unavailable for this selection.')).toBeTruthy();
+    expect(app.queryByLabelText('Choose Alphabet')).toBeNull();
     expect(app.queryByLabelText(/^Flashcard character /)).toBeNull();
     await app.unmount();
   } finally { fixture.restore(); }
 });
 
-it('generates no question or cross-pool fallback for an empty runtime pool (#142)', async () => {
+it('keeps empty runtime pools unavailable without offering an empty Alphabet fallback (#142)', async () => {
   await AsyncStorage.clear();
   await saveAppTheme('dark');
   const fixture = subset(0);
   try {
     const app = await render(<App />);
+    expect(app.getByLabelText('Quiz mode')).toHaveProperty('props.accessibilityState.disabled', true);
+    expect(app.getByLabelText('Flashcards mode')).toHaveProperty('props.accessibilityState.disabled', true);
     await fireEvent.press(app.getByLabelText('Quiz mode'));
-    expect(app.getByText('Quiz is unavailable for this selection. Choose content in Practice.')).toBeTruthy();
-    expect(app.queryByTestId('quiz-prompt')).toBeNull();
-    expect(StyleSheet.flatten(app.getByText('Quiz is unavailable for this selection. Choose content in Practice.').props.style)?.color).toBe(getThemeColors(true).primaryText);
     await fireEvent.press(app.getByLabelText('Flashcards mode'));
-    expect(app.getByText('Flashcards is unavailable for this selection. Choose content in Practice.')).toBeTruthy();
+    expect(app.getByLabelText('Practice mode').props.accessibilityState.selected).toBe(true);
+    const explanation = app.getByText('Quiz and Flashcards are unavailable for this selection.');
+    expect(StyleSheet.flatten(explanation.props.style)?.color).toBe(getThemeColors(true).primaryText);
+    expect(app.queryByTestId('quiz-prompt')).toBeNull();
     expect(app.queryByLabelText(/^Flashcard character /)).toBeNull();
+    expect(app.queryByLabelText('Choose Alphabet')).toBeNull();
     await app.unmount();
   } finally { fixture.restore(); }
 });
@@ -179,10 +184,12 @@ it('does not generate recognition questions when three forms yield only one vali
   try {
     const app = await render(<App />);
     await fireEvent.press(app.getByLabelText('Flashcards mode'));
-    expect(app.getByText('Flashcards is unavailable for this selection. Choose content in Practice.')).toBeTruthy();
+    expect(app.getByLabelText('Flashcards mode').props.accessibilityState.disabled).toBe(true);
     expect(app.queryByLabelText(/^Flashcard character /)).toBeNull();
     await fireEvent.press(app.getByLabelText('Quiz mode'));
-    expect(app.getByText('Quiz is unavailable for this selection. Choose content in Practice.')).toBeTruthy();
+    expect(app.getByLabelText('Quiz mode').props.accessibilityState.disabled).toBe(true);
+    expect(app.getByText('Quiz and Flashcards are unavailable for this selection.')).toBeTruthy();
+    expect(app.queryByLabelText('Choose Alphabet')).toBeNull();
     expect(app.queryByTestId('quiz-prompt')).toBeNull();
     await app.unmount();
   } finally { fixture.restore(); }

@@ -1,0 +1,109 @@
+Running one project: iOS
+FAIL iOS __tests__/ModeNavigation.native.test.tsx (8.498 s)
+  ● keeps unavailable activities visible without leaving Mātrā Practice
+
+    expect(received).toHaveProperty(path, value)
+
+    Expected path: "props.accessibilityState.disabled"
+
+    Expected value: true
+    Received value: undefined
+
+      148 |   expect(app.getAllByRole('tab').map((tab) => tab.props.accessibilityLabel)).toEqual(['Practice mode', 'Quiz mode', 'Flashcards mode']);
+      149 |   for (const label of ['Quiz mode', 'Flashcards mode']) {
+    > 150 |     expect(app.getByLabelText(label)).toHaveProperty('props.accessibilityState.disabled', true);
+          |                                       ^
+      151 |     await fireEvent.press(app.getByLabelText(label));
+      152 |     expect(app.getPathname()).toBe('/');
+      153 |     expect(app.getByLabelText(selected)).toBeTruthy();
+
+      at toHaveProperty (__tests__/ModeNavigation.native.test.tsx:150:39)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● keeps unavailable activities visible without leaving Virāma Practice
+
+    expect(received).toHaveProperty(path, value)
+
+    Expected path: "props.accessibilityState.disabled"
+
+    Expected value: true
+    Received value: undefined
+
+      148 |   expect(app.getAllByRole('tab').map((tab) => tab.props.accessibilityLabel)).toEqual(['Practice mode', 'Quiz mode', 'Flashcards mode']);
+      149 |   for (const label of ['Quiz mode', 'Flashcards mode']) {
+    > 150 |     expect(app.getByLabelText(label)).toHaveProperty('props.accessibilityState.disabled', true);
+          |                                       ^
+      151 |     await fireEvent.press(app.getByLabelText(label));
+      152 |     expect(app.getPathname()).toBe('/');
+      153 |     expect(app.getByLabelText(selected)).toBeTruthy();
+
+      at toHaveProperty (__tests__/ModeNavigation.native.test.tsx:150:39)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● keeps unavailable activities visible without leaving Saṃyuktākṣara Practice
+
+    expect(received).toHaveProperty(path, value)
+
+    Expected path: "props.accessibilityState.disabled"
+
+    Expected value: true
+    Received value: undefined
+
+      148 |   expect(app.getAllByRole('tab').map((tab) => tab.props.accessibilityLabel)).toEqual(['Practice mode', 'Quiz mode', 'Flashcards mode']);
+      149 |   for (const label of ['Quiz mode', 'Flashcards mode']) {
+    > 150 |     expect(app.getByLabelText(label)).toHaveProperty('props.accessibilityState.disabled', true);
+          |                                       ^
+      151 |     await fireEvent.press(app.getByLabelText(label));
+      152 |     expect(app.getPathname()).toBe('/');
+      153 |     expect(app.getByLabelText(selected)).toBeTruthy();
+
+      at toHaveProperty (__tests__/ModeNavigation.native.test.tsx:150:39)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● keeps unavailable activities visible without leaving Words Practice
+
+    expect(received).toHaveProperty(path, value)
+
+    Expected path: "props.accessibilityState.disabled"
+
+    Expected value: true
+    Received value: undefined
+
+      148 |   expect(app.getAllByRole('tab').map((tab) => tab.props.accessibilityLabel)).toEqual(['Practice mode', 'Quiz mode', 'Flashcards mode']);
+      149 |   for (const label of ['Quiz mode', 'Flashcards mode']) {
+    > 150 |     expect(app.getByLabelText(label)).toHaveProperty('props.accessibilityState.disabled', true);
+          |                                       ^
+      151 |     await fireEvent.press(app.getByLabelText(label));
+      152 |     expect(app.getPathname()).toBe('/');
+      153 |     expect(app.getByLabelText(selected)).toBeTruthy();
+
+      at toHaveProperty (__tests__/ModeNavigation.native.test.tsx:150:39)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● changes content only through Choose Alphabet, then enables supported activities without changing saved progress
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "/"
+    Received: "/quiz"
+
+      170 |   await fireEvent.press(app.getByLabelText('Lesson 2, Words 6–10'));
+      171 |   await fireEvent.press(app.getByLabelText('Quiz mode'));
+    > 172 |   expect(app.getPathname()).toBe('/');
+          |                             ^
+      173 |   expect(app.getByLabelText('Selected word: dhana, धन')).toBeTruthy();
+      174 |   await fireEvent.press(app.getByLabelText('Choose word'));
+      175 |   expect(app.getByLabelText('Lesson 2, Words 6–10').props.accessibilityState.checked).toBe(true);
+
+      at Object.toBe (__tests__/ModeNavigation.native.test.tsx:172:29)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 7 passed, 12 total
+Snapshots:   0 total
+Time:        8.711 s

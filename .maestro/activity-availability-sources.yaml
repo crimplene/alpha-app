@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+name: activity-availability-sources
+---
+- runFlow: open-expo.yml
+- setOrientation: PORTRAIT
+- runFlow:
+    file: native-layout/wait-orientation.yml
+    env:
+      ORIENTATION: portrait
+- tapOn: Practice mode
+- runFlow:
+    file: native-layout/practice-layout.yml
+    env:
+      SOURCE: Mātrā
+      TEMPLATE: 'kā, का'
+      SELECTED: 'Selected character: kā, का'
+      RUN_LABEL: ${RUN_LABEL}-matra
+- runFlow:
+    file: native-layout/practice-layout.yml
+    env:
+      SOURCE: Virāma
+      TEMPLATE: 'kh, ख्'
+      SELECTED: 'Selected character: kh, ख्'
+      RUN_LABEL: ${RUN_LABEL}-virama
+- runFlow:
+    file: native-layout/practice-layout.yml
+    env:
+      SOURCE: Saṃyuktākṣara
+      TEMPLATE: 'kṣa, क्ष, components.*'
+      SELECTED: 'Selected character: kṣa, क्ष'
+      RUN_LABEL: ${RUN_LABEL}-conjunct

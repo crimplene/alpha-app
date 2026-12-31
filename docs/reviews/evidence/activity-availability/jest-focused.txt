@@ -1,0 +1,8 @@
+Running 2 projects:
+- Android
+- iOS
+
+Test Suites: 6 passed, 6 total
+Tests:       224 passed, 224 total
+Snapshots:   0 total
+Time:        10.506 s, estimated 14 s

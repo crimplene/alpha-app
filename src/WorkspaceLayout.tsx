@@ -19,12 +19,13 @@ type WorkspaceLayoutProps = {
   hasWritingTools: boolean;
   controls: ReactNode;
   identity?: ReactNode;
+  activityNotice?: ReactNode;
   selectedContent?: ReactNode;
   drawingOptions?: ReactNode;
   children: ReactNode;
 };
 
-export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, identity, selectedContent, drawingOptions, children }: WorkspaceLayoutProps) {
+export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, identity, activityNotice, selectedContent, drawingOptions, children }: WorkspaceLayoutProps) {
   const { width, height, fontScale } = useWindowDimensions();
   // Select presentation from available space relative to text, not a device name.
   const compact = Math.min(width, height) / fontScale < 240;
@@ -37,6 +38,7 @@ export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, identi
   const identitySection = <Fragment key="identity">{identity}</Fragment>;
   const learningSection = <Fragment key="learning-controls">
     {controls}
+    {isLandscape && activityNotice}
     {isLandscape && selectedContent}
     {isLandscape && drawingOptions}
   </Fragment>;
@@ -62,6 +64,9 @@ export function WorkspaceLayout({ isLandscape, hasWritingTools, controls, identi
         >
           {compact ? [learningSection, identitySection] : [identitySection, learningSection]}
         </ScrollView>
+        {!isLandscape && activityNotice && (
+          <View style={styles.activityNotice}>{activityNotice}</View>
+        )}
         {!isLandscape && selectedContent && (
           <View testID="workspace-selected-content" style={styles.selectedContent}>{selectedContent}</View>
         )}
@@ -172,7 +177,8 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   landscapeControls: {
-    width: '34%',
+    // Keep activity positions stable while leaving room for availability and Stroke order.
+    width: '40%',
     maxWidth: 320,
   },
   portraitWritingControls: {
@@ -206,6 +212,7 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingTop: 6,
   },
+  activityNotice: { flexShrink: 0, marginBottom: 8 },
   selectedContent: { flexShrink: 0, marginBottom: 8 },
   toolRow: {
     flexDirection: 'row',

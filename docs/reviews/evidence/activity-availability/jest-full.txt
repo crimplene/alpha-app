@@ -1,0 +1,58 @@
+Running 2 projects:
+- Android
+- iOS
+----------------------------------|---------|----------|---------|---------|---------------------------------------------
+File                              | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+----------------------------------|---------|----------|---------|---------|---------------------------------------------
+All files                         |   95.79 |    89.95 |   98.57 |   98.17 |
+ alpha-app                        |   95.94 |    89.55 |   98.81 |   98.19 |
+  ActivityAvailabilityNotice.tsx  |     100 |       90 |     100 |     100 | 28
+  App.tsx                         |   93.75 |    93.58 |   92.85 |   97.61 | 53
+  AppSettings.tsx                 |   89.74 |       80 |   94.11 |   91.17 | 147-149
+  CharacterPicker.tsx             |     100 |    85.22 |     100 |     100 | 39,46-69,71,121,140,150,160,225,294,298,302
+  CharacterPreview.tsx            |     100 |    68.18 |     100 |     100 | 8-19,30
+  DrawingToolIcon.tsx             |     100 |      100 |     100 |     100 |
+  FlashcardsScreen.tsx            |    93.1 |       88 |   91.66 |   96.15 | 123
+  SelectedContentContext.tsx      |     100 |    93.75 |     100 |     100 | 33
+  StrokeOrderControl.tsx          |     100 |      100 |     100 |     100 |
+  StrokeOrderGuide.tsx            |   91.66 |       50 |     100 |     100 | 14
+  TracerCanvas.tsx                |   99.13 |     92.1 |     100 |     100 | 78,189,238-246,264,291
+  WritingQuiz.tsx                 |   95.83 |       85 |     100 |     100 | 10-19,37,42-44,78,146,158,176
+  activityPools.ts                |     100 |    81.81 |     100 |     100 | 17,19
+  appearancePreferences.ts        |     100 |      100 |     100 |     100 |
+  characterCatalog.ts             |     100 |      100 |     100 |     100 |
+  characterGuideArtwork.ts        |     100 |      100 |     100 |     100 |
+  characterQuestions.ts           |     100 |     87.5 |     100 |     100 | 16-21
+  drawingPreferences.ts           |   92.85 |    89.47 |     100 |      96 | 37
+  flashcardProgress.ts            |     100 |      100 |     100 |     100 |
+  flashcardReview.ts              |     100 |    95.45 |     100 |     100 | 25
+  flashcardScheduling.ts          |     100 |    93.33 |     100 |     100 | 20
+  flashcardSession.ts             |   94.11 |    94.23 |     100 |     100 | 41,107-108
+  flashcardStats.ts               |   80.64 |    85.71 |     100 |   92.59 | 27-28
+  legacyAlphabetProgressIds.ts    |     100 |      100 |     100 |     100 |
+  lessonCatalog.ts                |     100 |      100 |     100 |     100 |
+  recognitionIdentity.ts          |    87.5 |       75 |     100 |   85.71 | 11
+  recognitionProgress.ts          |   96.96 |       90 |     100 |   98.24 | 68
+  recognitionProgressMigration.ts |    97.1 |    97.67 |     100 |     100 | 35,86
+  themeStyles.ts                  |     100 |      100 |     100 |     100 |
+  tracerGeometry.ts               |   97.67 |    89.28 |     100 |     100 | 29,34-51
+  tracerGestures.ts               |    86.9 |    84.04 |   94.44 |   87.32 | 100-101,109,114,120-121,125-127
+  useFlashcardSession.ts          |   92.59 |     87.3 |     100 |     100 | 37-49,70,88-110
+  usePreferences.ts               |   96.92 |    81.25 |     100 |     100 | 64-73,84
+  useTracerInk.ts                 |   98.57 |    94.59 |     100 |     100 | 111
+  useWritingAttempt.ts            |   97.95 |    93.87 |     100 |     100 | 19,51-53
+  writingSystems.ts               |     100 |      100 |     100 |     100 |
+ alpha-app/src                    |   89.74 |    94.73 |   88.88 |   96.96 |
+  WorkspaceContext.ts             |   83.33 |       50 |     100 |     100 | 27
+  WorkspaceLayout.tsx             |    90.9 |    95.94 |    87.5 |   96.42 | 52
+ alpha-app/src/app                |     100 |      100 |     100 |     100 |
+  _layout.tsx                     |     100 |      100 |     100 |     100 |
+  flashcards.tsx                  |     100 |      100 |     100 |     100 |
+  index.tsx                       |     100 |      100 |     100 |     100 |
+  quiz.tsx                        |     100 |      100 |     100 |     100 |
+----------------------------------|---------|----------|---------|---------|---------------------------------------------
+
+Test Suites: 68 passed, 68 total
+Tests:       1168 passed, 1168 total
+Snapshots:   0 total
+Time:        28.808 s

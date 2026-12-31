@@ -134,7 +134,33 @@ describe('mode navigation', () => {
   });
 });
 
-it('retains the selected Words lesson across activities and explains unavailable pools without Alphabet fallback (#142)', async () => {
+it.each(['Mātrā', 'Virāma', 'Saṃyuktākṣara', 'Words'])('keeps unavailable activities visible without leaving %s Practice', async (source) => {
+  await AsyncStorage.clear();
+  const app = await renderRouter(routes);
+  await fireEvent.press(app.getByLabelText('Choose character'));
+  await fireEvent.press(app.getByLabelText(source));
+  const selected = app.getByLabelText(/^Selected (word|character):/).props.accessibilityLabel;
+  const canvas = app.getByLabelText('Drawing canvas');
+  await fireEvent(canvas, 'layout', { nativeEvent: { layout: { width: 300, height: 400 } } });
+  await fireEvent(canvas, 'responderGrant', { nativeEvent: { locationX: 150, locationY: 200, touches: [] } });
+  await fireEvent(canvas, 'responderRelease');
+
+  expect(app.getAllByRole('tab').map((tab) => tab.props.accessibilityLabel)).toEqual(['Practice mode', 'Quiz mode', 'Flashcards mode']);
+  for (const label of ['Quiz mode', 'Flashcards mode']) {
+    expect(app.getByLabelText(label)).toHaveProperty('props.accessibilityState.disabled', true);
+    await fireEvent.press(app.getByLabelText(label));
+    expect(app.getPathname()).toBe('/');
+    expect(app.getByLabelText(selected)).toBeTruthy();
+    expect(app.getByLabelText('Clear drawing')).toHaveProperty('props.accessibilityState.disabled', false);
+  }
+  expect(app.getByText('Quiz and Flashcards are unavailable for this selection.')).toBeTruthy();
+  expect(app.getByText('Available for Alphabet.')).toBeTruthy();
+  expect(app.getByRole('button', { name: 'Choose Alphabet' })).toBeTruthy();
+  expect(app.queryByTestId('quiz-prompt')).toBeNull();
+  expect(app.queryByLabelText(/^Flashcard character /)).toBeNull();
+});
+
+it('changes content only through Choose Alphabet, then enables supported activities without changing saved progress', async () => {
   await AsyncStorage.clear();
   await seedRecognitionStats({ श: { attempts: 2, successes: 1 } });
   const app = await renderRouter(routes);
@@ -142,18 +168,26 @@ it('retains the selected Words lesson across activities and explains unavailable
   await fireEvent.press(app.getByLabelText('Words'));
   await fireEvent.press(app.getByLabelText('Choose word'));
   await fireEvent.press(app.getByLabelText('Lesson 2, Words 6–10'));
-  expect(app.getByLabelText('Selected word: dhana, धन')).toBeTruthy();
-
   await fireEvent.press(app.getByLabelText('Quiz mode'));
-  expect(app.getByText('Quiz is unavailable for this selection. Choose content in Practice.')).toBeTruthy();
-  expect(app.queryByTestId('quiz-prompt')).toBeNull();
-  await fireEvent.press(app.getByLabelText('Flashcards mode'));
-  expect(await app.findByText('Flashcards is unavailable for this selection. Choose content in Practice.')).toBeTruthy();
-  expect(app.queryByLabelText(/^Flashcard character /)).toBeNull();
-  await fireEvent.press(app.getByLabelText('Practice mode'));
+  expect(app.getPathname()).toBe('/');
   expect(app.getByLabelText('Selected word: dhana, धन')).toBeTruthy();
   await fireEvent.press(app.getByLabelText('Choose word'));
   expect(app.getByLabelText('Lesson 2, Words 6–10').props.accessibilityState.checked).toBe(true);
+  await fireEvent.press(app.getByLabelText('Close character picker'));
+  await fireEvent.press(app.getByRole('button', { name: 'Choose Alphabet' }));
+  expect(app.getPathname()).toBe('/');
+  expect(app.getByLabelText('Selected character: a, अ')).toBeTruthy();
+  expect(app.queryByText('Quiz and Flashcards are unavailable for this selection.')).toBeNull();
+  expect(app.getByLabelText('Quiz mode')).toHaveProperty('props.accessibilityState.disabled', false);
+  expect(app.getByLabelText('Flashcards mode')).toHaveProperty('props.accessibilityState.disabled', false);
+  await fireEvent.press(app.getByLabelText('Quiz mode'));
+  expect(app.getPathname()).toBe('/quiz');
+  expect(app.getByTestId('quiz-prompt')).toBeTruthy();
+  await fireEvent.press(app.getByLabelText('Flashcards mode'));
+  expect(app.getPathname()).toBe('/flashcards');
+  expect(await app.findByLabelText(/^Flashcard character /)).toBeTruthy();
+  await fireEvent.press(app.getByLabelText('Practice mode'));
+  expect(app.getByLabelText('Selected character: a, अ')).toBeTruthy();
   expect((await readRecognitionStats())[alphabetKey('श')]).toMatchObject({ attempts: 2, successes: 1 });
 });
 

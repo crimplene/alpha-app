@@ -1,0 +1,14 @@
+{
+  "App.tsx": "614b19ade127b1846dab58dc34906248e7e0014f1dbd5720fa4e701ef385aa76",
+  "ActivityAvailabilityNotice.tsx": "0718c6ac2a5ddc4ccb8c4c327df1399b713506da0735a111925386298fe0ea7a",
+  "src/WorkspaceLayout.tsx": "f980c79064accd6429b4da5364d56a5d41ab040395309bda5b4db2e023285900",
+  "activityPools.ts": "d7c6032fc6afb36b84decc34b6d096a8e64a83484541f79336d00d73fca2698f",
+  "useWritingAttempt.ts": "380da6bb5d2095af64bb6178e09a52865e0415a012c03f4e0e45d6e925467c11",
+  "src/app/_layout.tsx": "26f40f78a0a5846faaaa310ad537caa036fea593f75baf3616a8010fab49d39a",
+  ".maestro/activity-availability.yaml": "fe019c7a0effd5de555054d2c40a20f065e9703298c5358509ff1ac703cc97ed",
+  ".maestro/activity-availability-sources.yaml": "b26a31bfd03818852a95943c3256f3c7b2653311fdd4531a45524d41f1c98c9e",
+  ".maestro/native-layout/activity-availability.yml": "8f53e7326727b09080e608c7d9a8d84fb57387414f9ae3a676fa0c5c4bbe6376",
+  ".maestro/issue-142-pools.yaml": "40e747dd1920783c8aae279bb7d6c6b2fa27288bf1f5ad76ee5b00f6ff377fb4",
+  ".maestro/expo-quiz-landscape.yaml": "106e5fb4d40988479937d5978027a8fa230635ea49a5db61f52c3b7b3f6ab87a",
+  ".maestro/native-layout/quiz-landscape.yml": "a92e89f06d59eaf1790260e592cf7b42012971315ad58baf354b36b22b7110ae"
+}

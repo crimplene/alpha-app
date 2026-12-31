@@ -1,0 +1,6 @@
+Running one project: iOS
+
+Test Suites: 1 passed, 1 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        1.408 s, estimated 9 s

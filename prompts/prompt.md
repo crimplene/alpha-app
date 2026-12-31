@@ -453,5 +453,17 @@ For sanskrit  words that could be found in yoga. for example pose names or words
 
 ---
 
+Future backlog 
+As an app owner
+I want to collect statistics on usage across all instances
+so that I can understand how the app is being used
+so that I can understand hot and cool spots in the app - uptake of features or not
 
+as an app owner
+I want to collect statistics on progress 
+so that I can understand learning bottlenecks
+so I can prioritize unblocking
+so that i can see which areas users find easy or complicated
+
+---
 

@@ -1,0 +1,67 @@
+# Option 2: unavailable activities retain the selected content; recovery is explicit.
+appId: ${APP_ID}
+---
+- setOrientation: PORTRAIT
+- runFlow:
+    file: wait-orientation.yml
+    env:
+      ORIENTATION: portrait
+- tapOn: Practice mode
+- tapOn: Choose character
+- tapOn: Words
+- tapOn: Choose word
+- tapOn: 'Lesson 2, Words 6–10'
+- assertVisible: 'Selected word: dhana, धन'
+- tapOn: Quiz mode
+- assertVisible: 'Selected word: dhana, धन'
+- assertNotVisible: Reveal answer
+- assertVisible:
+    text: Quiz mode
+    enabled: false
+- tapOn: Flashcards mode
+- assertVisible: 'Selected word: dhana, धन'
+- assertNotVisible: 'Flashcard character.*'
+- assertVisible:
+    text: Flashcards mode
+    enabled: false
+- assertVisible: 'Quiz and Flashcards are unavailable for this selection.'
+- assertVisible: Available for Alphabet.
+- assertVisible: Choose Alphabet
+- runFlow:
+    file: capture.yml
+    env:
+      RUN_LABEL: ${RUN_LABEL}-words-portrait
+- setOrientation: LANDSCAPE_LEFT
+- runFlow:
+    file: wait-orientation.yml
+    env:
+      ORIENTATION: landscape
+- assertVisible: Choose Alphabet
+- runFlow:
+    file: capture.yml
+    env:
+      RUN_LABEL: ${RUN_LABEL}-words-landscape
+- tapOn: Choose Alphabet
+- assertVisible: 'Selected character: a, अ'
+- assertNotVisible: Choose Alphabet
+- tapOn: Quiz mode
+- assertVisible: Reveal answer
+- tapOn: Flashcards mode
+- extendedWaitUntil:
+    visible: 'Flashcard character.*'
+    timeout: 15000
+- takeScreenshot: ${RUN_LABEL}-alphabet-flashcards
+- tapOn: Practice mode
+- setOrientation: PORTRAIT
+- runFlow:
+    file: wait-orientation.yml
+    env:
+      ORIENTATION: portrait
+- runFlow:
+    file: practice-tools.yml
+    env:
+      RUN_LABEL: ${RUN_LABEL}-practice-tools
+- runFlow:
+    file: quiz-ink.yml
+    env:
+      RUN_LABEL: ${RUN_LABEL}-quiz

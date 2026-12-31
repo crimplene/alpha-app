@@ -1,0 +1,5 @@
+appId: ${APP_ID}
+name: activity-availability
+---
+- runFlow: open-expo.yml
+- runFlow: native-layout/activity-availability.yml

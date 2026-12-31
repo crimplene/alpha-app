@@ -414,7 +414,7 @@ describe('drawing canvas', () => {
     expect(getByRole('button', { name: 'Eraser' }).props.accessibilityState.selected).toBe(true);
   });
 
-  it('switches immediately to unavailable Quiz without borrowing content and clears ink on return', async () => {
+  it('keeps Practice ink and selection when an unavailable Quiz is pressed', async () => {
     const { getByLabelText, queryByText } = await render(<App />);
     await fireEvent.press(getByLabelText(/^Choose (character|word)$/));
     await fireEvent.press(getByLabelText('Virāma'));
@@ -428,12 +428,13 @@ describe('drawing canvas', () => {
     expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(false);
     await fireEvent.press(getByLabelText('Quiz mode'));
     expect(queryByText('Change experience?')).toBeNull();
-    expect(getByLabelText('Quiz mode').props.accessibilityState.selected).toBe(true);
-    expect(queryByText('Quiz is unavailable for this selection. Choose content in Practice.')).toBeTruthy();
+    expect(getByLabelText('Quiz mode')).toHaveProperty('props.accessibilityState.disabled', true);
+    expect(getByLabelText('Practice mode').props.accessibilityState.selected).toBe(true);
+    expect(queryByText('Quiz and Flashcards are unavailable for this selection.')).toBeTruthy();
 
     await fireEvent.press(getByLabelText('Practice mode'));
     expect(getByLabelText('Selected character: k, क्')).toBeTruthy();
-    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(true);
+    expect(getByLabelText('Clear drawing').props.accessibilityState.disabled).toBe(false);
   });
 
   // Cover each picker source and conjunct lesson through the app.

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Alpha native verify alpha-availability-final-landscape - iOS 26.1 - A0E96B3B-56D8-4C37-AA1E-80A87F59D798" tests="1" failures="0" time="66.24" timestamp="2026-12-31T15:54:56">
+    <testcase id="expo-quiz-landscape" name="expo-quiz-landscape" classname="expo-quiz-landscape" file=".maestro/expo-quiz-landscape.yaml" time="66.218" timestamp="2026-12-31T15:54:56" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

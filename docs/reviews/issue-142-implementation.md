@@ -2,6 +2,8 @@
 
 Implemented locally, 30 December 2026. No commit or issue closure was made. Builds on ADR 0002 and the agreed lesson operational minimum. The user explicitly requested implementation; no new Kana inventory or linguistic content review is implied.
 
+Subsequent UX update: [activity availability — option 2](activity-availability.md) keeps unsupported activities visible but disabled, explains availability and offers an explicit Choose Alphabet action. The unavailable-screen navigation described in this original report is historical evidence; it is no longer the ordinary tab path. Defensive route fallbacks and selected-pool isolation remain.
+
 ## Behavior and architecture
 
 A selected learning set/source/stable lesson resolves to separate Guided Tracing, Quiz and Flashcard pools. Source membership and current activity support are explicit. Default direct entry uses the existing Sanskrit/Devanāgarī Alphabet scope. Choosing another source keeps that choice across activities. Unsupported or empty Quiz/Flashcard pools explain unavailability and direct the learner to Practice to choose content; they generate no Alphabet fallback. Existing Alphabet prompts, artwork and saved letter-keyed recognition records are retained.

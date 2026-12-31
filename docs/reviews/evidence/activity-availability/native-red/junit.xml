@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Alpha native verify alpha-availability-red - iOS 26.1 - 752CE67B-9633-4616-BAF5-758B26F5A59A" tests="1" failures="1" time="35.192" timestamp="2026-12-30T23:48:01">
+    <testcase id="activity-availability" name="activity-availability" classname="activity-availability" file=".maestro/activity-availability.yaml" time="35.131" timestamp="2026-12-30T23:48:01" status="ERROR">
+      <failure>Assertion is false: "Selected word: dhana, धन" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
