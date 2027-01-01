@@ -1,0 +1,1 @@
+{"captures": 4, "actualFontScale": 1, "promptAndAttemptRetained": true, "exactInkChecksPassed": true, "nativeControlPreferencesVerified": true, "unrelatedDataUnchanged": true, "preferencesRestoredExactly": true}

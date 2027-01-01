@@ -1,0 +1,6 @@
+# Execute with the isolated #160 preference setup/check hooks; never clear storage.
+appId: ${APP_ID}
+name: settings-quiz-ink
+---
+- runFlow: open-expo.yml
+- runFlow: native-layout/settings-quiz-ink.yml

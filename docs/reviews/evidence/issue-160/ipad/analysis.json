@@ -1,0 +1,107 @@
+{
+  "captureCount": 4,
+  "actualFontScales": [
+    1
+  ],
+  "viewports": [
+    {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    },
+    {
+      "width": 1133,
+      "height": 744,
+      "fontScale": 1
+    },
+    {
+      "width": 744,
+      "height": 1133,
+      "fontScale": 1
+    }
+  ],
+  "themes": [
+    "light",
+    "light",
+    "dark",
+    "dark"
+  ],
+  "strokeCounts": [
+    2,
+    2,
+    2,
+    2
+  ],
+  "minimumCanvasEdge": 528,
+  "modalScreenshotDimensions": {
+    "alpha-160-ipad-scroll-final-settings-reopened.png": {
+      "encoded": [
+        1488,
+        2266
+      ],
+      "exifOrientation": 8,
+      "displayed": [
+        2266,
+        1488
+      ]
+    },
+    "alpha-160-ipad-scroll-final-settings-portrait-return.png": {
+      "encoded": [
+        1488,
+        2266
+      ],
+      "exifOrientation": 1,
+      "displayed": [
+        1488,
+        2266
+      ]
+    },
+    "alpha-160-ipad-scroll-final-settings-portrait-fine.png": {
+      "encoded": [
+        1488,
+        2266
+      ],
+      "exifOrientation": 1,
+      "displayed": [
+        1488,
+        2266
+      ]
+    },
+    "alpha-160-ipad-scroll-final-settings-landscape-slider.png": {
+      "encoded": [
+        1488,
+        2266
+      ],
+      "exifOrientation": 8,
+      "displayed": [
+        2266,
+        1488
+      ]
+    },
+    "alpha-160-ipad-scroll-final-settings-landscape-top.png": {
+      "encoded": [
+        1488,
+        2266
+      ],
+      "exifOrientation": 8,
+      "displayed": [
+        2266,
+        1488
+      ]
+    }
+  },
+  "fixtureChecks": {
+    "captures": 4,
+    "actualFontScale": 1,
+    "promptAndAttemptRetained": true,
+    "exactInkChecksPassed": true,
+    "nativeControlPreferencesVerified": true,
+    "unrelatedDataUnchanged": true,
+    "preferencesRestoredExactly": true
+  }
+}

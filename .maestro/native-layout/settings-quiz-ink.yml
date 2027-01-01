@@ -1,0 +1,132 @@
+# No mode/content switch, Retry, Next or restart inside the ink checkpoint interval.
+# The fixture establishes Charcoal/Medium/Light and restores original preference bytes.
+appId: ${APP_ID}
+---
+- setOrientation: PORTRAIT
+- runFlow:
+    file: wait-orientation.yml
+    env:
+      ORIENTATION: portrait
+- runFlow: start-alphabet-quiz.yml
+- tapOn: Pen
+- swipe:
+    from:
+      text: Drawing canvas
+      point: '25%, 35%'
+    direction: RIGHT
+    duration: 800
+- swipe:
+    from:
+      text: Drawing canvas
+      point: '25%, 65%'
+    direction: RIGHT
+    duration: 800
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Save ink checkpoint
+      EXPECTED: Ink checkpoint saved
+      RUN_LABEL: ${RUN_LABEL}-checkpoint
+- tapOn: Reveal answer
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Check Reveal stability
+      EXPECTED: Reveal stability passed
+      RUN_LABEL: ${RUN_LABEL}-revealed
+- assertVisible: Retry quiz question
+- tapOn: Settings
+- assertVisible: Done
+- tapOn: Dark theme
+- tapOn: Blue ink
+- scrollUntilVisible:
+    element: Pen thickness
+    direction: DOWN
+- swipe:
+    from:
+      text: Pen thickness
+      point: '50%, 50%'
+    direction: LEFT
+    duration: 1000
+- takeScreenshot: ${RUN_LABEL}-settings-portrait-fine
+- setOrientation: LANDSCAPE_LEFT
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible: Done
+# The slider itself can be visible while its labels are clipped. Reach the last
+# label, then return to Appearance to exercise actual scrolling when needed.
+- swipe:
+    from:
+      id: settings-content
+      point: '50%, 50%'
+    direction: UP
+    duration: 700
+- scrollUntilVisible:
+    element: Bold
+    direction: DOWN
+- assertVisible: Pen thickness
+- takeScreenshot: ${RUN_LABEL}-settings-landscape-slider
+- swipe:
+    from:
+      id: settings-content
+      point: '50%, 50%'
+    direction: DOWN
+    duration: 700
+- scrollUntilVisible:
+    element: Dark theme
+    direction: UP
+- takeScreenshot: ${RUN_LABEL}-settings-landscape-top
+- tapOn: Done
+- assertNotVisible: Close settings
+- runFlow:
+    file: wait-orientation.yml
+    env:
+      ORIENTATION: landscape
+- assertVisible: Retry quiz question
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Check ink preservation
+      EXPECTED: Ink preserve passed
+      RUN_LABEL: ${RUN_LABEL}-after-done-landscape
+- tapOn: Settings
+- assertVisible: Done
+- swipe:
+    from:
+      id: settings-content
+      point: '50%, 50%'
+    direction: UP
+    duration: 700
+- scrollUntilVisible:
+    element: Bold
+    direction: DOWN
+- takeScreenshot: ${RUN_LABEL}-settings-reopened
+- setOrientation: PORTRAIT
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible: Done
+- takeScreenshot: ${RUN_LABEL}-settings-portrait-return
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: Close settings
+          point: '99%, 50%'
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - pressKey: Back
+- assertNotVisible: Close settings
+- runFlow:
+    file: wait-orientation.yml
+    env:
+      ORIENTATION: portrait
+- assertVisible: Retry quiz question
+- runFlow:
+    file: check.yml
+    env:
+      ACTION: Check ink preservation
+      EXPECTED: Ink preserve passed
+      RUN_LABEL: ${RUN_LABEL}-after-backdrop-portrait

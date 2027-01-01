@@ -1,0 +1,39 @@
+{
+  "regular": {
+    "sourceDevice": "D67F4DEA-8264-4B2E-816E-0F000A84EB65",
+    "model": "com.apple.CoreSimulator.SimDeviceType.iPhone-16e",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-1",
+    "host": {
+      "CFBundleIdentifier": "host.exp.Exponent",
+      "CFBundleShortVersionString": "58.0.9",
+      "CFBundleVersion": "58.0.9"
+    }
+  },
+  "compact": {
+    "sourceDevice": "425E9CBC-4C74-4C2E-ADD3-772051B3B7E2",
+    "model": "com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-1",
+    "host": {
+      "CFBundleIdentifier": "host.exp.Exponent",
+      "CFBundleShortVersionString": "58.0.9",
+      "CFBundleVersion": "58.0.9"
+    }
+  },
+  "ipad": {
+    "sourceDevice": "E06E9C19-782A-49FF-A849-D4DC71FD98D2",
+    "model": "com.apple.CoreSimulator.SimDeviceType.iPad-mini-A17-Pro",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-1",
+    "host": {
+      "CFBundleIdentifier": "host.exp.Exponent",
+      "CFBundleShortVersionString": "58.0.9",
+      "CFBundleVersion": "58.0.9"
+    }
+  },
+  "runtimeBuilds": [
+    {
+      "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-26-1",
+      "version": "26.1",
+      "build": "23B86"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "App.tsx": "614b19ade127b1846dab58dc34906248e7e0014f1dbd5720fa4e701ef385aa76",
+  "AppSettings.tsx": "fd01754ba274d5a4b82ac867dc93938cd3df44ef8236da3ef89f65c5ba27e671",
+  "TracerCanvas.tsx": "b1e47d84879ab740e3ec9a4daac67c0fa996ca6ae5974bed31bdd358c46d6f0d",
+  "useTracerInk.ts": "19e1e50610ad0cd8c38d3ca5a0a9bcc73cac9e5ab240de1f7e21ddf7e0cbfeb0",
+  "useWritingAttempt.ts": "380da6bb5d2095af64bb6178e09a52865e0415a012c03f4e0e45d6e925467c11",
+  "src/WorkspaceLayout.tsx": "f980c79064accd6429b4da5364d56a5d41ab040395309bda5b4db2e023285900",
+  "test-support/native-layout/NativeLayoutChecks.tsx": "61e3521a7bf0fbcfec5090bbdf7bc6bcd37c14a4ade20a249eea1449a07ecf90",
+  "test-support/native-layout/inkAssertions.ts": "ddb0990a872eeae0262a455a24c7567a7f5ad0da56af1c49b02bd00db0991369"
+}

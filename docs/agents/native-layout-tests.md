@@ -135,3 +135,12 @@ For an **already loaded** opt-in project, `.maestro/loaded-workspace.yaml` uses 
 
 
 For a focused already-loaded Quiz run, `.maestro/loaded-quiz.yaml` foregrounds without stopping Expo Go, dismisses a retained diagnostic panel if present, and runs the same `native-layout/quiz-ink.yml` regression. It starts a fresh Quiz attempt before drawing, then preserves that attempt through Reveal, both rotations and editing. Pass `APP_ID`, actual `FONT_SCALE` and `RUN_LABEL`, with the same configuration/device/debug options as above. This wrapper requires an already loaded opt-in project and does not establish cold-launch coverage.
+
+
+## Settings with revealed Quiz ink (#160)
+
+Use `.maestro/expo-settings-quiz-ink.yaml` through the native helper with both `.maestro/fixtures/issue-160-setup.py` and `.maestro/fixtures/issue-160-check.py`. Follow [the exact isolated-run command and fixture contract](../../.maestro/fixtures/README.md). This stateful preference journey is intentionally outside default suite discovery: its setup/check hooks and owned clone are required. Do not run it against learner storage or clear Expo Go data to establish preconditions.
+
+The journey draws two real strokes in an explicitly selected Alphabet Quiz, saves the existing checkpoint, Reveals, and changes theme/ink/thickness in Settings through native controls and slider input. It rotates with Settings open, reaches the bottom thickness labels and returns to Appearance when scrolling is needed, dismisses via Done, reopens and rotates back, then dismisses by iOS backdrop (Android Back branch remains unexecuted). No restart, Retry, Next or selection change occurs within the checkpoint interval. Four required captures establish exact Quiz prompt/attempt, revealed state and guide-relative ink preservation.
+
+The iOS fixture verifies actual Blue/Fine/Dark values and unchanged unrelated storage, then restores original preference bytes/presence after the native case. Private original-store backups stay in temporary run output; curate only public result/evidence artifacts. This is not preference persistence through restart (#161), pixel-identical theme rendering, enlarged-text or screen-reader evidence. [Executed results and platform gaps](../reviews/issue-160-settings-journey.md).

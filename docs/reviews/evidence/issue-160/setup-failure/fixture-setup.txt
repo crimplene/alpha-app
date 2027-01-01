@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/dave/alpha-app/.maestro/fixtures/issue-160-setup.py", line 4, in <module>
+    main('setup')
+    ~~~~^^^^^^^^^
+  File "/Users/dave/alpha-app/.maestro/fixtures/settings_preferences_fixture.py", line 121, in main
+    raise ValueError(f'Expected one alpha-app scoped AsyncStorage manifest; found {len(candidates)}')
+ValueError: Expected one alpha-app scoped AsyncStorage manifest; found 0

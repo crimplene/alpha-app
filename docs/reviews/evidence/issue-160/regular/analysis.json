@@ -1,0 +1,107 @@
+{
+  "captureCount": 4,
+  "actualFontScales": [
+    1
+  ],
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "fontScale": 1
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    }
+  ],
+  "themes": [
+    "light",
+    "light",
+    "dark",
+    "dark"
+  ],
+  "strokeCounts": [
+    2,
+    2,
+    2,
+    2
+  ],
+  "minimumCanvasEdge": 206.3333282470703,
+  "modalScreenshotDimensions": {
+    "alpha-160-regular-scroll-final-settings-portrait-fine.png": {
+      "encoded": [
+        1170,
+        2532
+      ],
+      "exifOrientation": 1,
+      "displayed": [
+        1170,
+        2532
+      ]
+    },
+    "alpha-160-regular-scroll-final-settings-landscape-top.png": {
+      "encoded": [
+        1170,
+        2532
+      ],
+      "exifOrientation": 8,
+      "displayed": [
+        2532,
+        1170
+      ]
+    },
+    "alpha-160-regular-scroll-final-settings-portrait-return.png": {
+      "encoded": [
+        1170,
+        2532
+      ],
+      "exifOrientation": 1,
+      "displayed": [
+        1170,
+        2532
+      ]
+    },
+    "alpha-160-regular-scroll-final-settings-reopened.png": {
+      "encoded": [
+        1170,
+        2532
+      ],
+      "exifOrientation": 8,
+      "displayed": [
+        2532,
+        1170
+      ]
+    },
+    "alpha-160-regular-scroll-final-settings-landscape-slider.png": {
+      "encoded": [
+        1170,
+        2532
+      ],
+      "exifOrientation": 8,
+      "displayed": [
+        2532,
+        1170
+      ]
+    }
+  },
+  "fixtureChecks": {
+    "captures": 4,
+    "actualFontScale": 1,
+    "promptAndAttemptRetained": true,
+    "exactInkChecksPassed": true,
+    "nativeControlPreferencesVerified": true,
+    "unrelatedDataUnchanged": true,
+    "preferencesRestoredExactly": true
+  }
+}

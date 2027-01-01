@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Alpha native verify alpha-160-compact - iOS 26.1 - 9F158CE0-611E-46FC-BDA7-8566B176A5BF" tests="1" failures="0" time="89.032" timestamp="2026-12-31T23:31:24">
+    <testcase id="settings-quiz-ink" name="settings-quiz-ink" classname="settings-quiz-ink" file=".maestro/expo-settings-quiz-ink.yaml" time="88.992" timestamp="2026-12-31T23:31:24" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

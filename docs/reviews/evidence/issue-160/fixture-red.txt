@@ -1,0 +1,21 @@
+test_accepts_a_fresh_project_store_and_restores_absent_manifest (test_settings_preferences_fixture.PreferenceIsolationTests.test_accepts_a_fresh_project_store_and_restores_absent_manifest) ... ERROR
+test_refuses_original_shutdown_and_non_ios_targets (test_settings_preferences_fixture.PreferenceIsolationTests.test_refuses_original_shutdown_and_non_ios_targets) ... ok
+test_reports_unexpected_progress_changes_without_overwriting_them (test_settings_preferences_fixture.PreferenceIsolationTests.test_reports_unexpected_progress_changes_without_overwriting_them) ... ok
+test_restores_absent_and_inline_preferences_without_changing_progress_bytes (test_settings_preferences_fixture.PreferenceIsolationTests.test_restores_absent_and_inline_preferences_without_changing_progress_bytes) ... ok
+test_restores_original_external_preference_file_after_native_replaces_it (test_settings_preferences_fixture.PreferenceIsolationTests.test_restores_original_external_preference_file_after_native_replaces_it) ... ok
+
+======================================================================
+ERROR: test_accepts_a_fresh_project_store_and_restores_absent_manifest (test_settings_preferences_fixture.PreferenceIsolationTests.test_accepts_a_fresh_project_store_and_restores_absent_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dave/alpha-app/.maestro/fixtures/test_settings_preferences_fixture.py", line 14, in test_accepts_a_fresh_project_store_and_restores_absent_manifest
+    self.assertEqual(find_project_store(container), store)
+                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/dave/alpha-app/.maestro/fixtures/settings_preferences_fixture.py", line 106, in find_project_store
+    raise ValueError(f'Expected one alpha-app scoped AsyncStorage manifest; found {len(candidates)}')
+ValueError: Expected one alpha-app scoped AsyncStorage manifest; found 0
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.021s
+
+FAILED (errors=1)

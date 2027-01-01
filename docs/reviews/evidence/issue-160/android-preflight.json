@@ -1,0 +1,11 @@
+{
+  "kind": "preflight",
+  "platform": "android",
+  "devices": [],
+  "problems": [
+    "adb unavailable; Android SDK/target or approved execution context is required."
+  ],
+  "maestro": "/Users/dave/alpha-app/.expo/test-tools/maestro/bin/maestro",
+  "maestroVersion": "2.14.0",
+  "status": "blocked"
+}

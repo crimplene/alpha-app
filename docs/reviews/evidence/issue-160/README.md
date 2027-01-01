@@ -1,0 +1,12 @@
+# #160 Settings native journey evidence
+
+See [the report](../../issue-160-settings-journey.md) and [isolated-run instructions](../../../../.maestro/fixtures/README.md). Private original-store backups are excluded. Curated runner output has colour escapes and trailing whitespace removed; results/assertions are unchanged. Original screenshots are unchanged; use their EXIF orientation when interpreting encoded versus displayed dimensions.
+
+- [Compact](compact/analysis.json), [regular iPhone](regular/analysis.json), [iPad](ipad/analysis.json): one final passing Maestro case and four native captures each. Each directory includes raw structured captures, JUnit, runner/fixture output, fixture result and screenshots.
+- [Fixture fresh-store red](fixture-red.txt) and [scope-selection red](fixture-scope-red.txt), followed by [six passing fixture checks](fixture-green.txt). Temporary-filesystem tests are not native evidence.
+- [Initial setup failure](setup-failure/summary.json): no Maestro case ran; the empty project directory had no manifest yet. No preference mutation occurred. The fresh-store regression covers this failure.
+- [Scroll-coverage refinement](scroll-refinement/before-regular.png) and [corrected explicit-gesture result](scroll-refinement/after-regular.png): visibility alone did not establish unclipped labels on the regular iPhone. `pre-gesture/` preserves the preceding device checkpoint; final acceptance uses the canonical device directories.
+- [Initial compact prototype](prototypes/compact/summary.json) and [regular prototype](prototypes/regular/summary.json): ink/control/restoration evidence before the final scroll-to-labels refinement. Final device acceptance uses the final runs above.
+- [Focused existing Jest results](jest-focused.txt): six iOS/Android suites / 40 tests pass. [Lint](lint.txt), [typecheck](typecheck.txt), [device/host metadata](device-metadata.json), [flow/fixture hashes](source-sha256.json) and [unchanged production/checker hashes](production-source-unchanged.json).
+- [Android preflight](android-preflight.json): blocked by unavailable adb. Android Back and Android-specific isolation/restoration remain unverified/unimplemented; a branch in YAML does not establish execution.
+- [User-authorised old anonymous storage-scope removal](old-scope-removal.json): verified private recovery archive, obsolete store removed, current scope unchanged. [Final cleanup](cleanup.json): no owned clones or managed Metro remain; the private ignored archive is intentionally retained.

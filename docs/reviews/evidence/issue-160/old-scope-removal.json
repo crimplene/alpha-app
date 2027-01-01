@@ -1,0 +1,13 @@
+{
+  "sourceDevice": "D67F4DEA-8264-4B2E-816E-0F000A84EB65",
+  "sourceState": "Shutdown",
+  "removedStorageScope": "@anonymous/alpha-app-3b00e334-a88c-4a3c-82f0-ef366ffaff6c/RCTAsyncLocalStorage",
+  "removedFiles": 1,
+  "backupPath": "/Users/dave/alpha-app/.expo/storage-backups/regular-iphone-anonymous-alpha-app-20261231T233600Z.tar.gz",
+  "backupSha256": "83033886ba96b73dc290efc65de5775361d4bf2f68380d3fe0485af0cc0341c2",
+  "backupVerified": true,
+  "oldStorageScopeAbsent": true,
+  "currentScopeUnchanged": true,
+  "otherExperienceFilesRemoved": false,
+  "authorizedBy": "User requested removal of the old storage scope in this session."
+}

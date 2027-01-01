@@ -465,5 +465,17 @@ so that I can understand learning bottlenecks
 so I can prioritize unblocking
 so that i can see which areas users find easy or complicated
 
+data collection should be separated from interpretation
+
+a data usage statement in line with EU GDPR should be generated
+
+I do not want to collect or store personal information
+
 ---
+
+is it possible in settings to fit ink on one line?
+
+---
+
+remove the old storage scope if it is still there
 
